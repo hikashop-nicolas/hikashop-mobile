@@ -101,7 +101,8 @@ export function ProductPricesEdit() {
 	// floats by zone (floating_tax_prices) HikaShop enters only the incl-tax amount.
 	const taxRate = product?.tax_rate ?? 0;
 	const showTax = taxRate > 0 && (settings?.price_with_tax || settings?.floating_tax_prices);
-	const floating = !!settings?.floating_tax_prices;
+	// With no tax on the product there is nothing to float: keep the plain price field.
+	const floating = !!settings?.floating_tax_prices && taxRate > 0;
 
 	function update(i: number, patch: Partial<Row>) {
 		setRows((r) => (r ? r.map((row, idx) => (idx === i ? { ...row, ...patch } : row)) : r));
