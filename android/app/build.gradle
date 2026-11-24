@@ -7,10 +7,10 @@ android {
         applicationId "com.hikashop.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // versionCode comes from CI (the run number) so each Play upload is unique and
-        // increasing; a local build just gets 1.
+        // Both come from CI: versionCode is the run number (unique and increasing for Play),
+        // versionName is package.json's major.minor plus that run number (1.0.16). Local: 1, "dev".
         versionCode = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
-        versionName "1.0"
+        versionName System.getenv("APP_VERSION_NAME") ?: "dev"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

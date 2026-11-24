@@ -157,8 +157,9 @@ IARC 3+).
 - The artifact is the `play-aab` produced by the CI workflow on every push to `main`. Download it
   from the run's artifacts.
 - `versionCode` is the GitHub Actions run number, so it rises on its own and is never reused.
-  `versionName` is `1.0` in `android/app/build.gradle`, and is what merchants see; set it by hand
-  for a release worth a number.
+  `versionName`, what merchants see, is the major.minor of `package.json` followed by that run
+  number (1.0.16), so every upload shows a new number. Raise the minor or major in `package.json`
+  for a release worth it; the run number is never reset.
 - The APK published on the `android-latest` release is the same build, for sideloading. Play takes
   the AAB.
 

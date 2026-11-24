@@ -77,6 +77,9 @@ jobs:
           # The run number keeps every Play upload unique and increasing.
           APP_VERSION_CODE: ${{ github.run_number }}
         run: |
+          # The version Play shows: package.json's major.minor, then the run number (1.0.16)
+          export APP_VERSION_NAME="$(node -p "require('../package.json').version.split('.').slice(0,2).join('.')").${{ github.run_number }}"
+          echo "Version $APP_VERSION_NAME ($APP_VERSION_CODE)"
           chmod +x gradlew
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/release.keystore"

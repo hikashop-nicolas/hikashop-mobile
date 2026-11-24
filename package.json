@@ -1,7 +1,7 @@
 {
 	"name": "hikashop-mobile",
 	"private": true,
-	"version": "0.0.0",
+	"version": "1.0.0",
 	"description": "Manage a HikaShop store from a phone, a tablet or a browser.",
 	"license": "GPL-3.0-or-later",
 	"homepage": "https://www.hikashop.com",
