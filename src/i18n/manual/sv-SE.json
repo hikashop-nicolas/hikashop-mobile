@@ -377,5 +377,8 @@
 	"translations.original": "Original",
 	"translations.disabled": "Den här butiken har ett språk, eller så är redigering av översättningar avstängd i inställningarna.",
 	"category.pageInfo": "Information på produktsidan",
-	"translations.shopLanguage": "butikens språk"
+	"translations.shopLanguage": "butikens språk",
+	"error.forbidden": "Du får inte göra detta.",
+	"error.save_failed": "Det kunde inte sparas.",
+	"error.invalid": "Något av det du skrev är inte giltigt."
 }

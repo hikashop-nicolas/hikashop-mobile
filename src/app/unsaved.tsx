@@ -17,17 +17,27 @@ interface UnsavedValue {
 
 const UnsavedContext = createContext<UnsavedValue | null>(null);
 
+// For code outside React (the reload of a new build).
+let anythingUnsaved = false;
+export const hasUnsavedChanges = () => anythingUnsaved;
+
 export function UnsavedProvider({ children }: { children: ReactNode }) {
 	const dirty = useRef(false);
 	const asker = useRef<((leave: () => void) => void) | null>(null);
 	const value = useMemo<UnsavedValue>(() => ({
-		setDirty: (d: boolean) => { dirty.current = d; },
+		setDirty: (d: boolean) => { dirty.current = d; anythingUnsaved = d; },
 		isDirty: () => dirty.current,
 		// With nothing able to ask, leaving goes ahead: a missing prompt must not trap someone
 		// on a screen they are trying to leave.
 		ask: (leave: () => void) => { if (asker.current) asker.current(leave); else leave(); },
 		setAsker: (fn) => { asker.current = fn; },
 	}), []);
+	// Closing the tab or reloading it asks too.
+	useEffect(() => {
+		const onLeave = (e: BeforeUnloadEvent) => { if (dirty.current) e.preventDefault(); };
+		window.addEventListener('beforeunload', onLeave);
+		return () => window.removeEventListener('beforeunload', onLeave);
+	}, []);
 	return <UnsavedContext.Provider value={value}>{children}</UnsavedContext.Provider>;
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useT } from '../i18n';
+import { cleanHtml } from '../core';
 
 // A lightweight contenteditable HTML editor (no dependency): a small formatting
 // toolbar over document.execCommand. Emits HTML, so it fits HikaShop's HTML
@@ -17,20 +18,23 @@ export function RichText({ value, onChange, placeholder, label }: {
 	const ref = useRef<HTMLDivElement>(null);
 	useEffect(() => {
 		const el = ref.current;
-		if (el && el.innerHTML !== (value || '')) el.innerHTML = value || '';
+		const safe = cleanHtml(value || '');
+		if (el && el.innerHTML !== safe) el.innerHTML = safe;
 		// Sync from props once on mount; later edits are user-driven to avoid caret jumps.
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	const emit = () => { if (ref.current) onChange(ref.current.innerHTML); };
+	// Only what the user typed is reported: looking at a description must not change it.
+	const typed = useRef(false);
+	const emit = () => { typed.current = true; if (ref.current) onChange(ref.current.innerHTML); };
 	const exec = (cmd: string, arg?: string) => {
 		ref.current?.focus();
 		document.execCommand(cmd, false, arg);
 		emit();
 	};
 	const link = () => {
-		const url = window.prompt('URL', 'https://');
-		if (url) exec('createLink', url);
+		const url = window.prompt(t('rte.link'), 'https://');
+		if (url && /^(https?:|mailto:|tel:|\/|#)/i.test(url.trim())) exec('createLink', url);
 	};
 
 	// Keep the selection while clicking a toolbar button (prevent focus loss).
@@ -59,7 +63,7 @@ export function RichText({ value, onChange, placeholder, label }: {
 				aria-multiline="true"
 				data-placeholder={placeholder}
 				onInput={emit}
-				onBlur={emit}
+				onBlur={() => { if (typed.current) emit(); }}
 				suppressContentEditableWarning
 			/>
 		</div>

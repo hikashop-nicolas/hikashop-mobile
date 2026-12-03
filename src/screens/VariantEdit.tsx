@@ -7,6 +7,7 @@ import type { ProductDetail, ProductMeta, ProductField, ProductImage, ProductFil
 import { WRITABLE_FIELD_TYPES } from '../core';
 import { Screen, Spinner, Icon, Field, CustomFieldInput, Button } from '../ui';
 import { ProductMediaSection } from './ProductMediaSection';
+import { useUnsavedChanges, useConfirmLeave } from '../app/unsaved';
 
 type Form = { code: string; quantity: string; price: string; currency_id: number; published: boolean };
 
@@ -50,10 +51,13 @@ export function VariantEdit() {
 	const [customFiles, setCustomFiles] = useState<Record<string, FieldFile[]>>({});
 	const [media, setMedia] = useState<{ images: ProductImage[]; files: ProductFile[] } | null>(null);
 	// See ProductEdit: keyed on the variant the form holds, so switching variant reloads it.
-	const formFor = useRef<number | null>(null);
+	const [source, setSource] = useState<ProductDetail | null>(null);
+	const dirtyRef = useRef(false);
+	const [loadedAs, setLoadedAs] = useState('');
 	useEffect(() => {
-		if (variant && parent && formFor.current !== variant.id) {
-			formFor.current = variant.id;
+		if (variant && parent && variant !== source && !(source && source.id === variant.id && dirtyRef.current)) {
+			setSource(variant);
+			setLoadedAs('');
 			const p0 = variant.prices[0];
 			setForm({ code: variant.code, quantity: variant.quantity >= 0 ? String(variant.quantity) : '', price: p0 ? String(p0.value) : '', currency_id: p0?.currency_id ?? 1, published: variant.published });
 			const vids = variant.value_ids ?? [];
@@ -66,7 +70,14 @@ export function VariantEdit() {
 			setCustom(cf);
 			setCustomFiles(variant.custom_field_files ?? {});
 		}
-	}, [variant, parent, form]);
+	}, [variant, parent, source]);
+	// What the form held when it was filled, so that only what changed is sent and leaving can ask.
+	const signature = JSON.stringify([form, values, custom]);
+	useEffect(() => { if (form && loadedAs === '') setLoadedAs(signature); }, [form, loadedAs, signature]);
+	const dirty = loadedAs !== '' && signature !== loadedAs;
+	dirtyRef.current = dirty;
+	useUnsavedChanges(dirty);
+	const confirmLeave = useConfirmLeave();
 
 	const [busy, setBusy] = useState(false);
 	const [saveErr, setSaveErr] = useState('');
@@ -87,16 +98,20 @@ export function VariantEdit() {
 		if (!client || !form || busy) return;
 		setSaveErr(''); setBusy(true);
 		try {
-			const value_ids = Object.values(values).filter((v) => v > 0);
-			const updated = await client.updateVariant(productId, variantId, {
-				code: form.code,
-				quantity: form.quantity.trim() === '' ? -1 : Number(form.quantity) || 0,
-				published: form.published,
-				price: form.price.trim() === '' ? null : Number(form.price),
-				currency_id: form.currency_id,
-				value_ids,
-				custom_fields: writableCustom(),
-			});
+			const [form0, values0, custom0] = JSON.parse(loadedAs || '[null,{},{}]') as [Form | null, Record<number, number>, Record<string, string>];
+			const body: Record<string, unknown> = {};
+			if (form.code !== form0?.code) body.code = form.code;
+			// The stock above all: a sale may have changed it since.
+			if (form.quantity !== form0?.quantity) body.quantity = form.quantity.trim() === '' ? -1 : Number(form.quantity) || 0;
+			if (form.published !== form0?.published) body.published = form.published;
+			if (form.price !== form0?.price || form.currency_id !== form0?.currency_id) {
+				body.price = form.price.trim() === '' ? null : Number(form.price);
+				body.currency_id = form.currency_id;
+			}
+			if (JSON.stringify(values) !== JSON.stringify(values0)) body.value_ids = Object.values(values).filter((v) => v > 0);
+			if (JSON.stringify(custom) !== JSON.stringify(custom0)) body.custom_fields = writableCustom();
+			if (!Object.keys(body).length) { nav(`/products/${id}/variants`); return; }
+			const updated = await client.updateVariant(productId, variantId, body);
 			await cache.putProduct(storeId, variantId, updated);
 			nav(`/products/${id}/variants`);
 		} catch (e) {
@@ -110,7 +125,7 @@ export function VariantEdit() {
 	return (
 		<Screen
 			title={t('product.editVariant')}
-			left={<button className="hk-iconbtn" onClick={() => nav(`/products/${id}/variants`)} aria-label={t('common.back')}><Icon name="back" size={24} /></button>}
+			left={<button className="hk-iconbtn" onClick={() => confirmLeave(() => nav(`/products/${id}/variants`))} aria-label={t('common.back')}><Icon name="back" size={24} /></button>}
 			right={form ? <Button variant="pri" size="sm" disabled={busy} onClick={() => void save()}><Icon name="save" size={16} /> {busy ? t('product.saving') : t('common.save')}</Button> : undefined}
 		>
 			{loading || !form || !parent ? (

@@ -372,5 +372,8 @@
 	"translations.original": "Origineel",
 	"translations.disabled": "Deze winkel heeft één taal, of het bewerken van vertalingen staat uit in de instellingen.",
 	"category.pageInfo": "Informatie op de productpagina",
-	"translations.shopLanguage": "winkeltaal"
+	"translations.shopLanguage": "winkeltaal",
+	"error.forbidden": "U mag dit niet doen.",
+	"error.save_failed": "Het kon niet worden opgeslagen.",
+	"error.invalid": "Iets wat u hebt ingevuld is niet geldig."
 }

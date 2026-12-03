@@ -7,7 +7,6 @@
 		"21 variants takes the singular.",
 		"Formal address (jūs), matching the tone of the HikaShop backend."
 	],
-
 	"access.all": "Visi",
 	"access.groupCount": "Grupas: {count}",
 	"access.groups": "Atlasītās grupas",
@@ -387,5 +386,8 @@
 	"unsaved.body": "Šajā formā ir nesaglabātas izmaiņas. Ja aiziesiet, tās tiks zaudētas.",
 	"unsaved.discard": "Atmest izmaiņas",
 	"unsaved.stay": "Palikt un rediģēt tālāk",
-	"unsaved.title": "Nesaglabātas izmaiņas"
+	"unsaved.title": "Nesaglabātas izmaiņas",
+	"error.forbidden": "Jums nav atļauts to darīt.",
+	"error.save_failed": "Neizdevās saglabāt.",
+	"error.invalid": "Kaut kas no ievadītā nav derīgs."
 }

@@ -426,5 +426,8 @@
 	"unsaved.body": "U ovom obrascu ima nesačuvanih izmena. Ako odete, izgubiće se.",
 	"unsaved.discard": "Odbaci izmene",
 	"unsaved.stay": "Ostani i nastavi uređivanje",
-	"unsaved.title": "Nesačuvane izmene"
+	"unsaved.title": "Nesačuvane izmene",
+	"error.forbidden": "Nemate pravo na ovo.",
+	"error.save_failed": "Nije moguće sačuvati.",
+	"error.invalid": "Nešto od unetog nije ispravno."
 }

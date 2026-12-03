@@ -5,7 +5,6 @@
 		"Bulgarian counts in two, unlike the other Slavic languages here: 1 вариант, 5 варианта.",
 		"Formal address (вие), matching the tone of the HikaShop backend."
 	],
-
 	"access.all": "Всички",
 	"access.groupCount": "Групи: {count}",
 	"access.groups": "Избрани групи",
@@ -401,5 +400,8 @@
 	"unsaved.body": "В този формуляр има незапазени промени. Ако излезете, те ще се загубят.",
 	"unsaved.discard": "Отхвърляне на промените",
 	"unsaved.stay": "Оставане и продължаване",
-	"unsaved.title": "Незапазени промени"
+	"unsaved.title": "Незапазени промени",
+	"error.forbidden": "Нямате право да правите това.",
+	"error.save_failed": "Не можа да се запази.",
+	"error.invalid": "Нещо от въведеното не е валидно."
 }

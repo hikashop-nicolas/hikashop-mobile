@@ -6,7 +6,6 @@
 		"change after a numeral (5 varian, not 5 varian-varian).",
 		"Formal address (Anda), matching the tone of the HikaShop backend."
 	],
-
 	"access.all": "Semua",
 	"access.groupCount": "{count} grup",
 	"access.groups": "Grup terpilih",
@@ -389,5 +388,8 @@
 	"unsaved.body": "Formulir ini punya perubahan yang belum disimpan. Jika Anda pergi, perubahan itu hilang.",
 	"unsaved.discard": "Buang perubahan",
 	"unsaved.stay": "Tetap di sini dan lanjut mengubah",
-	"unsaved.title": "Perubahan belum disimpan"
+	"unsaved.title": "Perubahan belum disimpan",
+	"error.forbidden": "Anda tidak diizinkan melakukan ini.",
+	"error.save_failed": "Tidak dapat disimpan.",
+	"error.invalid": "Ada isian yang tidak valid."
 }

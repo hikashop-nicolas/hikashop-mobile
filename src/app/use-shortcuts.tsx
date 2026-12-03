@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShortcutMatcher, isTyping, SHORTCUTS } from './shortcuts';
 import type { ShortcutContext } from './shortcuts';
+import { useConfirmLeave } from './unsaved';
 
 const Ctx = createContext<{ helpOpen: boolean; setHelpOpen: (v: boolean) => void }>({
 	helpOpen: false,
@@ -11,10 +12,11 @@ const Ctx = createContext<{ helpOpen: boolean; setHelpOpen: (v: boolean) => void
 
 export function ShortcutProvider({ children }: { children: ReactNode }) {
 	const nav = useNavigate();
+	const leave = useConfirmLeave();
 	const [helpOpen, setHelpOpen] = useState(false);
 
 	const ctx: ShortcutContext = useMemo(() => ({
-		navigate: (to) => nav(to),
+		navigate: (to) => leave(() => nav(to)),
 		// The screen on show owns these, so they are found where they are rather than registered
 		// by every listing. Both hooks are on the shared atoms, so a new screen gets them free.
 		focusSearch: () => document.querySelector<HTMLInputElement>('[data-hk-search]')?.focus(),
@@ -30,7 +32,7 @@ export function ShortcutProvider({ children }: { children: ReactNode }) {
 			});
 		},
 		toggleHelp: () => setHelpOpen((v) => !v),
-	}), [nav]);
+	}), [nav, leave]);
 
 	useEffect(() => {
 		const matcher = new ShortcutMatcher();

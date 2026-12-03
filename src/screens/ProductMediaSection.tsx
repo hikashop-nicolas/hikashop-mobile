@@ -31,15 +31,18 @@ export function ProductMediaSection({ productId, images, files, onChange }: {
 	async function onPick(kind: 'images' | 'files', list: FileList | null) {
 		if (!client || !list || list.length === 0 || busy) return;
 		setErr(''); setBusy(true);
+		const added: ProductFile[] = [];
 		try {
-			const added: ProductFile[] = [];
 			for (const f of Array.from(list)) {
 				const data = await readAsDataUrl(f);
 				added.push(await client.uploadProductMedia(productId, kind, { name: f.name, data }));
 			}
-			if (kind === 'images') onChange([...images, ...added], files);
-			else onChange(images, [...files, ...added]);
-		} catch (e) { setErr(codeOf(e, t)); } finally { setBusy(false); }
+		} catch (e) { setErr(codeOf(e, t)); } finally {
+			// Those sent before one failed are on the product.
+			if (added.length && kind === 'images') onChange([...images, ...added], files);
+			else if (added.length) onChange(images, [...files, ...added]);
+			setBusy(false);
+		}
 	}
 
 	// An image edited in the browser: a new file on the product, never a change to the library

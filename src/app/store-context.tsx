@@ -95,18 +95,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 		setNotifySettingsState(next);
 	}, []);
 
+	const refreshes = useRef(0);
 	const refresh = useCallback(async () => {
 		await cacheReady;
 		const list = await registry.list();
 		const act = await registry.getActive();
+		// The key is read before anything changes: a shop and the connection to another one must never
+		// be on screen together. Of two calls at once, the last one counts.
+		const call = ++refreshes.current;
+		const token = act ? await registry.token(act.id) : null;
+		if (call !== refreshes.current) return;
 		setStores(list);
 		setActiveStore(act);
-		if (act) {
-			const token = await registry.token(act.id);
-			setClient(new ApiClient(act.baseUrl, token));
-		} else {
-			setClient(null);
-		}
+		setClient(act ? new ApiClient(act.baseUrl, token) : null);
 		setReady(true);
 	}, []);
 
@@ -122,10 +123,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 	useEffect(() => {
 		if (!client || !active || synced.current.has(active.id)) return;
 		const store = active;
-		synced.current.add(store.id);
 		let alive = true;
 		void client.getSite().then(async (site) => {
 			if (!alive) return;
+			synced.current.add(store.id);
 			const patch = {
 				// A shop that has since been renamed, or was paired before the connector reported
 				// its name at all. Its address remains the fallback.

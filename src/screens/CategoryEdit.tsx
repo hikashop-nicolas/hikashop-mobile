@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useStores } from '../app/store-context';
 import { useCached } from '../app/use-cached';
-import { useT } from '../i18n';
+import { useT, tError } from '../i18n';
+import { ApiError } from '../core';
 import type { CategoryDetail, ProductMeta } from '../core';
 import { Screen, Spinner, Icon } from '../ui';
 import { CategoryEditor } from './CategoryEditor';
@@ -22,11 +23,13 @@ export function CategoryEdit() {
 
 	const [category, setCategory] = useState<CategoryDetail | null>(null);
 	const [loaded, setLoaded] = useState(!editing);
+	const [failed, setFailed] = useState('');
 	useEffect(() => {
 		if (!client || !editing) return;
 		let alive = true;
 		void (async () => {
 			try { const c = await client.getCategory(Number(id)); if (alive) setCategory(c); }
+			catch (e) { if (alive) setFailed(e instanceof ApiError ? e.code : 'generic'); }
 			finally { if (alive) setLoaded(true); }
 		})();
 		return () => { alive = false; };
@@ -45,10 +48,11 @@ export function CategoryEdit() {
 	});
 
 
-	if (!loaded) {
+	// An empty form here would make another category.
+	if (!loaded || failed) {
 		return (
 			<Screen title={t('categories.title')} left={<button className="hk-iconbtn" onClick={() => nav('/categories')} aria-label={t('common.back')}><Icon name="back" size={24} /></button>}>
-				<div className="hk-center-col"><Spinner /></div>
+				{failed ? <div className="hk-error-note">{tError(t, failed)}</div> : <div className="hk-center-col"><Spinner /></div>}
 			</Screen>
 		);
 	}

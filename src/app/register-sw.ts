@@ -1,4 +1,5 @@
 import { Capacitor } from '@capacitor/core';
+import { hasUnsavedChanges } from './unsaved';
 
 // The service worker exists for the PWA, where it makes the app installable and available
 // offline. The native shell already serves every asset from the app bundle, so a worker buys
@@ -42,7 +43,12 @@ function watchForNewBuild(reg: ServiceWorkerRegistration): void {
 		navigator.serviceWorker.addEventListener('controllerchange', () => {
 			if (reloading) return;
 			reloading = true;
-			window.location.reload();
+			// Not over what somebody is typing: once it is saved or left.
+			const reload = () => {
+				if (hasUnsavedChanges()) { setTimeout(reload, 5000); return; }
+				window.location.reload();
+			};
+			reload();
 		});
 	}
 

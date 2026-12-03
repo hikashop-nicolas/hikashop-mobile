@@ -5,7 +5,6 @@
 		"Ukrainian counts in four: 1 і 21 варіант, 2-4 варіанти, 5-20 варіантів, і дробові окремо.",
 		"Formal address (ви), matching the tone of the HikaShop backend."
 	],
-
 	"access.all": "Усі",
 	"access.groupCount": "Груп: {count}",
 	"access.groups": "Вибрані групи",
@@ -408,5 +407,8 @@
 	"unsaved.body": "У цій формі є незбережені зміни. Якщо ви підете, вони зникнуть.",
 	"unsaved.discard": "Скасувати зміни",
 	"unsaved.stay": "Залишитися й редагувати далі",
-	"unsaved.title": "Незбережені зміни"
+	"unsaved.title": "Незбережені зміни",
+	"error.forbidden": "У вас немає прав на цю дію.",
+	"error.save_failed": "Не вдалося зберегти.",
+	"error.invalid": "Щось із введеного неправильне."
 }

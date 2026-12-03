@@ -6,7 +6,6 @@
 		"5 varyantlar is not.",
 		"Formal address (siz), matching the tone of the HikaShop backend."
 	],
-
 	"access.all": "Tümü",
 	"access.groupCount": "{count} grup",
 	"access.groups": "Seçili gruplar",
@@ -380,5 +379,8 @@
 	"unsaved.body": "Bu formda kaydedilmemiş değişiklikler var. Ayrılırsanız kaybolur.",
 	"unsaved.discard": "Değişiklikleri at",
 	"unsaved.stay": "Kal ve düzenlemeyi sürdür",
-	"unsaved.title": "Kaydedilmemiş değişiklikler"
+	"unsaved.title": "Kaydedilmemiş değişiklikler",
+	"error.forbidden": "Bunu yapma izniniz yok.",
+	"error.save_failed": "Kaydedilemedi.",
+	"error.invalid": "Girdiklerinizden biri geçerli değil."
 }

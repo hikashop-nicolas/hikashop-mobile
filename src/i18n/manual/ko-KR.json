@@ -493,5 +493,8 @@
 	"unsaved.body": "이 양식에는 저장하지 않은 변경이 있습니다. 나가면 사라집니다.",
 	"unsaved.discard": "변경 버리기",
 	"unsaved.stay": "남아서 계속 편집",
-	"unsaved.title": "저장하지 않은 변경"
+	"unsaved.title": "저장하지 않은 변경",
+	"error.forbidden": "이 작업을 할 권한이 없습니다.",
+	"error.save_failed": "저장할 수 없습니다.",
+	"error.invalid": "입력한 내용 중 잘못된 것이 있습니다."
 }

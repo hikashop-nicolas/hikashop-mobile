@@ -9,7 +9,6 @@
 		"Chinese does not count in forms, so one and other say the same thing; the measure word goes",
 		"with the noun instead (1 件, 3 張, 5 晚)."
 	],
-
 	"access.all": "全部",
 	"access.groupCount": "{count} 個群組",
 	"access.groups": "已選群組",
@@ -383,5 +382,8 @@
 	"unsaved.body": "這份表單有未儲存的變更，離開後將會遺失。",
 	"unsaved.discard": "捨棄變更",
 	"unsaved.stay": "留下繼續編輯",
-	"unsaved.title": "未儲存的變更"
+	"unsaved.title": "未儲存的變更",
+	"error.forbidden": "您無權執行此操作。",
+	"error.save_failed": "無法儲存。",
+	"error.invalid": "輸入的內容有誤。"
 }

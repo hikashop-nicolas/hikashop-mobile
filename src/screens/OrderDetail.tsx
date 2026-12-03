@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
 import { useCached } from '../app/use-cached';
@@ -10,6 +10,7 @@ import { fmtDate } from '../app/utils';
 import { AddProductModal } from './AddProductModal';
 import { AddressEditModal } from './AddressEditModal';
 import { useStatuses } from '../app/statuses';
+import { useUnsavedChanges, useConfirmLeave } from '../app/unsaved';
 import { addressLines } from './address-format';
 
 // Standard HikaShop statuses offered as quick actions; the store validates the value.
@@ -26,11 +27,14 @@ export function OrderDetail() {
 	const storeId = active?.id ?? '';
 	const orderId = Number(id);
 
+	const changedHere = useRef(false);
+	const typedHere = useRef(false);
 	const { data: fetched, loading, error } = useCached<OrderDetailType>({
 		enabled: !!client && !!active && !!id,
 		read: () => cache.getOrderDetail(storeId, orderId),
 		fetch: () => client!.getOrder(orderId),
-		write: async (o) => { await cache.putOrderDetail(storeId, orderId, o); },
+		// Asked before a change made here, it does not know of it.
+		write: async (o) => { if (!changedHere.current) await cache.putOrderDetail(storeId, orderId, o); },
 		deps: [storeId, orderId],
 	});
 
@@ -39,8 +43,9 @@ export function OrderDetail() {
 	const [custom, setCustom] = useState<Record<string, string>>({});
 	const [customFiles, setCustomFiles] = useState<Record<string, FieldFile[]>>({});
 	useEffect(() => {
-		if (!fetched) return;
+		if (!fetched || changedHere.current) return;
 		setOrder(fetched);
+		if (typedHere.current) return;
 		const cf: Record<string, string> = {};
 		for (const [k, v] of Object.entries(fetched.custom_fields ?? {})) cf[k] = v ?? '';
 		setCustom(cf);
@@ -55,6 +60,9 @@ export function OrderDetail() {
 	const [addingProduct, setAddingProduct] = useState(false);
 	const [editingAddress, setEditingAddress] = useState<null | 'billing' | 'shipping'>(null);
 
+	const [fieldsDirty, setFieldsDirty] = useState(false);
+	useUnsavedChanges(fieldsDirty);
+	const confirmLeave = useConfirmLeave();
 	const [fieldsBusy, setFieldsBusy] = useState(false);
 	const [fieldsErr, setFieldsErr] = useState('');
 	const [fieldsSaved, setFieldsSaved] = useState(false);
@@ -63,17 +71,22 @@ export function OrderDetail() {
 	const isWritable = (f: ProductField) => WRITABLE_FIELD_TYPES.includes(f.type);
 
 	function setCustomField(namekey: string, value: string) {
+		typedHere.current = true;
+		setFieldsDirty(true);
 		setCustom((c) => ({ ...c, [namekey]: value }));
 		setFieldsSaved(false);
 	}
 	// An ajax field's column value is the pipe-joined path list of its files.
 	function setCustomFieldFiles(namekey: string, next: FieldFile[]) {
+		typedHere.current = true;
+		setFieldsDirty(true);
 		setCustomFiles((cf) => ({ ...cf, [namekey]: next }));
 		setCustom((c) => ({ ...c, [namekey]: next.map((f) => f.path).join('|') }));
 		setFieldsSaved(false);
 	}
 
 	async function persist(next: OrderDetailType) {
+		changedHere.current = true;
 		setOrder(next);
 		await cache.putOrderDetail(storeId, orderId, next);
 	}
@@ -87,6 +100,7 @@ export function OrderDetail() {
 			for (const f of fields) if (isWritable(f) && f.namekey in custom) out[f.namekey] = custom[f.namekey] ?? '';
 			const res = await client.saveOrderFields(orderId, out);
 			await persist({ ...order, custom_fields: res.custom_fields, custom_field_files: res.custom_field_files });
+			setFieldsDirty(false);
 			setFieldsSaved(true);
 		} catch (e) {
 			setFieldsErr(tError(t, codeOf(e)));
@@ -132,7 +146,7 @@ export function OrderDetail() {
 	return (
 		<Screen
 			title={order ? t('order.title', { number: order.number }) : t('order.titleFallback')}
-			left={<button className="hk-iconbtn" onClick={() => nav('/orders')} aria-label={t('common.back')}><Icon name="back" size={24} /></button>}
+			left={<button className="hk-iconbtn" onClick={() => confirmLeave(() => nav('/orders'))} aria-label={t('common.back')}><Icon name="back" size={24} /></button>}
 			right={order ? <StatusChip status={order.status} /> : undefined}
 		>
 			{loading ? (

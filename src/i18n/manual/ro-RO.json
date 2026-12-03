@@ -385,5 +385,8 @@
 	"translations.original": "Original",
 	"translations.disabled": "Acest magazin are o singură limbă, sau editarea traducerilor este oprită din setări.",
 	"category.pageInfo": "Informații pe pagina produsului",
-	"translations.shopLanguage": "limba magazinului"
+	"translations.shopLanguage": "limba magazinului",
+	"error.forbidden": "Nu aveți dreptul să faceți asta.",
+	"error.save_failed": "Nu s-a putut salva.",
+	"error.invalid": "Ceva din ce ați introdus nu este valid."
 }

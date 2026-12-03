@@ -70,7 +70,9 @@ export class ApiClient {
 	private async request<T>(
 		method: string,
 		path: string,
-		opts: { query?: Query; body?: unknown; auth?: boolean } = {},
+		// again: may be sent a second time when the answer is lost. Off for what creates or does something:
+		// it may have been done, and would be done twice.
+		opts: { query?: Query; body?: unknown; auth?: boolean; again?: boolean } = {},
 	): Promise<{ data: T; meta: Record<string, unknown> | null }> {
 		const headers: Record<string, string> = { Accept: 'application/json' };
 		if (opts.auth !== false && this.token) headers['Authorization'] = `Bearer ${this.token}`;
@@ -85,14 +87,16 @@ export class ApiClient {
 		// usually did not run) a couple of times with a short backoff before giving up.
 		const TRANSIENT = new Set([502, 503, 504]);
 		let res: Response | null = null;
-		for (let attempt = 1; attempt <= 3; attempt++) {
+		const attempts = (opts.again ?? method !== 'POST') ? 3 : 1;
+		let attempt = 1;
+		for (; attempt <= attempts; attempt++) {
 			try {
 				res = await this.fetchFn(url, init);
 			} catch {
-				if (attempt < 3) { await delay(attempt * 300); continue; }
+				if (attempt < attempts) { await delay(attempt * 300); continue; }
 				throw new ApiError('network', 'Could not reach the store. Check the connection and the address.', 0);
 			}
-			if (TRANSIENT.has(res.status) && attempt < 3) { await delay(attempt * 300); continue; }
+			if (TRANSIENT.has(res.status) && attempt < attempts) { await delay(attempt * 300); continue; }
 			break;
 		}
 		if (res === null) throw new ApiError('network', 'Could not reach the store. Check the connection and the address.', 0);
@@ -103,6 +107,8 @@ export class ApiClient {
 		} catch {
 			throw new ApiError('bad_response', 'The store returned an unexpected response.', res.status);
 		}
+		// Gone at the second try: the first one did it, and its answer was lost.
+		if (method === 'DELETE' && res.status === 404 && attempt > 1) return { data: {} as T, meta: null };
 		if (json && json.error) {
 			throw new ApiError(json.error.code || 'error', json.error.message || 'The request failed.', res.status);
 		}
@@ -583,7 +589,7 @@ export class ApiClient {
 	}
 
 	async setProductVariants(id: number, variants: unknown[]): Promise<{ characteristics: ProductCharacteristic[]; variants: ProductVariant[] }> {
-		return (await this.request<{ characteristics: ProductCharacteristic[]; variants: ProductVariant[] }>('PUT', `products/${id}/variants`, { body: { variants } })).data;
+		return (await this.request<{ characteristics: ProductCharacteristic[]; variants: ProductVariant[] }>('PUT', `products/${id}/variants`, { body: { variants }, again: false })).data;
 	}
 
 	// Edit a single variant (write scope). Returns the refreshed variant as a product detail.
@@ -594,6 +600,7 @@ export class ApiClient {
 	// Set a product's tracked quantity (write scope). A negative value means "unlimited".
 	async setProductStock(id: number, quantity: number): Promise<{ id: number; quantity: number }> {
 		const { data } = await this.request<{ id: number; quantity: number }>('POST', `products/${id}/stock`, {
+			again: true,
 			body: { quantity },
 		});
 		return data;

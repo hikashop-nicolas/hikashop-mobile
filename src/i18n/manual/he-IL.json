@@ -6,7 +6,6 @@
 		"plural, so 2 comes out as שתי וריאציות rather than 2 וריאציות.",
 		"Right to left; the app sets dir from the locale, so nothing here carries markup for it."
 	],
-
 	"access.all": "הכול",
 	"access.groupCount": "{count} קבוצות",
 	"access.groups": "קבוצות נבחרות",
@@ -395,5 +394,8 @@
 	"unsaved.body": "בטופס הזה יש שינויים שלא נשמרו. יציאה מכאן תמחק אותם.",
 	"unsaved.discard": "ביטול השינויים",
 	"unsaved.stay": "השארות והמשך עריכה",
-	"unsaved.title": "שינויים שלא נשמרו"
+	"unsaved.title": "שינויים שלא נשמרו",
+	"error.forbidden": "אין לכם הרשאה לכך.",
+	"error.save_failed": "לא ניתן היה לשמור.",
+	"error.invalid": "משהו ממה שהזנתם אינו תקין."
 }

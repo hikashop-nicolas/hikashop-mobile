@@ -378,5 +378,8 @@
 	"translations.original": "Alkuperäinen",
 	"translations.disabled": "Tässä kaupassa on yksi kieli, tai käännösten muokkaus on kytketty pois asetuksista.",
 	"category.pageInfo": "Tuotesivun tiedot",
-	"translations.shopLanguage": "kaupan kieli"
+	"translations.shopLanguage": "kaupan kieli",
+	"error.forbidden": "Sinulla ei ole oikeutta tähän.",
+	"error.save_failed": "Tallennus ei onnistunut.",
+	"error.invalid": "Jokin syöttämäsi tieto ei kelpaa."
 }

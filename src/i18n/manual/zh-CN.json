@@ -380,5 +380,8 @@
 	"translations.original": "原文",
 	"translations.disabled": "本店只有一种语言，或者设置中已关闭翻译编辑。",
 	"category.pageInfo": "商品页面说明",
-	"translations.shopLanguage": "店铺语言"
+	"translations.shopLanguage": "店铺语言",
+	"error.forbidden": "您无权执行此操作。",
+	"error.save_failed": "无法保存。",
+	"error.invalid": "输入的内容有误。"
 }

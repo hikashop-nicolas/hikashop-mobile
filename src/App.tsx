@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
-import { HashRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import type { ComponentType, CSSProperties, ReactNode } from 'react';
+import { HashRouter, Routes, Route, Navigate, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { StoreProvider, useStores } from './app/store-context';
 import { VersionsProvider } from './app/versions';
 import { HikaDictProvider } from './app/hika-dict';
@@ -35,7 +35,8 @@ import { DiscountEdit } from './screens/DiscountEdit';
 import { Stores } from './screens/Stores';
 import { Notifications } from './screens/Notifications';
 import { SplitView } from './ui/split';
-import { UnsavedProvider } from './app/unsaved';
+import { UnsavedProvider, useConfirmLeave } from './app/unsaved';
+import { ErrorBoundary } from './ui/error-boundary';
 import { DataChangedProvider } from './app/data-changed';
 import { UnsavedPrompt } from './ui/unsaved-prompt';
 
@@ -131,7 +132,8 @@ function BottomTabs() {
 	const loc = useLocation();
 	const t = useT();
 	const tabs: TabDef[] = useVisibleTabs().map((d) => ({ key: d.key, icon: d.icon, label: t(d.labelKey) }));
-	return <TabBar tabs={tabs} active={activeKey(loc.pathname)} onSelect={(k) => nav(`/${k}`)} />;
+	const leave = useConfirmLeave();
+	return <TabBar tabs={tabs} active={activeKey(loc.pathname)} onSelect={(k) => leave(() => nav(`/${k}`))} />;
 }
 
 // Left sidebar navigation (tablet/desktop widths).
@@ -142,11 +144,12 @@ function SideNav() {
 	const { active: store, stores } = useStores();
 	const visible = useVisibleTabs();
 	const tab = activeKey(loc.pathname);
+	const leave = useConfirmLeave();
 	return (
 		<nav className="hk-sidenav">
 			{/* The active store, tappable to switch: everything you view and create targets it.
 			    The chevron only appears when there is more than one store to switch between. */}
-			<button className="hk-store-switch" onClick={() => nav('/stores')} title={t('stores.title')}>
+			<button className="hk-store-switch" onClick={() => leave(() => nav('/stores'))} title={t('stores.title')}>
 				{/* The shop's own logo where it has one, otherwise the generic store mark. */}
 				<StoreLogo src={store?.logo} className="hk-store-switch-logo" fallback={<Icon name="store" size={20} />} />
 				<span className="hk-store-switch-text">
@@ -156,7 +159,7 @@ function SideNav() {
 				{stores.length > 1 && <Icon name="chevron" size={16} className="hk-store-switch-chevron" />}
 			</button>
 			{visible.map((d) => (
-				<button key={d.key} className={`hk-navitem${tab === d.key ? ' hk-on' : ''}`} onClick={() => nav(`/${d.key}`)}>
+				<button key={d.key} className={`hk-navitem${tab === d.key ? ' hk-on' : ''}`} onClick={() => leave(() => nav(`/${d.key}`))}>
 					<Icon name={d.icon} size={20} /><span>{t(d.labelKey)}</span>
 				</button>
 			))}
@@ -200,6 +203,14 @@ function CurrencyGate({ children }: { children: React.ReactNode }) {
 	);
 }
 
+// A screen about one record starts again for another one: nothing of the first, an answer on its way included,
+// can show on the second.
+function PerRecord({ of: Screen }: { of: ComponentType }) {
+	const { id, vid } = useParams();
+	const { active } = useStores();
+	return <Screen key={`${active?.id ?? ''}/${id ?? 'new'}/${vid ?? ''}`} />;
+}
+
 // Runs the foreground poller (new orders + low stock) whenever a store is active and
 // notifications are enabled, and keeps Web Push subscribed for every shop that can push.
 // A shop pushing to this browser alerts through the push, so its poll stays silent.
@@ -219,6 +230,7 @@ function useOpenFromNotification() {
 	const nav = useNavigate();
 	const loc = useLocation();
 	const storeParam = new URLSearchParams(loc.search).get('store');
+	const leave = useConfirmLeave();
 
 	useEffect(() => {
 		if (!storeParam) return;
@@ -235,11 +247,11 @@ function useOpenFromNotification() {
 			const data = e.data as { type?: string; url?: string } | null;
 			if (data?.type !== 'hikashop-open' || typeof data.url !== 'string') return;
 			const hash = data.url.indexOf('#');
-			if (hash >= 0) nav(data.url.slice(hash + 1));
+			if (hash >= 0) { const to = data.url.slice(hash + 1); leave(() => nav(to)); }
 		};
 		navigator.serviceWorker.addEventListener('message', onMessage);
 		return () => navigator.serviceWorker.removeEventListener('message', onMessage);
-	}, [nav]);
+	}, [nav, leave]);
 }
 
 function Shell() {
@@ -261,6 +273,7 @@ function Shell() {
 			{active && <SideNav />}
 			<div className="hk-main">
 				<CurrencyGate>
+					<ErrorBoundary>
 					<SectionTransition>
 						{!active ? (
 							<>
@@ -273,29 +286,29 @@ function Shell() {
 								{/* Each section is one route with its detail nested, so the list can stay on
 								    screen beside the detail where there is room. The URLs are unchanged. */}
 								<Route path="/orders" element={<SplitView list={<Orders />} />}>
-									<Route path=":id" element={<OrderDetail />} />
-									<Route path=":id/fees" element={<OrderFeesEdit />} />
+									<Route path=":id" element={<PerRecord of={OrderDetail} />} />
+									<Route path=":id/fees" element={<PerRecord of={OrderFeesEdit} />} />
 								</Route>
 								<Route path="/products" element={<SplitView list={<Products />} />}>
 									{/* Single product screen: the list links straight here (no read-only step). */}
-									<Route path=":id" element={<ProductEdit />} />
+									<Route path=":id" element={<PerRecord of={ProductEdit} />} />
 									<Route path=":id/edit" element={<Navigate to=".." relative="path" replace />} />
-									<Route path=":id/prices" element={<ProductPricesEdit />} />
+									<Route path=":id/prices" element={<PerRecord of={ProductPricesEdit} />} />
 									<Route path=":id/translations" element={<ContentTranslations type="products" />} />
-									<Route path=":id/variants" element={<ProductVariantsEdit />} />
-									<Route path=":id/variants/:vid" element={<VariantEdit />} />
+									<Route path=":id/variants" element={<PerRecord of={ProductVariantsEdit} />} />
+									<Route path=":id/variants/:vid" element={<PerRecord of={VariantEdit} />} />
 								</Route>
 								<Route path="/categories" element={<SplitView list={<Categories />} />}>
-									<Route path="new" element={<CategoryEdit />} />
-									<Route path=":id/edit" element={<CategoryEdit />} />
+									<Route path="new" element={<PerRecord of={CategoryEdit} />} />
+									<Route path=":id/edit" element={<PerRecord of={CategoryEdit} />} />
 									<Route path=":id/translations" element={<ContentTranslations type="categories" />} />
 								</Route>
 								<Route path="/customers" element={<SplitView list={<Customers />} />}>
-									<Route path=":id" element={<CustomerDetail />} />
+									<Route path=":id" element={<PerRecord of={CustomerDetail} />} />
 								</Route>
 								<Route path="/discounts" element={<SplitView list={<Discounts />} />}>
-									<Route path="new" element={<DiscountEdit />} />
-									<Route path=":id/edit" element={<DiscountEdit />} />
+									<Route path="new" element={<PerRecord of={DiscountEdit} />} />
+									<Route path=":id/edit" element={<PerRecord of={DiscountEdit} />} />
 								</Route>
 								<Route path="/stores" element={<Stores />} />
 								<Route path="/notifications" element={<Notifications />} />
@@ -304,6 +317,7 @@ function Shell() {
 							</>
 						)}
 					</SectionTransition>
+					</ErrorBoundary>
 				</CurrencyGate>
 			</div>
 			{active && <BottomTabs />}

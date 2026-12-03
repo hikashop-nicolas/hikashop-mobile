@@ -5,7 +5,6 @@
 		"Croatian counts in three: 1 varijanta, 2 varijante, 5 varijanti.",
 		"Formal address (vi), matching the tone of the HikaShop backend."
 	],
-
 	"access.all": "Sve",
 	"access.groupCount": "Grupa: {count}",
 	"access.groups": "Odabrane grupe",
@@ -387,5 +386,8 @@
 	"unsaved.body": "U ovom obrascu ima nespremljenih promjena. Ako odete, izgubit će se.",
 	"unsaved.discard": "Odbaci promjene",
 	"unsaved.stay": "Ostani i nastavi uređivati",
-	"unsaved.title": "Nespremljene promjene"
+	"unsaved.title": "Nespremljene promjene",
+	"error.forbidden": "Nemate pravo na ovo.",
+	"error.save_failed": "Nije moguće spremiti.",
+	"error.invalid": "Nešto od unesenog nije ispravno."
 }

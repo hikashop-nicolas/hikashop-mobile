@@ -16,12 +16,13 @@ import { useUnsavedChanges, useConfirmLeave } from '../app/unsaved';
 // users/zone restrictions so an edit never wipes them.
 type Row = {
 	value: string; currency_id: number; min_quantity: string; access: Access;
-	start: string; end: string; users: number[]; zone_ids: number[];
+	start: string; end: string; start_ts: number; end_ts: number; users: number[]; zone_ids: number[];
 };
 
 const toRow = (p: ProductPrice): Row => ({
 	value: String(p.value), currency_id: p.currency_id, min_quantity: String(p.min_quantity || ''),
 	access: toAccess(p.access), start: tsToDate(p.start_date), end: tsToDate(p.end_date),
+	start_ts: p.start_date, end_ts: p.end_date,
 	users: p.users ?? [], zone_ids: p.zone_ids ?? [],
 });
 
@@ -60,11 +61,13 @@ export function ProductPricesEdit() {
 	const [rows, setRows] = useState<Row[] | null>(null);
 	// Which product these rows belong to. Keying on "have any rows been built" kept the previous
 	// product's prices when moving straight from one to another. See ProductEdit.
-	const rowsFor = useRef<number | null>(null);
+	const rowsFor = useRef<ProductDetail | null>(null);
+	const dirtyRef = useRef(false);
 	const [baseline, setBaseline] = useState('');
 	useEffect(() => {
-		if (product && rowsFor.current !== product.id) {
-			rowsFor.current = product.id;
+		// Fresher prices replace those of the cache while nothing was typed.
+		if (product && rowsFor.current !== product && !(rowsFor.current?.id === product.id && dirtyRef.current)) {
+			rowsFor.current = product;
 			const built = product.prices.map(toRow);
 			setRows(built);
 			setBaseline(JSON.stringify(built));
@@ -73,7 +76,9 @@ export function ProductPricesEdit() {
 
 	// What the form holds now, against what it was loaded with, so leaving it can ask first.
 	const signature = JSON.stringify(rows ?? []);
-	useUnsavedChanges(rows !== null && baseline !== '' && signature !== baseline);
+	const dirty = rows !== null && baseline !== '' && signature !== baseline;
+	dirtyRef.current = dirty;
+	useUnsavedChanges(dirty);
 
 	// Resolve the ids used in the loaded restrictions to display names.
 	const [userNames, setUserNames] = useState<Record<number, string>>({});
@@ -113,7 +118,7 @@ export function ProductPricesEdit() {
 		update(i, { value: inclStr.trim() === '' ? '' : String(exclFromIncl(incl, taxRate)) });
 	}
 	function add() {
-		setRows((r) => [...(r ?? []), { value: '', currency_id: defaultCurrency, min_quantity: '', access: ACCESS_ALL, start: '', end: '', users: [], zone_ids: [] }]);
+		setRows((r) => [...(r ?? []), { value: '', currency_id: defaultCurrency, min_quantity: '', access: ACCESS_ALL, start: '', end: '', start_ts: 0, end_ts: 0, users: [], zone_ids: [] }]);
 	}
 	function remove(i: number) {
 		setRows((r) => (r ? r.filter((_, idx) => idx !== i) : r));
@@ -144,7 +149,10 @@ export function ProductPricesEdit() {
 				.filter((r) => r.value.trim() !== '')
 				.map((r) => ({
 					value: Number(r.value) || 0, currency_id: r.currency_id, min_quantity: Number(r.min_quantity) || 0,
-					access: toAccess(r.access), start_date: dateToTs(r.start), end_date: dateToTs(r.end),
+					access: toAccess(r.access), 
+					// A date that was not touched keeps its time of the day.
+					start_date: r.start === tsToDate(r.start_ts) ? r.start_ts : dateToTs(r.start),
+					end_date: r.end === tsToDate(r.end_ts) ? r.end_ts : dateToTs(r.end),
 					users: r.users, zone_ids: r.zone_ids,
 				}));
 			const updated = await client.setProductPrices(productId, prices);

@@ -421,5 +421,8 @@
 	"unsaved.body": "Aquest formulari té canvis sense desar. Si en sortiu, es perdran.",
 	"unsaved.discard": "Descarta els canvis",
 	"unsaved.stay": "Queda't i continua editant",
-	"unsaved.title": "Canvis sense desar"
+	"unsaved.title": "Canvis sense desar",
+	"error.forbidden": "No teniu permís per fer això.",
+	"error.save_failed": "No s'ha pogut desar.",
+	"error.invalid": "Alguna cosa del que heu escrit no és vàlida."
 }

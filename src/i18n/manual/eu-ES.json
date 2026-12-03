@@ -414,5 +414,8 @@
 	"unsaved.body": "Inprimaki honek gorde gabeko aldaketak ditu. Alde egiten baduzu, galdu egingo dira.",
 	"unsaved.discard": "Baztertu aldaketak",
 	"unsaved.stay": "Geratu eta jarraitu editatzen",
-	"unsaved.title": "Gorde gabeko aldaketak"
+	"unsaved.title": "Gorde gabeko aldaketak",
+	"error.forbidden": "Ez duzu hau egiteko baimenik.",
+	"error.save_failed": "Ezin izan da gorde.",
+	"error.invalid": "Idatzitako zerbait ez da baliozkoa."
 }

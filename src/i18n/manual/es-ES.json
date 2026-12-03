@@ -365,5 +365,8 @@
 	"translations.original": "Original",
 	"translations.disabled": "Esta tienda tiene un solo idioma, o la edición de traducciones está desactivada en sus ajustes.",
 	"category.pageInfo": "Información en la página del producto",
-	"translations.shopLanguage": "idioma de la tienda"
+	"translations.shopLanguage": "idioma de la tienda",
+	"error.forbidden": "No tiene permiso para hacer esto.",
+	"error.save_failed": "No se ha podido guardar.",
+	"error.invalid": "Algo de lo introducido no es válido."
 }

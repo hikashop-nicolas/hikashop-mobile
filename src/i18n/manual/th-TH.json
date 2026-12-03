@@ -7,7 +7,6 @@
 		"Polite ครับ/ค่ะ particles are left out, as they are in the HikaShop backend: a control label",
 		"with a particle reads as speech rather than as a button."
 	],
-
 	"access.all": "ทั้งหมด",
 	"access.groupCount": "{count} กลุ่ม",
 	"access.groups": "กลุ่มที่เลือก",
@@ -381,5 +380,8 @@
 	"unsaved.body": "แบบฟอร์มนี้มีการแก้ไขที่ยังไม่ได้บันทึก หากออกไปจะหายไป",
 	"unsaved.discard": "ทิ้งการแก้ไข",
 	"unsaved.stay": "อยู่ต่อและแก้ไขต่อ",
-	"unsaved.title": "การแก้ไขที่ยังไม่ได้บันทึก"
+	"unsaved.title": "การแก้ไขที่ยังไม่ได้บันทึก",
+	"error.forbidden": "คุณไม่มีสิทธิ์ทำสิ่งนี้",
+	"error.save_failed": "บันทึกไม่ได้",
+	"error.invalid": "ข้อมูลบางอย่างที่ป้อนไม่ถูกต้อง"
 }

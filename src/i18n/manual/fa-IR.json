@@ -6,7 +6,6 @@
 		"Right to left; the app sets dir from the locale, so nothing here carries markup for it.",
 		"Written with the Persian ی and ک, not the Arabic ي and ك, which look alike and sort apart."
 	],
-
 	"access.all": "همه",
 	"access.groupCount": "{count} گروه",
 	"access.groups": "گروه‌های انتخاب‌شده",
@@ -380,5 +379,8 @@
 	"unsaved.body": "در این فرم تغییرهای ذخیره‌نشده هست. اگر بروید از دست می‌روند.",
 	"unsaved.discard": "دور انداختن تغییرها",
 	"unsaved.stay": "ماندن و ادامهٔ ویرایش",
-	"unsaved.title": "تغییرهای ذخیره‌نشده"
+	"unsaved.title": "تغییرهای ذخیره‌نشده",
+	"error.forbidden": "اجازهٔ این کار را ندارید.",
+	"error.save_failed": "ذخیره نشد.",
+	"error.invalid": "بخشی از آنچه نوشته‌اید معتبر نیست."
 }

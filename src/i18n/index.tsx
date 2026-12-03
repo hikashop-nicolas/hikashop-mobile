@@ -157,7 +157,9 @@ export function useT(): TFunc {
 // when there is no specific key for that code.
 export function tError(t: TFunc, code: string): string {
 	if (!code) return '';
-	const key = `error.${code}`;
+	// Several codes of the shop say the same thing to a person.
+	const family = /^invalid_/.test(code) && code !== 'invalid_code' && code !== 'invalid_email' ? 'invalid' : ['save_failed', 'write_failed', 'account_save_failed'].includes(code) ? 'save_failed' : code;
+	const key = `error.${family}`;
 	const msg = t(key);
 	return msg === key ? t('error.generic') : msg;
 }

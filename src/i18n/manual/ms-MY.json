@@ -7,7 +7,6 @@
 		"Written as Malaysian Malay, not as Indonesian with a few words swapped: diskaun not diskon,",
 		"imej not gambar, fail not berkas, cari not telusuri."
 	],
-
 	"access.all": "Semua",
 	"access.groupCount": "{count} kumpulan",
 	"access.groups": "Kumpulan dipilih",
@@ -383,5 +382,8 @@
 	"unsaved.body": "Borang ini ada perubahan yang belum disimpan. Jika anda pergi, perubahan itu hilang.",
 	"unsaved.discard": "Buang perubahan",
 	"unsaved.stay": "Kekal dan terus menyunting",
-	"unsaved.title": "Perubahan belum disimpan"
+	"unsaved.title": "Perubahan belum disimpan",
+	"error.forbidden": "Anda tidak dibenarkan melakukan ini.",
+	"error.save_failed": "Tidak dapat disimpan.",
+	"error.invalid": "Ada maklumat yang tidak sah."
 }

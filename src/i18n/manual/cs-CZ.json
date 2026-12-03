@@ -385,5 +385,8 @@
 	"translations.original": "Originál",
 	"translations.disabled": "Tento obchod má jeden jazyk, nebo je úprava překladů v nastavení vypnutá.",
 	"category.pageInfo": "Informace na stránce produktu",
-	"translations.shopLanguage": "jazyk obchodu"
+	"translations.shopLanguage": "jazyk obchodu",
+	"error.forbidden": "K tomu nemáte oprávnění.",
+	"error.save_failed": "Nepodařilo se uložit.",
+	"error.invalid": "Něco z toho, co jste zadali, není platné."
 }

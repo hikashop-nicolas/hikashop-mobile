@@ -405,5 +405,8 @@
 	"unsaved.body": "في هذا النموذج تغييرات لم تُحفظ. إن غادرت ستفقدها.",
 	"unsaved.discard": "تجاهل التغييرات",
 	"unsaved.stay": "البقاء ومتابعة التعديل",
-	"unsaved.title": "تغييرات لم تُحفظ"
+	"unsaved.title": "تغييرات لم تُحفظ",
+	"error.forbidden": "ليس لديك إذن بذلك.",
+	"error.save_failed": "تعذر الحفظ.",
+	"error.invalid": "بعض ما أدخلته غير صالح."
 }

@@ -5,7 +5,6 @@
 		"Greek counts in two like English, so the counted strings need no extra forms.",
 		"Formal address (πληθυντικός ευγενείας), matching the tone of the HikaShop backend."
 	],
-
 	"access.all": "Όλα",
 	"access.groupCount": "{count} ομάδες",
 	"access.groups": "Επιλεγμένες ομάδες",
@@ -379,5 +378,8 @@
 	"unsaved.body": "Αυτή η φόρμα έχει αλλαγές που δεν αποθηκεύτηκαν. Αν φύγετε, θα χαθούν.",
 	"unsaved.discard": "Απόρριψη αλλαγών",
 	"unsaved.stay": "Παραμονή και συνέχιση",
-	"unsaved.title": "Μη αποθηκευμένες αλλαγές"
+	"unsaved.title": "Μη αποθηκευμένες αλλαγές",
+	"error.forbidden": "Δεν έχετε δικαίωμα να το κάνετε.",
+	"error.save_failed": "Δεν ήταν δυνατή η αποθήκευση.",
+	"error.invalid": "Κάτι από όσα γράψατε δεν είναι έγκυρο."
 }

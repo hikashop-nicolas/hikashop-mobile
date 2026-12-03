@@ -6,7 +6,6 @@
 		"3 različice, 5 različic. Two is a form of its own, not the plural rounded down.",
 		"Formal address (vi), matching the tone of the HikaShop backend."
 	],
-
 	"access.all": "Vse",
 	"access.groupCount": "Skupin: {count}",
 	"access.groups": "Izbrane skupine",
@@ -392,5 +391,8 @@
 	"unsaved.body": "V tem obrazcu so neshranjene spremembe. Če odidete, bodo izgubljene.",
 	"unsaved.discard": "Zavrzi spremembe",
 	"unsaved.stay": "Ostani in uredi naprej",
-	"unsaved.title": "Neshranjene spremembe"
+	"unsaved.title": "Neshranjene spremembe",
+	"error.forbidden": "Za to nimate dovoljenja.",
+	"error.save_failed": "Shranjevanje ni uspelo.",
+	"error.invalid": "Nekaj od vnesenega ni veljavno."
 }

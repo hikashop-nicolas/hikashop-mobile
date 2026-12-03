@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
 import { useT, tError } from '../i18n';
@@ -43,6 +43,8 @@ export function DiscountEdit() {
 	const editing = !!id;
 
 	const [loaded, setLoaded] = useState(!editing);
+	const [failed, setFailed] = useState('');
+	const dates = useRef({ start: 0, end: 0 });
 	const [type, setType] = useState<DiscountType>('coupon');
 	const [code, setCode] = useState('');
 	const [kind, setKind] = useState<'percent' | 'flat'>('percent');
@@ -92,6 +94,7 @@ export function DiscountEdit() {
 				if (!alive) return;
 				setType(d.type); setCode(d.code); setKind(d.kind); setValue(String(d.value));
 				setPublished(d.published);
+				dates.current = { start: d.start, end: d.end };
 				setStart(toDateInput(d.start)); setEnd(toDateInput(d.end));
 				setShippingPercent(show(d.shipping_percent));
 				setMinOrder(show(d.minimum_order)); setMaxOrder(show(d.maximum_order));
@@ -111,7 +114,7 @@ export function DiscountEdit() {
 					d.access.mode !== 'all' || d.exclude_access.mode !== 'none' ||
 					!!d.minimum_products || !!d.maximum_products || !!d.maximum_order,
 				);
-			} catch (e) { if (alive) setErr(tError(t, codeOf(e))); }
+			} catch (e) { if (alive) setFailed(tError(t, codeOf(e))); }
 			finally { if (alive) setLoaded(true); }
 		})();
 		return () => { alive = false; };
@@ -132,7 +135,9 @@ export function DiscountEdit() {
 		setBusy(true);
 		const input: DiscountInput = {
 			type, code: code.trim(), kind, value: num, published,
-			start: fromDateInput(start), end: fromDateInput(end),
+			// A date that was not touched keeps its time of the day.
+			start: start === toDateInput(dates.current.start) ? dates.current.start : fromDateInput(start),
+			end: end === toDateInput(dates.current.end) ? dates.current.end : fromDateInput(end),
 			shipping_percent: numOr0(shippingPercent),
 			minimum_order: numOr0(minOrder), maximum_order: numOr0(maxOrder),
 			minimum_products: intOr0(minProducts), maximum_products: intOr0(maxProducts),
@@ -169,6 +174,14 @@ export function DiscountEdit() {
 		}
 	}
 
+	// Without what it holds, the form would erase it.
+	if (failed) {
+		return (
+			<Screen title={t('discount.edit')} left={<button className="hk-iconbtn" onClick={() => nav('/discounts')} aria-label={t('common.back')}><Icon name="back" size={24} /></button>}>
+				<div className="hk-error-note">{failed}</div>
+			</Screen>
+		);
+	}
 
 	return (
 		<Screen

@@ -379,5 +379,8 @@
 	"translations.original": "原文",
 	"translations.disabled": "このショップの言語は一つだけか、設定で翻訳の編集がオフになっています。",
 	"category.pageInfo": "商品ページの案内",
-	"translations.shopLanguage": "ショップの言語"
+	"translations.shopLanguage": "ショップの言語",
+	"error.forbidden": "この操作は許可されていません。",
+	"error.save_failed": "保存できませんでした。",
+	"error.invalid": "入力内容に正しくないものがあります。"
 }

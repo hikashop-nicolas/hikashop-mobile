@@ -8,7 +8,6 @@
 		"Close to Dutch but not derived from it: lêer not bestand, skrap not verwijderen, prent not",
 		"afbeelding, and the spelling follows Afrikaans throughout."
 	],
-
 	"access.all": "Almal",
 	"access.groupCount": "{count} groepe",
 	"access.groups": "Gekose groepe",
@@ -523,5 +522,8 @@
 	"unsaved.body": "Hierdie vorm het veranderinge wat nie gestoor is nie. As jy weggaan, gaan hulle verlore.",
 	"unsaved.discard": "Gooi veranderinge weg",
 	"unsaved.stay": "Bly en wysig verder",
-	"unsaved.title": "Ongestoorde veranderinge"
+	"unsaved.title": "Ongestoorde veranderinge",
+	"error.forbidden": "Jy mag dit nie doen nie.",
+	"error.save_failed": "Dit kon nie gestoor word nie.",
+	"error.invalid": "Iets wat jy ingevul het, is nie geldig nie."
 }

@@ -408,5 +408,8 @@
 	"unsaved.body": "Este formulario ten cambios sen gardar. Se sae, perderanse.",
 	"unsaved.discard": "Descartar os cambios",
 	"unsaved.stay": "Quedar e seguir editando",
-	"unsaved.title": "Cambios sen gardar"
+	"unsaved.title": "Cambios sen gardar",
+	"error.forbidden": "Non ten permiso para facer isto.",
+	"error.save_failed": "Non se puido gardar.",
+	"error.invalid": "Algo do que escribiu non é válido."
 }

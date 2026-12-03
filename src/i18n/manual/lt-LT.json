@@ -6,7 +6,6 @@
 		"variantai, 10-20 ir 100 variantų. So 11 takes the same form as 100, and 21 the same as 1.",
 		"Formal address (jūs), matching the tone of the HikaShop backend."
 	],
-
 	"access.all": "Visi",
 	"access.groupCount": "Grupių: {count}",
 	"access.groups": "Pasirinktos grupės",
@@ -392,5 +391,8 @@
 	"unsaved.body": "Šioje formoje yra neišsaugotų pakeitimų. Jei išeisite, jie bus prarasti.",
 	"unsaved.discard": "Atmesti pakeitimus",
 	"unsaved.stay": "Likti ir redaguoti toliau",
-	"unsaved.title": "Neišsaugoti pakeitimai"
+	"unsaved.title": "Neišsaugoti pakeitimai",
+	"error.forbidden": "Jums neleidžiama to daryti.",
+	"error.save_failed": "Nepavyko išsaugoti.",
+	"error.invalid": "Kažkas iš to, ką įvedėte, netinka."
 }

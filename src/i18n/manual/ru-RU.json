@@ -391,5 +391,8 @@
 	"translations.original": "Оригинал",
 	"translations.disabled": "В этом магазине один язык, либо редактирование переводов отключено в настройках.",
 	"category.pageInfo": "Информация на странице товара",
-	"translations.shopLanguage": "язык магазина"
+	"translations.shopLanguage": "язык магазина",
+	"error.forbidden": "У вас нет прав на это действие.",
+	"error.save_failed": "Не удалось сохранить.",
+	"error.invalid": "Что-то введено неверно."
 }

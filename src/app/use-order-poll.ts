@@ -87,9 +87,15 @@ export function useOrderPoll(
 			localStorage.setItem(seenKey, JSON.stringify(nextSeen(items)));
 		};
 
+		let running = false;
 		const poll = async () => {
+			// One loop, whatever the number of times the app comes back.
+			if (running) return;
+			running = true;
+			if (timer) clearTimeout(timer);
 			// One failing check must not stop the other, and a failed poll is non-fatal either way.
 			await Promise.allSettled([pollOrders(), pollLowStock()]);
+			running = false;
 			if (!cancelled) timer = setTimeout(poll, POLL_MS);
 		};
 

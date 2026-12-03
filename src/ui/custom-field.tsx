@@ -155,7 +155,7 @@ function AjaxFiles({ field, files, onUpload, onFiles }: {
 					{files.map((f) => (
 						<div key={f.path} className="hk-media-cell">
 							<img src={f.url} alt={f.name} loading="lazy" />
-							<button type="button" className="hk-media-del" disabled={busy} aria-label="remove" onClick={() => remove(f.path)}><Icon name="close" size={13} /></button>
+							<button type="button" className="hk-media-del" disabled={busy} aria-label={t('common.delete')} onClick={() => remove(f.path)}><Icon name="close" size={13} /></button>
 						</div>
 					))}
 					{(field.multiple || files.length === 0) && (
@@ -167,7 +167,7 @@ function AjaxFiles({ field, files, onUpload, onFiles }: {
 					{files.map((f) => (
 						<div key={f.path} className="hk-row">
 							<span className="hk-row-grow hk-row-title">{f.name}</span>
-							<button type="button" className="hk-iconbtn hk-danger" disabled={busy} aria-label="remove" onClick={() => remove(f.path)}><Icon name="trash" size={18} /></button>
+							<button type="button" className="hk-iconbtn hk-danger" disabled={busy} aria-label={t('common.delete')} onClick={() => remove(f.path)}><Icon name="trash" size={18} /></button>
 						</div>
 					))}
 					{(field.multiple || files.length === 0) && (

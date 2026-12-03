@@ -377,5 +377,8 @@
 	"translations.original": "Original",
 	"translations.disabled": "Denne butik har ét sprog, eller redigering af oversættelser er slået fra i indstillingerne.",
 	"category.pageInfo": "Oplysninger på varesiden",
-	"translations.shopLanguage": "butikkens sprog"
+	"translations.shopLanguage": "butikkens sprog",
+	"error.forbidden": "Det har du ikke lov til.",
+	"error.save_failed": "Det kunne ikke gemmes.",
+	"error.invalid": "Noget af det indtastede er ikke gyldigt."
 }

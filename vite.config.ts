@@ -17,11 +17,23 @@ const build = process.env.VITE_APP_BUILD || (() => {
 // project site. Routing is hash-based, so no server rewrite rules are needed either way.
 const base = process.env.PWA_BASE || '/'
 
+// Only the app's own scripts run. Written in the page at build time: the dev server needs inline ones.
+const csp = [
+  "default-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self' 'unsafe-inline'", "img-src * data: blob:", "media-src * data: blob:",
+  "font-src 'self' data:", "connect-src * data: blob:", "frame-src https:", "worker-src 'self' blob:", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+].join('; ')
+const cspPlugin = {
+  name: 'hk-csp',
+  apply: 'build' as const,
+  transformIndexHtml: (html: string) => html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />`),
+}
+
 export default defineConfig({
   base,
   define: { __APP_BUILD__: JSON.stringify(build) },
   plugins: [
     react(),
+    cspPlugin,
     VitePWA({
       registerType: 'autoUpdate',
       // Register the worker ourselves (see src/main.tsx): the native shell must not have one.

@@ -390,5 +390,8 @@
 	"translations.original": "Oryginał",
 	"translations.disabled": "Ten sklep ma jeden język albo edycja tłumaczeń jest wyłączona w ustawieniach.",
 	"category.pageInfo": "Informacje na stronie produktu",
-	"translations.shopLanguage": "język sklepu"
+	"translations.shopLanguage": "język sklepu",
+	"error.forbidden": "Nie masz do tego uprawnień.",
+	"error.save_failed": "Nie udało się zapisać.",
+	"error.invalid": "Coś z wpisanych danych jest nieprawidłowe."
 }

@@ -378,5 +378,8 @@
 	"translations.original": "Eredeti",
 	"translations.disabled": "Ennek az áruháznak egy nyelve van, vagy a fordítások szerkesztése ki van kapcsolva a beállításokban.",
 	"category.pageInfo": "A termékoldal tájékoztatója",
-	"translations.shopLanguage": "az áruház nyelve"
+	"translations.shopLanguage": "az áruház nyelve",
+	"error.forbidden": "Ehhez nincs jogosultsága.",
+	"error.save_failed": "Nem sikerült menteni.",
+	"error.invalid": "Valamelyik megadott adat érvénytelen."
 }

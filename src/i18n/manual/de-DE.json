@@ -362,5 +362,8 @@
 	"translations.original": "Original",
 	"translations.disabled": "Dieser Shop hat nur eine Sprache, oder das Bearbeiten von Übersetzungen ist in den Einstellungen ausgeschaltet.",
 	"category.pageInfo": "Infos auf der Produktseite",
-	"translations.shopLanguage": "Shopsprache"
+	"translations.shopLanguage": "Shopsprache",
+	"error.forbidden": "Sie dürfen das nicht tun.",
+	"error.save_failed": "Es konnte nicht gespeichert werden.",
+	"error.invalid": "Eine Eingabe ist nicht gültig."
 }

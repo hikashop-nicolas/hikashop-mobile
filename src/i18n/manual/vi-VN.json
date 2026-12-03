@@ -385,5 +385,8 @@
 	"unsaved.body": "Biểu mẫu này có thay đổi chưa lưu. Nếu rời đi, chúng sẽ mất.",
 	"unsaved.discard": "Bỏ thay đổi",
 	"unsaved.stay": "Ở lại và tiếp tục sửa",
-	"unsaved.title": "Thay đổi chưa lưu"
+	"unsaved.title": "Thay đổi chưa lưu",
+	"error.forbidden": "Bạn không được phép làm việc này.",
+	"error.save_failed": "Không thể lưu.",
+	"error.invalid": "Có thông tin bạn nhập không hợp lệ."
 }

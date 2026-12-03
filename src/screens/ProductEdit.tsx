@@ -35,6 +35,12 @@ function toForm(p: ProductDetail): Form {
 	};
 }
 
+// What differs from the record the form was filled from. Sending the rest would put back what somebody
+// else changed meanwhile.
+function changedOnly(now: Record<string, unknown>, then: Record<string, unknown>): Record<string, unknown> {
+	return Object.fromEntries(Object.entries(now).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(then[k])));
+}
+
 const num = (v: unknown) => (v === '' || v == null ? 0 : Number(v));
 const int = (v: unknown) => Math.trunc(num(v));
 
@@ -71,6 +77,7 @@ export function ProductEdit() {
 		deps: [storeId],
 	});
 
+	const dirtyRef = useRef(false);
 	const [form, setForm] = useState<Form | null>(null);
 	const [access, setAccess] = useState<Access>(ACCESS_ALL);
 	const [cats, setCats] = useState<number[]>([]);
@@ -84,10 +91,12 @@ export function ProductEdit() {
 	const [tags, setTags] = useState<number[]>([]);
 	// Which record the form currently holds. A background refresh of the same record must not
 	// overwrite what is being typed; a different record must replace it.
-	const formFor = useRef<number | null>(null);
+	// The record the form was filled from. A fresher one fills it again while nothing was typed;
+	// afterwards the save only sends what was changed.
+	const [source, setSource] = useState<ProductDetail | null>(null);
 	useEffect(() => {
-		if (fetched && formFor.current !== fetched.id) {
-			formFor.current = fetched.id;
+		if (fetched && fetched !== source && !(source && source.id === fetched.id && dirtyRef.current)) {
+			setSource(fetched);
 			setForm(toForm(fetched));
 			setAccess(toAccess(fetched.access));
 			setCats(fetched.categories.map((c) => c.id));
@@ -101,7 +110,7 @@ export function ProductEdit() {
 			setCustom(cf);
 			setCustomFiles(fetched.custom_field_files ?? {});
 		}
-	}, [fetched, form]);
+	}, [fetched, source]);
 
 	// Whether the form differs from the record it was loaded from, so the shell can ask before
 	// opening another one. Compared against the record rather than tracked as a "touched" flag,
@@ -111,18 +120,19 @@ export function ProductEdit() {
 		f: Form | null, a: Access, c: number[], brand: number, cf: Record<string, string>, tg: number[],
 	) => JSON.stringify([f, a, [...c].sort((x, y) => x - y), brand, cf, [...tg].sort((x, y) => x - y)]);
 
-	const baseline = fetched
+	const baseline = source
 		? signature(
-			toForm(fetched),
-			toAccess(fetched.access),
-			fetched.categories.map((c) => c.id),
-			fetched.manufacturer_id || 0,
-			Object.fromEntries(Object.entries(fetched.custom_fields ?? {}).map(([k, v]) => [k, v ?? ''])),
-			fetched.tags ?? [],
+			toForm(source),
+			toAccess(source.access),
+			source.categories.map((c) => c.id),
+			source.manufacturer_id || 0,
+			Object.fromEntries(Object.entries(source.custom_fields ?? {}).map(([k, v]) => [k, v ?? ''])),
+			source.tags ?? [],
 		)
 		: null;
 	const dirty = !!form && baseline !== null && signature(form, access, cats, manufacturerId, custom, tags) !== baseline;
 	useUnsavedChanges(dirty);
+	dirtyRef.current = dirty;
 
 	async function saveStock() {
 		if (!client || stockBusy) return;
@@ -179,11 +189,11 @@ export function ProductEdit() {
 	}
 
 	async function save(dest = '/products') {
-		if (!client || !form || busy) return;
+		if (!client || !form || !source || busy) return;
 		setSaveErr('');
 		setBusy(true);
 		try {
-			const body = {
+			const bodyOf = (form: Form, access: Access, manufacturerId: number, tags: number[]): Record<string, unknown> => ({
 				name: form.name, code: form.code, description: form.description, published: form.published,
 				msrp: num(form.msrp), gtin: form.gtin, condition: form.condition,
 				weight: num(form.weight), weight_unit: form.weight_unit,
@@ -195,15 +205,25 @@ export function ProductEdit() {
 				page_title: form.page_title, meta_description: form.meta_description, keywords: form.keywords,
 				canonical: form.canonical, alias: form.alias, url: form.url,
 				tags,
-				custom_fields: writableCustom(),
-				...(related ? {
-					bundle: related.bundle.map((r) => ({ id: r.id, quantity: r.quantity })),
-					options: related.options.map((r) => ({ id: r.id })),
-					related: related.related.map((r) => ({ id: r.id })),
-				} : {}),
+			});
+			const setsOf = (r: typeof related) => (r ? {
+				bundle: r.bundle.map((x) => ({ id: x.id, quantity: x.quantity })),
+				options: r.options.map((x) => ({ id: x.id })),
+				related: r.related.map((x) => ({ id: x.id })),
+			} : {});
+			const now: Record<string, unknown> = { ...bodyOf(form, access, manufacturerId, tags), ...setsOf(related) };
+			const then: Record<string, unknown> = {
+				...bodyOf(toForm(source), toAccess(source.access), source.manufacturer_id || 0, source.tags ?? []),
+				...setsOf({ bundle: source.bundle ?? [], options: source.options ?? [], related: source.related ?? [] }),
 			};
-			const updated = await client.updateProduct(productId, body);
-			const categories = await client.setProductCategories(productId, cats);
+			const body = changedOnly(now, then);
+			const fieldsNow = writableCustom();
+			const fieldsThen = Object.fromEntries(Object.entries(source.custom_fields ?? {}).map(([k, v]) => [k, v ?? '']));
+			// The fields are checked together by the shop, so they go together or not at all.
+			if (Object.keys(changedOnly(fieldsNow, fieldsThen)).length) body.custom_fields = fieldsNow;
+			const catsChanged = JSON.stringify([...cats].sort()) !== JSON.stringify(source.categories.map((c) => c.id).sort());
+			const updated = Object.keys(body).length ? await client.updateProduct(productId, body) : source;
+			const categories = catsChanged ? await client.setProductCategories(productId, cats) : updated.categories;
 			await cache.putProduct(storeId, productId, { ...updated, categories });
 			changed.bump('products');
 			nav(dest);
@@ -344,7 +364,7 @@ export function ProductEdit() {
 
 					<div className="hk-card hk-card--pad">
 						<div className="hk-sect-head"><span className="hk-muted">{t('product.pricing')}</span>
-							<Button size="sm" onClick={() => nav(`/products/${productId}/prices`)}><Icon name="edit" size={15} /> {t('product.edit')}</Button></div>
+							<Button size="sm" onClick={() => confirmLeave(() => nav(`/products/${productId}/prices`))}><Icon name="edit" size={15} /> {t('product.edit')}</Button></div>
 						{(fetched?.prices ?? []).length === 0 ? (
 							<div className="hk-empty">{t('product.noPrice')}</div>
 						) : fetched!.prices.map((p) => (
@@ -373,7 +393,7 @@ export function ProductEdit() {
 
 					<div className="hk-card hk-card--pad">
 						<div className="hk-sect-head"><span className="hk-muted">{t('product.variants')}</span>
-							<Button size="sm" onClick={() => nav(`/products/${productId}/variants`)}><Icon name="edit" size={15} /> {t('product.edit')}</Button></div>
+							<Button size="sm" onClick={() => confirmLeave(() => nav(`/products/${productId}/variants`))}><Icon name="edit" size={15} /> {t('product.edit')}</Button></div>
 						<div className="hk-row-sub">{t('product.variantsSummary', { options: fetched?.characteristics.length ?? 0, count: fetched?.variants.length ?? 0 })}</div>
 					</div>
 

@@ -19,14 +19,14 @@ export function Stores() {
 				<div key={s.id} className="hk-row">
 					<StoreLogo src={s.logo} className="hk-logo-avatar"
 						fallback={<div className="hk-avatar">{s.name.charAt(0).toUpperCase()}</div>} />
-					<div
-						className="hk-row-grow"
-						style={{ cursor: 'pointer' }}
+					<button
+						type="button"
+						className="hk-row-grow hk-row-btn"
 						onClick={() => { void setActive(s.id).then(() => nav('/dashboard')); }}
 					>
 						<span className="hk-row-title">{s.name}</span>
 						<span className="hk-row-sub">{hostOf(s.baseUrl)} · {s.role}</span>
-					</div>
+					</button>
 					<div className="hk-row-rt">
 						{active?.id === s.id && <span className="hk-status hk-status--ok">{t('stores.active')}</span>}
 						<DeleteButton size="sm" label={t('stores.remove')}
