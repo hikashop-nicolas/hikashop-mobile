@@ -82,6 +82,57 @@ describe('ApiClient', () => {
 		expect(r.notified).toBe(true);
 	});
 
+	it('getOrderShipments reads the parcels and what is left', async () => {
+		let seen = '';
+		const data = {
+			parcels: [{ id: 13, created: 1796929050, state: 'shipped', carrier: 'Colissimo', source: 'manual', notified: true,
+				tracking: [{ number: '6A12345678901', url: 'https://tracking.example/6A12345678901' }],
+				items: [{ line_id: 93, name: 'Over-Ear Headphones', quantity: 2 }] }],
+			remaining: [{ line_id: 94, name: 'Merino Socks', quantity: 1 }],
+		};
+		const fetchFn: FetchLike = async (url, init) => { seen = `${init?.method} ${url}`; return jsonResponse({ data, meta: null, error: null }); };
+		const r = await new ApiClient('http://shop', 'tok', fetchFn).getOrderShipments(39);
+		expect(seen).toBe('GET http://shop/index.php/hikashop-api/v1/orders/39/shipments');
+		expect(r.parcels[0].tracking[0].number).toBe('6A12345678901');
+		expect(r.remaining).toEqual([{ line_id: 94, name: 'Merino Socks', quantity: 1 }]);
+	});
+
+	it('getOrderShipments says not_supported on a shop before 6.9.0', async () => {
+		const c = new ApiClient('http://shop', 'tok', respondWith({ data: null, error: { code: 'not_supported', message: 'Needs HikaShop 6.9.0.' } }, 501));
+		await expect(c.getOrderShipments(39)).rejects.toMatchObject({ code: 'not_supported', status: 501 });
+	});
+
+	it('createOrderShipment posts the parcel once and returns the new status', async () => {
+		let calls = 0;
+		let seenUrl = '';
+		let seenBody: Record<string, unknown> = {};
+		const fetchFn: FetchLike = async (url, init) => {
+			calls++;
+			seenUrl = url;
+			seenBody = JSON.parse(String(init?.body));
+			return jsonResponse({ data: { id: 40, status: 'shipped', notified: false }, meta: null, error: null });
+		};
+		const parcel = { items: [{ line_id: 101, quantity: 1 }], carrier: 'Colissimo', tracking: [{ number: '6A00000000000', url: '' }], notify: false };
+		const r = await new ApiClient('http://shop', 'tok', fetchFn).createOrderShipment(41, parcel);
+		expect(seenUrl).toBe('http://shop/index.php/hikashop-api/v1/orders/41/shipments');
+		expect(seenBody).toEqual(parcel);
+		expect(r).toEqual({ id: 40, status: 'shipped', notified: false });
+		expect(calls).toBe(1);
+	});
+
+	it('createOrderShipment is never sent twice, since the parcel may have been recorded', async () => {
+		let calls = 0;
+		const fetchFn: FetchLike = async () => { calls++; return jsonResponse({ data: null, error: null }, 503); };
+		await expect(new ApiClient('http://shop', 'tok', fetchFn).createOrderShipment(41, {})).rejects.toBeTruthy();
+		expect(calls).toBe(1);
+	});
+
+	it('createOrderShipment carries the shop\'s reason for a refusal', async () => {
+		const c = new ApiClient('http://shop', 'tok', respondWith({ data: null, error: { code: 'refused', message: 'A quantity is more than what is left to ship of its product.' } }, 400));
+		await expect(c.createOrderShipment(41, { items: [{ line_id: 101, quantity: 9 }] }))
+			.rejects.toMatchObject({ code: 'refused', status: 400, message: 'A quantity is more than what is left to ship of its product.' });
+	});
+
 	it('getProducts maps meta into pagination and builds the search query', async () => {
 		let seenUrl = '';
 		const fetchFn: FetchLike = async (url) => {

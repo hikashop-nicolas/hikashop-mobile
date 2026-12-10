@@ -227,6 +227,51 @@ export interface OrderDetail {
 	custom_field_files: Record<string, FieldFile[]>;
 	fees: OrderFees;
 	tax_rates: TaxRate[];
+	// Its parcels and what is left to ship; null on a HikaShop before 6.9.0, which records none.
+	shipments?: OrderShipments | null;
+}
+
+// A parcel's lines, and the lines still to ship: an order line (items.id) and how many of it.
+export interface ShipmentLine {
+	line_id: number;
+	name: string;
+	quantity: number;
+}
+
+export type ParcelState = 'created' | 'labelled' | 'shipped' | 'delivered' | 'returned' | 'cancelled';
+
+export interface Parcel {
+	id: number;
+	created: number;
+	state: ParcelState;
+	carrier: string;
+	// Who recorded it: manual (the backend), app, status, massaction, or plg.<plugin>.
+	source: string;
+	// url is empty when the tracking page is unknown.
+	tracking: { number: string; url: string }[];
+	notified: boolean;
+	items: ShipmentLine[];
+}
+
+export interface OrderShipments {
+	parcels: Parcel[];
+	remaining: ShipmentLine[];
+}
+
+// A parcel to record. items left out means everything still to ship.
+export interface NewParcel {
+	items?: { line_id: number; quantity: number }[];
+	carrier?: string;
+	tracking?: { number: string; url: string }[];
+	message?: string;
+	notify?: boolean;
+}
+
+export interface NewParcelResult {
+	id: number;
+	// The order's status now, which may have moved with the parcel.
+	status: string;
+	notified: boolean;
 }
 
 export interface DashboardStats {

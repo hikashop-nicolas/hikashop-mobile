@@ -176,6 +176,9 @@
 .hk-form-row--3 { grid-template-columns: 1fr 1fr 1fr; }
 /* iOS gives date inputs a wide intrinsic size: let the columns shrink so a row stays in its card. */
 .hk-form-row > *, .hk-form-row .hk-input { min-width: 0; }
+.hk-parcel-lines { border: 0; margin: 0; padding: 0; min-width: 0; }
+.hk-parcel-lines legend { padding: 0; margin-bottom: var(--hk-s1); }
+.hk-parcel-line { flex: 1; min-width: 0; margin-top: 0; font-size: inherit; color: inherit; }
 .hk-input-mono { font-family: var(--hk-mono); font-size: .85rem; }
 .hk-textarea { min-height: unset; padding: var(--hk-s2) var(--hk-s3); line-height: 1.5; resize: vertical; font-family: inherit; }
 

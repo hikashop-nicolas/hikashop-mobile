@@ -99,6 +99,50 @@ describe('an order', () => {
 	});
 });
 
+describe('the parcels of an order', () => {
+	const shipments = {
+		parcels: [{ id: 13, created: 1796929050, state: 'shipped', carrier: 'Colissimo', source: 'manual', notified: true,
+			tracking: [{ number: '6A12345678901', url: 'https://tracking.example/6A12345678901' }],
+			items: [{ line_id: 93, name: 'Over-Ear Headphones', quantity: 2 }] }],
+		remaining: [{ line_id: 94, name: 'Merino Socks', quantity: 1 }],
+	};
+	it('are not shown by a shop that does not record them', async () => {
+		show('/orders/:id', '/orders/1', <OrderDetail />, { getOrder: async () => order({ shipments: null }) }, { getOrderDetail: inCache(order({ shipments: null })) });
+		await screen.findByText(/Total/);
+		expect(screen.queryByRole('region', { name: 'Parcels' })).toBeNull();
+		expect(screen.queryByRole('button', { name: /new parcel/i })).toBeNull();
+	});
+	it('list each parcel with its tracking link and what is left', async () => {
+		show('/orders/:id', '/orders/1', <OrderDetail />, { getOrder: async () => order({ shipments }) }, { getOrderDetail: inCache(order({ shipments })) });
+		const region = await screen.findByRole('region', { name: 'Parcels' });
+		expect(region.textContent).toContain('Colissimo · Shipped');
+		expect(region.textContent).toContain('2 × Over-Ear Headphones');
+		expect(screen.getByRole('link', { name: '6A12345678901' }).getAttribute('href')).toBe('https://tracking.example/6A12345678901');
+		expect(region.textContent).toContain('Still to ship: 1 × Merino Socks');
+	});
+	it('record a new parcel and read the order again', async () => {
+		const createOrderShipment = vi.fn().mockResolvedValue({ id: 14, status: 'shipped', notified: true });
+		const getOrder = vi.fn().mockResolvedValue(order({ shipments }));
+		show('/orders/:id', '/orders/1', <OrderDetail />, { getOrder, createOrderShipment }, { getOrderDetail: inCache(order({ shipments })) });
+		fireEvent.click(await screen.findByRole('button', { name: /new parcel/i }));
+		fireEvent.change(screen.getByLabelText('Carrier'), { target: { value: 'Colissimo' } });
+		fireEvent.change(screen.getByLabelText('Tracking number'), { target: { value: '6A00000000000' } });
+		fireEvent.click(screen.getByRole('button', { name: /record the parcel/i }));
+		await waitFor(() => expect(createOrderShipment).toHaveBeenCalledWith(1, {
+			items: [{ line_id: 94, quantity: 1 }], notify: true, carrier: 'Colissimo', tracking: [{ number: '6A00000000000', url: '' }],
+		}));
+		await waitFor(() => expect(getOrder.mock.calls.length).toBeGreaterThan(1));
+		expect(screen.queryByRole('dialog')).toBeNull();
+	});
+	it('show the shop\'s reason when it refuses the parcel', async () => {
+		const createOrderShipment = vi.fn().mockRejectedValue(new ApiError('refused', 'Every product of this order is already in a parcel.', 400));
+		show('/orders/:id', '/orders/1', <OrderDetail />, { getOrder: async () => order({ shipments }), createOrderShipment }, { getOrderDetail: inCache(order({ shipments })) });
+		fireEvent.click(await screen.findByRole('button', { name: /new parcel/i }));
+		fireEvent.click(screen.getByRole('button', { name: /record the parcel/i }));
+		expect((await screen.findByRole('alert')).textContent).toBe('Every product of this order is already in a parcel.');
+	});
+});
+
 describe('a discount that can not be read', () => {
 	it('shows no form: saving it empty would erase the discount', async () => {
 		show('/discounts/:id/edit', '/discounts/5/edit', <DiscountEdit />, {});

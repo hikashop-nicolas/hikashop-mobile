@@ -11,3 +11,4 @@ export * from './tree';
 export * from './datepicker';
 export * from './tax';
 export * from './clean-html';
+export * from './parcels';
