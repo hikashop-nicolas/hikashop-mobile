@@ -32,5 +32,22 @@
 	"discount.percent": "DISCOUNT_PERCENT_AMOUNT",
 	"discount.minimumOrder": "MINIMUM_ORDER_VALUE",
 
-	"access.group": "GROUP"
+	"access.group": "GROUP",
+
+	"parcels.title": "HIKA_SHIPMENTS",
+	"parcels.new": "HIKA_NEW_SHIPMENT",
+	"parcels.stillToShip": "HIKA_SHIPMENT_STILL_TO_SHIP",
+	"parcels.contents": "HIKA_SHIPMENT_IN_PARCEL",
+	"parcels.carrier": "HIKA_SHIPMENT_CARRIER",
+	"parcels.trackingNumber": "HIKA_SHIPMENT_TRACKING_NUMBER",
+	"parcels.trackingUrl": "HIKA_SHIPMENT_TRACKING_URL",
+	"parcels.addTracking": "HIKA_SHIPMENT_ADD_TRACKING",
+	"parcels.notified": "HIKA_SHIPMENT_NOTIFIED",
+	"parcels.record": "HIKA_SHIPMENT_RECORD",
+	"parcels.state.created": "HIKA_SHIPMENT_STATE_CREATED",
+	"parcels.state.labelled": "HIKA_SHIPMENT_STATE_LABELLED",
+	"parcels.state.shipped": "HIKA_SHIPMENT_STATE_SHIPPED",
+	"parcels.state.delivered": "HIKA_SHIPMENT_STATE_DELIVERED",
+	"parcels.state.returned": "HIKA_SHIPMENT_STATE_RETURNED",
+	"parcels.state.cancelled": "HIKA_SHIPMENT_STATE_CANCELLED"
 }

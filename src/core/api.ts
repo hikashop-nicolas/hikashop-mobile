@@ -3,6 +3,7 @@
 
 import type {
 	PairResult, SiteInfo, Settings, ZoneItem, UserItem, OrderSummary, OrderDetail, OrderAddress, OrderAddressForm, OrderItem, OrderFees, OrderMethods, OrderProductPrecompute, Coupon, OrderStatusDef, DashboardStats, Paginated, OrderStatusResult,
+	OrderShipments, NewParcel, NewParcelResult,
 	ProductSummary, ProductDetail, ProductMeta, ProductPrice, ProductImage, ProductFile, ProductCharacteristic, ProductVariant,
 	CategoryInput, CategoryListItem, CategoryDetail, MediaListing, FieldFile,
 	CustomerSummary, CustomerDetail, CustomerAddressForm, UserGroup, Discount, DiscountInput, DiscountType, BarcodeMatch,
@@ -302,6 +303,17 @@ export class ApiClient {
 	async setOrderProductQuantity(id: number, lineId: number, quantity: number): Promise<{ id: number; items: OrderItem[]; totals: OrderDetail['totals'] }> {
 		const { data } = await this.request<{ id: number; items: OrderItem[]; totals: OrderDetail['totals'] }>('PUT', `orders/${id}/products/${lineId}`, { body: { quantity } });
 		return data;
+	}
+
+	// An order's parcels and the lines still to ship (read scope). not_supported before HikaShop 6.9.0.
+	async getOrderShipments(id: number): Promise<OrderShipments> {
+		return (await this.request<OrderShipments>('GET', `orders/${id}/shipments`)).data;
+	}
+
+	// Record a parcel (write scope); the order status may follow. Refused (code refused, the
+	// message says why) when nothing is left to ship or a quantity is above what is left.
+	async createOrderShipment(id: number, parcel: NewParcel): Promise<NewParcelResult> {
+		return (await this.request<NewParcelResult>('POST', `orders/${id}/shipments`, { body: parcel })).data;
 	}
 
 	// Price a product in this order's context so the app can pre-fill an editable line (read scope).

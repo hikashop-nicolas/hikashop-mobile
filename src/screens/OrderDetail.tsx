@@ -3,12 +3,13 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
 import { useCached } from '../app/use-cached';
 import { useI18n, tError } from '../i18n';
-import type { OrderDetail as OrderDetailType, OrderAddress, ProductField, FieldFile } from '../core';
-import { WRITABLE_FIELD_TYPES } from '../core';
+import type { OrderDetail as OrderDetailType, OrderAddress, ProductField, FieldFile, OrderShipments, Parcel } from '../core';
+import { WRITABLE_FIELD_TYPES, hasShipments, shipmentLinesText } from '../core';
 import { Screen, StatusChip, Money, Spinner, Icon, Button, CustomFieldInput } from '../ui';
 import { fmtDate } from '../app/utils';
 import { AddProductModal } from './AddProductModal';
 import { AddressEditModal } from './AddressEditModal';
+import { NewParcelModal } from './NewParcelModal';
 import { useStatuses } from '../app/statuses';
 import { useUnsavedChanges, useConfirmLeave } from '../app/unsaved';
 import { addressLines } from './address-format';
@@ -59,6 +60,9 @@ export function OrderDetail() {
 	const [qtyBusy, setQtyBusy] = useState(0);
 	const [addingProduct, setAddingProduct] = useState(false);
 	const [editingAddress, setEditingAddress] = useState<null | 'billing' | 'shipping'>(null);
+	const [addingParcel, setAddingParcel] = useState(false);
+	// The shop enforces it; the app only avoids offering what it would refuse.
+	const canManage = active?.permissions?.order?.manage !== false;
 
 	const [fieldsDirty, setFieldsDirty] = useState(false);
 	useUnsavedChanges(fieldsDirty);
@@ -126,6 +130,17 @@ export function OrderDetail() {
 			setUpdateErr(tError(t, codeOf(e)));
 		} finally {
 			setBusy('');
+		}
+	}
+
+	// A parcel may move the order status, so the whole order is read again.
+	async function parcelCreated(status: string) {
+		setAddingParcel(false);
+		if (!client || !order) return;
+		try {
+			await persist(await client.getOrder(orderId));
+		} catch {
+			await persist({ ...order, status });
 		}
 	}
 
@@ -221,6 +236,10 @@ export function OrderDetail() {
 						)}
 					</div>
 
+					{hasShipments(order.shipments) && (
+						<ParcelsCard shipments={order.shipments} onNew={canManage && order.shipments.remaining.length > 0 ? () => setAddingParcel(true) : undefined} />
+					)}
+
 					<div className="hk-card hk-card--pad">
 						<span className="hk-muted">{t('order.changeStatus')}</span>
 						<select
@@ -297,6 +316,14 @@ export function OrderDetail() {
 					onAdded={(items, totals) => { void persist({ ...order, items, totals }); setAddingProduct(false); }}
 				/>
 			)}
+			{addingParcel && order?.shipments && (
+				<NewParcelModal
+					orderId={orderId}
+					remaining={order.shipments.remaining}
+					onClose={() => setAddingParcel(false)}
+					onCreated={(res) => void parcelCreated(res.status)}
+				/>
+			)}
 			{editingAddress && order && (
 				<AddressEditModal
 					orderId={orderId}
@@ -309,6 +336,53 @@ export function OrderDetail() {
 				/>
 			)}
 		</Screen>
+	);
+}
+
+function ParcelsCard({ shipments, onNew }: { shipments: OrderShipments; onNew?: () => void }) {
+	const { t, locale } = useI18n();
+	return (
+		<section className="hk-card hk-card--pad" aria-labelledby="hk-parcels-title">
+			<div className="hk-card-head">
+				<span id="hk-parcels-title" className="hk-muted hk-row-grow">{t('parcels.title')}</span>
+				{onNew && <Button variant="pri" size="sm" onClick={onNew}><Icon name="plus" size={16} /> {t('parcels.new')}</Button>}
+			</div>
+			{shipments.parcels.map((p) => <ParcelRow key={p.id} parcel={p} locale={locale} />)}
+			{shipments.remaining.length > 0 && (
+				<div className="hk-row">
+					<span className="hk-row-sub">{t('parcels.stillToShip', { items: shipmentLinesText(shipments.remaining) })}</span>
+				</div>
+			)}
+		</section>
+	);
+}
+
+function ParcelRow({ parcel, locale }: { parcel: Parcel; locale: string }) {
+	const { t } = useI18n();
+	const key = `parcels.state.${parcel.state}`;
+	const state = t(key) === key ? parcel.state : t(key);
+	return (
+		<div className="hk-row">
+			<div className="hk-row-grow">
+				<span className="hk-row-title">{parcel.carrier ? `${parcel.carrier} · ${state}` : state}</span>
+				{parcel.items.length > 0 && <span className="hk-row-sub">{shipmentLinesText(parcel.items)}</span>}
+				{parcel.tracking.length > 0 && (
+					<span className="hk-row-sub">
+						{t('parcels.trackingNumber')}:{' '}
+						{parcel.tracking.map((tr, i) => (
+							<span key={i}>
+								{i > 0 && ', '}
+								{tr.url ? <a href={tr.url} target="_blank" rel="noopener noreferrer">{tr.number}</a> : tr.number}
+							</span>
+						))}
+					</span>
+				)}
+			</div>
+			<div style={{ display: 'flex', alignItems: 'center', gap: 'var(--hk-s2)' }}>
+				{parcel.notified && <span role="img" aria-label={t('parcels.notified')} title={t('parcels.notified')}><Icon name="bell" size={16} className="hk-muted" /></span>}
+				<span className="hk-row-sub">{fmtDate(parcel.created, locale)}</span>
+			</div>
+		</div>
 	);
 }
 
