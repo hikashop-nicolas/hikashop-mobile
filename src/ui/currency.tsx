@@ -66,3 +66,11 @@ export function Money({ value, currency }: { value: number; currency?: number })
 	const mode = useRoundCalculations();
 	return <span className="hk-money">{formatMoney(value, cur, mode)}</span>;
 }
+
+// A currency of the active store by its ISO code (the till speaks in codes).
+export function useCurrencyByCode(code?: string): Currency | undefined {
+	const { map } = useContext(CurrencyContext);
+	if (!code) return undefined;
+	for (const c of map.values()) if (c.code === code) return c;
+	return undefined;
+}

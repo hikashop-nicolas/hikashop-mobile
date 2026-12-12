@@ -6,9 +6,11 @@ import { useT, tError } from '../i18n';
 import { Screen, Button, Field, QrScanner, isQrScanSupported, Icon } from '../ui';
 import { normalizeUrl, hostOf, deviceName } from '../app/utils';
 import { parsePairingPayload } from '../app/pairing';
+import { canSell, sessionOpenOn, tillOnly } from '../app/pos-local';
+import { deviceKeys, ensureDeviceKey } from '../app/pos-keys';
 
 export function Connect() {
-	const { registry, refresh, stores } = useStores();
+	const { registry, refresh, stores, active } = useStores();
 	const nav = useNavigate();
 	const t = useT();
 	const [url, setUrl] = useState('');
@@ -26,15 +28,21 @@ export function Connect() {
 		setBusy(true);
 		try {
 			const res = await ApiClient.pair(base, rawCode, deviceName(), 'pwa');
-			const site = await new ApiClient(base, res.token).getSite();
-			await registry.add(
+			const client = new ApiClient(base, res.token);
+			const site = await client.getSite();
+			const store = await registry.add(
 				// The shop's own name where it has one; its address is the fallback and stays on
 				// show in the store list either way.
-				{ name: site.site_name?.trim() || hostOf(base), baseUrl: base, role: site.operator?.role ?? 'staff', logo: site.logo ?? '', capabilities: site.capabilities, permissions: site.permissions },
+				{ name: site.site_name?.trim() || hostOf(base), baseUrl: base, role: site.operator?.role ?? 'staff', logo: site.logo ?? '', capabilities: site.capabilities, permissions: site.permissions, scopes: res.scopes },
 				res.token,
 			);
+			// A till sends its signing key once, right after pairing (P8). The till retries if this fails.
+			if (canSell(store)) await ensureDeviceKey(deviceKeys, store.id, (k) => client.registerPosKey(k)).catch(() => undefined);
+			// A new till takes over, unless another shop's till session is still open (P11).
+			const till = tillOnly(store) && !sessionOpenOn(active?.id);
+			if (till) await registry.setActive(store.id);
 			await refresh();
-			nav('/dashboard');
+			nav(till ? '/pos' : '/dashboard');
 		} catch (e) {
 			const codeStr = (e && typeof e === 'object' && typeof (e as { code?: unknown }).code === 'string') ? (e as { code: string }).code : '';
 			setErr(codeStr ? tError(t, codeStr) : t('connect.errFailed'));

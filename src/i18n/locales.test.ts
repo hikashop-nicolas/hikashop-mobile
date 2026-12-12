@@ -70,6 +70,7 @@ describe('locales', () => {
 			'product.seo', 'product.gtin', 'product.name', 'product.alias', 'product.details',
 			'category.name', 'media.name', 'customers.name', 'customers.details',
 			'scan.enterBarcode', 'rte.link', 'translations.original',
+			'pos.open.pin', 'pos.bar.online', 'pos.bar.offline',
 		]);
 		const missing = Object.keys(en).filter((k) => !k.endsWith('.one') && !k.endsWith('.other')
 			&& !SAME_IN_GERMAN.has(k) && translate('de-DE', k) === en[k]);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { ComponentType, CSSProperties, ReactNode } from 'react';
 import { HashRouter, Routes, Route, Navigate, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { StoreProvider, useStores } from './app/store-context';
@@ -39,13 +39,19 @@ import { UnsavedProvider, useConfirmLeave } from './app/unsaved';
 import { ErrorBoundary } from './ui/error-boundary';
 import { DataChangedProvider } from './app/data-changed';
 import { UnsavedPrompt } from './ui/unsaved-prompt';
+import { canSell, tillOnly } from './app/pos-local';
+
+// The till is a mode of its own, loaded only by a shop that sells in person (MOBILE_POS_PLAN.md P10).
+const PosApp = lazy(() => import('./screens/pos/PosApp'));
 
 // `acl` is the kind of record in the vocabulary of HikaShop's access levels; a tab whose kind the
 // operator may not view is not offered. Stores has none: it is where you go to switch or leave a
 // shop, which no shop setting should be able to take away.
-const TAB_DEFS: { key: string; icon: IconName; labelKey: string; acl?: string }[] = [
+// `till` is offered only where the shop sells in person and this device was paired to sell.
+const TAB_DEFS: { key: string; icon: IconName; labelKey: string; acl?: string; till?: boolean }[] = [
 	{ key: 'dashboard', icon: 'dashboard', labelKey: 'tabs.dashboard', acl: 'dashboard' },
 	{ key: 'orders', icon: 'orders', labelKey: 'tabs.orders', acl: 'order' },
+	{ key: 'pos', icon: 'till', labelKey: 'tabs.pos', till: true },
 	{ key: 'products', icon: 'products', labelKey: 'tabs.products', acl: 'product' },
 	{ key: 'categories', icon: 'categories', labelKey: 'tabs.categories', acl: 'category' },
 	{ key: 'customers', icon: 'customers', labelKey: 'tabs.customers', acl: 'user' },
@@ -58,8 +64,8 @@ const TAB_DEFS: { key: string; icon: IconName; labelKey: string; acl?: string }[
 function useVisibleTabs(): typeof TAB_DEFS {
 	const { active } = useStores();
 	const perms = active?.permissions;
-	if (!perms) return TAB_DEFS;
-	return TAB_DEFS.filter((d) => !d.acl || perms[d.acl]?.view !== false);
+	const sells = canSell(active);
+	return TAB_DEFS.filter((d) => (!d.till || sells) && (!perms || !d.acl || perms[d.acl]?.view !== false));
 }
 
 // How long a section takes to change places. Shorter than opening a record, which is a bigger
@@ -257,10 +263,25 @@ function useOpenFromNotification() {
 function Shell() {
 	const { ready, active } = useStores();
 	const skipLabel = useT()('common.skipToContent');
+	const loc = useLocation();
 	if (!ready) {
 		return (
 			<div className="hk-app">
 				<main className="hk-body hk-center"><Spinner /></main>
+			</div>
+		);
+	}
+	// Full screen, with no way into the management screens but the till's own exit.
+	if (active && loc.pathname.startsWith('/pos')) {
+		return (
+			<div className="hk-app hk-app--pos">
+				<CurrencyGate>
+					<ErrorBoundary>
+						<Suspense fallback={<main className="hk-body hk-center"><Spinner /></main>}>
+							<PosApp />
+						</Suspense>
+					</ErrorBoundary>
+				</CurrencyGate>
 			</div>
 		);
 	}
@@ -313,7 +334,7 @@ function Shell() {
 								<Route path="/stores" element={<Stores />} />
 								<Route path="/notifications" element={<Notifications />} />
 								<Route path="/connect" element={<Connect />} />
-								<Route path="*" element={<Navigate to="/dashboard" replace />} />
+								<Route path="*" element={<Navigate to={tillOnly(active) ? '/pos' : '/dashboard'} replace />} />
 							</>
 						)}
 					</SectionTransition>

@@ -1,0 +1,141 @@
+import { useState } from 'react';
+import { useT } from '../../i18n';
+import { Button, Icon, Modal } from '../../ui';
+import { TENDER_TYPES, cashDue, parseAmount, quickCash, settle, toUnits } from '../../core';
+import type { Payment, PosQuote, PosSaleResult, Settlement, TenderType } from '../../core';
+import { usePosMoney } from './shared';
+
+export type TenderPhase =
+	| { kind: 'paying' }
+	| { kind: 'sending' }
+	| { kind: 'retry'; message: string }
+	| { kind: 'done'; result: PosSaleResult; change: number };
+
+// The only dialog in a sale: what is due, how it is paid, the change, then the ticket.
+export function PosTender({ quote, decimals, phase, onConfirm, onRetry, onClose, onNext }: {
+	quote: PosQuote;
+	decimals: number;
+	phase: TenderPhase;
+	onConfirm: (s: Settlement) => void;
+	onRetry: () => void;
+	onClose: () => void;
+	onNext: () => void;
+}) {
+	const t = useT();
+	const money = usePosMoney(quote.currency);
+	const total = toUnits(quote.total);
+	const inc = toUnits(quote.cash_increment);
+	const [payments, setPayments] = useState<Payment[]>([]);
+	const [type, setType] = useState<TenderType>('cash');
+	const [amount, setAmount] = useState('');
+	const [reference, setReference] = useState('');
+
+	const s = settle(total, inc, payments);
+	const nonCash = payments.filter((p) => p.type !== 'cash').reduce((a, p) => a + p.units, 0);
+	const cashGiven = payments.filter((p) => p.type === 'cash').reduce((a, p) => a + p.units, 0);
+	// What the next payment should cover, in its own terms: cash is rounded to the coin.
+	const left = type === 'cash' ? Math.max(0, cashDue(total, nonCash, inc) - cashGiven) : Math.max(0, total - nonCash - (cashGiven > 0 ? cashGiven : 0));
+	const typed = parseAmount(amount, decimals);
+
+	function pay(units: number) {
+		if (!(units > 0)) return;
+		setPayments((p) => [...p, { type, units, reference: type === 'cash' ? undefined : reference }]);
+		setAmount('');
+		setReference('');
+	}
+
+	if (phase.kind === 'done') {
+		const r = phase.result;
+		return (
+			<Modal title={t('pos.receipt.title')} onClose={onNext}>
+				<div className="hk-pos-receipt">
+					{phase.change > 0 ? (<>
+						<div className="hk-pos-change-label">{t('pos.tender.change')}</div>
+						<div className="hk-pos-change" aria-live="assertive">{money(phase.change)}</div>
+					</>) : <p className="hk-pos-change-label" aria-live="assertive">{t('pos.receipt.noChange')}</p>}
+					<p className="hk-pos-ticketno"><Icon name="check" size={18} /> {t('pos.receipt.ticket', { number: r.number })}{r.order_number ? ` · ${t('pos.receipt.order', { number: r.order_number })}` : ''}</p>
+					<p className="hk-muted">{money(r.total)}</p>
+					<Button autoFocus variant="pri" block className="hk-pos-big" onClick={onNext}>{t('pos.receipt.next')}</Button>
+				</div>
+			</Modal>
+		);
+	}
+
+	if (phase.kind === 'retry') {
+		return (
+			<Modal title={t('pos.tender.retryTitle')} onClose={() => undefined}>
+				<div className="hk-form">
+					<p>{t('pos.tender.retryText')}</p>
+					<div className="hk-error-note">{phase.message}</div>
+					<Button variant="pri" block className="hk-pos-big" onClick={onRetry}><Icon name="upload" size={18} /> {t('pos.tender.sendAgain')}</Button>
+				</div>
+			</Modal>
+		);
+	}
+
+	const sending = phase.kind === 'sending';
+	return (
+		<Modal title={t('pos.tender.title')} onClose={sending ? () => undefined : onClose} size="wide">
+			<div className="hk-pos-tender">
+				<div className="hk-pos-due">
+					<span className="hk-pos-label">{t('pos.tender.due')}</span>
+					<span className="hk-pos-due-amount">{money(total)}</span>
+					{inc > 0 && cashDue(total, 0, inc) !== total && <span className="hk-muted">{t('pos.tender.dueCash')}: {money(cashDue(total, 0, inc))}</span>}
+				</div>
+
+				{payments.length > 0 && (
+					<ul className="hk-pos-payments">
+						{payments.map((p, i) => (
+							<li key={i}>
+								<span>{t(`pos.tender.${p.type}`)}{p.reference ? ` · ${p.reference}` : ''}</span>
+								<b>{money(p.units)}</b>
+								{!sending && <button type="button" className="hk-iconbtn" aria-label={t('pos.tender.removePayment')} onClick={() => setPayments(payments.filter((_, j) => j !== i))}><Icon name="close" size={16} /></button>}
+							</li>
+						))}
+						{s.rounding !== 0 && <li className="hk-muted"><span>{t('pos.tender.rounding')}</span><b>{money(s.rounding)}</b></li>}
+					</ul>
+				)}
+
+				{s.overpaid && <div className="hk-error-note" role="alert">{t('pos.tender.overpaid')}</div>}
+
+				{s.complete ? (
+					<div className="hk-pos-receipt">
+						{s.change > 0 ? (<>
+							<div className="hk-pos-change-label">{t('pos.tender.change')}</div>
+							<div className="hk-pos-change" aria-live="assertive">{money(s.change)}</div>
+						</>) : <p className="hk-pos-change-label">{t('pos.receipt.noChange')}</p>}
+						<Button variant="pri" block className="hk-pos-big" disabled={sending} onClick={() => onConfirm(s)}>
+							<Icon name="check" size={20} /> {sending ? t('pos.tender.recording') : t('pos.tender.confirm')}
+						</Button>
+					</div>
+				) : !s.overpaid && (
+					<>
+						<div className="hk-pos-chips" role="tablist" aria-label={t('pos.tender.title')}>
+							{TENDER_TYPES.map((k) => (
+								<button key={k} type="button" role="tab" aria-selected={type === k} className={`hk-chip${type === k ? ' hk-on' : ''}`} onClick={() => setType(k)}>{t(`pos.tender.${k}`)}</button>
+							))}
+						</div>
+						<div className="hk-pos-remaining"><span>{t('pos.tender.remaining')}</span><b>{money(left)}</b></div>
+						<div className="hk-pos-quick">
+							{type === 'cash'
+								? quickCash(left, inc).map((u, i) => (
+									<button key={u} type="button" className={`hk-pos-quickbtn${i === 0 ? ' hk-pos-quickbtn--exact' : ''}`} onClick={() => pay(u)}>
+										{i === 0 && <small>{t('pos.tender.exact')}</small>}{money(u)}
+									</button>
+								))
+								: <button type="button" className="hk-pos-quickbtn hk-pos-quickbtn--exact" onClick={() => pay(left)} disabled={left <= 0}><small>{t('pos.tender.exact')}</small>{money(left)}</button>}
+						</div>
+						<form className="hk-pos-pay-form" onSubmit={(e) => { e.preventDefault(); if (typed) pay(typed); }}>
+							<label className="hk-pos-label" htmlFor="pos-amount">{type === 'cash' ? t('pos.tender.given') : t('pos.tender.amount')}</label>
+							<div className="hk-pos-pay-row">
+								<input id="pos-amount" className="hk-input hk-pos-amount-input" inputMode="decimal" autoComplete="off" value={amount} onChange={(e) => setAmount(e.target.value)} />
+								{type !== 'cash' && <input className="hk-input" value={reference} maxLength={64} placeholder={t('pos.tender.reference')} aria-label={t('pos.tender.reference')} onChange={(e) => setReference(e.target.value)} />}
+								<Button type="submit" disabled={!typed}>{t('pos.tender.add', { method: t(`pos.tender.${type}`) })}</Button>
+							</div>
+						</form>
+					</>
+				)}
+			</div>
+		</Modal>
+	);
+}

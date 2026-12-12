@@ -14,15 +14,19 @@ import type {
 	PushSubscriptionBody,
 } from './models';
 import type { LowStockItem } from './notify-settings';
+import type { PosRegister, PosOperator, PosSession, PosQuote, PosSaleResult, PosDenomination } from './pos';
 
 export class ApiError extends Error {
 	code: string;
 	status: number;
-	constructor(code: string, message: string, status: number) {
+	// What the shop added to its refusal (a fresh quote, the chain head...), when it did.
+	details?: unknown;
+	constructor(code: string, message: string, status: number, details?: unknown) {
 		super(message);
 		this.name = 'ApiError';
 		this.code = code;
 		this.status = status;
+		this.details = details;
 	}
 }
 
@@ -102,7 +106,7 @@ export class ApiClient {
 		}
 		if (res === null) throw new ApiError('network', 'Could not reach the store. Check the connection and the address.', 0);
 
-		let json: { data?: T; meta?: Record<string, unknown> | null; error?: { code?: string; message?: string } };
+		let json: { data?: T; meta?: Record<string, unknown> | null; error?: { code?: string; message?: string; details?: unknown } };
 		try {
 			json = await res.json();
 		} catch {
@@ -111,12 +115,47 @@ export class ApiClient {
 		// Gone at the second try: the first one did it, and its answer was lost.
 		if (method === 'DELETE' && res.status === 404 && attempt > 1) return { data: {} as T, meta: null };
 		if (json && json.error) {
-			throw new ApiError(json.error.code || 'error', json.error.message || 'The request failed.', res.status);
+			throw new ApiError(json.error.code || 'error', json.error.message || 'The request failed.', res.status, json.error.details);
 		}
 		if (!res.ok) {
 			throw new ApiError('http_error', `Request failed (HTTP ${res.status}).`, res.status);
 		}
 		return { data: json.data as T, meta: json.meta ?? null };
+	}
+
+	// ---- The point of sale (MOBILE_POS_PLAN.md). Selling posts once and is never sent again by
+	// the transport: the till decides, and resends the same sealed ticket itself.
+	async registerPosKey(publicKey: string): Promise<{ id: number; algorithm: string; fingerprint: string; created: number }> {
+		return (await this.request<{ id: number; algorithm: string; fingerprint: string; created: number }>('POST', 'pos/device/key', { body: { algorithm: 'ES256', public_key: publicKey } })).data;
+	}
+
+	async getPosRegisters(): Promise<PosRegister[]> {
+		return (await this.request<PosRegister[]>('GET', 'pos/registers')).data || [];
+	}
+
+	async getPosOperators(): Promise<PosOperator[]> {
+		return (await this.request<PosOperator[]>('GET', 'pos/operators')).data || [];
+	}
+
+	async getPosSession(): Promise<PosSession | null> {
+		return (await this.request<PosSession | null>('GET', 'pos/sessions/current')).data ?? null;
+	}
+
+	async openPosSession(body: { register_id: number; operator_id: number; pin: string; opening_float: string; device_time: number; denominations?: PosDenomination[] }): Promise<PosSession> {
+		return (await this.request<PosSession>('POST', 'pos/sessions', { body })).data;
+	}
+
+	async closePosSession(id: number, body: { counted_cash: string; denominations?: PosDenomination[]; note?: string }): Promise<PosSession> {
+		return (await this.request<PosSession>('POST', `pos/sessions/${id}/close`, { body })).data;
+	}
+
+	// Pricing changes nothing, so it may be sent again.
+	async posQuote(body: { lines: { product: number; quantity: number }[]; customer?: number; coupon?: string }): Promise<PosQuote> {
+		return (await this.request<PosQuote>('POST', 'pos/quote', { body, again: true })).data;
+	}
+
+	async posSale(body: { payload: string; signature: string }): Promise<PosSaleResult> {
+		return (await this.request<PosSaleResult>('POST', 'pos/sales', { body })).data;
 	}
 
 	// Public pairing exchange: no token, returns the device token once.

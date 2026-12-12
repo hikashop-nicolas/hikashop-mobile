@@ -5,6 +5,7 @@ import type { Store, NotifySettings } from '../core';
 import { notifier } from './notifier';
 import { SecureKeyValueStore } from './secure-store';
 import { hostOf } from './utils';
+import { forgetTill } from './pos-local';
 
 // One registry for the whole app: store metadata in the data namespace, tokens in the secrets one.
 // Tokens are store-admin credentials, so on a native build they live in the platform keystore;
@@ -135,12 +136,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 				role: site.operator?.role ?? store.role,
 				capabilities: site.capabilities,
 				permissions: site.permissions,
+				scopes: site.scopes,
 			};
 			const same = patch.name === store.name
 				&& patch.logo === (store.logo ?? '')
 				&& patch.role === store.role
 				&& JSON.stringify(patch.capabilities) === JSON.stringify(store.capabilities)
-				&& JSON.stringify(patch.permissions) === JSON.stringify(store.permissions);
+				&& JSON.stringify(patch.permissions) === JSON.stringify(store.permissions)
+				&& JSON.stringify(patch.scopes) === JSON.stringify(store.scopes);
 			if (same) return;
 			await registry.update(store.id, patch);
 			await refresh();
@@ -156,6 +159,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 	const remove = useCallback(async (id: string) => {
 		await registry.remove(id);
 		await cache.clearStore(id);
+		// A till key belongs to one pairing: a new pairing makes a new one (P8).
+		await forgetTill(id).catch(() => undefined);
 		await refresh();
 	}, [refresh]);
 

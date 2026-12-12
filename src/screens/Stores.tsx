@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
 import { useI18n, LOCALES } from '../i18n';
@@ -6,15 +7,26 @@ import { hostOf } from '../app/utils';
 import { appBuild } from '../app/register-sw';
 import { useTheme } from '../app/theme';
 import type { ThemeChoice } from '../app/theme';
+import { sessionOpenOn, tillOnly } from '../app/pos-local';
 
 export function Stores() {
 	const { stores, active, setActive, remove, notifyEnabled, notifySupported } = useStores();
 	const { t, locale, setLocale } = useI18n();
 	const { theme, setTheme } = useTheme();
 	const nav = useNavigate();
+	const [refused, setRefused] = useState('');
+
+	// A till with an open session stays on its shop until it is closed (P11).
+	function open(id: string) {
+		if (active && active.id !== id && sessionOpenOn(active.id)) return setRefused(t('pos.switchRefused', { name: active.name }));
+		setRefused('');
+		const next = stores.find((x) => x.id === id);
+		void setActive(id).then(() => nav(next && tillOnly(next) ? '/pos' : '/dashboard'));
+	}
 
 	return (
 		<Screen title={t('stores.title')}>
+			{refused && <div className="hk-error-note" role="alert">{refused}</div>}
 			{stores.map((s) => (
 				<div key={s.id} className="hk-row">
 					<StoreLogo src={s.logo} className="hk-logo-avatar"
@@ -22,7 +34,7 @@ export function Stores() {
 					<button
 						type="button"
 						className="hk-row-grow hk-row-btn"
-						onClick={() => { void setActive(s.id).then(() => nav('/dashboard')); }}
+						onClick={() => open(s.id)}
 					>
 						<span className="hk-row-title">{s.name}</span>
 						<span className="hk-row-sub">{hostOf(s.baseUrl)} · {s.role}</span>

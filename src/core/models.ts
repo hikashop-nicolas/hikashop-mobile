@@ -810,6 +810,8 @@ export interface Store {
 	logo?: string;
 	capabilities?: SiteInfo['capabilities'];
 	permissions?: SiteInfo['permissions'];
+	// What this device's key may do ('read', 'write', 'pos'); absent on a record paired before.
+	scopes?: Scope[];
 	createdAt: number;
 }
 
