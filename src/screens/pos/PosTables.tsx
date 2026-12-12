@@ -51,12 +51,13 @@ function FloorPlan({ room, selected, onPick, label }: { room: FloorRoom; selecte
 	);
 }
 
+// In the feed (table given) a round is seen or served; in the table's panel it can also be cancelled.
 function RoundCard({ round, money, onMark, busy, table }: { round: TableRound; money: (v: string) => string; onMark: (s: RoundStatus) => void; busy: boolean; table?: string }) {
 	const t = useT();
 	return (
 		<li className={`hk-tables-round is-${round.status}`}>
 			<div className="hk-tables-round-head">
-				<b>{table ? t('pos.tables.roundOf', { table, number: round.number }) : t('pos.tables.round', { number: round.number })}</b>
+				<b id={`hk-round-${round.id}${table ? 'f' : 'p'}`}>{table ? t('pos.tables.roundOf', { table, number: round.number }) : t('pos.tables.round', { number: round.number })}</b>
 				<span className="hk-muted">{clockTime(round.created)}</span>
 				<span className={`hk-tables-status is-${round.status}`}>{t(`pos.tables.status.${round.status}`)}</span>
 			</div>
@@ -73,6 +74,7 @@ function RoundCard({ round, money, onMark, busy, table }: { round: TableRound; m
 				<div className="hk-tables-round-acts">
 					{round.status === 'sent' && <Button size="sm" variant="pri" disabled={busy} onClick={() => onMark('seen')}>{t('pos.tables.markSeen')}</Button>}
 					<Button size="sm" disabled={busy} onClick={() => onMark('served')}>{t('pos.tables.markServed')}</Button>
+					{!table && <Button size="sm" variant="danger" disabled={busy} className="hk-tables-cancel" aria-describedby={`hk-round-${round.id}p`} onClick={() => onMark('cancelled')}>{t('common.cancel')}</Button>}
 				</div>
 			)}
 		</li>

@@ -195,6 +195,7 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 .hk-tables-amount { font-variant-numeric: tabular-nums; color: var(--hk-muted); }
 .hk-tables-round-acts { display: flex; gap: var(--hk-s2); justify-content: flex-end; margin-top: var(--hk-s2); }
 .hk-tables-round-acts .hk-btn { min-height: 44px; }
+.hk-tables-round-acts .hk-tables-cancel { margin-inline-end: auto; order: -1; }
 .hk-tables-panel-acts { display: flex; flex-direction: column; gap: var(--hk-s2); }
 .hk-tables-pickhint { margin: 0; }
 .hk-pos-chip--table { color: var(--hk-ink); }
