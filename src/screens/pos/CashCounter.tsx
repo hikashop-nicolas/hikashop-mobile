@@ -15,6 +15,8 @@ export function denominationsFor(decimals: number, increment: number): number[] 
 export interface CashCount {
 	units: number;
 	denominations?: PosDenomination[];
+	// Something was typed in, even a zero: an empty counter has counted nothing yet.
+	entered?: boolean;
 }
 
 // Counting a drawer by note and coin, which is what the operator is physically doing, or typing
@@ -44,7 +46,7 @@ export function CashCounter({ value, onChange, decimals = 2, increment = 0, form
 			units += toUnits(value) * n;
 			denominations.push({ value, count: n });
 		}
-		onChange({ units, denominations });
+		onChange({ units, denominations, entered: values.some((v) => (next[v] ?? '') !== '') });
 	}
 
 	return (
@@ -52,7 +54,7 @@ export function CashCounter({ value, onChange, decimals = 2, increment = 0, form
 			<legend className="hk-pos-label">{label}</legend>
 			<div className="hk-pos-chips" role="group">
 				<button type="button" className={`hk-chip${byCoin ? ' hk-on' : ''}`} aria-pressed={byCoin} onClick={() => { setByCoin(true); fromCounts(counts); }}>{t('pos.cash.byCoin')}</button>
-				<button type="button" className={`hk-chip${!byCoin ? ' hk-on' : ''}`} aria-pressed={!byCoin} onClick={() => { setByCoin(false); onChange({ units: parseAmount(typed, decimals) ?? 0 }); }}>{t('pos.cash.byAmount')}</button>
+				<button type="button" className={`hk-chip${!byCoin ? ' hk-on' : ''}`} aria-pressed={!byCoin} onClick={() => { setByCoin(false); onChange({ units: parseAmount(typed, decimals) ?? 0, entered: typed.trim() !== '' }); }}>{t('pos.cash.byAmount')}</button>
 			</div>
 			{byCoin ? (
 				<div className="hk-pos-coins">
@@ -70,7 +72,7 @@ export function CashCounter({ value, onChange, decimals = 2, increment = 0, form
 			) : (
 				<Field label={t('pos.tender.amount')}>
 					<input className="hk-input hk-pos-amount-input" inputMode="decimal" value={typed} autoFocus
-						onChange={(e) => { setTyped(e.target.value); onChange({ units: parseAmount(e.target.value, decimals) ?? 0 }); }} />
+						onChange={(e) => { setTyped(e.target.value); onChange({ units: parseAmount(e.target.value, decimals) ?? 0, entered: e.target.value.trim() !== '' }); }} />
 				</Field>
 			)}
 			<div className="hk-pos-cash-total"><span>{t('pos.cash.total')}</span><b>{format(value.units)}</b></div>

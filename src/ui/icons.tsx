@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 // A small, consistent line-icon set. All icons are drawn on a 24x24 grid, stroked with
 // currentColor so they inherit text colour, and share one stroke weight and round joins.
 
-export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till';
+export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu';
 
 const PATHS: Record<IconName, ReactNode> = {
 	discount: (
@@ -170,6 +170,29 @@ const PATHS: Record<IconName, ReactNode> = {
 			<path d="M4.5 11.5h15l1 5h-17z" />
 			<path d="M3.5 16.5h17v4h-17z" />
 			<path d="M10 18.5h4" />
+		</>
+	),
+	// An arrow going back round: money given back.
+	refund: (
+		<>
+			<path d="M9 14L4 9l5-5" />
+			<path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+		</>
+	),
+	// A banknote.
+	cash: (
+		<>
+			<path d="M2.5 6.5h19v11h-19z" />
+			<circle cx="12" cy="12" r="2.5" />
+			<path d="M6 9.5v5" />
+			<path d="M18 9.5v5" />
+		</>
+	),
+	menu: (
+		<>
+			<path d="M4 7h16" />
+			<path d="M4 12h16" />
+			<path d="M4 17h16" />
 		</>
 	),
 	close: (

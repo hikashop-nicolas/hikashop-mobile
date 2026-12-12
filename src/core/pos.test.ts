@@ -3,8 +3,9 @@ import { canonicalize, generateDeviceKey, sealTicket, verifyTicket, GENESIS_HASH
 import {
 	toUnits, fromUnits, parseAmount, roundUnits, addToBasket, setQuantity, quoteRequest, quoteMatches,
 	settle, cashDue, quickCash, ticketPayload, recoveryOf, EMPTY_BASKET,
+	refundRequest, refundQuoteMatches, refundSettlement, refundPayload, normalizeTicketNumber,
 } from './pos';
-import type { PosQuote, PosSession } from './pos';
+import type { PosQuote, PosRefundQuote, PosSession } from './pos';
 
 const U = (s: string) => toUnits(s);
 
@@ -155,5 +156,58 @@ describe('refusals', () => {
 		expect(recoveryOf('network')).toBe('retry');
 		expect(recoveryOf('whatever', 503)).toBe('retry');
 		expect(recoveryOf('unsupported_field', 400)).toBe('stop');
+	});
+});
+
+describe('refunds', () => {
+	const rq: PosRefundQuote = {
+		currency: 'EUR', original: 'T1-7', original_hash: 'a'.repeat(64),
+		lines: [{ product: 31, quantity: 1, name: 'Mug', unit_price: '6.53000', total: '6.53000' }],
+		taxes: [{ name: 'tva_20', rate: '0.20000', base: '5.44000', amount: '1.09000' }],
+		tax: '1.09000', total: '6.53000', complete: false, cash_increment: '0.05000',
+	};
+	const session = { id: 9, register: { id: 5, name: 'Front', code: 'T1' }, operator: { id: 157, name: 'Ann' }, device_id: 42 } as PosSession;
+
+	it('asks for the lines picked, and only those', () => {
+		expect(refundRequest('T1-7', { 12: 0, 31: 1 })).toEqual({ original: 'T1-7', lines: [{ product: 31, quantity: 1 }] });
+		expect(refundQuoteMatches(rq, 'T1-7', { 31: 1, 12: 0 })).toBe(true);
+		expect(refundQuoteMatches(rq, 'T1-7', { 31: 2 })).toBe(false);
+		expect(refundQuoteMatches(rq, 'T1-8', { 31: 1 })).toBe(false);
+	});
+
+	it('gives cash back rounded to the coin, and anything else exactly', () => {
+		const cash = refundSettlement(U('6.53'), U('0.05'), 'cash');
+		expect(cash.tenders).toEqual([{ type: 'cash', amount: '6.55000' }]);
+		expect(cash.rounding).toBe(U('0.02'));
+		expect(cash.change).toBe(0);
+		const card = refundSettlement(U('6.53'), U('0.05'), 'card_external', ' 0042 ');
+		expect(card.tenders).toEqual([{ type: 'card_external', amount: '6.53000', reference: '0042' }]);
+		expect(card.rounding).toBe(0);
+		expect(refundSettlement(0, 0, 'cash').complete).toBe(false);
+	});
+
+	it('makes a refund ticket that names its sale and verifies once sealed', async () => {
+		const s = refundSettlement(U(rq.total), U(rq.cash_increment), 'cash');
+		const p = refundPayload({ session, sequence: 8, createdAt: 1797070115000 }, rq, s, false, '  Broken  ');
+		expect(p).toMatchObject({ type: 'refund', number: 'T1-8', original: 'T1-7', original_hash: 'a'.repeat(64), restock: false, reason: 'Broken', rounding: '0.02000' });
+		expect(p).not.toHaveProperty('customer');
+		expect(refundPayload({ session, sequence: 8, createdAt: 1 }, rq, s, true, ' ')).not.toHaveProperty('reason');
+		const key = await generateDeviceKey();
+		const sealed = await sealTicket(p as never, GENESIS_HASH, key.privateKey);
+		expect((await verifyTicket(sealed.payload, sealed.signature, key.publicKey)).ok).toBe(true);
+		expect(canonicalize(JSON.parse(sealed.payload))).toBe(sealed.payload);
+	});
+
+	it('reads ticket numbers the way they are typed or scanned', () => {
+		expect(normalizeTicketNumber(' e2e-12 ')).toBe('E2E-12');
+		expect(normalizeTicketNumber('T1 - 4')).toBe('T1-4');
+		expect(normalizeTicketNumber('12')).toBeNull();
+		expect(normalizeTicketNumber('T1-')).toBeNull();
+	});
+
+	it('treats a refund refused for its quantities as something to fix, and a lost one as a retry', () => {
+		expect(recoveryOf('refund_exceeds')).toBe('basket');
+		expect(recoveryOf('not_a_sale')).toBe('basket');
+		expect(recoveryOf('refund_failed')).toBe('retry');
 	});
 });

@@ -42,6 +42,10 @@ export interface PosSession {
 	chain?: PosChainHead;
 	expected_cash?: string;
 	sales?: { count: number; total: string };
+	// Open sessions only, from step 6: refunds, cash moved outside sales, and cash taken and given back.
+	refunds?: { count: number; total: string };
+	movements?: { count: number; in: string; out: string };
+	cash?: { taken: string; refunded: string };
 	// Closed sessions only.
 	counted_cash?: string;
 	difference?: string;
@@ -87,6 +91,134 @@ export interface PosSaleResult {
 	received: number;
 	verifier: string;
 	replay: boolean;
+}
+
+// ---- refunds and cash movements (step 6) ----
+
+export interface PosTicketSummary {
+	id: number;
+	number: string;
+	type: 'sale' | 'refund';
+	// Milliseconds on the till that made it; received is seconds on the shop.
+	created: number;
+	received: number;
+	total: string;
+	items: number;
+	// The sale a refund pays back.
+	original: string;
+}
+
+export interface PosTicketLine {
+	product: number;
+	quantity: number;
+	name: string;
+	unit_price: string;
+	total: string;
+	refunded: number;
+	refundable: number;
+}
+
+export interface PosTicketDetail extends PosTicketSummary {
+	currency: string;
+	hash: string;
+	order_id: number;
+	order_number: string;
+	customer: number;
+	tax: string;
+	tenders: { type: TenderType; amount: string }[];
+	lines: PosTicketLine[];
+	refunds: { number: string; total: string; received: number }[];
+	refunded_total: string;
+	refundable: boolean;
+}
+
+export interface PosRefundQuote {
+	currency: string;
+	original: string;
+	original_hash: string;
+	lines: PosQuoteLine[];
+	taxes: { name: string; rate: string; base: string; amount: string }[];
+	tax: string;
+	total: string;
+	// The refund gives back what was left of the sale.
+	complete: boolean;
+	cash_increment: string;
+}
+
+export interface PosRefundResult extends PosSaleResult {
+	type: 'refund';
+	original: string;
+}
+
+export type MovementType = 'in' | 'out' | 'drop';
+export const MOVEMENT_TYPES: MovementType[] = ['in', 'out', 'drop'];
+
+export interface PosMovement {
+	id: number;
+	type: MovementType;
+	amount: string;
+	reason: string;
+	operator: { id: number; name: string };
+	created: number;
+	replay: boolean;
+	expected_cash?: string;
+}
+
+// Product id => quantity to give back, as POST /pos/refunds/quote takes it; lines at 0 are left out.
+export function refundRequest(original: string, picked: Record<number, number>): { original: string; lines: { product: number; quantity: number }[] } {
+	return {
+		original,
+		lines: Object.entries(picked).filter(([, q]) => q > 0).map(([p, q]) => ({ product: Number(p), quantity: q })),
+	};
+}
+
+// Whether a refund quote is for exactly these quantities.
+export function refundQuoteMatches(q: PosRefundQuote, original: string, picked: Record<number, number>): boolean {
+	const want = refundRequest(original, picked).lines;
+	if (q.original !== original || q.lines.length !== want.length) return false;
+	return want.every((w) => q.lines.some((l) => l.product === w.product && l.quantity === w.quantity));
+}
+
+// A refund is given back in one way. Cash is rounded to the coin like a sale; nothing is handed over.
+export function refundSettlement(total: number, increment: number, type: TenderType, reference = ''): Settlement {
+	const amount = type === 'cash' && increment > 0 ? roundUnits(total, increment) : total;
+	const tender: PosTender = { type, amount: fromUnits(amount) };
+	if (type !== 'cash' && reference.trim()) tender.reference = reference.trim().slice(0, 64);
+	return { rounding: amount - total, remaining: 0, change: 0, complete: amount > 0, overpaid: false, tenders: [tender] };
+}
+
+// The ticket a refund is, from the shop's refund quote.
+export function refundPayload(ctx: TicketContext, quote: PosRefundQuote, s: Settlement, restock: boolean, reason: string): Record<string, unknown> {
+	const code = ctx.session.register.code;
+	const out: Record<string, unknown> = {
+		v: 1,
+		type: 'refund',
+		register: code,
+		sequence: ctx.sequence,
+		number: `${code}-${ctx.sequence}`,
+		session: ctx.session.id,
+		operator: ctx.session.operator.id,
+		device: ctx.session.device_id,
+		created_at: ctx.createdAt,
+		currency: quote.currency,
+		original: quote.original,
+		original_hash: quote.original_hash,
+		lines: quote.lines.map((l) => ({ product: l.product, quantity: l.quantity, name: l.name, unit_price: l.unit_price, total: l.total })),
+		taxes: quote.taxes.map((t) => ({ name: t.name, rate: t.rate, base: t.base, amount: t.amount })),
+		tax: quote.tax,
+		total: quote.total,
+		tenders: s.tenders,
+		rounding: fromUnits(s.rounding),
+		restock,
+	};
+	if (reason.trim()) out.reason = reason.trim().slice(0, 255);
+	return out;
+}
+
+// What a ticket number typed or scanned looks like to the shop: "e2e-12" is E2E-12.
+export function normalizeTicketNumber(text: string): string | null {
+	const s = text.trim().toUpperCase().replace(/\s+/g, '');
+	return /^[A-Z0-9]{1,8}-\d{1,10}$/.test(s) ? s : null;
 }
 
 export interface PosDenomination {
@@ -312,9 +444,10 @@ export function recoveryOf(code: string, status = 0): Recovery {
 		case 'basket_refused': case 'coupon_needs_customer': case 'coupon_invalid': case 'coupon_refused':
 		case 'customer_not_found': case 'duplicate_line': case 'empty_basket': case 'too_many_lines': case 'invalid_line':
 		case 'tenders_mismatch': case 'invalid_tenders':
+		case 'refund_exceeds': case 'not_a_sale': case 'ticket_not_found': case 'empty_refund': case 'currency_mismatch':
 			return 'basket';
 		case 'no_session': case 'session_closed': return 'session';
-		case 'network': case 'sale_failed': case 'bad_response': case 'http_error': return 'retry';
+		case 'network': case 'sale_failed': case 'refund_failed': case 'bad_response': case 'http_error': return 'retry';
 	}
 	if (status >= 500) return 'retry';
 	return 'stop';

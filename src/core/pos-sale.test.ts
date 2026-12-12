@@ -2,10 +2,10 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { generateDeviceKey, sealTicket, GENESIS_HASH, parseCanonical } from 'hikashop-pos-signing';
 import { ApiError } from './api';
 import { MemoryKeyValueStore } from './storage';
-import { submitSale, pendingStore } from './pos-sale';
+import { submitSale, submitTicket, pendingStore, draftOf } from './pos-sale';
 import type { SaleDeps } from './pos-sale';
-import { settle, toUnits } from './pos';
-import type { PosChainHead, PosQuote, PosSaleResult, PosSession } from './pos';
+import { refundSettlement, settle, toUnits } from './pos';
+import type { PosChainHead, PosQuote, PosRefundQuote, PosSaleResult, PosSession } from './pos';
 
 const quote: PosQuote = {
 	currency: 'EUR', customer: 0, coupon: '',
@@ -26,9 +26,11 @@ function result(sequence: number, hash: string, replay = false): PosSaleResult {
 // A shop that answers from a script, and remembers what it was sent.
 function deps(answers: ((body: { payload: string }) => PosSaleResult | Error)[], serverHead: PosChainHead = head0) {
 	const sent: string[] = [];
+	const kinds: string[] = [];
 	const d: SaleDeps = {
-		send: async (body) => {
+		send: async (body, kind) => {
 			sent.push(body.payload);
+			kinds.push(kind);
 			const a = answers.shift()!(body);
 			if (a instanceof Error) throw a;
 			return a;
@@ -38,7 +40,7 @@ function deps(answers: ((body: { payload: string }) => PosSaleResult | Error)[],
 		pending: pendingStore(new MemoryKeyValueStore(), 's1'),
 		now: () => 1797070115000,
 	};
-	return { d, sent };
+	return { d, sent, kinds };
 }
 
 describe('sending a sale', () => {
@@ -110,5 +112,48 @@ describe('sending a sale', () => {
 		const out = await submitSale(d, session, head0, quote, paid);
 		expect(out).toMatchObject({ kind: 'refused', code: 'basket_refused' });
 		expect(await d.pending.get()).toBeNull();
+	});
+});
+
+describe('sending a refund', () => {
+	const rq: PosRefundQuote = {
+		currency: 'EUR', original: 'T1-1', original_hash: 'a'.repeat(64),
+		lines: [{ product: 12, quantity: 1, name: 'Tea', unit_price: '4.20000', total: '4.20000' }],
+		taxes: [], tax: '0.70000', total: '4.20000', complete: true, cash_increment: '0.00000',
+	};
+	const back = refundSettlement(toUnits(rq.total), 0, 'cash');
+
+	it('goes to the refund endpoint as a refund ticket', async () => {
+		const { d, sent, kinds } = deps([() => result(2, 'b'.repeat(64))]);
+		const out = await submitTicket(d, session, head0, { kind: 'refund', quote: rq, settlement: back, restock: true, reason: '' });
+		expect(out.kind).toBe('done');
+		expect(kinds).toEqual(['refund']);
+		expect(parseCanonical(sent[0])).toMatchObject({ type: 'refund', original: 'T1-1', restock: true, sequence: 1 });
+	});
+
+	it('is sealed again as a refund on a moved chain', async () => {
+		const moved: PosChainHead = { last_sequence: 6, last_number: 'T1-6', last_hash: 'c'.repeat(64), next_sequence: 7 };
+		const { d, sent, kinds } = deps([
+			() => new ApiError('chain_gap', 'expects 7', 409, { chain: moved }),
+			() => result(7, 'd'.repeat(64)),
+		]);
+		const out = await submitTicket(d, session, head0, { kind: 'refund', quote: rq, settlement: back, restock: false, reason: 'Broken' });
+		expect(out.kind).toBe('done');
+		expect(kinds).toEqual(['refund', 'refund']);
+		expect(parseCanonical(sent[1])).toMatchObject({ type: 'refund', sequence: 7, restock: false, reason: 'Broken', previous_hash: 'c'.repeat(64) });
+	});
+
+	it('sends a waiting sale first, whatever is asked next', async () => {
+		const { d, kinds } = deps([() => new ApiError('network', 'down', 0), () => result(1, 'e'.repeat(64), true)]);
+		expect((await submitSale(d, session, head0, quote, paid)).kind).toBe('retry');
+		const out = await submitTicket(d, session, head0, { kind: 'refund', quote: rq, settlement: back, restock: true, reason: '' });
+		expect(out.kind).toBe('done');
+		expect(kinds).toEqual(['sale', 'sale']);
+	});
+
+	it('reads a ticket kept by an older app as a sale', () => {
+		const old = { payload: '{}', signature: 's', hash: 'h', sequence: 1, quote, settlement: paid };
+		expect(draftOf(old).kind).toBe('sale');
+		expect(draftOf({ ...old, kind: 'refund', quote: rq, restock: false })).toMatchObject({ kind: 'refund', restock: false, reason: '' });
 	});
 });

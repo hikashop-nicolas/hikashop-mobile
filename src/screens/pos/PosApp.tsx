@@ -4,8 +4,8 @@ import { sealTicket } from 'hikashop-pos-signing';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
-import { EMPTY_BASKET, addToBasket, pendingStore, recoveryOf, submitSale, toUnits } from '../../core';
-import type { Basket, PosChainHead, PosQuote, PosSession, SaleOutcome, SealedSale, Settlement } from '../../core';
+import { EMPTY_BASKET, addToBasket, draftOf, pendingStore, recoveryOf, submitTicket, toUnits } from '../../core';
+import type { Basket, PosChainHead, PosQuote, PosRefundResult, PosSession, SaleOutcome, SealedSale, Settlement, TicketDraft } from '../../core';
 import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
 import type { DeviceKeyRecord } from '../../app/pos-keys';
@@ -14,10 +14,13 @@ import { Catalogue, Cart, useLiveQuote } from './PosSell';
 import { PosTender } from './PosTender';
 import type { TenderPhase } from './PosTender';
 import { PosClose, PosClosed } from './PosClose';
+import { PosRefund } from './PosRefund';
+import { PosCash } from './PosCash';
+import { TillMenu } from './TillMenu';
 import { codeOf, posError, clockTime, usePosMoney } from './shared';
 import './pos.css';
 
-type Phase = 'loading' | 'blocked' | 'open' | 'sell' | 'close' | 'closed';
+type Phase = 'loading' | 'blocked' | 'open' | 'sell' | 'refund' | 'cash' | 'close' | 'closed';
 
 function useOnline(): boolean {
 	const [on, setOn] = useState(() => navigator.onLine);
@@ -106,43 +109,65 @@ export default function PosApp() {
 		client?.getPosSession().then((s) => { if (s) setSession(s); }).catch(() => undefined);
 	}, [client]);
 
-	async function send(q: PosQuote, s: Settlement, keyRepaired = false): Promise<void> {
-		if (!client || !session || !head || !key) return;
-		setTender({ quote: q, phase: { kind: 'sending' } });
+	// Seal and send any ticket of this till, a sale or a refund. A lost key is sent again once; a
+	// session gone sends the till back to opening.
+	async function submit(draft: TicketDraft, keyRepaired = false): Promise<SaleOutcome> {
+		if (!client || !session || !head || !key) return { kind: 'refused', code: 'no_session', message: '' };
 		let out: SaleOutcome;
 		try {
-			out = await submitSale({
-				send: (body) => client.posSale(body),
+			out = await submitTicket({
+				send: (body, kind) => (kind === 'refund' ? client.posRefund(body) : client.posSale(body)),
 				head: async () => (await client.getPosSession())?.chain ?? head,
 				seal: (payload, prev) => sealTicket(payload as never, prev, key.pair.privateKey),
 				pending,
-			}, session, head, q, s);
+			}, session, head, draft);
 		} catch (e) {
 			out = { kind: 'refused', code: codeOf(e), message: String(e) };
 		}
 		setWaiting(await pending.get());
 		if (out.kind === 'done') {
 			setHead(out.head);
-			setTender({ quote: q, phase: { kind: 'done', result: out.result, change: toUnits(out.result.change) } });
 			refreshSession();
+			return out;
+		}
+		if (out.kind === 'refused') {
+			const rec = recoveryOf(out.code);
+			if (rec === 'key' && !keyRepaired) {
+				try { await repairKey(); return submit(draft, true); } catch (e) { return { kind: 'refused', code: codeOf(e), message: String(e) }; }
+			}
+			if (rec === 'session') { setNotice({ text: posError(t, out.code) }); void start(); }
+		}
+		return out;
+	}
+
+	async function send(q: PosQuote, s: Settlement): Promise<void> {
+		setTender({ quote: q, phase: { kind: 'sending' } });
+		const out = await submit({ kind: 'sale', quote: q, settlement: s });
+		if (out.kind === 'done') {
+			setTender({ quote: q, phase: { kind: 'done', result: out.result, change: toUnits(out.result.change) } });
 			return;
 		}
 		if (out.kind === 'retry') { setTender({ quote: q, phase: { kind: 'retry', message: posError(t, out.code) } }); return; }
 		setTender(null);
 		if (out.kind === 'requote') {
-			setFresh(out.quote);
+			setFresh(out.quote as PosQuote);
 			setNotice({ text: t('pos.requote', { amount: money(out.quote.total) }) });
 			return;
 		}
-		const rec = recoveryOf(out.code);
-		if (rec === 'key' && !keyRepaired) {
-			try { await repairKey(); return send(q, s, true); } catch (e) { setNotice({ text: posError(t, codeOf(e)) }); return; }
-		}
-		if (rec === 'session') { setNotice({ text: posError(t, out.code) }); void start(); return; }
+		if (recoveryOf(out.code) === 'session') return;
 		const details = (out.details as { messages?: { message: string }[] } | undefined)?.messages?.map((m) => m.message).join(' ') ?? '';
 		setNotice({ text: `${posError(t, out.code)}${details ? ` ${details}` : ''}` });
 		// The shop's answer may have moved: price the basket again.
 		setNonce((n) => n + 1);
+	}
+
+	// The ticket kept from a lost answer goes again: a sale through the payment dialog, a refund here.
+	async function resendWaiting(): Promise<void> {
+		if (!waiting) return;
+		if ((waiting.kind ?? 'sale') === 'sale') { await send(waiting.quote as PosQuote, waiting.settlement); return; }
+		const out = await submit(draftOf(waiting));
+		if (out.kind === 'done') setNotice({ text: t('pos.refund.done', { number: (out.result as PosRefundResult).number }) });
+		else setNotice({ text: posError(t, out.kind === 'requote' ? 'total_mismatch' : out.code) });
 	}
 
 	function nextSale() {
@@ -184,7 +209,7 @@ export default function PosApp() {
 				) : <b className="hk-pos-bar-who">{t('pos.title')}</b>}
 				<div className="hk-grow" />
 				<span className={`hk-pos-net${online ? '' : ' hk-pos-net--off'}`} role="status">{online ? t('pos.bar.online') : t('pos.bar.offline')}</span>
-				{phase === 'sell' && <Button size="sm" onClick={() => setPhase('close')}>{t('pos.bar.close')}</Button>}
+				{phase === 'sell' && <TillMenu onPick={(p) => setPhase(p)} />}
 				<button type="button" className="hk-iconbtn" onClick={leave} aria-label={t('pos.leave')} title={t('pos.leave')}><Icon name="close" size={22} /></button>
 			</header>
 
@@ -215,6 +240,14 @@ export default function PosApp() {
 					onClosed={(s) => { markSession(storeId, null); setSession(null); setClosed(s); setPhase('closed'); }} />
 			)}
 
+			{phase === 'refund' && session && (
+				<PosRefund currency={currency} registerCode={session.register.code} waiting={!!waiting} submit={submit} onBack={() => setPhase('sell')} />
+			)}
+
+			{phase === 'cash' && session && (
+				<PosCash currency={currency} decimals={decimals} expected={session.expected_cash} onBack={() => setPhase('sell')} onChanged={refreshSession} />
+			)}
+
 			{phase === 'closed' && closed && <PosClosed session={closed} onAgain={() => { setClosed(null); setPhase('open'); }} />}
 
 			{phase === 'sell' && session && (
@@ -224,7 +257,7 @@ export default function PosApp() {
 							{waiting && (
 								<div className="hk-pos-notice hk-pos-notice--warn" role="alert">
 									<span>{t('pos.pending.text', { number: `${session.register.code}-${waiting.sequence}`, amount: money(waiting.quote.total) })}</span>
-									<Button size="sm" variant="pri" onClick={() => void send(waiting.quote, waiting.settlement)}>{t('pos.tender.sendAgain')}</Button>
+									<Button size="sm" variant="pri" onClick={() => void resendWaiting()}>{t('pos.tender.sendAgain')}</Button>
 								</div>
 							)}
 							{notice && (
@@ -258,7 +291,7 @@ export default function PosApp() {
 			{tender && (
 				<PosTender quote={tender.quote} decimals={decimals} phase={tender.phase}
 					onConfirm={(s) => void send(tender.quote, s)}
-					onRetry={() => { if (waiting) void send(waiting.quote, waiting.settlement); }}
+					onRetry={() => { if (waiting) void send(waiting.quote as PosQuote, waiting.settlement); }}
 					onClose={() => setTender(null)}
 					onNext={nextSale} />
 			)}

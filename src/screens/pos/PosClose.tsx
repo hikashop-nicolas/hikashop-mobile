@@ -53,16 +53,24 @@ export function PosClose({ session, decimals, increment, pending, onBack, onClos
 
 	const s = live ?? session;
 	const expected = s.expected_cash !== undefined ? toUnits(s.expected_cash) : null;
-	const diff = expected === null ? null : counted.units - expected;
+	// Nothing counted yet is not a shortfall: the difference shows once counting starts.
+	const diff = expected === null || !counted.entered ? null : counted.units - expected;
+	const cash = s.cash;
+	const moved = s.movements;
 	return (
 		<div className="hk-pos-open">
 			<h1 className="hk-pos-h1">{t('pos.close.title')}</h1>
 			{!live && !err && <Spinner />}
 			<dl className="hk-pos-summary">
 				<div><dt>{t('pos.close.float')}</dt><dd>{money(s.opening_float)}</dd></div>
-				{expected !== null && <div><dt>{t('pos.close.cashIn')}</dt><dd>{money(expected - toUnits(s.opening_float))}</dd></div>}
+				{expected !== null && !cash && <div><dt>{t('pos.close.cashIn')}</dt><dd>{money(expected - toUnits(s.opening_float))}</dd></div>}
+				{cash && <div><dt>{t('pos.close.cashIn')}</dt><dd>{money(cash.taken)}</dd></div>}
+				{cash && toUnits(cash.refunded) > 0 && <div><dt>{t('pos.close.cashRefunded')}</dt><dd>−{money(cash.refunded)}</dd></div>}
+				{moved && toUnits(moved.in) > 0 && <div><dt>{t('pos.close.movedIn')}</dt><dd>+{money(moved.in)}</dd></div>}
+				{moved && toUnits(moved.out) > 0 && <div><dt>{t('pos.close.movedOut')}</dt><dd>−{money(moved.out)}</dd></div>}
 				{expected !== null && <div><dt>{t('pos.close.expected')}</dt><dd><b>{money(expected)}</b></dd></div>}
 				{s.sales && <div className="hk-muted"><dt>{t('pos.close.salesTotal')} ({t('pos.bar.sales', { count: s.sales.count })})</dt><dd>{money(s.sales.total)}</dd></div>}
+				{s.refunds && s.refunds.count > 0 && <div className="hk-muted"><dt>{t('pos.close.refundsTotal')} ({t('pos.close.refunds', { count: s.refunds.count })})</dt><dd>−{money(s.refunds.total)}</dd></div>}
 			</dl>
 			<CashCounter label={t('pos.close.counted')} value={counted} onChange={setCounted} decimals={decimals} increment={increment} format={money} />
 			{diff !== null && (

@@ -113,6 +113,30 @@
 .hk-pos-ticketno { display: flex; align-items: center; gap: var(--hk-s2); font-weight: 600; margin: var(--hk-s2) 0 0; }
 .hk-pos-receipt .hk-btn { width: 100%; }
 
+/* The till menu */
+.hk-pos-menu { position: relative; }
+.hk-pos-menu-btn { display: inline-flex; align-items: center; gap: var(--hk-s1); }
+.hk-pos-menu-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 30; min-width: 240px; display: flex; flex-direction: column; padding: var(--hk-s1); background: var(--hk-surface); border: 1px solid var(--hk-line); border-radius: var(--hk-r2); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.hk-pos-menu-item { display: flex; align-items: center; gap: var(--hk-s3); min-height: 52px; padding: 0 var(--hk-s3); border: none; border-radius: var(--hk-r1); background: none; color: var(--hk-ink); font: inherit; font-size: 1rem; text-align: start; cursor: pointer; }
+.hk-pos-menu-item:hover, .hk-pos-menu-item:focus-visible { background: var(--hk-accent-soft); outline: none; }
+
+/* Refunds and cash movements */
+.hk-pos-head { display: flex; align-items: center; gap: var(--hk-s2); }
+.hk-pos-head-text { display: flex; flex-direction: column; min-width: 0; }
+.hk-pos-head-text .hk-muted { font-size: .88rem; }
+.hk-pos-tickets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--hk-line); }
+.hk-pos-ticketrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--hk-s3); width: 100%; min-height: 56px; padding: var(--hk-s2) var(--hk-s1); border: none; border-bottom: 1px solid var(--hk-line); background: none; color: var(--hk-ink); font: inherit; text-align: start; cursor: pointer; }
+button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
+.hk-pos-ticketrow--static { cursor: default; }
+.hk-pos-ticketrow .hk-muted { font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hk-pos-ticketrow-total { font-weight: 600; font-variant-numeric: tabular-nums; }
+.hk-pos-refund-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hk-s2); }
+.hk-pos-refund-lines { flex: none; overflow: visible; padding: 0; border-top: 1px solid var(--hk-line); }
+.hk-pos-check { display: flex; align-items: center; gap: var(--hk-s2); min-height: 44px; cursor: pointer; }
+.hk-pos-check input { width: 22px; height: 22px; accent-color: var(--hk-accent); }
+.hk-pos-refund-total { padding-inline: 0; }
+.hk-pos-pick--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 /* A phone: the catalogue and the sale take turns, the total and Pay stay at the bottom. */
 @media (max-width: 899px) {
 	.hk-pos-panes { grid-template-columns: minmax(0, 1fr); }
@@ -129,4 +153,6 @@
 	.hk-pos-net:not(.hk-pos-net--off) { display: none; }
 	.hk-pos-change { font-size: 3rem; }
 	.hk-pos-coin .hk-input { width: 3.25rem; }
+	.hk-pos-pick--3 { grid-template-columns: minmax(0, 1fr); }
+	.hk-pos-menu-btn span { display: none; }
 }

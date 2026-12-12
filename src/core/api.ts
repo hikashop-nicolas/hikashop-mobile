@@ -14,7 +14,7 @@ import type {
 	PushSubscriptionBody,
 } from './models';
 import type { LowStockItem } from './notify-settings';
-import type { PosRegister, PosOperator, PosSession, PosQuote, PosSaleResult, PosDenomination } from './pos';
+import type { PosRegister, PosOperator, PosSession, PosQuote, PosSaleResult, PosDenomination, PosTicketSummary, PosTicketDetail, PosRefundQuote, PosRefundResult, PosMovement, MovementType } from './pos';
 
 export class ApiError extends Error {
 	code: string;
@@ -156,6 +156,32 @@ export class ApiClient {
 
 	async posSale(body: { payload: string; signature: string }): Promise<PosSaleResult> {
 		return (await this.request<PosSaleResult>('POST', 'pos/sales', { body })).data;
+	}
+
+	// This session's tickets, newest first; one ticket by its number, with what is left to refund.
+	async getPosTickets(): Promise<PosTicketSummary[]> {
+		return (await this.request<PosTicketSummary[]>('GET', 'pos/tickets')).data || [];
+	}
+
+	async getPosTicket(number: string): Promise<PosTicketDetail> {
+		return (await this.request<PosTicketDetail>('GET', `pos/tickets/${encodeURIComponent(number)}`)).data;
+	}
+
+	async posRefundQuote(body: { original: string; lines: { product: number; quantity: number }[] }): Promise<PosRefundQuote> {
+		return (await this.request<PosRefundQuote>('POST', 'pos/refunds/quote', { body, again: true })).data;
+	}
+
+	async posRefund(body: { payload: string; signature: string }): Promise<PosRefundResult> {
+		return (await this.request<PosRefundResult>('POST', 'pos/refunds', { body })).data;
+	}
+
+	async getPosMovements(): Promise<PosMovement[]> {
+		return (await this.request<PosMovement[]>('GET', 'pos/movements')).data || [];
+	}
+
+	// The key makes a second send of the same movement harmless, so the transport may resend it.
+	async posMovement(body: { type: MovementType; amount: string; reason?: string; key: string }): Promise<PosMovement> {
+		return (await this.request<PosMovement>('POST', 'pos/movements', { body, again: true })).data;
 	}
 
 	// Public pairing exchange: no token, returns the device token once.

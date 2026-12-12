@@ -77,7 +77,8 @@ export function PosOpen({ currency, decimals, increment, onOpened, onKeyMissing 
 
 	const ready = register > 0 && operator > 0 && pin.length >= 4 && !busy;
 	return (
-		<div className="hk-pos-open">
+		// A form, so Enter in any field opens the till once everything is chosen.
+		<form className="hk-pos-open" onSubmit={(e) => { e.preventDefault(); if (ready) void open(); }}>
 			<h1 className="hk-pos-h1">{t('pos.open.title')}</h1>
 
 			<section className="hk-pos-step" aria-labelledby="pos-reg">
@@ -112,8 +113,7 @@ export function PosOpen({ currency, decimals, increment, onOpened, onKeyMissing 
 				{operator > 0 && (
 					<Field label={t('pos.open.pin')}>
 						<input className="hk-input hk-pos-pin" type="password" inputMode="numeric" autoComplete="off" pattern="[0-9]*" maxLength={12}
-							value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
-							onKeyDown={(e) => { if (e.key === 'Enter' && ready) void open(); }} />
+							value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} />
 					</Field>
 				)}
 			</section>
@@ -124,9 +124,9 @@ export function PosOpen({ currency, decimals, increment, onOpened, onKeyMissing 
 			</section>
 
 			{err && <div className="hk-error-note" role="alert">{err}</div>}
-			<Button variant="pri" block disabled={!ready} onClick={() => void open()} className="hk-pos-big">
+			<Button type="submit" variant="pri" block disabled={!ready} className="hk-pos-big">
 				<Icon name="check" size={20} /> {busy ? t('pos.open.opening') : t('pos.open.submit')}
 			</Button>
-		</div>
+		</form>
 	);
 }
