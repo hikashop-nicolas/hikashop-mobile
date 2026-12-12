@@ -62,6 +62,7 @@ export const GENERATED: Record<string, GeneratedLocale> = {
 	'ru-RU': { name: "Русский", english: "Russian", load: () => import('./ru-RU').then((m) => m.messages) },
 	'sk-SK': { name: "Slovenčina", english: "Slovak", load: () => import('./sk-SK').then((m) => m.messages) },
 	'sl-SI': { name: "Slovenščina", english: "Slovenian", load: () => import('./sl-SI').then((m) => m.messages) },
+	'sq-AL': { name: "Shqip", english: "Albanian", load: () => import('./sq-AL').then((m) => m.messages) },
 	'sr-RS': { name: "Српски (Serbia)", english: "Serbian", load: () => import('./sr-RS').then((m) => m.messages) },
 	'sr-YU': { name: "Српски (Serbia)", english: "Serbian", load: () => import('./sr-YU').then((m) => m.messages) },
 	'srp-ME': { name: "Srpski", english: "Serbian", load: () => import('./srp-ME').then((m) => m.messages) },

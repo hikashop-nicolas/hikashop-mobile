@@ -20,59 +20,60 @@ else; run the generator and the app picks them up.
 
 | Locale | Strings | Coverage | Then reads | Source |
 | --- | --- | --- | --- | --- |
-| af-ZA | 677 / 677 | 100% | — | Written here |
-| ar-AA | 677 / 677 (+32 plural) | 100% | — | Written here |
-| bg-BG | 677 / 677 | 100% | — | Written here |
-| bs-BA | 677 / 677 (+8 plural) | 100% | — | Written here |
-| ca-ES | 677 / 677 (+2 plural) | 100% | — | Written here |
-| cs-CZ | 677 / 677 (+10 plural) | 100% | — | Written here |
-| da-DK | 677 / 677 | 100% | — | Written here |
-| de-DE | 677 / 677 | 100% | — | Written here |
-| el-GR | 677 / 677 | 100% | — | Written here |
-| es-ES | 677 / 677 (+2 plural) | 100% | — | Written here |
-| eu-ES | 677 / 677 | 100% | — | Written here |
-| fa-IR | 677 / 677 | 100% | — | Written here |
-| fi-FI | 677 / 677 | 100% | — | Written here |
-| gl-ES | 677 / 677 | 100% | — | Written here |
-| he-IL | 677 / 677 (+8 plural) | 100% | — | Written here |
-| hi-IN | 677 / 677 | 100% | — | Written here |
-| hr-HR | 677 / 677 (+8 plural) | 100% | — | Written here |
-| hu-HU | 677 / 677 | 100% | — | Written here |
-| hy-AM | 677 / 677 | 100% | — | Written here, **not checked by a native speaker** |
-| it-IT | 677 / 677 (+2 plural) | 100% | — | Written here |
-| kz-KZ | 677 / 677 | 100% | — | Written here, **not checked by a native speaker** |
-| lt-LT | 677 / 677 (+10 plural) | 100% | — | Written here |
-| lv-LV | 677 / 677 (+8 plural) | 100% | — | Written here |
-| mk-MK | 677 / 677 | 100% | — | Written here |
-| nb-NO | 677 / 677 | 100% | — | Written here |
-| nl-NL | 677 / 677 | 100% | — | Written here |
-| pl-PL | 677 / 677 (+16 plural) | 100% | — | Written here |
-| pt-BR | 677 / 677 (+2 plural) | 100% | — | Written here |
-| pt-PT | 677 / 677 (+2 plural) | 100% | — | Written here |
-| ro-RO | 677 / 677 (+8 plural) | 100% | — | Written here |
-| ru-RU | 677 / 677 (+16 plural) | 100% | — | Written here |
-| sk-SK | 677 / 677 (+10 plural) | 100% | — | Written here |
-| sl-SI | 677 / 677 (+16 plural) | 100% | — | Written here |
-| sr-RS | 677 / 677 (+8 plural) | 100% | — | Written here |
-| sr-YU | 677 / 677 (+8 plural) | 100% | — | Written here |
-| srp-ME | 677 / 677 (+8 plural) | 100% | — | Written here |
-| sv-SE | 677 / 677 | 100% | — | Written here |
-| tr-TR | 677 / 677 | 100% | — | Written here |
-| uk-UA | 677 / 677 (+16 plural) | 100% | — | Written here |
-| id-ID | 676 / 677 | 100% | — | Written here |
-| ja-JP | 676 / 677 | 100% | — | Written here |
-| th-TH | 676 / 677 | 100% | — | Written here |
-| vi-VN | 676 / 677 | 100% | — | Written here |
-| zh-CN | 676 / 677 | 100% | — | Written here |
-| zh-TW | 676 / 677 | 100% | — | Written here |
-| ko-KR | 675 / 677 | 100% | — | Written here |
-| ms-MY | 675 / 677 | 100% | — | Written here |
-| ar-AR | 198 / 677 | 29% | ar-AA | From HikaShop only |
-| es-CL | 192 / 677 | 28% | es-ES | From HikaShop only |
-| de-AT | 188 / 677 | 28% | de-DE | From HikaShop only |
-| de-CH | 188 / 677 | 28% | de-DE | From HikaShop only |
-| nl-BE | 180 / 677 | 27% | nl-NL | From HikaShop only |
-| fr-FR | 176 / 677 | 26% | fr | From HikaShop only |
-| fr-CA | 175 / 677 | 26% | fr-FR | From HikaShop only |
-| ar-DZ | 154 / 677 | 23% | ar-AA | From HikaShop only |
-| nl-NL-flemish | 133 / 677 | 20% | nl-NL | From HikaShop only |
+| af-ZA | 747 / 747 | 100% | — | Written here |
+| ar-AA | 747 / 747 (+44 plural) | 100% | — | Written here |
+| bg-BG | 747 / 747 | 100% | — | Written here |
+| bs-BA | 747 / 747 (+11 plural) | 100% | — | Written here |
+| ca-ES | 747 / 747 (+2 plural) | 100% | — | Written here |
+| cs-CZ | 747 / 747 (+13 plural) | 100% | — | Written here |
+| da-DK | 747 / 747 | 100% | — | Written here |
+| de-DE | 747 / 747 | 100% | — | Written here |
+| el-GR | 747 / 747 | 100% | — | Written here |
+| es-ES | 747 / 747 (+2 plural) | 100% | — | Written here |
+| eu-ES | 747 / 747 | 100% | — | Written here |
+| fa-IR | 747 / 747 | 100% | — | Written here |
+| fi-FI | 747 / 747 | 100% | — | Written here |
+| gl-ES | 747 / 747 | 100% | — | Written here |
+| he-IL | 747 / 747 (+11 plural) | 100% | — | Written here |
+| hi-IN | 747 / 747 | 100% | — | Written here |
+| hr-HR | 747 / 747 (+11 plural) | 100% | — | Written here |
+| hu-HU | 747 / 747 | 100% | — | Written here |
+| hy-AM | 747 / 747 | 100% | — | Written here, **not checked by a native speaker** |
+| it-IT | 747 / 747 (+2 plural) | 100% | — | Written here |
+| kz-KZ | 747 / 747 | 100% | — | Written here, **not checked by a native speaker** |
+| lt-LT | 747 / 747 (+13 plural) | 100% | — | Written here |
+| lv-LV | 747 / 747 (+11 plural) | 100% | — | Written here |
+| mk-MK | 747 / 747 | 100% | — | Written here |
+| nb-NO | 747 / 747 | 100% | — | Written here |
+| nl-NL | 747 / 747 | 100% | — | Written here |
+| pl-PL | 747 / 747 (+22 plural) | 100% | — | Written here |
+| pt-BR | 747 / 747 (+2 plural) | 100% | — | Written here |
+| pt-PT | 747 / 747 (+2 plural) | 100% | — | Written here |
+| ro-RO | 747 / 747 (+11 plural) | 100% | — | Written here |
+| ru-RU | 747 / 747 (+22 plural) | 100% | — | Written here |
+| sk-SK | 747 / 747 (+16 plural) | 100% | — | Written here |
+| sl-SI | 747 / 747 (+22 plural) | 100% | — | Written here |
+| sr-RS | 747 / 747 (+11 plural) | 100% | — | Written here |
+| sr-YU | 747 / 747 (+11 plural) | 100% | — | Written here |
+| srp-ME | 747 / 747 (+11 plural) | 100% | — | Written here |
+| sv-SE | 747 / 747 | 100% | — | Written here |
+| tr-TR | 747 / 747 | 100% | — | Written here |
+| uk-UA | 744 / 747 (+22 plural) | 100% | — | Written here |
+| id-ID | 743 / 747 | 99% | — | Written here |
+| ja-JP | 743 / 747 | 99% | — | Written here |
+| th-TH | 743 / 747 | 99% | — | Written here |
+| vi-VN | 743 / 747 | 99% | — | Written here |
+| zh-CN | 743 / 747 | 99% | — | Written here |
+| zh-TW | 743 / 747 | 99% | — | Written here |
+| ko-KR | 742 / 747 | 99% | — | Written here |
+| ms-MY | 742 / 747 | 99% | — | Written here |
+| ar-AR | 201 / 747 | 27% | ar-AA | From HikaShop only |
+| es-CL | 195 / 747 | 26% | es-ES | From HikaShop only |
+| de-AT | 191 / 747 | 26% | de-DE | From HikaShop only |
+| de-CH | 191 / 747 | 26% | de-DE | From HikaShop only |
+| nl-BE | 182 / 747 | 24% | nl-NL | From HikaShop only |
+| fr-FR | 178 / 747 | 24% | fr | From HikaShop only |
+| fr-CA | 177 / 747 | 24% | fr-FR | From HikaShop only |
+| ar-DZ | 157 / 747 | 21% | ar-AA | From HikaShop only |
+| nl-NL-flemish | 135 / 747 | 18% | nl-NL | From HikaShop only |
+| sq-AL | 23 / 747 | 3% | — | From HikaShop only |
