@@ -20,59 +20,59 @@ else; run the generator and the app picks them up.
 
 | Locale | Strings | Coverage | Then reads | Source |
 | --- | --- | --- | --- | --- |
-| af-ZA | 545 / 545 | 100% | — | Written here |
-| ar-AA | 545 / 545 (+24 plural) | 100% | — | Written here |
-| bg-BG | 545 / 545 | 100% | — | Written here |
-| bs-BA | 545 / 545 (+6 plural) | 100% | — | Written here |
-| ca-ES | 545 / 545 | 100% | — | Written here |
-| cs-CZ | 545 / 545 (+6 plural) | 100% | — | Written here |
-| da-DK | 545 / 545 | 100% | — | Written here |
-| de-DE | 545 / 545 | 100% | — | Written here |
-| el-GR | 545 / 545 | 100% | — | Written here |
-| es-ES | 545 / 545 | 100% | — | Written here |
-| eu-ES | 545 / 545 | 100% | — | Written here |
-| fa-IR | 545 / 545 | 100% | — | Written here |
-| fi-FI | 545 / 545 | 100% | — | Written here |
-| gl-ES | 545 / 545 | 100% | — | Written here |
-| he-IL | 545 / 545 (+6 plural) | 100% | — | Written here |
-| hi-IN | 545 / 545 | 100% | — | Written here |
-| hr-HR | 545 / 545 (+6 plural) | 100% | — | Written here |
-| hu-HU | 545 / 545 | 100% | — | Written here |
-| hy-AM | 545 / 545 | 100% | — | Written here, **not checked by a native speaker** |
-| id-ID | 545 / 545 | 100% | — | Written here |
-| it-IT | 545 / 545 | 100% | — | Written here |
-| ja-JP | 545 / 545 | 100% | — | Written here |
-| ko-KR | 545 / 545 | 100% | — | Written here |
-| kz-KZ | 545 / 545 | 100% | — | Written here, **not checked by a native speaker** |
-| lt-LT | 545 / 545 (+6 plural) | 100% | — | Written here |
-| lv-LV | 545 / 545 (+6 plural) | 100% | — | Written here |
-| mk-MK | 545 / 545 | 100% | — | Written here |
-| ms-MY | 545 / 545 | 100% | — | Written here |
-| nb-NO | 545 / 545 | 100% | — | Written here |
-| nl-NL | 545 / 545 | 100% | — | Written here |
-| pl-PL | 545 / 545 (+12 plural) | 100% | — | Written here |
-| pt-BR | 545 / 545 | 100% | — | Written here |
-| pt-PT | 545 / 545 | 100% | — | Written here |
-| ro-RO | 545 / 545 (+6 plural) | 100% | — | Written here |
-| ru-RU | 545 / 545 (+12 plural) | 100% | — | Written here |
-| sk-SK | 545 / 545 (+6 plural) | 100% | — | Written here |
-| sl-SI | 545 / 545 (+12 plural) | 100% | — | Written here |
-| sr-RS | 545 / 545 (+6 plural) | 100% | — | Written here |
-| sr-YU | 545 / 545 (+6 plural) | 100% | — | Written here |
-| srp-ME | 545 / 545 (+6 plural) | 100% | — | Written here |
-| sv-SE | 545 / 545 | 100% | — | Written here |
-| th-TH | 545 / 545 | 100% | — | Written here |
-| tr-TR | 545 / 545 | 100% | — | Written here |
-| uk-UA | 545 / 545 (+12 plural) | 100% | — | Written here |
-| vi-VN | 545 / 545 | 100% | — | Written here |
-| zh-CN | 545 / 545 | 100% | — | Written here |
-| zh-TW | 545 / 545 | 100% | — | Written here |
-| ar-AR | 182 / 545 | 33% | ar-AA | From HikaShop only |
-| es-CL | 178 / 545 | 33% | es-ES | From HikaShop only |
-| de-AT | 173 / 545 | 32% | de-DE | From HikaShop only |
-| de-CH | 173 / 545 | 32% | de-DE | From HikaShop only |
-| nl-BE | 168 / 545 | 31% | nl-NL | From HikaShop only |
-| fr-FR | 163 / 545 | 30% | fr | From HikaShop only |
-| fr-CA | 162 / 545 | 30% | fr-FR | From HikaShop only |
-| ar-DZ | 143 / 545 | 26% | ar-AA | From HikaShop only |
-| nl-NL-flemish | 124 / 545 | 23% | nl-NL | From HikaShop only |
+| af-ZA | 677 / 677 | 100% | — | Written here |
+| ar-AA | 677 / 677 (+32 plural) | 100% | — | Written here |
+| bg-BG | 677 / 677 | 100% | — | Written here |
+| bs-BA | 677 / 677 (+8 plural) | 100% | — | Written here |
+| ca-ES | 677 / 677 (+2 plural) | 100% | — | Written here |
+| cs-CZ | 677 / 677 (+10 plural) | 100% | — | Written here |
+| da-DK | 677 / 677 | 100% | — | Written here |
+| de-DE | 677 / 677 | 100% | — | Written here |
+| el-GR | 677 / 677 | 100% | — | Written here |
+| es-ES | 677 / 677 (+2 plural) | 100% | — | Written here |
+| eu-ES | 677 / 677 | 100% | — | Written here |
+| fa-IR | 677 / 677 | 100% | — | Written here |
+| fi-FI | 677 / 677 | 100% | — | Written here |
+| gl-ES | 677 / 677 | 100% | — | Written here |
+| he-IL | 677 / 677 (+8 plural) | 100% | — | Written here |
+| hi-IN | 677 / 677 | 100% | — | Written here |
+| hr-HR | 677 / 677 (+8 plural) | 100% | — | Written here |
+| hu-HU | 677 / 677 | 100% | — | Written here |
+| hy-AM | 677 / 677 | 100% | — | Written here, **not checked by a native speaker** |
+| it-IT | 677 / 677 (+2 plural) | 100% | — | Written here |
+| kz-KZ | 677 / 677 | 100% | — | Written here, **not checked by a native speaker** |
+| lt-LT | 677 / 677 (+10 plural) | 100% | — | Written here |
+| lv-LV | 677 / 677 (+8 plural) | 100% | — | Written here |
+| mk-MK | 677 / 677 | 100% | — | Written here |
+| nb-NO | 677 / 677 | 100% | — | Written here |
+| nl-NL | 677 / 677 | 100% | — | Written here |
+| pl-PL | 677 / 677 (+16 plural) | 100% | — | Written here |
+| pt-BR | 677 / 677 (+2 plural) | 100% | — | Written here |
+| pt-PT | 677 / 677 (+2 plural) | 100% | — | Written here |
+| ro-RO | 677 / 677 (+8 plural) | 100% | — | Written here |
+| ru-RU | 677 / 677 (+16 plural) | 100% | — | Written here |
+| sk-SK | 677 / 677 (+10 plural) | 100% | — | Written here |
+| sl-SI | 677 / 677 (+16 plural) | 100% | — | Written here |
+| sr-RS | 677 / 677 (+8 plural) | 100% | — | Written here |
+| sr-YU | 677 / 677 (+8 plural) | 100% | — | Written here |
+| srp-ME | 677 / 677 (+8 plural) | 100% | — | Written here |
+| sv-SE | 677 / 677 | 100% | — | Written here |
+| tr-TR | 677 / 677 | 100% | — | Written here |
+| uk-UA | 677 / 677 (+16 plural) | 100% | — | Written here |
+| id-ID | 676 / 677 | 100% | — | Written here |
+| ja-JP | 676 / 677 | 100% | — | Written here |
+| th-TH | 676 / 677 | 100% | — | Written here |
+| vi-VN | 676 / 677 | 100% | — | Written here |
+| zh-CN | 676 / 677 | 100% | — | Written here |
+| zh-TW | 676 / 677 | 100% | — | Written here |
+| ko-KR | 675 / 677 | 100% | — | Written here |
+| ms-MY | 675 / 677 | 100% | — | Written here |
+| ar-AR | 198 / 677 | 29% | ar-AA | From HikaShop only |
+| es-CL | 192 / 677 | 28% | es-ES | From HikaShop only |
+| de-AT | 188 / 677 | 28% | de-DE | From HikaShop only |
+| de-CH | 188 / 677 | 28% | de-DE | From HikaShop only |
+| nl-BE | 180 / 677 | 27% | nl-NL | From HikaShop only |
+| fr-FR | 176 / 677 | 26% | fr | From HikaShop only |
+| fr-CA | 175 / 677 | 26% | fr-FR | From HikaShop only |
+| ar-DZ | 154 / 677 | 23% | ar-AA | From HikaShop only |
+| nl-NL-flemish | 133 / 677 | 20% | nl-NL | From HikaShop only |
