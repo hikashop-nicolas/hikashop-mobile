@@ -4,7 +4,7 @@ import { sealTicket } from 'hikashop-pos-signing';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
-import { EMPTY_BASKET, addToBasket, chainHead, enqueue, flushQueue, localReceipt, markPrinted, recoveryOf, submitTicket, ticketQueue, toUnits } from '../../core';
+import { EMPTY_BASKET, addToBasket, chainHead, enqueue, flushQueue, localReceipt, markPrinted, recoveryOf, reportStuck, submitTicket, ticketQueue, toUnits } from '../../core';
 import type { Basket, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TicketDraft } from '../../core';
 import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
@@ -169,8 +169,17 @@ export default function PosApp() {
 		try {
 			const res = await flushQueue(d, session);
 			if (res.head) moveHead(await chainHead(queue, session, res.head));
+			else if (res.sent.length) moveHead(await chainHead(queue, session, await d.head()));
 			if (res.sent.length) { setReachable(true); refreshSession(); }
-			if (res.stuck.length) setNotice({ text: t('pos.queue.setAside', { count: res.stuck.length }) });
+			// Set-aside tickets go to the shop's back office as soon as it answers.
+			const reported = res.stuck.filter((s) => s.reported).length;
+			const kept = res.stuck.length - reported;
+			const waiting = (await queue.stuck()).length;
+			const reach = !res.stopped || recoveryOf(res.stopped.code) !== 'retry';
+			if (waiting && reach && client && await reportStuck(queue, (b) => client.posAbandon(b)))
+				setNotice({ text: t('pos.queue.reported') });
+			else if (kept) setNotice({ text: t('pos.queue.setAside', { count: kept }) });
+			else if (reported) setNotice({ text: t('pos.queue.reported') });
 			const why = res.stopped ? recoveryOf(res.stopped.code) : null;
 			if (why === 'retry') setReachable(false);
 			if (why === 'key' && !keyRepaired) {
@@ -279,6 +288,12 @@ export default function PosApp() {
 		const shop = (await loadShopIdentity(storeId)) ?? { name: active?.name ?? '', address: [] };
 		setPrinting(localReceipt({ ...kept, printed: true }, session, shop));
 	}
+
+	// Tickets set aside earlier, with nothing else to send: reported once the shop answers.
+	useEffect(() => {
+		if (!online || !client || !stuck || queued.length) return;
+		void reportStuck(queue, (b) => client.posAbandon(b)).then((ok) => { if (ok) { setNotice({ text: t('pos.queue.reported') }); void readQueue(); } });
+	}, [online, client, stuck, queued.length, queue, readQueue, t]);
 
 	// Back in reach, or still out: the queue goes when it can, the shop is asked now and then.
 	const flushRef = useRef(flush);

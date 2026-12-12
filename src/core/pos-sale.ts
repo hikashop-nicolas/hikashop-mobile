@@ -30,16 +30,20 @@ export interface SealedSale {
 	printed?: boolean;
 	// Sent at least once: the shop may hold it already, and must take it at its signed price.
 	sent?: boolean;
+	// Its link moved: sealed again on the shop's head just before it is sent (never a printed one).
+	reseal?: boolean;
 	created?: number;
 	session?: number;
 }
 
 // A ticket the shop refused for good after the sale was made: kept, for the back office to settle.
+// reported: the shop holds it among its set-aside tickets already (a printed ticket it set aside).
 export interface StuckTicket {
 	ticket: SealedSale;
 	code: string;
 	message: string;
 	at: number;
+	reported?: boolean;
 }
 
 export interface SaleDeps {
@@ -123,8 +127,16 @@ export async function flushQueue(deps: SaleDeps, session: PosSession, live = '')
 	let resealed = false;
 	for (;;) {
 		const list = await deps.queue.list();
-		const t = list[0];
+		let t = list[0];
 		if (!t) return out;
+		if (t.reseal && !t.printed) {
+			// Sealed again on the head the shop has now, the printed tickets before it included.
+			const n = await seal(deps, session, out.head ?? await deps.head(), draftOf(t), t.created);
+			if (t.hash === live) live = n.hash;
+			t = n;
+			list[0] = t;
+			await deps.queue.save(list);
+		}
 		const isLive = t.hash === live && !t.sent;
 		if (!t.sent) { list[0] = { ...t, sent: true }; await deps.queue.save(list); }
 		try {
@@ -134,8 +146,10 @@ export async function flushQueue(deps: SaleDeps, session: PosSession, live = '')
 			const result = await deps.send(body, t.kind ?? 'sale');
 			await deps.queue.save((await deps.queue.list()).slice(1));
 			out.sent.push(result);
-			out.head = nextHead(result);
-			if (t.hash === live) out.live = { kind: 'done', result, head: out.head };
+			// A printed ticket kept off the chain may sit behind the head: the shop is asked for it then.
+			out.head = (result as { flags?: string[] }).flags?.includes('chain_anomaly') ? null : nextHead(result);
+			resealed = false;
+			if (t.hash === live) out.live = { kind: 'done', result, head: out.head ?? nextHead(result) };
 			continue;
 		} catch (e) {
 			if (!(e instanceof ApiError)) throw e;
@@ -147,17 +161,18 @@ export async function flushQueue(deps: SaleDeps, session: PosSession, live = '')
 				return out;
 			}
 			if (rec === 'resync' && !resealed) {
-				// The whole queue goes again on the shop's head, in the same order.
+				// The queue goes again on the shop's head. A printed ticket keeps its bytes and number and
+				// goes first (MOBILE_POS_PLAN.md, printed tickets); the others are sealed again after it.
 				resealed = true;
-				let head = chainOf(e.details) ?? await deps.head();
-				const again: SealedSale[] = [];
-				for (const k of await deps.queue.list()) {
-					const n = await seal(deps, session, head, draftOf(k), k.created);
-					if (k.hash === live) live = n.hash;
-					again.push(k.printed ? { ...n, printed: true } : n);
-					head = headOf(n, session.register.code);
-				}
-				await deps.queue.save(again);
+				const head = chainOf(e.details);
+				if (head) out.head = head;
+				await deps.queue.save(relinked(await deps.queue.list()));
+				continue;
+			}
+			if (e.code === 'set_aside') {
+				// A printed ticket whose number another ticket holds: the shop keeps it for its back office.
+				await deps.queue.save((await deps.queue.list()).slice(1));
+				out.stuck.push({ ticket: t, code: e.code, message: e.message, at: (deps.now ?? Date.now)(), reported: true });
 				continue;
 			}
 			await deps.queue.save((await deps.queue.list()).slice(1));
@@ -166,7 +181,7 @@ export async function flushQueue(deps: SaleDeps, session: PosSession, live = '')
 				out.live = rec === 'requote' && q ? { kind: 'requote', quote: q } : { kind: 'refused', code: e.code, message: e.message, details: e.details };
 				// What follows was sealed after it, on a link that is gone now.
 				const rest = await deps.queue.list();
-				if (rest.length) { resealed = false; await relink(deps, session, rest); }
+				if (rest.length) { resealed = false; out.head = null; await deps.queue.save(relinked(rest)); }
 				continue;
 			}
 			const s: StuckTicket = { ticket: t, code: e.code, message: e.message, at: (deps.now ?? Date.now)() };
@@ -176,15 +191,30 @@ export async function flushQueue(deps: SaleDeps, session: PosSession, live = '')
 	}
 }
 
-async function relink(deps: SaleDeps, session: PosSession, rest: SealedSale[]): Promise<void> {
-	let head = await deps.head();
-	const again: SealedSale[] = [];
-	for (const k of rest) {
-		const n = await seal(deps, session, head, draftOf(k), k.created);
-		again.push(k.printed ? { ...n, printed: true } : n);
-		head = headOf(n, session.register.code);
+// A queue whose links moved: printed tickets first, as they are; the others marked to be sealed again
+// when their turn comes, on the head the shop has then.
+export function relinked(list: SealedSale[]): SealedSale[] {
+	return [
+		...list.filter((k) => k.printed),
+		...list.filter((k) => !k.printed).map((k) => ({ ...k, reseal: true })),
+	];
+}
+
+// Reports the tickets set aside on this till to the shop, which lists them for its back office, then
+// lets them go. False when the shop could not be reached: they stay, and go next time.
+export async function reportStuck(queue: TicketQueue, abandon: (body: { tickets: { payload: string; signature: string; code?: string }[]; reason: string; forget: boolean }) => Promise<unknown>): Promise<boolean> {
+	const list = await queue.stuck();
+	if (!list.length) return true;
+	try {
+		await abandon({ tickets: list.map((s) => ({ payload: s.ticket.payload, signature: s.ticket.signature, code: s.code })), reason: 'set_aside', forget: false });
+	} catch {
+		return false;
 	}
-	await deps.queue.save(again);
+	// Set aside while the report was on its way: kept for the next one.
+	const now = await queue.stuck();
+	await queue.clearStuck();
+	for (const s of now.filter((x) => !list.some((y) => y.ticket.hash === x.ticket.hash))) await queue.addStuck(s);
+	return true;
 }
 
 // Seal a new ticket after anything queued and send the queue. A ticket the shop could not be

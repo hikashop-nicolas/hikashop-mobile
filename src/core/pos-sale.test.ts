@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { generateDeviceKey, sealTicket, GENESIS_HASH, parseCanonical } from 'hikashop-pos-signing';
 import { ApiError } from './api';
 import { MemoryKeyValueStore } from './storage';
-import { submitSale, submitTicket, ticketQueue, draftOf, enqueue, flushQueue } from './pos-sale';
+import { submitSale, submitTicket, ticketQueue, draftOf, enqueue, flushQueue, relinked, reportStuck } from './pos-sale';
 import type { SaleDeps } from './pos-sale';
 import { refundSettlement, settle, toUnits } from './pos';
 import type { PosChainHead, PosQuote, PosRefundQuote, PosSaleResult, PosSession } from './pos';
@@ -225,6 +225,56 @@ describe('the offline queue', () => {
 		expect(res.stuck.map((s) => s.code)).toEqual(['tenders_mismatch']);
 		expect(res.sent).toHaveLength(1);
 		expect(await d.queue.stuck()).toHaveLength(1);
+	});
+
+	it('never seals a printed ticket again: it goes first as printed, the others are sealed after it', async () => {
+		const moved: PosChainHead = { last_sequence: 4, last_number: 'T1-4', last_hash: 'c'.repeat(64), next_sequence: 5 };
+		const after: PosChainHead = { last_sequence: 4, last_number: 'T1-4', last_hash: 'c'.repeat(64), next_sequence: 5 };
+		const printedBack = (n: number, h: string) => ({ ...result(n, h), flags: ['queued', 'chain_anomaly'] }) as PosSaleResult;
+		const { d, sent, kv } = deps([
+			() => new ApiError('chain_break', 'not on the head', 409, { chain: moved }),
+			() => printedBack(2, 'f'.repeat(64)),
+			() => result(5, 'd'.repeat(64)),
+		], after);
+		await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		const { ticket: t2 } = await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		const list = await d.queue.list();
+		await d.queue.save(list.map((k) => (k.hash === t2.hash ? { ...k, printed: true } : k)));
+		const res = await flushQueue(d, session);
+		expect(res.sent).toHaveLength(2);
+		// The printed ticket went with its own bytes and number, flagged printed.
+		expect(sent[1]).toBe(t2.payload);
+		expect(parseCanonical(sent[2])).toMatchObject({ sequence: 5, previous_hash: 'c'.repeat(64) });
+		expect(await kv.get('pos.queue.s1')).toBeNull();
+	});
+
+	it('orders a moved queue printed first and marks the others to be sealed again', () => {
+		const k = (sequence: number, printed = false) => ({ payload: '', signature: '', hash: String(sequence), sequence, quote, settlement: paid, printed });
+		const out = relinked([k(1), k(2, true), k(3), k(4, true)]);
+		expect(out.map((x) => [x.sequence, !!x.printed, !!x.reseal])).toEqual([[2, true, false], [4, true, false], [1, false, true], [3, false, true]]);
+	});
+
+	it('lets go of a printed ticket the shop set aside, as reported', async () => {
+		const { d } = deps([() => new ApiError('set_aside', 'number taken', 409), () => result(2, 'b'.repeat(64))]);
+		const { ticket } = await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		await d.queue.save((await d.queue.list()).map((k) => (k.hash === ticket.hash ? { ...k, printed: true } : k)));
+		const res = await flushQueue(d, session);
+		expect(res.stuck).toMatchObject([{ code: 'set_aside', reported: true }]);
+		expect(res.sent).toHaveLength(1);
+		expect(await d.queue.stuck()).toHaveLength(0);
+	});
+
+	it('reports set-aside tickets to the shop, and keeps them when it cannot be reached', async () => {
+		const { d } = deps([() => new ApiError('tenders_mismatch', 'no', 409)]);
+		await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		await flushQueue(d, session);
+		const bodies: unknown[] = [];
+		expect(await reportStuck(d.queue, async () => { throw new ApiError('network', 'down', 0); })).toBe(false);
+		expect(await d.queue.stuck()).toHaveLength(1);
+		expect(await reportStuck(d.queue, async (b) => { bodies.push(b); return {}; })).toBe(true);
+		expect(bodies).toMatchObject([{ reason: 'set_aside', forget: false, tickets: [{ code: 'tenders_mismatch' }] }]);
+		expect(await d.queue.stuck()).toHaveLength(0);
 	});
 
 	it('takes over the single ticket an older app kept', async () => {
