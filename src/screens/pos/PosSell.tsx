@@ -310,6 +310,11 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 	const [picking, setPicking] = useState(false);
 	const [couponOpen, setCouponOpen] = useState(false);
 	const [coupon, setCoupon] = useState(basket.coupon);
+	const empty = basket.lines.length === 0 && !basket.coupon;
+	// a new basket (cleared, or after a sale) starts with an empty coupon box
+	useEffect(() => {
+		if (empty) { setCoupon(''); setCouponOpen(false); }
+	}, [empty]);
 	const q = quote.quote && quoteMatches(quote.quote, basket) ? quote.quote : null;
 	const count = basket.lines.reduce((s, l) => s + l.quantity, 0);
 
@@ -333,7 +338,7 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 					<button type="button" className="hk-pos-chip" onClick={() => setCouponOpen((o) => !o)} aria-expanded={couponOpen}><Icon name="discount" size={16} /> {t('pos.cart.couponAdd')}</button>
 				)}
 				<div className="hk-grow" />
-				{basket.lines.length > 0 && <button type="button" className="hk-appbar-act" onClick={onClear}>{t('pos.cart.clear')}</button>}
+				{basket.lines.length > 0 && <button type="button" className="hk-appbar-act" onClick={() => { setCoupon(''); setCouponOpen(false); onClear(); }}>{t('pos.cart.clear')}</button>}
 			</header>
 			{couponOpen && !basket.coupon && (
 				<form className="hk-pos-coupon" onSubmit={(e) => { e.preventDefault(); if (coupon.trim()) { onChange({ ...basket, coupon: coupon.trim() }); setCouponOpen(false); } }}>
