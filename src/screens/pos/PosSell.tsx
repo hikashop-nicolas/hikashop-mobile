@@ -321,6 +321,12 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 	return (
 		<section className="hk-pos-cart" aria-label={t('pos.cart.title')}>
 			<header className="hk-pos-cart-head">
+				{basket.tab && (
+					<span className="hk-pos-chip hk-on hk-pos-chip--table">
+						<Icon name="table" size={16} /> {t('pos.tables.table', { name: basket.tab.name })}
+						<button type="button" className="hk-pos-chip-x" aria-label={t('pos.tables.detach', { name: basket.tab.name })} onClick={() => onChange({ ...basket, tab: null })}><Icon name="close" size={14} /></button>
+					</span>
+				)}
 				{basket.customer ? (
 					<span className="hk-pos-chip hk-on">
 						<Icon name="customers" size={16} /> {basket.customer.name}

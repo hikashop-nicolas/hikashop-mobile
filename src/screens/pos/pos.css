@@ -143,6 +143,69 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 .hk-pos-refund-total { padding-inline: 0; }
 .hk-pos-pick--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
+/* Tables: the floor as the Restaurant plugin draws it, the rounds, the panel of a table */
+.hk-pos-tables-btn { display: inline-flex; align-items: center; gap: var(--hk-s1); position: relative; }
+.hk-pos-tables-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--hk-r-pill); background: var(--hk-crit); color: #fff; font-size: .75rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.hk-tables { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--hk-s3); padding: var(--hk-s3) var(--hk-s4); overflow-y: auto; }
+.hk-tables-head { flex-wrap: wrap; }
+.hk-tables-rooms { margin-inline-start: auto; }
+.hk-tables-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr); gap: var(--hk-s4); align-items: start; }
+.hk-tables-floor { display: flex; flex-direction: column; gap: var(--hk-s2); position: sticky; top: 0; }
+.hk-tables-plan { width: 100%; height: auto; max-height: 70vh; background: #d9d6cf; border-radius: var(--hk-r2); }
+.hk-tables-paper { fill: #f4efe6; stroke: #b9b1a3; stroke-width: 2; }
+.hk-tables-seat { fill: #ddd5c7; stroke: #6f6a60; stroke-width: 1.5; }
+.hk-tables-back { fill: #8a7a66; stroke: #4d4338; stroke-width: 1; }
+.hk-tables-table { cursor: pointer; outline: none; }
+.hk-tables-top { fill: #fff; stroke: #6f6a60; stroke-width: 2.5; }
+.hk-tables-table.is-free .hk-tables-top { fill: #e3f1e6; stroke: #2f7d4f; }
+.hk-tables-table.is-open .hk-tables-top { fill: #d6e4f5; stroke: #1f5fa8; }
+.hk-tables-table.is-alert .hk-tables-top { fill: #fbe3c4; stroke: #b42318; stroke-width: 4; }
+.hk-tables-table.is-sel .hk-tables-top, .hk-tables-table:focus-visible .hk-tables-top { stroke: #e8410c; stroke-width: 6; }
+.hk-tables-name { font: 700 22px/1 system-ui, sans-serif; fill: #1f2328; pointer-events: none; }
+.hk-tables-badge { font: 700 15px/1 system-ui, sans-serif; fill: #b42318; pointer-events: none; }
+.hk-tables-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--hk-s3); font-size: .85rem; color: var(--hk-muted); }
+.hk-tables-legend li { display: inline-flex; align-items: center; gap: var(--hk-s1); }
+.hk-tables-dot { width: 14px; height: 14px; border-radius: 4px; border: 2px solid; display: inline-block; }
+.hk-tables-dot.is-free { background: #e3f1e6; border-color: #2f7d4f; }
+.hk-tables-dot.is-open { background: #d6e4f5; border-color: #1f5fa8; }
+.hk-tables-dot.is-alert { background: #fbe3c4; border-color: #b42318; }
+.hk-tables-side { display: flex; flex-direction: column; gap: var(--hk-s4); min-width: 0; }
+.hk-tables-feed { display: flex; flex-direction: column; gap: var(--hk-s2); }
+.hk-tables-feed p { margin: 0; }
+.hk-tables-panel { display: flex; flex-direction: column; gap: var(--hk-s3); padding: var(--hk-s3); background: var(--hk-surface); border: 1px solid var(--hk-line); border-radius: var(--hk-r2); }
+.hk-tables-panel-head { display: flex; align-items: center; gap: var(--hk-s2); flex-wrap: wrap; }
+.hk-tables-state, .hk-tables-status { font-size: .8rem; font-weight: 600; border-radius: var(--hk-r-pill); padding: 2px var(--hk-s3); background: var(--hk-surface-2); color: var(--hk-ink); }
+.hk-tables-state.is-free { background: var(--hk-ok-soft); color: var(--hk-ok); }
+.hk-tables-state.is-open, .hk-tables-status.is-seen { background: var(--hk-accent-soft); color: var(--hk-accent); }
+.hk-tables-state.is-alert, .hk-tables-status.is-sent { background: var(--hk-crit-soft); color: var(--hk-crit); }
+.hk-tables-status.is-served { background: var(--hk-ok-soft); color: var(--hk-ok); }
+.hk-tables-status.is-cancelled { text-decoration: line-through; color: var(--hk-muted); }
+.hk-tables-guests { min-width: 2.5rem; text-align: center; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hk-tables-pin { font-size: 1.3rem; letter-spacing: .25em; font-variant-numeric: tabular-nums; }
+.hk-tables-rounds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hk-s2); }
+.hk-tables-round { padding: var(--hk-s2) var(--hk-s3); border: 1px solid var(--hk-line); border-radius: var(--hk-r2); background: var(--hk-surface); }
+.hk-tables-round.is-sent { border-color: var(--hk-crit); box-shadow: inset 4px 0 0 var(--hk-crit); }
+.hk-tables-round.is-cancelled { opacity: .6; }
+.hk-tables-round-head { display: flex; align-items: center; gap: var(--hk-s2); flex-wrap: wrap; }
+.hk-tables-round-head .hk-tables-status { margin-inline-start: auto; }
+.hk-tables-lines { list-style: none; margin: var(--hk-s1) 0 0; padding: 0; }
+.hk-tables-lines li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--hk-s2); padding: 2px 0; }
+.hk-tables-qty { font-weight: 700; font-variant-numeric: tabular-nums; }
+.hk-tables-dish small { display: block; color: var(--hk-warn); font-style: italic; }
+.hk-tables-amount { font-variant-numeric: tabular-nums; color: var(--hk-muted); }
+.hk-tables-round-acts { display: flex; gap: var(--hk-s2); justify-content: flex-end; margin-top: var(--hk-s2); }
+.hk-tables-round-acts .hk-btn { min-height: 44px; }
+.hk-tables-panel-acts { display: flex; flex-direction: column; gap: var(--hk-s2); }
+.hk-tables-pickhint { margin: 0; }
+.hk-pos-chip--table { color: var(--hk-ink); }
+@media (max-width: 899px) {
+	.hk-tables { padding: var(--hk-s2) var(--hk-s3); }
+	.hk-tables-body { grid-template-columns: minmax(0, 1fr); }
+	.hk-tables-floor { position: static; }
+	.hk-tables-rooms { margin-inline-start: 0; width: 100%; }
+	.hk-pos-tables-btn span.hk-pos-tables-label { display: none; }
+}
+
 /* A phone: the catalogue and the sale take turns, the total and Pay stay at the bottom. */
 @media (max-width: 899px) {
 	.hk-pos-panes { grid-template-columns: minmax(0, 1fr); }

@@ -10,8 +10,10 @@ import { recoveryOf, refundPayload, ticketPayload } from './pos';
 import type { PosChainHead, PosQuote, PosRefundQuote, PosRefundResult, PosSaleResult, PosSession, Settlement } from './pos';
 
 // What a ticket is made from, before it has a number. offline: priced from the till's catalogue.
+// tab: the table's bill this sale pays, sent beside the signed ticket (never inside it).
+export type TabRef = { id: number; rounds: number[] };
 export type TicketDraft =
-	| { kind: 'sale'; quote: PosQuote; settlement: Settlement; offline?: boolean }
+	| { kind: 'sale'; quote: PosQuote; settlement: Settlement; offline?: boolean; tab?: TabRef }
 	| { kind: 'refund'; quote: PosRefundQuote; settlement: Settlement; restock: boolean; reason: string };
 
 export interface SealedSale {
@@ -26,6 +28,7 @@ export interface SealedSale {
 	restock?: boolean;
 	reason?: string;
 	offline?: boolean;
+	tab?: TabRef;
 	// Its receipt was printed on the till: the shop journals that print when the ticket arrives.
 	printed?: boolean;
 	// Sent at least once: the shop may hold it already, and must take it at its signed price.
@@ -47,13 +50,15 @@ export interface StuckTicket {
 }
 
 export interface SaleDeps {
-	send: (body: { payload: string; signature: string; queued?: boolean; printed?: boolean }, kind: 'sale' | 'refund') => Promise<PosSaleResult | PosRefundResult>;
+	send: (body: SaleBody, kind: 'sale' | 'refund') => Promise<PosSaleResult | PosRefundResult>;
 	// The chain head as the shop has it now.
 	head: () => Promise<PosChainHead>;
 	seal: (payload: Record<string, unknown>, previousHash: string) => Promise<{ payload: string; signature: string; hash: string }>;
 	queue: TicketQueue;
 	now?: () => number;
 }
+
+export interface SaleBody { payload: string; signature: string; queued?: boolean; printed?: boolean; tab?: TabRef }
 
 export type SaleOutcome =
 	| { kind: 'done'; result: PosSaleResult | PosRefundResult; head: PosChainHead }
@@ -84,7 +89,7 @@ export function headOf(t: SealedSale, registerCode: string): PosChainHead {
 // The draft a kept ticket was sealed from, so it can be sealed again on a moved chain.
 export function draftOf(t: SealedSale): TicketDraft {
 	if (t.kind === 'refund') return { kind: 'refund', quote: t.quote as PosRefundQuote, settlement: t.settlement, restock: t.restock ?? true, reason: t.reason ?? '' };
-	return { kind: 'sale', quote: t.quote as PosQuote, settlement: t.settlement, offline: !!t.offline };
+	return { kind: 'sale', quote: t.quote as PosQuote, settlement: t.settlement, offline: !!t.offline, ...(t.tab ? { tab: t.tab } : {}) };
 }
 
 function chainOf(details: unknown): PosChainHead | null {
@@ -102,6 +107,7 @@ async function seal(deps: SaleDeps, session: PosSession, head: PosChainHead, dra
 	const out: SealedSale = { ...sealed, kind: draft.kind, sequence: head.next_sequence, quote: draft.quote, settlement: draft.settlement, created: ctx.createdAt, session: session.id };
 	if (draft.kind === 'refund') { out.restock = draft.restock; out.reason = draft.reason; }
 	if (offline) out.offline = true;
+	if (draft.kind === 'sale' && draft.tab) out.tab = draft.tab;
 	return out;
 }
 
@@ -140,9 +146,10 @@ export async function flushQueue(deps: SaleDeps, session: PosSession, live = '')
 		const isLive = t.hash === live && !t.sent;
 		if (!t.sent) { list[0] = { ...t, sent: true }; await deps.queue.save(list); }
 		try {
-			const body: { payload: string; signature: string; queued?: boolean; printed?: boolean } = { payload: t.payload, signature: t.signature };
+			const body: SaleBody = { payload: t.payload, signature: t.signature };
 			if (!isLive) body.queued = true;
 			if (t.printed) body.printed = true;
+			if (t.tab) body.tab = t.tab;
 			const result = await deps.send(body, t.kind ?? 'sale');
 			await deps.queue.save((await deps.queue.list()).slice(1));
 			out.sent.push(result);

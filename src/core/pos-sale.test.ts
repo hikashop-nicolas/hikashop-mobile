@@ -166,6 +166,20 @@ describe('sending a refund', () => {
 });
 
 describe('the offline queue', () => {
+	it('sends the table bill beside the signed ticket, never inside it, also when queued', async () => {
+		const bodies: unknown[] = [];
+		const { d, sent } = deps([(b) => { bodies.push(b); return new ApiError('network', 'down', 0); }, (b) => { bodies.push(b); return result(1, 'c'.repeat(64)); }]);
+		const tab = { id: 7, rounds: [3, 4] };
+		const out = await submitTicket(d, session, head0, { kind: 'sale', quote, settlement: paid, tab });
+		expect(out.kind).toBe('queued');
+		const kept = (await d.queue.list())[0];
+		expect(kept.tab).toEqual(tab);
+		expect(draftOf(kept)).toMatchObject({ kind: 'sale', tab });
+		await flushQueue(d, session);
+		expect(bodies.map((b) => (b as { tab?: unknown }).tab)).toEqual([tab, tab]);
+		expect(sent[0]).not.toContain('rounds');
+	});
+
 	it('chains offline sales locally and marks them offline in the signed ticket', async () => {
 		const { d } = deps([]);
 		const a = await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });

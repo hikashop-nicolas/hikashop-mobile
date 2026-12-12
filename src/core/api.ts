@@ -18,6 +18,7 @@ import type { PosRegister, PosOperator, PosSession, PosQuote, PosSaleResult, Pos
 import type { CatalogFingerprint, CatalogPricing, CatalogItem } from './pos-catalog';
 import type { CatalogCoupon } from './pos-coupon';
 import type { AbandonBody, PosReceipt, PosReport } from './pos-receipt';
+import type { TablesFloor, TableTab, TableRound, RoundStatus } from './pos-tables';
 
 export class ApiError extends Error {
 	code: string;
@@ -171,8 +172,30 @@ export class ApiClient {
 	}
 
 	// queued: a ticket kept by the till and sent again, accepted at its signed price.
-	async posSale(body: { payload: string; signature: string; queued?: boolean }): Promise<PosSaleResult> {
+	async posSale(body: { payload: string; signature: string; queued?: boolean; printed?: boolean; tab?: { id: number; rounds: number[] } }): Promise<PosSaleResult> {
 		return (await this.request<PosSaleResult>('POST', 'pos/sales', { body })).data;
+	}
+
+	// Ordering at the table: the floor with each open tab, a sitting opened or closed, a round marked.
+	async getPosTables(): Promise<TablesFloor> {
+		return (await this.request<TablesFloor>('GET', 'pos/tables')).data;
+	}
+
+	async openTable(table: number, guests: number): Promise<TableTab> {
+		return (await this.request<TableTab>('POST', `pos/tables/${table}/open`, { body: { guests } })).data;
+	}
+
+	async closeTable(table: number, reason: string): Promise<TableTab> {
+		return (await this.request<TableTab>('POST', `pos/tables/${table}/close`, { body: { reason } })).data;
+	}
+
+	async getTableTab(id: number): Promise<TableTab> {
+		return (await this.request<TableTab>('GET', `pos/tables/tabs/${id}`)).data;
+	}
+
+	// Marking again is harmless, so the transport may resend it.
+	async setRoundStatus(id: number, status: RoundStatus): Promise<TableRound> {
+		return (await this.request<TableRound>('POST', `pos/tables/rounds/${id}`, { body: { status }, again: true })).data;
 	}
 
 	// This session's tickets, newest first; one ticket by its number, with what is left to refund.

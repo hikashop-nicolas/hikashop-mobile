@@ -4,8 +4,8 @@ import { sealTicket } from 'hikashop-pos-signing';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
-import { EMPTY_BASKET, addToBasket, chainHead, enqueue, flushQueue, localReceipt, markPrinted, recoveryOf, reportStuck, submitTicket, ticketQueue, toUnits } from '../../core';
-import type { Basket, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TicketDraft } from '../../core';
+import { EMPTY_BASKET, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, recoveryOf, reportStuck, submitTicket, ticketQueue, toUnits } from '../../core';
+import type { Basket, FloorTable, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft } from '../../core';
 import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
 import type { DeviceKeyRecord } from '../../app/pos-keys';
@@ -21,9 +21,12 @@ import { ReceiptSheet, ReportScreen } from './PosPrint';
 import { PosTickets } from './PosTickets';
 import { codeOf, posError, clockTime, usePosMoney } from './shared';
 import { useTillCatalog } from './useTillCatalog';
+import { PosTables } from './PosTables';
+import type { TablesActions } from './PosTables';
+import { useTables } from './useTables';
 import './pos.css';
 
-type Phase = 'loading' | 'blocked' | 'open' | 'sell' | 'refund' | 'cash' | 'tickets' | 'report' | 'close' | 'closed' | 'zreport';
+type Phase = 'loading' | 'blocked' | 'open' | 'sell' | 'tables' | 'refund' | 'cash' | 'tickets' | 'report' | 'close' | 'closed' | 'zreport';
 
 function useOnline(): boolean {
 	const [on, setOn] = useState(() => navigator.onLine);
@@ -43,7 +46,7 @@ const PROBE_EVERY = 20_000;
 // interface). Opening, closing, refunds and cash movements need the shop; cash sales go on without
 // it, priced from the till's catalogue and queued until the shop answers again.
 export default function PosApp() {
-	const { client, active } = useStores();
+	const { client, active, notifySettings } = useStores();
 	const t = useT();
 	const nav = useNavigate();
 	const network = useOnline();
@@ -67,6 +70,8 @@ export default function PosApp() {
 	const [stuck, setStuck] = useState(0);
 	const [flushing, setFlushing] = useState(false);
 	const [view, setView] = useState<'catalogue' | 'cart'>('catalogue');
+	// ordering at the table: the shop has the Restaurant plugin's tables switched on
+	const [tablesOn, setTablesOn] = useState(false);
 	const storeId = active?.id ?? '';
 	const queue = useMemo(() => ticketQueue(posKv, storeId), [storeId]);
 	const onReach = useCallback((ok: boolean) => setReachable(ok), []);
@@ -78,6 +83,7 @@ export default function PosApp() {
 	const increment = cur?.rounding_increment ?? 0;
 	const money = usePosMoney(currency);
 	const quote = useLiveQuote(basket, fresh, nonce, catalog, !online, onReach);
+	const tables = useTables(client, tablesOn && !!session && online && (phase === 'sell' || phase === 'tables'), notifySettings.sound !== false);
 
 	const setBasket = useCallback((b: Basket) => {
 		setBasketState(b);
@@ -112,6 +118,7 @@ export default function PosApp() {
 		try {
 			const site = await client.getSite();
 			setMainCurrency(site.currency?.default);
+			setTablesOn(!!site.capabilities?.tables);
 			if (!site.capabilities?.pos) { setBlocked(t('pos.notAvailable')); setPhase('blocked'); return; }
 			setKey(await ensureDeviceKey(deviceKeys, active.id, (k) => client.registerPosKey(k)));
 			const s = await client.getPosSession();
@@ -230,12 +237,13 @@ export default function PosApp() {
 
 	async function send(q: PosQuote, s: Settlement, offline: boolean): Promise<void> {
 		setTender({ quote: q, phase: { kind: 'sending' }, offline });
+		const tab = basket.tab ? { id: basket.tab.id, rounds: basket.tab.rounds } : undefined;
 		if (offline) {
 			// Priced by the till: sealed and queued at once, sent when the shop answers again.
 			const d = deps();
 			if (!d || !session || !head) { setTender(null); return; }
 			try {
-				const { ticket, head: h } = await enqueue(d, session, head, { kind: 'sale', quote: q, settlement: s, offline: true });
+				const { ticket, head: h } = await enqueue(d, session, head, { kind: 'sale', quote: q, settlement: s, offline: true, ...(tab ? { tab } : {}) });
 				moveHead(h);
 				await readQueue();
 				setTender({ quote: q, phase: { kind: 'queued', number: `${session.register.code}-${ticket.sequence}`, change: s.change, hash: ticket.hash } });
@@ -246,9 +254,10 @@ export default function PosApp() {
 			}
 			return;
 		}
-		const out = await submit({ kind: 'sale', quote: q, settlement: s });
+		const out = await submit({ kind: 'sale', quote: q, settlement: s, ...(tab ? { tab } : {}) });
 		if (out.kind === 'done') {
 			setTender({ quote: q, phase: { kind: 'done', result: out.result, change: toUnits(out.result.change) } });
+			if (tab) void tables.refresh();
 			return;
 		}
 		if (out.kind === 'queued') {
@@ -262,6 +271,20 @@ export default function PosApp() {
 			return;
 		}
 		if (recoveryOf(out.code) === 'session') return;
+		// The table's bill moved: rounds sent since the basket was filled are added, a bill settled already is let go.
+		if (basket.tab && out.code === 'tab_changed') {
+			const more = (out.details as { rounds?: TableRound[] } | undefined)?.rounds ?? [];
+			const b = mergeRounds(basket, more);
+			setBasket({ ...b, tab: { ...basket.tab, rounds: [...basket.tab.rounds, ...more.filter((r) => r.status !== 'cancelled').map((r) => r.id)] } });
+			setNotice({ text: t('pos.tables.changed', { count: more.length }) });
+			return;
+		}
+		if (basket.tab && (out.code === 'tab_closed' || out.code === 'tab_unknown')) {
+			setBasket({ ...basket, tab: null });
+			setNotice({ text: posError(t, out.code) });
+			void tables.refresh();
+			return;
+		}
 		const details = (out.details as { messages?: { message: string }[] } | undefined)?.messages?.map((m) => m.message).join(' ') ?? '';
 		setNotice({ text: `${posError(t, out.code)}${details ? ` ${details}` : ''}` });
 		// The shop's answer may have moved: price the basket again.
@@ -330,6 +353,19 @@ export default function PosApp() {
 		if (notice?.undo) undoTimer.current = setTimeout(() => setNotice(null), 6000);
 	}, [notice]);
 
+	// What the Tables screen does: each answer redraws the floor.
+	const tableActions: TablesActions = {
+		open: async (table, guests) => { if (client) { await client.openTable(table, guests); await tables.refresh(); } },
+		close: async (table, reason) => { if (client) { await client.closeTable(table, reason); await tables.refresh(); } },
+		mark: async (round, status) => { if (client) { await client.setRoundStatus(round, status); await tables.refresh(); } },
+		pay: (table: FloorTable, tab: TableTab) => {
+			if (basket.lines.length && basket.tab?.id !== tab.id) setNotice({ text: t('pos.cart.cleared'), undo: basket });
+			setBasket({ ...basketOfTab(tab), tab: { id: tab.id, rounds: payableRounds(tab), name: table.name } });
+			setView('cart');
+			setPhase('sell');
+		},
+	};
+
 	function leave() {
 		nav(tillOnly(active) ? '/stores' : '/dashboard');
 	}
@@ -358,6 +394,14 @@ export default function PosApp() {
 					</button>
 				)}
 				{stuck > 0 && <span className="hk-pos-net hk-pos-net--off" role="status">{t('pos.queue.stuck', { count: stuck })}</span>}
+				{tablesOn && session && (phase === 'sell' || phase === 'tables') && (
+					<button type="button" className={`hk-btn hk-btn--sm hk-pos-tables-btn${phase === 'tables' ? ' hk-btn--pri' : ''}`} aria-pressed={phase === 'tables'}
+						aria-label={tables.unseen ? `${t('pos.tables.title')}, ${t('pos.tables.unseen', { count: tables.unseen })}` : t('pos.tables.title')}
+						onClick={() => setPhase(phase === 'tables' ? 'sell' : 'tables')}>
+						<Icon name="table" size={18} /> <span className="hk-pos-tables-label">{t('pos.tables.title')}</span>
+						{tables.unseen > 0 && <span className="hk-pos-tables-n" aria-hidden="true">{tables.unseen}</span>}
+					</button>
+				)}
 				{phase === 'sell' && <TillMenu onPick={(p) => setPhase(p)} />}
 				<button type="button" className="hk-iconbtn" onClick={leave} aria-label={t('pos.leave')} title={t('pos.leave')}><Icon name="close" size={22} /></button>
 			</header>
@@ -405,6 +449,10 @@ export default function PosApp() {
 
 			{phase === 'report' && session && (
 				<ReportScreen client={client} sessionId={session.id} backLabel={t('pos.close.back')} onBack={() => setPhase('sell')} />
+			)}
+
+			{phase === 'tables' && session && (
+				<PosTables floor={tables.floor} error={tables.error ? posError(t, tables.error) : ''} actions={tableActions} money={money} onBack={() => setPhase('sell')} />
 			)}
 
 			{phase === 'tickets' && session && (

@@ -17,3 +17,4 @@ export * from './pos-sale';
 export * from './pos-catalog';
 export * from './pos-coupon';
 export * from './pos-receipt';
+export * from './pos-tables';

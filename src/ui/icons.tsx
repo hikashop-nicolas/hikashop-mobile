@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 // A small, consistent line-icon set. All icons are drawn on a 24x24 grid, stroked with
 // currentColor so they inherit text colour, and share one stroke weight and round joins.
 
-export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report';
+export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report' | 'table';
 
 const PATHS: Record<IconName, ReactNode> = {
 	print: (
@@ -183,6 +183,13 @@ const PATHS: Record<IconName, ReactNode> = {
 		</>
 	),
 	// A cash register: a screen on a stand over the drawer.
+	table: (
+		<>
+			<ellipse cx="12" cy="11" rx="7" ry="3.5" />
+			<path d="M12 14.5V20M8.5 20h7" />
+			<path d="M3 7.5v8M21 7.5v8" />
+		</>
+	),
 	till: (
 		<>
 			<path d="M6 3.5h8v5H6z" />

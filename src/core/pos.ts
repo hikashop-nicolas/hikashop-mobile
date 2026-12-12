@@ -298,6 +298,8 @@ export interface Basket {
 	lines: BasketLine[];
 	coupon: string;
 	customer: { id: number; name: string } | null;
+	// a table's bill this basket pays (ordering at the table): sent with the sale, outside the ticket
+	tab?: { id: number; rounds: number[]; name: string } | null;
 }
 
 export const EMPTY_BASKET: Basket = { lines: [], coupon: '', customer: null };
@@ -462,6 +464,7 @@ export function recoveryOf(code: string, status = 0): Recovery {
 		case 'basket_refused': case 'coupon_needs_customer': case 'coupon_invalid': case 'coupon_refused':
 		case 'customer_not_found': case 'duplicate_line': case 'empty_basket': case 'too_many_lines': case 'invalid_line':
 		case 'tenders_mismatch': case 'invalid_tenders':
+		case 'tab_changed': case 'tab_closed': case 'tab_unknown': case 'invalid_tab':
 		case 'refund_exceeds': case 'not_a_sale': case 'ticket_not_found': case 'empty_refund': case 'currency_mismatch':
 			return 'basket';
 		case 'no_session': case 'session_closed': return 'session';
