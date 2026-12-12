@@ -1,6 +1,7 @@
 // The till against a real connector: open a session, sell with a variant, take two tenders,
 // refund part of the sale, move cash in and out, and close with the counted cash. Needs the pos* keys that tools/pos-fixture.php prints for a
-// local test shop (merge them into cypress.env.json); skipped without them.
+// local test shop (merge them into cypress.env.json); skipped without them. The offline pricing test
+// also needs the PX products of tools/pos-pricing-fixture.php, and skips itself without them.
 const env = (k: string) => Cypress.env(k) as string | undefined;
 
 describe('Point of sale', () => {
@@ -9,7 +10,7 @@ describe('Point of sale', () => {
 	});
 
 	let fresh = true;
-	function visitTill() {
+	function visitTill(seed?: (win: Window) => void) {
 		const store = {
 			id: 'e2e-pos', name: 'E2E till', baseUrl: env('posStoreUrl'), role: 'admin', createdAt: 0,
 			capabilities: { pos: true, push: false, multivendor: false }, scopes: ['read', 'pos'],
@@ -26,12 +27,13 @@ describe('Point of sale', () => {
 				win.localStorage.setItem('hk.data.activeStore', store.id);
 				win.localStorage.setItem('hk.secret.token.' + store.id, env('posToken')!);
 				win.localStorage.setItem('hk.locale', 'en');
+				seed?.(win);
 			},
 		});
 	}
 
-	function openTill() {
-		visitTill();
+	function openTill(seed?: (win: Window) => void) {
+		visitTill(seed);
 		cy.contains('h1', 'Open the till', { timeout: 30000 }).should('be.visible');
 		cy.contains('.hk-pos-pickbtn', env('posRegister')!).click();
 		cy.contains('.hk-pos-pickbtn', env('posOperator')!).click();
@@ -212,6 +214,80 @@ describe('Point of sale', () => {
 			.and('contain', '1 refund').and('contain', 'Hash').and('contain', 'Previous');
 		cy.contains('button', 'Back').click();
 		cy.contains('h1', 'The till is closed').should('be.visible');
+	});
+
+	it('prices a tier and a coupon offline exactly as the shop does', () => {
+		cy.request({
+			url: `${env('posStoreUrl')}/index.php/hikashop-api/v1/products?limit=20&search=PX%20tiered%20soap`,
+			headers: { Authorization: `Bearer ${env('posToken')}` },
+		}).then((res) => {
+			if (!(res.body?.data ?? []).length) { cy.log('No PX fixture on this shop'); return; }
+			let shopTotal = '';
+			let ticketNo = '';
+			openTill();
+			cy.get('.hk-pos-tile-price', { timeout: 30000 }).should('have.length.greaterThan', 0);
+			const ring = () => {
+				cy.get('.hk-pos-search').clear().type('PX tiered soap');
+				cy.contains('.hk-pos-tile', 'PX tiered soap').click();
+				cy.get('.hk-pos-qty-input').first().type('{selectall}6');
+				cy.contains('button.hk-pos-chip', 'Coupon').click();
+				cy.get('.hk-pos-coupon input').clear().type('pxpct10');
+				cy.contains('.hk-pos-coupon button', 'Apply').click();
+			};
+			// The shop's own figures first.
+			ring();
+			cy.get('.hk-pos-trow', { timeout: 20000 }).contains('Discount').should('be.visible');
+			cy.get('.hk-pos-total span').last().invoke('text').then((text) => { shopTotal = text; });
+			cy.contains('button', 'Clear').click();
+
+			// Then the till's, the shop out of reach: the same total, at the tier, coupon off.
+			let down = true;
+			cy.intercept({ url: /hikashop-api\/v1\// }, (req) => { if (down) req.destroy(); });
+			ring();
+			cy.contains('.hk-pos-offline-note', 'Priced on this till', { timeout: 20000 }).should('be.visible');
+			cy.then(() => { cy.get('.hk-pos-total span').last().should('have.text', shopTotal); });
+			// A coupon the till cannot check alone is refused, not guessed.
+			cy.get('.hk-pos-chip button[aria-label="Remove the coupon"]').click();
+			cy.contains('button.hk-pos-chip', 'Coupon').click();
+			cy.get('.hk-pos-coupon input').clear().type('PXLIMIT');
+			cy.contains('.hk-pos-coupon button', 'Apply').click();
+			cy.contains('.hk-error-note', 'cannot be checked offline').should('be.visible');
+			cy.get('.hk-pos-chip button[aria-label="Remove the coupon"]').click();
+			cy.contains('button.hk-pos-chip', 'Coupon').click();
+			cy.get('.hk-pos-coupon input').clear().type('PXPCT10');
+			cy.contains('.hk-pos-coupon button', 'Apply').click();
+			cy.contains('.hk-pos-offline-note', 'Priced on this till').should('be.visible');
+
+			cy.contains('button.hk-pos-pay', 'Pay').click();
+			cy.get('.hk-modal').within(() => {
+				cy.get('.hk-pos-quickbtn').last().click();
+				cy.contains('button', 'Record the sale').click();
+				cy.contains(new RegExp(`Ticket ${env('posRegister')}-\\d+`)).invoke('text').then((text) => { ticketNo = text.match(new RegExp(`${env('posRegister')}-\\d+`))![0]; });
+				cy.contains('button', 'Next sale').click();
+			});
+			cy.then(() => { down = false; });
+			cy.get('.hk-pos-queue', { timeout: 30000 }).click();
+			cy.get('.hk-pos-queue', { timeout: 30000 }).should('not.exist');
+			// The shop kept the ticket at the till's total, which is its own.
+			cy.then(() => {
+				cy.request({ url: `${env('posStoreUrl')}/index.php/hikashop-api/v1/pos/tickets/${ticketNo}`, headers: { Authorization: `Bearer ${env('posToken')}` } }).then((r) => {
+					expect(Number(r.body.data.total).toFixed(2)).to.equal(shopTotal.replace(/[^0-9.,]/g, '').replace(',', '.'));
+				});
+			});
+			closeLevel();
+		});
+	});
+
+	it('reports the tickets set aside on the till to the shop', () => {
+		const stuck = [{
+			ticket: { payload: JSON.stringify({ v: 1, type: 'sale', number: `${env('posRegister')}-E2E-ASIDE`, total: '1.00000', lines: [] }), signature: 'e2e', hash: 'e2e-aside', sequence: 0, quote: {}, settlement: {} },
+			code: 'tenders_mismatch', message: 'refused', at: Date.now(),
+		}];
+		openTill((win) => { win.localStorage.setItem('hk.pos.pos.stuck.e2e-pos', JSON.stringify(stuck)); });
+		cy.contains('Set-aside tickets were sent to the shop', { timeout: 30000 }).should('be.visible');
+		cy.window().then((win) => { expect(win.localStorage.getItem('hk.pos.pos.stuck.e2e-pos')).to.equal(null); });
+		cy.contains('.hk-pos-net', 'refused').should('not.exist');
+		closeLevel();
 	});
 
 	it('refuses to unpair the shop while a signed ticket has not reached it', () => {
