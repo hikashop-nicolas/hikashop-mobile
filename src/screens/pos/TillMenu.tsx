@@ -3,10 +3,12 @@ import { useT } from '../../i18n';
 import { Icon } from '../../ui';
 import type { IconName } from '../../ui';
 
-type Pick = 'refund' | 'cash' | 'close';
+type Pick = 'refund' | 'cash' | 'tickets' | 'report' | 'close';
 const ITEMS: { key: Pick; icon: IconName; label: string }[] = [
 	{ key: 'refund', icon: 'refund', label: 'pos.menu.refund' },
 	{ key: 'cash', icon: 'cash', label: 'pos.menu.cash' },
+	{ key: 'tickets', icon: 'print', label: 'pos.menu.tickets' },
+	{ key: 'report', icon: 'report', label: 'pos.menu.report' },
 	{ key: 'close', icon: 'till', label: 'pos.bar.close' },
 ];
 

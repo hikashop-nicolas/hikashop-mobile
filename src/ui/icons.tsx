@@ -3,9 +3,29 @@ import type { ReactNode } from 'react';
 // A small, consistent line-icon set. All icons are drawn on a 24x24 grid, stroked with
 // currentColor so they inherit text colour, and share one stroke weight and round joins.
 
-export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu';
+export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report';
 
 const PATHS: Record<IconName, ReactNode> = {
+	print: (
+		<>
+			<path d="M7 9V3h10v6" />
+			<rect x="3" y="9" width="18" height="8" rx="2" />
+			<path d="M7 14h10v7H7z" />
+		</>
+	),
+	mail: (
+		<>
+			<rect x="3" y="5" width="18" height="14" rx="2" />
+			<path d="M3.5 6.5L12 13l8.5-6.5" />
+		</>
+	),
+	report: (
+		<>
+			<path d="M6 3h9l4 4v14H6z" />
+			<path d="M15 3v4h4" />
+			<path d="M9 12h7M9 16h7M9 8h3" />
+		</>
+	),
 	discount: (
 		<>
 			<path d="M3 12l8.5-8.5a2 2 0 0 1 1.4-.6H20a1 1 0 0 1 1 1v6.6a2 2 0 0 1-.6 1.4L12 21a2 2 0 0 1-2.8 0L3 14.8a2 2 0 0 1 0-2.8z" />

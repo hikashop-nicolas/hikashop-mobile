@@ -1,5 +1,5 @@
-import { IdbKeyValueStore, WebKeyValueStore, EMPTY_BASKET, catalogStore } from '../core';
-import type { Basket, PosChainHead, PosSession, Store } from '../core';
+import { IdbKeyValueStore, WebKeyValueStore, EMPTY_BASKET, catalogStore, ticketQueue, unsentOf, unsentCount } from '../core';
+import type { Basket, PosChainHead, PosSession, PosShopIdentity, Store } from '../core';
 import { deviceKeys } from './pos-keys';
 
 // What the till keeps on this device, per shop: the basket being rung up, the sale waiting for an
@@ -61,12 +61,33 @@ export function sessionOpenOn(storeId: string | undefined): boolean {
 	return !!storeId && !!localStorage.getItem(`hk.pos.session.${storeId}`);
 }
 
-export async function forgetTill(storeId: string): Promise<void> {
+// Refused while signed tickets are only on this device, unless they were given up on deliberately.
+export class UnsentTicketsError extends Error {
+	count: number;
+	constructor(count: number) { super(`${count} signed tickets have not reached the shop.`); this.count = count; }
+}
+
+export async function forgetTill(storeId: string, opts: { abandoned?: boolean } = {}): Promise<void> {
+	const left = unsentCount(await unsentOf(ticketQueue(posKv, storeId)));
+	if (left > 0 && !opts.abandoned) throw new UnsentTicketsError(left);
 	markSession(storeId, null);
 	await posKv.remove(`basket.${storeId}`);
 	await posKv.remove(`pos.pending.${storeId}`);
 	await posKv.remove(`pos.queue.${storeId}`);
+	await posKv.remove(`pos.stuck.${storeId}`);
+	await posKv.remove(`shop.${storeId}`);
 	await posKv.remove(`till.${storeId}`);
 	await posCatalog.clear(storeId);
 	await deviceKeys.remove(storeId);
+}
+
+// The shop's name and address as its receipts print them, kept for receipts printed offline.
+export async function loadShopIdentity(storeId: string): Promise<PosShopIdentity | null> {
+	const raw = await posKv.get(`shop.${storeId}`);
+	if (!raw) return null;
+	try { return JSON.parse(raw) as PosShopIdentity; } catch { return null; }
+}
+
+export function saveShopIdentity(storeId: string, shop: PosShopIdentity): Promise<void> {
+	return posKv.set(`shop.${storeId}`, JSON.stringify(shop));
 }

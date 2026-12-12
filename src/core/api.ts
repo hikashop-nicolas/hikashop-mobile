@@ -16,6 +16,7 @@ import type {
 import type { LowStockItem } from './notify-settings';
 import type { PosRegister, PosOperator, PosSession, PosQuote, PosSaleResult, PosDenomination, PosTicketSummary, PosTicketDetail, PosRefundQuote, PosRefundResult, PosMovement, MovementType } from './pos';
 import type { CatalogFingerprint, CatalogPricing, CatalogItem } from './pos-catalog';
+import type { AbandonBody, PosReceipt, PosReport } from './pos-receipt';
 
 export class ApiError extends Error {
 	code: string;
@@ -197,6 +198,30 @@ export class ApiClient {
 	// The key makes a second send of the same movement harmless, so the transport may resend it.
 	async posMovement(body: { type: MovementType; amount: string; reason?: string; key: string }): Promise<PosMovement> {
 		return (await this.request<PosMovement>('POST', 'pos/movements', { body, again: true })).data;
+	}
+
+	// X report while the session is open, its sealed Z once it is closed.
+	async getPosReport(sessionId: number): Promise<PosReport> {
+		return (await this.request<PosReport>('GET', `pos/sessions/${sessionId}/report`)).data;
+	}
+
+	// Each call is a print the shop counts: never resent by the transport.
+	async posPrint(number: string): Promise<PosReceipt> {
+		return (await this.request<PosReceipt>('POST', `pos/tickets/${encodeURIComponent(number)}/print`, { body: {} })).data;
+	}
+
+	async posEmail(number: string, email: string): Promise<{ number: string; sent: boolean }> {
+		return (await this.request<{ number: string; sent: boolean }>('POST', `pos/tickets/${encodeURIComponent(number)}/email`, { body: { email } })).data;
+	}
+
+	// Asking again answers the same invoice number, so it may be resent.
+	async posInvoice(number: string): Promise<{ number: string; order_id: number; order_number: string; invoice_number: string; invoice_created: number; replay: boolean }> {
+		return (await this.request<{ number: string; order_id: number; order_number: string; invoice_number: string; invoice_created: number; replay: boolean }>('POST', `pos/tickets/${encodeURIComponent(number)}/invoice`, { body: {}, again: true })).data;
+	}
+
+	// Signed tickets this till gives up on, journalled before it forgets them. Recording twice is harmless.
+	async posAbandon(body: AbandonBody): Promise<{ recorded: number; already: number; kept: number }> {
+		return (await this.request<{ recorded: number; already: number; kept: number }>('POST', 'pos/tickets/abandoned', { body, again: true })).data;
 	}
 
 	// Public pairing exchange: no token, returns the device token once.

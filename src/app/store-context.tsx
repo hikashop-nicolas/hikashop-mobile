@@ -5,7 +5,7 @@ import type { Store, NotifySettings } from '../core';
 import { notifier } from './notifier';
 import { SecureKeyValueStore } from './secure-store';
 import { hostOf } from './utils';
-import { forgetTill } from './pos-local';
+import { forgetTill, UnsentTicketsError } from './pos-local';
 
 // One registry for the whole app: store metadata in the data namespace, tokens in the secrets one.
 // Tokens are store-admin credentials, so on a native build they live in the platform keystore;
@@ -51,7 +51,7 @@ interface StoreContextValue {
 	disableNotifications: () => void;
 	refresh: () => Promise<void>;
 	setActive: (id: string) => Promise<void>;
-	remove: (id: string) => Promise<void>;
+	remove: (id: string, opts?: { abandoned?: boolean }) => Promise<void>;
 }
 
 // Exported so tests can provide a mock store context (e.g. a fake ApiClient).
@@ -156,11 +156,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 		await refresh();
 	}, [refresh]);
 
-	const remove = useCallback(async (id: string) => {
+	const remove = useCallback(async (id: string, opts: { abandoned?: boolean } = {}) => {
+		// Signed tickets still on this till refuse the unpairing before anything is forgotten.
+		// A till key belongs to one pairing: a new pairing makes a new one (P8).
+		await forgetTill(id, opts).catch((e) => { if (e instanceof UnsentTicketsError) throw e; });
 		await registry.remove(id);
 		await cache.clearStore(id);
-		// A till key belongs to one pairing: a new pairing makes a new one (P8).
-		await forgetTill(id).catch(() => undefined);
 		await refresh();
 	}, [refresh]);
 

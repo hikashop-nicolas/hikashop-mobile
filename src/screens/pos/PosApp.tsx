@@ -4,9 +4,9 @@ import { sealTicket } from 'hikashop-pos-signing';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
-import { EMPTY_BASKET, addToBasket, chainHead, enqueue, flushQueue, recoveryOf, submitTicket, ticketQueue, toUnits } from '../../core';
-import type { Basket, PosChainHead, PosQuote, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TicketDraft } from '../../core';
-import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill } from '../../app/pos-local';
+import { EMPTY_BASKET, addToBasket, chainHead, enqueue, flushQueue, localReceipt, markPrinted, recoveryOf, submitTicket, ticketQueue, toUnits } from '../../core';
+import type { Basket, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TicketDraft } from '../../core';
+import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
 import type { DeviceKeyRecord } from '../../app/pos-keys';
 import { PosOpen } from './PosOpen';
@@ -17,11 +17,13 @@ import { PosClose, PosClosed } from './PosClose';
 import { PosRefund } from './PosRefund';
 import { PosCash } from './PosCash';
 import { TillMenu } from './TillMenu';
+import { ReceiptSheet, ReportScreen } from './PosPrint';
+import { PosTickets } from './PosTickets';
 import { codeOf, posError, clockTime, usePosMoney } from './shared';
 import { useTillCatalog } from './useTillCatalog';
 import './pos.css';
 
-type Phase = 'loading' | 'blocked' | 'open' | 'sell' | 'refund' | 'cash' | 'close' | 'closed';
+type Phase = 'loading' | 'blocked' | 'open' | 'sell' | 'refund' | 'cash' | 'tickets' | 'report' | 'close' | 'closed' | 'zreport';
 
 function useOnline(): boolean {
 	const [on, setOn] = useState(() => navigator.onLine);
@@ -52,6 +54,7 @@ export default function PosApp() {
 	const [blocked, setBlocked] = useState('');
 	const [session, setSession] = useState<PosSession | null>(null);
 	const [closed, setClosed] = useState<PosSession | null>(null);
+	const [printing, setPrinting] = useState<PosReceipt | null>(null);
 	const [head, setHead] = useState<PosChainHead | null>(null);
 	const [key, setKey] = useState<DeviceKeyRecord | null>(null);
 	const [mainCurrency, setMainCurrency] = useState<number>();
@@ -226,7 +229,7 @@ export default function PosApp() {
 				const { ticket, head: h } = await enqueue(d, session, head, { kind: 'sale', quote: q, settlement: s, offline: true });
 				moveHead(h);
 				await readQueue();
-				setTender({ quote: q, phase: { kind: 'queued', number: `${session.register.code}-${ticket.sequence}`, change: s.change } });
+				setTender({ quote: q, phase: { kind: 'queued', number: `${session.register.code}-${ticket.sequence}`, change: s.change, hash: ticket.hash } });
 				void flush();
 			} catch (e) {
 				setTender(null);
@@ -240,7 +243,7 @@ export default function PosApp() {
 			return;
 		}
 		if (out.kind === 'queued') {
-			setTender({ quote: q, phase: { kind: 'queued', number: `${session!.register.code}-${out.ticket.sequence}`, change: s.change } });
+			setTender({ quote: q, phase: { kind: 'queued', number: `${session!.register.code}-${out.ticket.sequence}`, change: s.change, hash: out.ticket.hash } });
 			return;
 		}
 		setTender(null);
@@ -254,6 +257,27 @@ export default function PosApp() {
 		setNotice({ text: `${posError(t, out.code)}${details ? ` ${details}` : ''}` });
 		// The shop's answer may have moved: price the basket again.
 		setNonce((n) => n + 1);
+	}
+
+	// A receipt from the shop: it counts the print, a second one is a duplicate.
+	async function printFromShop(number: string): Promise<void> {
+		if (!client) return;
+		try {
+			const r = await client.posPrint(number);
+			void saveShopIdentity(storeId, r.shop);
+			setPrinting(r);
+		} catch (e) {
+			setNotice({ text: posError(t, codeOf(e)) });
+		}
+	}
+
+	// A sale still on the till prints from its own copy; the shop journals that print when it arrives.
+	async function printQueued(number: string, hash?: string): Promise<void> {
+		const kept = hash ? (await queue.list()).find((k) => k.hash === hash) : undefined;
+		if (!kept || !session) return printFromShop(number);
+		await markPrinted(queue, kept.hash);
+		const shop = (await loadShopIdentity(storeId)) ?? { name: active?.name ?? '', address: [] };
+		setPrinting(localReceipt({ ...kept, printed: true }, session, shop));
 	}
 
 	// Back in reach, or still out: the queue goes when it can, the shop is asked now and then.
@@ -358,7 +382,19 @@ export default function PosApp() {
 				<PosCash currency={currency} decimals={decimals} expected={session.expected_cash} onBack={() => setPhase('sell')} onChanged={refreshSession} />
 			)}
 
-			{phase === 'closed' && closed && <PosClosed session={closed} onAgain={() => { setClosed(null); setPhase('open'); }} />}
+			{phase === 'closed' && closed && <PosClosed session={closed} onAgain={() => { setClosed(null); setPhase('open'); }} onReport={() => setPhase('zreport')} />}
+
+			{phase === 'zreport' && closed && (
+				<ReportScreen client={client} sessionId={closed.id} backLabel={t('pos.report.back')} onBack={() => setPhase('closed')} />
+			)}
+
+			{phase === 'report' && session && (
+				<ReportScreen client={client} sessionId={session.id} backLabel={t('pos.close.back')} onBack={() => setPhase('sell')} />
+			)}
+
+			{phase === 'tickets' && session && (
+				<PosTickets client={online ? client : null} currency={session.currency} onPrinted={(r) => { void saveShopIdentity(storeId, r.shop); setPrinting(r); }} onBack={() => setPhase('sell')} />
+			)}
 
 			{phase === 'sell' && session && (
 				<div className="hk-pos-sell">
@@ -401,8 +437,12 @@ export default function PosApp() {
 				<PosTender quote={tender.quote} decimals={decimals} phase={tender.phase} cashOnly={!!tender.offline}
 					onConfirm={(s) => void send(tender.quote, s, !!tender.offline)}
 					onClose={() => setTender(null)}
-					onNext={nextSale} />
+					onNext={nextSale}
+					onPrint={tender.phase.kind === 'done' ? () => void printFromShop((tender.phase as { result: { number: string } }).result.number)
+						: tender.phase.kind === 'queued' ? () => void printQueued((tender.phase as { number: string }).number, (tender.phase as { hash?: string }).hash) : undefined} />
 			)}
+
+			{printing && <ReceiptSheet receipt={printing} client={online ? client : null} onClose={() => setPrinting(null)} />}
 		</div>
 	);
 }

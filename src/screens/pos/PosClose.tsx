@@ -101,7 +101,7 @@ export function PosClose({ session, decimals, increment, unsynced, onBack, onClo
 }
 
 // What a closed session came to.
-export function PosClosed({ session, onAgain }: { session: PosSession; onAgain: () => void }) {
+export function PosClosed({ session, onAgain, onReport }: { session: PosSession; onAgain: () => void; onReport?: () => void }) {
 	const t = useT();
 	const money = usePosMoney(session.currency);
 	const diff = session.difference ? toUnits(session.difference) : 0;
@@ -113,6 +113,7 @@ export function PosClosed({ session, onAgain }: { session: PosSession; onAgain: 
 				<div><dt>{t('pos.close.counted')}</dt><dd>{money(session.counted_cash ?? '0')}</dd></div>
 				<div className={diff === 0 ? 'hk-pos-diff--ok' : 'hk-pos-diff--off'}><dt>{t('pos.close.difference')}</dt><dd><b>{diff > 0 ? '+' : ''}{money(diff)}</b></dd></div>
 			</dl>
+			{onReport && <Button block onClick={onReport}><Icon name="report" size={18} /> {t('pos.report.z')}</Button>}
 			<Button variant="pri" block className="hk-pos-big" onClick={onAgain}>{t('pos.close.again')}</Button>
 		</div>
 	);

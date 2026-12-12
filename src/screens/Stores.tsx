@@ -7,14 +7,32 @@ import { hostOf } from '../app/utils';
 import { appBuild } from '../app/register-sw';
 import { useTheme } from '../app/theme';
 import type { ThemeChoice } from '../app/theme';
-import { sessionOpenOn, tillOnly } from '../app/pos-local';
+import { sessionOpenOn, tillOnly, UnsentTicketsError } from '../app/pos-local';
+import { tryUnpair } from '../core';
+import type { Store } from '../core';
+import { unpairDeps } from '../app/pos-unpair';
+import { UnsentGuard } from './UnsentGuard';
+import type { UnsentState } from './UnsentGuard';
 
 export function Stores() {
-	const { stores, active, setActive, remove, notifyEnabled, notifySupported } = useStores();
+	const { stores, active, setActive, remove, registry, notifyEnabled, notifySupported } = useStores();
 	const { t, locale, setLocale } = useI18n();
 	const { theme, setTheme } = useTheme();
 	const nav = useNavigate();
 	const [refused, setRefused] = useState('');
+	const [guard, setGuard] = useState<UnsentState | null>(null);
+
+	// Signed tickets still on this device go to the shop first; if they cannot, unpairing waits.
+	async function unpair(s: Store) {
+		try {
+			await remove(s.id);
+		} catch (e) {
+			if (!(e instanceof UnsentTicketsError)) throw e;
+			const r = await tryUnpair(await unpairDeps(s, registry));
+			if (r.ok) await remove(s.id);
+			else setGuard({ store: s, unsent: r.unsent, stopped: r.stopped });
+		}
+	}
 
 	// A till with an open session stays on its shop until it is closed (P11).
 	function open(id: string) {
@@ -27,6 +45,12 @@ export function Stores() {
 	return (
 		<Screen title={t('stores.title')}>
 			{refused && <div className="hk-error-note" role="alert">{refused}</div>}
+			{guard && (
+				<UnsentGuard state={guard} registry={registry}
+					onRetry={(next) => { setGuard(next); if (!next) void remove(guard.store.id); }}
+					onForget={async () => { await remove(guard.store.id, { abandoned: true }); setGuard(null); }}
+					onCancel={() => setGuard(null)} />
+			)}
 			{stores.map((s) => (
 				<div key={s.id} className="hk-row">
 					<StoreLogo src={s.logo} className="hk-logo-avatar"
@@ -43,7 +67,7 @@ export function Stores() {
 						{active?.id === s.id && <span className="hk-status hk-status--ok">{t('stores.active')}</span>}
 						<DeleteButton size="sm" label={t('stores.remove')}
 							confirmMessage={t('stores.removeConfirm', { name: s.name })}
-							onConfirm={() => void remove(s.id)} />
+							onConfirm={() => unpair(s)} />
 					</div>
 				</div>
 			))}

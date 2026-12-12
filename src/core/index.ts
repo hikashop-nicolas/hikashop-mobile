@@ -15,3 +15,4 @@ export * from './parcels';
 export * from './pos';
 export * from './pos-sale';
 export * from './pos-catalog';
+export * from './pos-receipt';

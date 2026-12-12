@@ -545,3 +545,10 @@
 .hk-orig { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: start; width: 100%; margin-top: var(--hk-s2); padding: 0; border: 0; background: none; font: inherit; font-size: .74rem; color: var(--hk-faint); cursor: pointer; }
 .hk-orig--open { -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
 .hk-orig-label { font-weight: 600; }
+
+/* Unpairing refused while signed tickets are still on the device */
+.hk-unsent { display: flex; flex-direction: column; gap: var(--hk-s3); margin-bottom: var(--hk-s4); border: 2px solid var(--hk-crit); }
+.hk-unsent-title { margin: 0; font-size: 1.1rem; }
+.hk-unsent p { margin: 0; }
+.hk-unsent-actions { display: flex; flex-wrap: wrap; gap: var(--hk-s2); }
+.hk-unsent .hk-error-note { display: flex; flex-direction: column; align-items: flex-start; gap: var(--hk-s2); }

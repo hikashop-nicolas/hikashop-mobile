@@ -10,11 +10,11 @@ export type TenderPhase =
 	| { kind: 'sending' }
 	| { kind: 'done'; result: PosSaleResult; change: number }
 	// Made and kept on the till: the shop gets it with the queue.
-	| { kind: 'queued'; number: string; change: number };
+	| { kind: 'queued'; number: string; change: number; hash?: string };
 
 // The only dialog in a sale: what is due, how it is paid, the change, then the ticket.
 // cashOnly: priced offline, where the plan takes cash alone.
-export function PosTender({ quote, decimals, phase, cashOnly, onConfirm, onClose, onNext }: {
+export function PosTender({ quote, decimals, phase, cashOnly, onConfirm, onClose, onNext, onPrint }: {
 	quote: PosQuote;
 	decimals: number;
 	phase: TenderPhase;
@@ -22,6 +22,8 @@ export function PosTender({ quote, decimals, phase, cashOnly, onConfirm, onClose
 	onConfirm: (s: Settlement) => void;
 	onClose: () => void;
 	onNext: () => void;
+	// Prints the receipt of the ticket just made.
+	onPrint?: () => void;
 }) {
 	const t = useT();
 	const money = usePosMoney(quote.currency);
@@ -58,6 +60,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, onConfirm, onClose
 					<p className="hk-pos-ticketno"><Icon name="check" size={18} /> {t('pos.receipt.ticket', { number: r.number })}{r.order_number ? ` · ${t('pos.receipt.order', { number: r.order_number })}` : ''}</p>
 					<p className="hk-muted">{money(r.total)}</p>
 					<Button autoFocus variant="pri" block className="hk-pos-big" onClick={onNext}>{t('pos.receipt.next')}</Button>
+					{onPrint && <Button block onClick={onPrint}><Icon name="print" size={18} /> {t('pos.print.receipt')}</Button>}
 				</div>
 			</Modal>
 		);
@@ -75,6 +78,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, onConfirm, onClose
 					<p className="hk-pos-offline-note" role="status">{t('pos.receipt.queued')}</p>
 					<p className="hk-muted">{money(quote.total)}</p>
 					<Button autoFocus variant="pri" block className="hk-pos-big" onClick={onNext}>{t('pos.receipt.next')}</Button>
+					{onPrint && <Button block onClick={onPrint}><Icon name="print" size={18} /> {t('pos.print.receipt')}</Button>}
 				</div>
 			</Modal>
 		);

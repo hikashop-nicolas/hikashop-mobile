@@ -74,8 +74,12 @@ describe('Point of sale', () => {
 			cy.contains('button', 'Record the sale').click();
 			cy.contains('Kept on this till').should('be.visible');
 			cy.contains(new RegExp(`Ticket ${env('posRegister')}-\\d+`)).should('be.visible');
-			cy.contains('button', 'Next sale').click();
 		});
+		// The original prints from the till's own copy; the shop journals it when the sale arrives.
+		cy.contains('button', 'Print the receipt').click();
+		cy.get('[data-testid="pos-receipt"]').should('contain', 'Printed by the till before the shop recorded it').and('not.contain', 'DUPLICATA');
+		cy.get('.hk-modal').last().find('button[aria-label="Close"]').click();
+		cy.contains('button', 'Next sale').click();
 		cy.contains('.hk-pos-queue', '1 to send').should('be.visible');
 
 		// Back: the queue goes, the shop counts the sale.
@@ -119,9 +123,34 @@ describe('Point of sale', () => {
 			cy.contains('button', 'Record the sale').click();
 			cy.contains('Sale recorded', { timeout: 20000 }).should('be.visible');
 			cy.contains(new RegExp(`Ticket ${env('posRegister')}-\\d+`)).should('be.visible');
-			cy.contains('button', 'Next sale').click();
 		});
+		// The original receipt: shop, lines, taxes per rate, tender, chain reference; printed at receipt width.
+		cy.window().then((win) => { cy.stub(win, 'print').as('print'); });
+		cy.contains('button', 'Print the receipt').click();
+		cy.get('[data-testid="pos-receipt"]').should('be.visible').and('not.contain', 'DUPLICATA')
+			.and('contain', 'Excl. tax').and('contain', 'Card').and('contain', 'Signature').and('contain', 'Hash');
+		cy.get('.hk-modal').last().contains('button', 'Print').click();
+		cy.get('@print').should('have.been.calledOnce');
+		cy.get('[data-testid="pos-receipt"]').then(($p) => { expect($p[0].getBoundingClientRect().width).to.be.lessThan(320); });
+		cy.get('.hk-modal').last().find('button[aria-label="Close"]').click();
+		cy.contains('button', 'Next sale').click();
 		cy.get('.hk-pos-bar').should('contain', '1 sale');
+
+		// A second print is a duplicate, counted by the shop.
+		cy.contains('.hk-pos-bar button', 'Menu').click();
+		cy.contains('[role="menuitem"]', 'Print a ticket again').click();
+		cy.contains('h1', 'Tickets of this session').should('be.visible');
+		cy.get('.hk-pos-history li').first().contains('button', 'Print a copy').click();
+		cy.get('[data-testid="pos-receipt"]').should('contain', 'DUPLICATA · copy 2');
+		cy.get('.hk-modal').last().find('button[aria-label="Close"]').click();
+		cy.contains('button', 'Back to selling').click();
+
+		// The X report: figures so far, nothing reset.
+		cy.contains('.hk-pos-bar button', 'Menu').click();
+		cy.contains('[role="menuitem"]', 'X report').click();
+		cy.get('[data-testid="pos-report"]', { timeout: 20000 }).should('contain', 'X report').and('contain', 'nothing is reset')
+			.and('contain', '1 sale').and('contain', 'Grand total');
+		cy.contains('button', 'Back to selling').click();
 
 		// Refund one item of that sale in cash, found in the session's list.
 		cy.contains('.hk-pos-bar button', 'Menu').click();
@@ -177,5 +206,45 @@ describe('Point of sale', () => {
 			cy.contains('button', 'Close the till').click();
 			cy.contains('h1', 'The till is closed').should('be.visible');
 		});
+		// The Z report, sealed at close: hashed, chained, with the drawer counted.
+		cy.contains('button', 'Z report').click();
+		cy.get('[data-testid="pos-report"]', { timeout: 20000 }).should('contain', 'Z report').and('contain', 'Counted')
+			.and('contain', '1 refund').and('contain', 'Hash').and('contain', 'Previous');
+		cy.contains('button', 'Back').click();
+		cy.contains('h1', 'The till is closed').should('be.visible');
+	});
+
+	it('refuses to unpair the shop while a signed ticket has not reached it', () => {
+		openTill();
+		cy.get('.hk-pos-tile-price', { timeout: 30000 }).should('have.length.greaterThan', 0);
+		cy.intercept({ url: /hikashop-api\/v1\// }, (req) => { req.destroy(); });
+		cy.get('.hk-pos-tile').not(':contains("Choose a variant")').not(':contains("Out of stock")').filter(':has(.hk-pos-tile-price)').first().click();
+		cy.contains('.hk-pos-offline-note', 'Priced on this till', { timeout: 20000 }).should('be.visible');
+		cy.contains('button.hk-pos-pay', 'Pay').click();
+		cy.get('.hk-modal').within(() => {
+			cy.get('.hk-pos-quickbtn').first().click();
+			cy.contains('button', 'Record the sale').click();
+			cy.contains('button', 'Next sale').click();
+		});
+		cy.contains('.hk-pos-queue', '1 to send').should('be.visible');
+
+		// Unpairing tries to send, cannot, and refuses: the ticket and the shop stay.
+		cy.visit('/#/stores');
+		// The row carries the shop's own name once it has answered.
+		cy.contains('.hk-row button', 'Remove').click();
+		cy.get('.hk-modal').contains('button', 'Delete').click();
+		cy.get('.hk-unsent', { timeout: 20000 }).should('contain', '1 signed ticket of').and('contain', 'has not reached the shop');
+		cy.contains('.hk-unsent button', 'Unpair anyway').should('be.disabled');
+		cy.window().then((win) => { expect(win.localStorage.getItem('hk.pos.pos.queue.e2e-pos')).to.contain('payload'); });
+		cy.contains('.hk-unsent button', 'Cancel').click();
+		cy.contains('.hk-row button', 'Remove').should('exist');
+
+		// Back in reach, the till sends the ticket and closes level.
+		cy.intercept({ url: /hikashop-api\/v1\// }, (req) => { req.continue(); });
+		cy.visit('/#/pos');
+		cy.get('.hk-pos-queue', { timeout: 30000 }).click();
+		cy.get('.hk-pos-queue', { timeout: 30000 }).should('not.exist');
+		cy.get('.hk-pos-bar', { timeout: 20000 }).should('contain', '1 sale');
+		closeLevel();
 	});
 });

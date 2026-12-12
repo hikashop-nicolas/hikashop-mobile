@@ -164,3 +164,38 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 	.hk-pos-pick--3 { grid-template-columns: minmax(0, 1fr); }
 	.hk-pos-menu-btn span { display: none; }
 }
+
+/* ---- Receipts and reports: one paper column at receipt width (80 mm rolls) ---- */
+.hk-pos-print { display: flex; flex-direction: column; gap: var(--hk-s3); }
+.hk-paper {
+	width: 100%; max-width: 80mm; margin: 0 auto; padding: var(--hk-s3);
+	background: #fff; color: #000; font-family: var(--hk-mono, ui-monospace, monospace); font-size: 13px; line-height: 1.35;
+	box-shadow: var(--hk-shadow); border-radius: 2px; overflow-wrap: anywhere;
+}
+.hk-paper--report { max-width: 96mm; }
+.hk-paper p { margin: 0; }
+.hk-paper hr { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+.hk-paper h3 { font-size: 13px; margin: 8px 0 2px; border-bottom: 1px solid #000; }
+.hk-paper-center { text-align: center; }
+.hk-paper-dup { text-align: center; font-weight: 700; border: 2px solid #000; padding: 4px; margin-bottom: 6px !important; letter-spacing: .1em; }
+.hk-paper-row { display: flex; justify-content: space-between; gap: 8px; }
+.hk-paper-row > span:last-child { text-align: right; white-space: nowrap; }
+.hk-paper-row--strong { font-weight: 700; }
+.hk-paper-line { margin-top: 2px; }
+.hk-paper-small { font-size: 11px; margin-top: 4px !important; }
+.hk-paper-taxes { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 4px; }
+.hk-paper-taxes th, .hk-paper-taxes td { text-align: right; padding: 0 0 0 4px; font-weight: 400; }
+.hk-paper-taxes th:first-child, .hk-paper-taxes td:first-child { text-align: left; padding-left: 0; }
+.hk-paper-taxes th { border-bottom: 1px solid #000; }
+.hk-pos-ok-note { color: var(--hk-ok); margin: 0; }
+.hk-pos-history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hk-pos-history li { display: flex; align-items: center; gap: var(--hk-s3); padding: var(--hk-s2) 0; border-bottom: 1px solid var(--hk-line); }
+.hk-pos-history-no { flex: 1; min-width: 0; }
+.hk-pos-history-no small { color: var(--hk-muted); display: block; }
+
+@media print {
+	@page { size: 80mm auto; margin: 3mm; }
+	body.hk-printing * { visibility: hidden !important; }
+	body.hk-printing .hk-paper, body.hk-printing .hk-paper * { visibility: visible !important; }
+	body.hk-printing .hk-paper { position: absolute; left: 0; top: 0; width: 74mm; max-width: none; box-shadow: none; padding: 0; }
+}

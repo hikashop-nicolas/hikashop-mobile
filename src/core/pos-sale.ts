@@ -26,6 +26,8 @@ export interface SealedSale {
 	restock?: boolean;
 	reason?: string;
 	offline?: boolean;
+	// Its receipt was printed on the till: the shop journals that print when the ticket arrives.
+	printed?: boolean;
 	// Sent at least once: the shop may hold it already, and must take it at its signed price.
 	sent?: boolean;
 	created?: number;
@@ -41,7 +43,7 @@ export interface StuckTicket {
 }
 
 export interface SaleDeps {
-	send: (body: { payload: string; signature: string; queued?: boolean }, kind: 'sale' | 'refund') => Promise<PosSaleResult | PosRefundResult>;
+	send: (body: { payload: string; signature: string; queued?: boolean; printed?: boolean }, kind: 'sale' | 'refund') => Promise<PosSaleResult | PosRefundResult>;
 	// The chain head as the shop has it now.
 	head: () => Promise<PosChainHead>;
 	seal: (payload: Record<string, unknown>, previousHash: string) => Promise<{ payload: string; signature: string; hash: string }>;
@@ -126,8 +128,9 @@ export async function flushQueue(deps: SaleDeps, session: PosSession, live = '')
 		const isLive = t.hash === live && !t.sent;
 		if (!t.sent) { list[0] = { ...t, sent: true }; await deps.queue.save(list); }
 		try {
-			const body: { payload: string; signature: string; queued?: boolean } = { payload: t.payload, signature: t.signature };
+			const body: { payload: string; signature: string; queued?: boolean; printed?: boolean } = { payload: t.payload, signature: t.signature };
 			if (!isLive) body.queued = true;
+			if (t.printed) body.printed = true;
 			const result = await deps.send(body, t.kind ?? 'sale');
 			await deps.queue.save((await deps.queue.list()).slice(1));
 			out.sent.push(result);
@@ -151,7 +154,7 @@ export async function flushQueue(deps: SaleDeps, session: PosSession, live = '')
 				for (const k of await deps.queue.list()) {
 					const n = await seal(deps, session, head, draftOf(k), k.created);
 					if (k.hash === live) live = n.hash;
-					again.push(n);
+					again.push(k.printed ? { ...n, printed: true } : n);
 					head = headOf(n, session.register.code);
 				}
 				await deps.queue.save(again);
@@ -178,7 +181,7 @@ async function relink(deps: SaleDeps, session: PosSession, rest: SealedSale[]): 
 	const again: SealedSale[] = [];
 	for (const k of rest) {
 		const n = await seal(deps, session, head, draftOf(k), k.created);
-		again.push(n);
+		again.push(k.printed ? { ...n, printed: true } : n);
 		head = headOf(n, session.register.code);
 	}
 	await deps.queue.save(again);
