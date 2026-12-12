@@ -9,11 +9,12 @@ import type { CashCount } from './CashCounter';
 import { codeOf, posError, usePosMoney } from './shared';
 
 // Closing: count the drawer, see it against what the shop expects, and confirm.
-export function PosClose({ session, decimals, increment, pending, onBack, onClosed }: {
+export function PosClose({ session, decimals, increment, unsynced, onBack, onClosed }: {
 	session: PosSession;
 	decimals: number;
 	increment: number;
-	pending: boolean;
+	// Tickets still queued on this till: closing anyway is the operator's call, and journalled.
+	unsynced: number;
 	onBack: () => void;
 	onClosed: (s: PosSession) => void;
 }) {
@@ -25,6 +26,7 @@ export function PosClose({ session, decimals, increment, pending, onBack, onClos
 	const [note, setNote] = useState('');
 	const [busy, setBusy] = useState(false);
 	const [err, setErr] = useState('');
+	const [anyway, setAnyway] = useState(false);
 
 	// The expected figure is the shop's, read now rather than added up here.
 	useEffect(() => {
@@ -43,6 +45,7 @@ export function PosClose({ session, decimals, increment, pending, onBack, onClos
 				counted_cash: fromUnits(counted.units),
 				...(counted.denominations?.length ? { denominations: counted.denominations } : {}),
 				...(note.trim() ? { note: note.trim() } : {}),
+				...(unsynced > 0 ? { unsynced, override_unsynced: anyway } : {}),
 			});
 			onClosed(s);
 		} catch (e) {
@@ -80,11 +83,16 @@ export function PosClose({ session, decimals, increment, pending, onBack, onClos
 			)}
 			<label className="hk-pos-label" htmlFor="pos-note">{t('pos.close.note')}</label>
 			<textarea id="pos-note" className="hk-input hk-pos-note" rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
-			{pending && <div className="hk-error-note" role="alert">{t('pos.close.pending')}</div>}
+			{unsynced > 0 && (
+				<div className="hk-error-note" role="alert">
+					<p>{t('pos.close.unsynced', { count: unsynced })}</p>
+					<label className="hk-check"><input type="checkbox" checked={anyway} onChange={(e) => setAnyway(e.target.checked)} /> <span>{t('pos.close.anyway')}</span></label>
+				</div>
+			)}
 			{err && <div className="hk-error-note" role="alert">{err}</div>}
 			<div className="hk-pos-actions">
 				<Button onClick={onBack} disabled={busy}><Icon name="back" size={18} /> {t('pos.close.back')}</Button>
-				<Button variant="pri" onClick={() => void close()} disabled={busy || pending || !live}>
+				<Button variant="pri" onClick={() => void close()} disabled={busy || (unsynced > 0 && !anyway) || !live}>
 					<Icon name="check" size={18} /> {busy ? t('pos.close.closing') : t('pos.close.submit')}
 				</Button>
 			</div>

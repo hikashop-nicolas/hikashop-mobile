@@ -4,9 +4,9 @@ import { sealTicket } from 'hikashop-pos-signing';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
-import { EMPTY_BASKET, addToBasket, draftOf, pendingStore, recoveryOf, submitTicket, toUnits } from '../../core';
-import type { Basket, PosChainHead, PosQuote, PosRefundResult, PosSession, SaleOutcome, SealedSale, Settlement, TicketDraft } from '../../core';
-import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv } from '../../app/pos-local';
+import { EMPTY_BASKET, addToBasket, chainHead, enqueue, flushQueue, recoveryOf, submitTicket, ticketQueue, toUnits } from '../../core';
+import type { Basket, PosChainHead, PosQuote, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TicketDraft } from '../../core';
+import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
 import type { DeviceKeyRecord } from '../../app/pos-keys';
 import { PosOpen } from './PosOpen';
@@ -18,6 +18,7 @@ import { PosRefund } from './PosRefund';
 import { PosCash } from './PosCash';
 import { TillMenu } from './TillMenu';
 import { codeOf, posError, clockTime, usePosMoney } from './shared';
+import { useTillCatalog } from './useTillCatalog';
 import './pos.css';
 
 type Phase = 'loading' | 'blocked' | 'open' | 'sell' | 'refund' | 'cash' | 'close' | 'closed';
@@ -34,13 +35,19 @@ function useOnline(): boolean {
 	return on;
 }
 
+const PROBE_EVERY = 20_000;
+
 // The till: a full-screen mode of its own, entered and left on purpose (MOBILE_POS_PLAN.md, POS
-// interface). Online only for now: opening, selling and closing all talk to the shop.
+// interface). Opening, closing, refunds and cash movements need the shop; cash sales go on without
+// it, priced from the till's catalogue and queued until the shop answers again.
 export default function PosApp() {
 	const { client, active } = useStores();
 	const t = useT();
 	const nav = useNavigate();
-	const online = useOnline();
+	const network = useOnline();
+	// The shop answered the last call: false from the first call it could not be reached for.
+	const [reachable, setReachable] = useState(true);
+	const online = network && reachable;
 	const [phase, setPhase] = useState<Phase>('loading');
 	const [blocked, setBlocked] = useState('');
 	const [session, setSession] = useState<PosSession | null>(null);
@@ -52,18 +59,22 @@ export default function PosApp() {
 	const [fresh, setFresh] = useState<PosQuote | null>(null);
 	const [nonce, setNonce] = useState(0);
 	const [notice, setNotice] = useState<{ text: string; undo?: Basket } | null>(null);
-	const [tender, setTender] = useState<{ quote: PosQuote; phase: TenderPhase } | null>(null);
-	const [waiting, setWaiting] = useState<SealedSale | null>(null);
+	const [tender, setTender] = useState<{ quote: PosQuote; phase: TenderPhase; offline?: boolean } | null>(null);
+	const [queued, setQueued] = useState<SealedSale[]>([]);
+	const [stuck, setStuck] = useState(0);
+	const [flushing, setFlushing] = useState(false);
 	const [view, setView] = useState<'catalogue' | 'cart'>('catalogue');
 	const storeId = active?.id ?? '';
-	const pending = useMemo(() => pendingStore(posKv, storeId), [storeId]);
+	const queue = useMemo(() => ticketQueue(posKv, storeId), [storeId]);
+	const onReach = useCallback((ok: boolean) => setReachable(ok), []);
+	const catalog = useTillCatalog(client, storeId, !!session && network, onReach);
 
 	const cur = useCurrency(mainCurrency);
 	const currency = session?.currency ?? cur?.code;
 	const decimals = cur?.decimals ?? 2;
 	const increment = cur?.rounding_increment ?? 0;
 	const money = usePosMoney(currency);
-	const quote = useLiveQuote(basket, fresh, nonce);
+	const quote = useLiveQuote(basket, fresh, nonce, catalog, !online, onReach);
 
 	const setBasket = useCallback((b: Basket) => {
 		setBasketState(b);
@@ -71,30 +82,55 @@ export default function PosApp() {
 		void saveBasket(storeId, b);
 	}, [storeId]);
 
-	const enterSession = useCallback((s: PosSession | null) => {
+	const enterSession = useCallback((s: PosSession | null, cur?: number) => {
 		setSession(s);
 		markSession(storeId, s?.id ?? null);
+		void saveTill(storeId, s ? { session: s, head: s.chain ?? null, mainCurrency: cur } : null);
 		if (s) { setHead(s.chain ?? null); setPhase('sell'); } else setPhase('open');
 	}, [storeId]);
+
+	// The head moves with every ticket sealed here, kept so a till started offline chains on.
+	const moveHead = useCallback((h: PosChainHead) => {
+		setHead(h);
+		void loadTill(storeId).then((t) => { if (t) void saveTill(storeId, { ...t, head: h }); });
+	}, [storeId]);
+
+	const readQueue = useCallback(async () => {
+		setQueued(await queue.list());
+		setStuck((await queue.stuck()).length);
+	}, [queue]);
 
 	const start = useCallback(async () => {
 		if (!client || !active) return;
 		setPhase('loading');
 		if (!canSell(active)) { setBlocked(t('pos.notAvailable')); setPhase('blocked'); return; }
+		setBasketState(await loadBasket(active.id));
+		await readQueue();
 		try {
 			const site = await client.getSite();
 			setMainCurrency(site.currency?.default);
 			if (!site.capabilities?.pos) { setBlocked(t('pos.notAvailable')); setPhase('blocked'); return; }
 			setKey(await ensureDeviceKey(deviceKeys, active.id, (k) => client.registerPosKey(k)));
 			const s = await client.getPosSession();
-			setBasketState(await loadBasket(active.id));
-			setWaiting(await pending.get());
-			enterSession(s);
+			setReachable(true);
+			enterSession(s, site.currency?.default);
 		} catch (e) {
+			// Out of reach with a session open here: sell on, from what the device kept.
+			const kept = codeOf(e) === 'network' ? await loadTill(active.id) : null;
+			const k = kept ? await deviceKeys.get(active.id) : null;
+			if (kept && k?.registered) {
+				setReachable(false);
+				setKey(k);
+				setMainCurrency(kept.mainCurrency);
+				setSession(kept.session);
+				setHead(kept.head);
+				setPhase('sell');
+				return;
+			}
 			setBlocked(posError(t, codeOf(e)));
 			setPhase('blocked');
 		}
-	}, [client, active, t, pending, enterSession]);
+	}, [client, active, t, readQueue, enterSession]);
 
 	useEffect(() => { void start(); }, [start]);
 
@@ -109,27 +145,67 @@ export default function PosApp() {
 		client?.getPosSession().then((s) => { if (s) setSession(s); }).catch(() => undefined);
 	}, [client]);
 
-	// Seal and send any ticket of this till, a sale or a refund. A lost key is sent again once; a
-	// session gone sends the till back to opening.
+	function deps(): SaleDeps | null {
+		if (!client || !key) return null;
+		return {
+			send: (body, kind) => (kind === 'refund' ? client.posRefund(body) : client.posSale(body)),
+			head: async () => (await client.getPosSession())?.chain ?? head!,
+			seal: (payload, prev) => sealTicket(payload as never, prev, key.pair.privateKey),
+			queue,
+		};
+	}
+
+	// Send what is queued, in order. A lost key is sent again once; a session gone sends the till
+	// back to opening.
+	const flushing$ = useRef(false);
+	async function flush(keyRepaired = false): Promise<void> {
+		const d = deps();
+		if (!d || !session || flushing$.current) return;
+		flushing$.current = true;
+		setFlushing(true);
+		try {
+			const res = await flushQueue(d, session);
+			if (res.head) moveHead(await chainHead(queue, session, res.head));
+			if (res.sent.length) { setReachable(true); refreshSession(); }
+			if (res.stuck.length) setNotice({ text: t('pos.queue.setAside', { count: res.stuck.length }) });
+			const why = res.stopped ? recoveryOf(res.stopped.code) : null;
+			if (why === 'retry') setReachable(false);
+			if (why === 'key' && !keyRepaired) {
+				try { await repairKey(); flushing$.current = false; await flush(true); return; } catch { /* stays queued */ }
+			}
+			if (why === 'session') { setNotice({ text: posError(t, res.stopped!.code) }); void start(); }
+		} catch {
+			// A fault of the device, not of the shop: the queue stays as it is.
+		} finally {
+			flushing$.current = false;
+			setFlushing(false);
+			await readQueue();
+		}
+	}
+
+	// Seal a ticket and send it with the queue. A lost key is sent again once.
 	async function submit(draft: TicketDraft, keyRepaired = false): Promise<SaleOutcome> {
-		if (!client || !session || !head || !key) return { kind: 'refused', code: 'no_session', message: '' };
+		const d = deps();
+		if (!d || !session || !head) return { kind: 'refused', code: 'no_session', message: '' };
 		let out: SaleOutcome;
 		try {
-			out = await submitTicket({
-				send: (body, kind) => (kind === 'refund' ? client.posRefund(body) : client.posSale(body)),
-				head: async () => (await client.getPosSession())?.chain ?? head,
-				seal: (payload, prev) => sealTicket(payload as never, prev, key.pair.privateKey),
-				pending,
-			}, session, head, draft);
+			out = await submitTicket(d, session, head, draft);
 		} catch (e) {
 			out = { kind: 'refused', code: codeOf(e), message: String(e) };
 		}
-		setWaiting(await pending.get());
+		await readQueue();
 		if (out.kind === 'done') {
-			setHead(out.head);
+			setReachable(true);
+			moveHead(await chainHead(queue, session, out.head));
 			refreshSession();
 			return out;
 		}
+		if (out.kind === 'queued') {
+			moveHead(out.head);
+			setReachable(false);
+			return out;
+		}
+		moveHead(await chainHead(queue, session, head));
 		if (out.kind === 'refused') {
 			const rec = recoveryOf(out.code);
 			if (rec === 'key' && !keyRepaired) {
@@ -140,14 +216,33 @@ export default function PosApp() {
 		return out;
 	}
 
-	async function send(q: PosQuote, s: Settlement): Promise<void> {
-		setTender({ quote: q, phase: { kind: 'sending' } });
+	async function send(q: PosQuote, s: Settlement, offline: boolean): Promise<void> {
+		setTender({ quote: q, phase: { kind: 'sending' }, offline });
+		if (offline) {
+			// Priced by the till: sealed and queued at once, sent when the shop answers again.
+			const d = deps();
+			if (!d || !session || !head) { setTender(null); return; }
+			try {
+				const { ticket, head: h } = await enqueue(d, session, head, { kind: 'sale', quote: q, settlement: s, offline: true });
+				moveHead(h);
+				await readQueue();
+				setTender({ quote: q, phase: { kind: 'queued', number: `${session.register.code}-${ticket.sequence}`, change: s.change } });
+				void flush();
+			} catch (e) {
+				setTender(null);
+				setNotice({ text: posError(t, codeOf(e)) });
+			}
+			return;
+		}
 		const out = await submit({ kind: 'sale', quote: q, settlement: s });
 		if (out.kind === 'done') {
 			setTender({ quote: q, phase: { kind: 'done', result: out.result, change: toUnits(out.result.change) } });
 			return;
 		}
-		if (out.kind === 'retry') { setTender({ quote: q, phase: { kind: 'retry', message: posError(t, out.code) } }); return; }
+		if (out.kind === 'queued') {
+			setTender({ quote: q, phase: { kind: 'queued', number: `${session!.register.code}-${out.ticket.sequence}`, change: s.change } });
+			return;
+		}
 		setTender(null);
 		if (out.kind === 'requote') {
 			setFresh(out.quote as PosQuote);
@@ -161,14 +256,20 @@ export default function PosApp() {
 		setNonce((n) => n + 1);
 	}
 
-	// The ticket kept from a lost answer goes again: a sale through the payment dialog, a refund here.
-	async function resendWaiting(): Promise<void> {
-		if (!waiting) return;
-		if ((waiting.kind ?? 'sale') === 'sale') { await send(waiting.quote as PosQuote, waiting.settlement); return; }
-		const out = await submit(draftOf(waiting));
-		if (out.kind === 'done') setNotice({ text: t('pos.refund.done', { number: (out.result as PosRefundResult).number }) });
-		else setNotice({ text: posError(t, out.kind === 'requote' ? 'total_mismatch' : out.code) });
-	}
+	// Back in reach, or still out: the queue goes when it can, the shop is asked now and then.
+	const flushRef = useRef(flush);
+	flushRef.current = flush;
+	const probe = catalog.sync;
+	useEffect(() => {
+		if (phase !== 'sell' || !network) return;
+		if (online && queued.length) void flushRef.current();
+		if (online && !queued.length) return;
+		const id = setInterval(() => {
+			if (queued.length) void flushRef.current();
+			else void probe();
+		}, PROBE_EVERY);
+		return () => clearInterval(id);
+	}, [phase, network, online, queued.length, probe]);
 
 	function nextSale() {
 		setTender(null);
@@ -209,6 +310,15 @@ export default function PosApp() {
 				) : <b className="hk-pos-bar-who">{t('pos.title')}</b>}
 				<div className="hk-grow" />
 				<span className={`hk-pos-net${online ? '' : ' hk-pos-net--off'}`} role="status">{online ? t('pos.bar.online') : t('pos.bar.offline')}</span>
+				{queued.length > 0 && (
+					<button type="button" className="hk-pos-queue" onClick={() => void flush()} disabled={flushing || !network}
+						title={t('pos.queue.sendNow')} aria-label={`${t('pos.queue.count', { count: queued.length })}. ${t('pos.queue.sendNow')}`}>
+						<Icon name="upload" size={16} />
+						<span className="hk-pos-queue-text">{flushing ? t('pos.queue.sending') : t('pos.queue.count', { count: queued.length })}</span>
+						<span className="hk-pos-queue-n" aria-hidden="true">{queued.length}</span>
+					</button>
+				)}
+				{stuck > 0 && <span className="hk-pos-net hk-pos-net--off" role="status">{t('pos.queue.stuck', { count: stuck })}</span>}
 				{phase === 'sell' && <TillMenu onPick={(p) => setPhase(p)} />}
 				<button type="button" className="hk-iconbtn" onClick={leave} aria-label={t('pos.leave')} title={t('pos.leave')}><Icon name="close" size={22} /></button>
 			</header>
@@ -235,13 +345,13 @@ export default function PosApp() {
 			)}
 
 			{phase === 'close' && session && (
-				<PosClose session={session} decimals={decimals} increment={increment} pending={!!waiting}
+				<PosClose session={session} decimals={decimals} increment={increment} unsynced={queued.length}
 					onBack={() => setPhase('sell')}
 					onClosed={(s) => { markSession(storeId, null); setSession(null); setClosed(s); setPhase('closed'); }} />
 			)}
 
 			{phase === 'refund' && session && (
-				<PosRefund currency={currency} registerCode={session.register.code} waiting={!!waiting} submit={submit} onBack={() => setPhase('sell')} />
+				<PosRefund currency={currency} registerCode={session.register.code} waiting={queued.length > 0} offline={!online} submit={submit} onBack={() => setPhase('sell')} />
 			)}
 
 			{phase === 'cash' && session && (
@@ -252,12 +362,11 @@ export default function PosApp() {
 
 			{phase === 'sell' && session && (
 				<div className="hk-pos-sell">
-					{(notice || waiting) && (
+					{(notice || (!online && queued.length > 0)) && (
 						<div className="hk-pos-notices">
-							{waiting && (
-								<div className="hk-pos-notice hk-pos-notice--warn" role="alert">
-									<span>{t('pos.pending.text', { number: `${session.register.code}-${waiting.sequence}`, amount: money(waiting.quote.total) })}</span>
-									<Button size="sm" variant="pri" onClick={() => void resendWaiting()}>{t('pos.tender.sendAgain')}</Button>
+							{!online && queued.length > 0 && (
+								<div className="hk-pos-notice hk-pos-notice--warn" role="status">
+									<span>{t('pos.queue.offlineText', { count: queued.length })}</span>
 								</div>
 							)}
 							{notice && (
@@ -270,18 +379,18 @@ export default function PosApp() {
 						</div>
 					)}
 					<div className="hk-pos-panes">
-						<Catalogue onAdd={(p) => setBasket(addToBasket(basket, p))} />
-						<Cart basket={basket} onChange={setBasket} quote={quote} currency={currency} onClear={clear}
-							payDisabled={!!waiting || !online}
-							onPay={() => { if (q) setTender({ quote: q, phase: { kind: 'paying' } }); }} />
+						<Catalogue onAdd={(p) => setBasket(addToBasket(basket, p))} catalog={catalog} offline={!online} currency={currency} />
+						<Cart basket={basket} onChange={setBasket} quote={quote} currency={currency} onClear={clear} offline={!online}
+							payDisabled={tender !== null}
+							onPay={() => { if (q) setTender({ quote: q, phase: { kind: 'paying' }, offline: quote.offline }); }} />
 					</div>
 					{/* Phone: the catalogue and the sale are two views, and the total stays in sight. */}
 					<div className="hk-pos-phonebar">
 						<button type="button" className="hk-pos-phonebar-toggle" onClick={() => setView(view === 'cart' ? 'catalogue' : 'cart')}>
 							{view === 'cart' ? t('pos.cart.catalogue') : t('pos.cart.show')} · {t('pos.cart.items', { count })}
 						</button>
-						<Button variant="pri" disabled={!q || quote.pricing || !!waiting || !online}
-							onClick={() => { if (q) setTender({ quote: q, phase: { kind: 'paying' } }); }}>
+						<Button variant="pri" disabled={!q || quote.pricing}
+							onClick={() => { if (q) setTender({ quote: q, phase: { kind: 'paying' }, offline: quote.offline }); }}>
 							{q ? t('pos.cart.pay', { amount: money(q.total) }) : money(0)}
 						</Button>
 					</div>
@@ -289,9 +398,8 @@ export default function PosApp() {
 			)}
 
 			{tender && (
-				<PosTender quote={tender.quote} decimals={decimals} phase={tender.phase}
-					onConfirm={(s) => void send(tender.quote, s)}
-					onRetry={() => { if (waiting) void send(waiting.quote as PosQuote, waiting.settlement); }}
+				<PosTender quote={tender.quote} decimals={decimals} phase={tender.phase} cashOnly={!!tender.offline}
+					onConfirm={(s) => void send(tender.quote, s, !!tender.offline)}
 					onClose={() => setTender(null)}
 					onNext={nextSale} />
 			)}

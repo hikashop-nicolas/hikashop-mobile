@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Modal, Spinner, QrScanner, BARCODE_FORMATS, isQrScanSupported } from '../../ui';
-import { setQuantity, quoteRequest, quoteMatches, ApiError } from '../../core';
-import type { Basket, PosQuote, ProductSummary, ProductVariant } from '../../core';
+import { setQuantity, quoteRequest, quoteMatches, ApiError, offlineQuote, searchCatalog, findByCode, tilePrice, variantsOf as catalogVariants, variantLabel } from '../../core';
+import type { Basket, CatalogItem, PosQuote, ProductSummary, ProductVariant } from '../../core';
+import type { TillCatalog } from './useTillCatalog';
 import { SearchPicker } from '../SearchPicker';
 import { codeOf, posError, usePosMoney } from './shared';
 
@@ -13,26 +14,43 @@ export interface QuoteState {
 	error: string;
 	// The shop's notes per product, when it refused the basket.
 	lineNotes: Record<number, string>;
+	// Worked out on the till from its catalogue, the shop being out of reach.
+	offline: boolean;
 }
+
+const NO_QUOTE: QuoteState = { quote: null, pricing: false, error: '', lineNotes: {}, offline: false };
 
 // Prices the basket through the shop as it changes, so the cart shows the shop's own figures and
 // Pay opens on a total the shop has already confirmed (MOBILE_POS_PLAN.md, the pricing round trip).
-export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce = 0): QuoteState {
+// Without the shop, the till prices from its catalogue copy (cash only, no coupon).
+export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce: number, catalog: TillCatalog, offline: boolean, onReach: (ok: boolean) => void): QuoteState {
 	const { client } = useStores();
 	const t = useT();
-	const [state, setState] = useState<QuoteState>({ quote: null, pricing: false, error: '', lineNotes: {} });
+	const [state, setState] = useState<QuoteState>(NO_QUOTE);
 	const key = JSON.stringify(quoteRequest(basket));
+	const reach = useRef(onReach);
+	reach.current = onReach;
+	const local = useCallback((): QuoteState => {
+		const p = catalog.meta.pricing;
+		const q = p ? offlineQuote(catalog.items, basket, p) : null;
+		if (q) return { quote: q, pricing: false, error: '', lineNotes: {}, offline: true };
+		return { ...NO_QUOTE, offline: true, error: basket.coupon.trim() ? t('pos.offline.noCoupon') : t('pos.offline.cannotPrice') };
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [catalog.items, catalog.meta, key, t]);
 	useEffect(() => {
-		if (!client || !basket.lines.length) { setState({ quote: null, pricing: false, error: '', lineNotes: {} }); return; }
+		if (!client || !basket.lines.length) { setState(NO_QUOTE); return; }
+		if (offline) { setState(local()); return; }
 		// A quote the shop just sent with a refusal is the one to show.
-		if (fresh && quoteMatches(fresh, basket)) { setState({ quote: fresh, pricing: false, error: '', lineNotes: {} }); return; }
+		if (fresh && quoteMatches(fresh, basket)) { setState({ quote: fresh, pricing: false, error: '', lineNotes: {}, offline: false }); return; }
 		let alive = true;
 		setState((s) => ({ ...s, pricing: true }));
 		const id = setTimeout(() => {
 			client.posQuote(JSON.parse(key)).then((q) => {
-				if (alive) setState({ quote: q, pricing: false, error: '', lineNotes: {} });
+				reach.current(true);
+				if (alive) setState({ quote: q, pricing: false, error: '', lineNotes: {}, offline: false });
 			}).catch((e) => {
 				if (!alive) return;
+				if (codeOf(e) === 'network') { reach.current(false); setState(local()); return; }
 				const notes: Record<number, string> = {};
 				const loose: string[] = [];
 				if (e instanceof ApiError && e.code === 'basket_refused') {
@@ -43,13 +61,13 @@ export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce = 0):
 						else loose.push(m.message);
 					}
 				}
-				setState({ quote: null, pricing: false, error: [posError(t, codeOf(e)), ...loose].join(' '), lineNotes: notes });
+				setState({ quote: null, pricing: false, error: [posError(t, codeOf(e)), ...loose].join(' '), lineNotes: notes, offline: false });
 			});
 		}, 250);
 		return () => { alive = false; clearTimeout(id); };
 		// The request body says everything the quote depends on.
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [client, key, fresh, nonce, t]);
+	}, [client, key, fresh, nonce, t, offline, local]);
 	return state;
 }
 
@@ -57,18 +75,22 @@ interface Pick { product: number; label: string; code?: string }
 
 // The catalogue: search, a grid of what matches, variants, and the scanner. Adding keeps focus in
 // the search, so the next scan or the next word goes where it should.
-export function Catalogue({ onAdd }: { onAdd: (p: Pick) => void }) {
+export function Catalogue({ onAdd, catalog, offline, currency }: { onAdd: (p: Pick) => void; catalog: TillCatalog; offline: boolean; currency?: string }) {
 	const { client } = useStores();
 	const t = useT();
+	const money = usePosMoney(currency);
 	const [query, setQuery] = useState('');
 	const [items, setItems] = useState<ProductSummary[] | null>(null);
 	const [err, setErr] = useState('');
 	const [variantsOf, setVariantsOf] = useState<ProductSummary | null>(null);
 	const [scanning, setScanning] = useState(false);
 	const search = useRef<HTMLInputElement>(null);
+	// The till's own copy, once it has one: prices on the tiles, and no round trip per key.
+	const copy = catalog.meta.pricing && catalog.items.size > 0;
+	const local = copy ? searchCatalog(catalog.items, query) : null;
 
 	useEffect(() => {
-		if (!client) return;
+		if (!client || copy) return;
 		let alive = true;
 		const id = setTimeout(() => {
 			client.getProducts({ search: query.trim() || undefined, limit: 48 })
@@ -76,7 +98,7 @@ export function Catalogue({ onAdd }: { onAdd: (p: Pick) => void }) {
 				.catch((e) => { if (alive) { setItems([]); setErr(posError(t, codeOf(e))); } });
 		}, query ? 250 : 0);
 		return () => { alive = false; clearTimeout(id); };
-	}, [client, query, t]);
+	}, [client, query, t, copy]);
 
 	const add = useCallback((p: Pick) => {
 		onAdd(p);
@@ -87,6 +109,11 @@ export function Catalogue({ onAdd }: { onAdd: (p: Pick) => void }) {
 	// A barcode, from the camera, a reader typing into the search, or a reader typing anywhere.
 	const byBarcode = useCallback(async (code: string): Promise<boolean> => {
 		if (!client || !code.trim()) return false;
+		if (copy) {
+			const hit = findByCode(catalog.items, code);
+			if (hit) { pickLocal(hit); return true; }
+			if (offline) { setErr(t('pos.sell.scanNoMatch', { code })); return false; }
+		}
 		try {
 			const m = await client.lookupBarcode(code.trim());
 			if (m.variant_id > 0) add({ product: m.variant_id, label: m.name, code: m.code });
@@ -100,7 +127,8 @@ export function Catalogue({ onAdd }: { onAdd: (p: Pick) => void }) {
 			setErr(codeOf(e) === 'not_found' ? t('pos.sell.scanNoMatch', { code }) : posError(t, codeOf(e)));
 			return false;
 		}
-	}, [client, add, t]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [client, add, t, copy, catalog.items, offline]);
 
 	// A reader is a keyboard: keys arriving fast and ending in Enter, while focus is elsewhere.
 	useEffect(() => {
@@ -122,6 +150,11 @@ export function Catalogue({ onAdd }: { onAdd: (p: Pick) => void }) {
 		return () => window.removeEventListener('keydown', onKey, true);
 	}, [byBarcode]);
 
+	function pickLocal(it: CatalogItem) {
+		if (it.has_variants) setVariantsOf({ id: it.id, name: it.name, code: it.code, has_variants: true } as ProductSummary);
+		else add({ product: it.id, label: it.parent ? variantLabel(catalog.items.get(it.parent), it) : it.name, code: it.code });
+	}
+
 	function pick(p: ProductSummary) {
 		if (p.has_variants) setVariantsOf(p);
 		else add({ product: p.id, label: p.name, code: p.code });
@@ -130,6 +163,13 @@ export function Catalogue({ onAdd }: { onAdd: (p: Pick) => void }) {
 	async function enter() {
 		const q = query.trim();
 		if (!q) return;
+		if (local) {
+			const exact = local.find((p) => p.code === q);
+			if (exact) return pickLocal(exact);
+			if (local.length === 1) return pickLocal(local[0]);
+			if (await byBarcode(q)) setQuery('');
+			return;
+		}
 		const list = items ?? [];
 		const exact = list.find((p) => p.code === q);
 		if (exact) return pick(exact);
@@ -149,7 +189,24 @@ export function Catalogue({ onAdd }: { onAdd: (p: Pick) => void }) {
 				)}
 			</div>
 			{err && <div className="hk-error-note" role="alert">{err}</div>}
-			{items === null ? <div className="hk-pos-center"><Spinner /></div> : items.length === 0 ? (
+			{local ? (local.length === 0 ? <p className="hk-muted hk-pos-center">{t('pos.sell.noProducts')}</p> : (
+				<div className="hk-pos-grid">
+					{local.map((p) => {
+						const price = tilePrice(catalog.items, p);
+						const out = !p.has_variants && p.quantity === 0;
+						return (
+							<button key={p.id} type="button" className="hk-pos-tile" onClick={() => pickLocal(p)}>
+								{p.image ? <img src={p.image} alt="" loading="lazy" /> : <span className="hk-pos-tile-ph"><Icon name="products" size={28} /></span>}
+								<span className="hk-pos-tile-name">{p.name}</span>
+								{price && <span className="hk-pos-tile-price">{price.from ? t('pos.sell.from', { amount: money(price.units) }) : money(price.units)}</span>}
+								<span className="hk-pos-tile-sub">
+									{p.has_variants ? t('pos.sell.variants') : out ? <span className="hk-pos-out">{t('pos.sell.outOfStock')}</span> : p.code}
+								</span>
+							</button>
+						);
+					})}
+				</div>
+			)) : offline ? <p className="hk-muted hk-pos-center">{t('pos.offline.noCatalogue')}</p> : items === null ? <div className="hk-pos-center"><Spinner /></div> : items.length === 0 ? (
 				<p className="hk-muted hk-pos-center">{t('pos.sell.noProducts')}</p>
 			) : (
 				<div className="hk-pos-grid">
@@ -164,7 +221,9 @@ export function Catalogue({ onAdd }: { onAdd: (p: Pick) => void }) {
 					))}
 				</div>
 			)}
-			{variantsOf && <VariantPicker product={variantsOf} onClose={() => { setVariantsOf(null); search.current?.focus(); }}
+			{variantsOf && copy && <LocalVariantPicker product={variantsOf} catalog={catalog} currency={currency} onClose={() => { setVariantsOf(null); search.current?.focus(); }}
+				onPick={(v) => { setVariantsOf(null); add({ product: v.id, label: variantLabel(catalog.items.get(v.parent), v), code: v.code }); }} />}
+			{variantsOf && !copy && <VariantPicker product={variantsOf} onClose={() => { setVariantsOf(null); search.current?.focus(); }}
 				onPick={(v, label) => { setVariantsOf(null); add({ product: v.id, label, code: v.code }); }} />}
 			{scanning && (
 				<Modal title={t('pos.sell.scan')} onClose={() => setScanning(false)}>
@@ -172,6 +231,27 @@ export function Catalogue({ onAdd }: { onAdd: (p: Pick) => void }) {
 				</Modal>
 			)}
 		</div>
+	);
+}
+
+function LocalVariantPicker({ product, catalog, currency, onPick, onClose }: { product: ProductSummary; catalog: TillCatalog; currency?: string; onPick: (v: CatalogItem) => void; onClose: () => void }) {
+	const t = useT();
+	const money = usePosMoney(currency);
+	const variants = catalogVariants(catalog.items, product.id);
+	return (
+		<Modal title={`${product.name}: ${t('pos.sell.chooseVariant')}`} onClose={onClose}>
+			{variants.length === 0 ? <p className="hk-muted">{t('pos.sell.noVariants')}</p> : (
+				<div className="hk-pos-variants">
+					{variants.map((v) => (
+						<button key={v.id} type="button" className="hk-pos-pickbtn" disabled={!v.price} onClick={() => onPick(v)}>
+							<b>{v.values.join(' / ') || v.code}</b>
+							{v.price && <span>{money(v.price.unit)}</span>}
+							<span className="hk-muted">{v.quantity === 0 ? t('pos.sell.outOfStock') : v.code}</span>
+						</button>
+					))}
+				</div>
+			)}
+		</Modal>
 	);
 }
 
@@ -206,8 +286,9 @@ function VariantPicker({ product, onPick, onClose }: { product: ProductSummary; 
 }
 
 // The sale being rung up: the shop's figures beside each line, the total always in view.
-export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDisabled }: {
+export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDisabled, offline }: {
 	basket: Basket;
+	offline?: boolean;
 	payDisabled?: boolean;
 	onChange: (b: Basket) => void;
 	quote: QuoteState;
@@ -233,7 +314,7 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 						<button type="button" className="hk-pos-chip-x" aria-label={t('pos.cart.detach')} onClick={() => onChange({ ...basket, customer: null })}><Icon name="close" size={14} /></button>
 					</span>
 				) : (
-					<button type="button" className="hk-pos-chip" onClick={() => setPicking(true)}><Icon name="customers" size={16} /> {t('pos.cart.walkIn')}</button>
+					<button type="button" className="hk-pos-chip" disabled={offline} onClick={() => setPicking(true)}><Icon name="customers" size={16} /> {t('pos.cart.walkIn')}</button>
 				)}
 				{basket.coupon ? (
 					<span className="hk-pos-chip hk-on">
@@ -241,7 +322,7 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 						<button type="button" className="hk-pos-chip-x" aria-label={t('pos.cart.couponRemove')} onClick={() => { setCoupon(''); onChange({ ...basket, coupon: '' }); }}><Icon name="close" size={14} /></button>
 					</span>
 				) : (
-					<button type="button" className="hk-pos-chip" onClick={() => setCouponOpen((o) => !o)} aria-expanded={couponOpen}><Icon name="discount" size={16} /> {t('pos.cart.couponAdd')}</button>
+					<button type="button" className="hk-pos-chip" disabled={offline} onClick={() => setCouponOpen((o) => !o)} aria-expanded={couponOpen}><Icon name="discount" size={16} /> {t('pos.cart.couponAdd')}</button>
 				)}
 				<div className="hk-grow" />
 				{basket.lines.length > 0 && <button type="button" className="hk-appbar-act" onClick={onClear}>{t('pos.cart.clear')}</button>}
@@ -281,6 +362,7 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 
 			<footer className="hk-pos-totals" aria-live="polite">
 				{quote.error && <div className="hk-error-note" role="alert">{quote.error}</div>}
+				{q && quote.offline && <div className="hk-pos-offline-note" role="status">{t('pos.offline.priced')}</div>}
 				{q && Number(q.discount) > 0 && <div className="hk-pos-trow"><span>{t('pos.cart.discount')}</span><span>-{money(q.discount)}</span></div>}
 				{q && <div className="hk-pos-trow"><span>{t('pos.cart.tax')}</span><span>{money(q.tax)}</span></div>}
 				<div className="hk-pos-trow hk-pos-total">

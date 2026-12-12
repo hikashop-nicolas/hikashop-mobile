@@ -15,6 +15,7 @@ import type {
 } from './models';
 import type { LowStockItem } from './notify-settings';
 import type { PosRegister, PosOperator, PosSession, PosQuote, PosSaleResult, PosDenomination, PosTicketSummary, PosTicketDetail, PosRefundQuote, PosRefundResult, PosMovement, MovementType } from './pos';
+import type { CatalogFingerprint, CatalogPricing, CatalogItem } from './pos-catalog';
 
 export class ApiError extends Error {
 	code: string;
@@ -145,7 +146,7 @@ export class ApiClient {
 		return (await this.request<PosSession>('POST', 'pos/sessions', { body })).data;
 	}
 
-	async closePosSession(id: number, body: { counted_cash: string; denominations?: PosDenomination[]; note?: string }): Promise<PosSession> {
+	async closePosSession(id: number, body: { counted_cash: string; denominations?: PosDenomination[]; note?: string; unsynced?: number; override_unsynced?: boolean }): Promise<PosSession> {
 		return (await this.request<PosSession>('POST', `pos/sessions/${id}/close`, { body })).data;
 	}
 
@@ -154,7 +155,21 @@ export class ApiClient {
 		return (await this.request<PosQuote>('POST', 'pos/quote', { body, again: true })).data;
 	}
 
-	async posSale(body: { payload: string; signature: string }): Promise<PosSaleResult> {
+	// The till's copy of the catalogue: its fingerprint, up to 16 buckets of priced rows, and stock.
+	async posCatalogFingerprint(): Promise<CatalogFingerprint> {
+		return (await this.request<CatalogFingerprint>('GET', 'pos/catalog/fingerprint')).data;
+	}
+
+	async posCatalog(buckets: number[]): Promise<{ pricing: CatalogPricing; buckets: Record<string, { hash: string; rows: CatalogItem[] }> }> {
+		return (await this.request<{ pricing: CatalogPricing; buckets: Record<string, { hash: string; rows: CatalogItem[] }> }>('GET', 'pos/catalog', { query: { buckets: buckets.join(',') } })).data;
+	}
+
+	async posCatalogStock(): Promise<[number, number][]> {
+		return (await this.request<{ items: [number, number][] }>('GET', 'pos/catalog/stock')).data?.items || [];
+	}
+
+	// queued: a ticket kept by the till and sent again, accepted at its signed price.
+	async posSale(body: { payload: string; signature: string; queued?: boolean }): Promise<PosSaleResult> {
 		return (await this.request<PosSaleResult>('POST', 'pos/sales', { body })).data;
 	}
 

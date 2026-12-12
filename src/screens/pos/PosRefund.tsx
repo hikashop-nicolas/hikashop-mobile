@@ -10,16 +10,17 @@ type Step =
 	| { kind: 'find' }
 	| { kind: 'pick'; ticket: PosTicketDetail }
 	| { kind: 'sending'; ticket: PosTicketDetail }
-	| { kind: 'retry'; ticket: PosTicketDetail; message: string }
-	| { kind: 'done'; result: PosRefundResult; given: number; type: TenderType };
+	| { kind: 'done'; result: PosRefundResult; given: number; type: TenderType; queued?: boolean };
 
 // A refund: find the sale (this session's list, its number typed or scanned), pick what comes back,
 // say how the money goes back, and seal it as a ticket of its own (MOBILE_POS_PLAN.md, P4).
-export function PosRefund({ currency, registerCode, waiting, submit, onBack }: {
+export function PosRefund({ currency, registerCode, waiting, offline, submit, onBack }: {
 	currency?: string;
 	registerCode: string;
 	// A ticket of this till is still waiting for the shop: it goes first.
 	waiting: boolean;
+	// Refunds need the shop: they are checked against the sale it holds.
+	offline: boolean;
 	submit: (draft: TicketDraft) => Promise<SaleOutcome>;
 	onBack: () => void;
 }) {
@@ -73,7 +74,7 @@ export function PosRefund({ currency, registerCode, waiting, submit, onBack }: {
 	}
 
 	// The shop works the refund out from the sale ticket; the till signs exactly that.
-	const ticket = step.kind === 'pick' || step.kind === 'sending' || step.kind === 'retry' ? step.ticket : null;
+	const ticket = step.kind === 'pick' || step.kind === 'sending' ? step.ticket : null;
 	const wanted = Object.values(picked).some((q) => q > 0);
 	useEffect(() => {
 		if (!client || !ticket || step.kind !== 'pick') return;
@@ -87,7 +88,7 @@ export function PosRefund({ currency, registerCode, waiting, submit, onBack }: {
 				.finally(() => { if (alive) setPricing(false); });
 		}, 250);
 		return () => { alive = false; clearTimeout(timer); };
-		// step.kind is left out on purpose: coming back from 'retry' must not price again
+		// step.kind is left out on purpose: sending must not price again
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [client, ticket, picked, wanted, t]);
 
@@ -105,7 +106,11 @@ export function PosRefund({ currency, registerCode, waiting, submit, onBack }: {
 			setStep({ kind: 'done', result: out.result as PosRefundResult, given, type });
 			return;
 		}
-		if (out.kind === 'retry') { setStep({ kind: 'retry', ticket, message: posError(t, out.code) }); return; }
+		if (out.kind === 'queued') {
+			// Given back and kept on the till: the shop records it with the queue.
+			setStep({ kind: 'done', result: { number: `${registerCode}-${out.ticket.sequence}`, original: quote.original, order_number: '' } as PosRefundResult, given, type, queued: true });
+			return;
+		}
 		setStep({ kind: 'pick', ticket });
 		if (out.kind === 'requote') {
 			const q = out.quote as PosRefundQuote;
@@ -127,6 +132,7 @@ export function PosRefund({ currency, registerCode, waiting, submit, onBack }: {
 					<div className="hk-pos-change-label">{step.type === 'cash' ? t('pos.refund.giveBack') : t('pos.refund.giveBackOn', { method: t(`pos.tender.${step.type}`) })}</div>
 					<div className="hk-pos-change" aria-live="assertive">{money(step.given)}</div>
 					<p className="hk-muted">{t('pos.refund.of', { number: r.original })}{r.order_number ? ` · ${t('pos.receipt.order', { number: r.order_number })}` : ''}</p>
+					{step.queued && <p className="hk-pos-offline-note" role="status">{t('pos.receipt.queued')}</p>}
 					<Button autoFocus variant="pri" block className="hk-pos-big" onClick={onBack}>{t('pos.refund.backToSelling')}</Button>
 					<Button block onClick={() => { setNumber(''); setStep({ kind: 'find' }); }}>{t('pos.refund.another')}</Button>
 				</div>
@@ -243,15 +249,12 @@ export function PosRefund({ currency, registerCode, waiting, submit, onBack }: {
 			</>)}
 
 			{notice && <div className="hk-pos-notice" role="status"><span>{notice}</span></div>}
-			{waiting && <div className="hk-error-note" role="alert">{t('pos.refund.waiting')}</div>}
+			{offline ? <div className="hk-error-note" role="alert">{t('pos.refund.offline')}</div> : waiting && <div className="hk-error-note" role="alert">{t('pos.refund.waiting')}</div>}
 			{err && <div className="hk-error-note" role="alert">{err}</div>}
-			{step.kind === 'retry' && (
-				<div className="hk-error-note" role="alert">{t('pos.refund.retryText')} {step.message}</div>
-			)}
 			{ticket.refundable && (
-				<Button variant="pri" block className="hk-pos-big" disabled={!quote || pricing || sending || (waiting && step.kind !== 'retry') || !settlement?.complete}
+				<Button variant="pri" block className="hk-pos-big" disabled={!quote || pricing || sending || waiting || offline || !settlement?.complete}
 					onClick={() => void confirm()}>
-					<Icon name={step.kind === 'retry' ? 'upload' : 'refund'} size={20} /> {sending ? t('pos.refund.recording') : step.kind === 'retry' ? t('pos.tender.sendAgain') : t('pos.refund.confirm', { amount: money(given) })}
+					<Icon name="refund" size={20} /> {sending ? t('pos.refund.recording') : t('pos.refund.confirm', { amount: money(given) })}
 				</Button>
 			)}
 		</div>

@@ -52,12 +52,27 @@ export interface PosSession {
 	warnings?: { code: string; message: string; drift?: number }[];
 }
 
+export interface PosLineTax {
+	name: string;
+	base: string;
+	amount: string;
+}
+
 export interface PosQuoteLine {
 	product: number;
 	quantity: number;
 	name: string;
 	unit_price: string;
 	total: string;
+	// The line's own share of each rate (shops from step 7 on), which a refund of the line gives back.
+	taxes?: PosLineTax[];
+}
+
+// A line as it is signed: its taxes only when the shop sent them.
+export function signedLine(l: PosQuoteLine): Record<string, unknown> {
+	const out: Record<string, unknown> = { product: l.product, quantity: l.quantity, name: l.name, unit_price: l.unit_price, total: l.total };
+	if (l.taxes) out.taxes = l.taxes.map((t) => ({ name: t.name, base: t.base, amount: t.amount }));
+	return out;
 }
 
 export interface PosQuote {
@@ -203,7 +218,7 @@ export function refundPayload(ctx: TicketContext, quote: PosRefundQuote, s: Sett
 		currency: quote.currency,
 		original: quote.original,
 		original_hash: quote.original_hash,
-		lines: quote.lines.map((l) => ({ product: l.product, quantity: l.quantity, name: l.name, unit_price: l.unit_price, total: l.total })),
+		lines: quote.lines.map(signedLine),
 		taxes: quote.taxes.map((t) => ({ name: t.name, rate: t.rate, base: t.base, amount: t.amount })),
 		tax: quote.tax,
 		total: quote.total,
@@ -398,9 +413,10 @@ export interface TicketContext {
 }
 
 // The ticket a sale is, from the shop's own quote; sealTicket adds previous_hash and signing.
-export function ticketPayload(ctx: TicketContext, quote: PosQuote, s: Settlement): Record<string, unknown> {
+// offline: priced from the till's copy of the catalogue, not by the shop (signed, so it says so).
+export function ticketPayload(ctx: TicketContext, quote: PosQuote, s: Settlement, offline = false): Record<string, unknown> {
 	const code = ctx.session.register.code;
-	return {
+	const out: Record<string, unknown> = {
 		v: 1,
 		type: 'sale',
 		register: code,
@@ -414,13 +430,15 @@ export function ticketPayload(ctx: TicketContext, quote: PosQuote, s: Settlement
 		customer: quote.customer,
 		coupon: quote.coupon,
 		discount: quote.discount,
-		lines: quote.lines.map((l) => ({ product: l.product, quantity: l.quantity, name: l.name, unit_price: l.unit_price, total: l.total })),
+		lines: quote.lines.map(signedLine),
 		taxes: quote.taxes.map((t) => ({ name: t.name, rate: t.rate, base: t.base, amount: t.amount })),
 		tax: quote.tax,
 		total: quote.total,
 		tenders: s.tenders,
 		rounding: fromUnits(s.rounding),
 	};
+	if (offline) out.offline = true;
+	return out;
 }
 
 // ---- refusals ----
@@ -447,6 +465,7 @@ export function recoveryOf(code: string, status = 0): Recovery {
 		case 'refund_exceeds': case 'not_a_sale': case 'ticket_not_found': case 'empty_refund': case 'currency_mismatch':
 			return 'basket';
 		case 'no_session': case 'session_closed': return 'session';
+		case 'invalid_buckets': return 'stop';
 		case 'network': case 'sale_failed': case 'refund_failed': case 'bad_response': case 'http_error': return 'retry';
 	}
 	if (status >= 500) return 'retry';

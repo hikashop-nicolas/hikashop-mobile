@@ -8,6 +8,7 @@ describe('Point of sale', () => {
 		if (!env('posToken')) this.skip();
 	});
 
+	let fresh = true;
 	function visitTill() {
 		const store = {
 			id: 'e2e-pos', name: 'E2E till', baseUrl: env('posStoreUrl'), role: 'admin', createdAt: 0,
@@ -15,9 +16,11 @@ describe('Point of sale', () => {
 		};
 		cy.visit('/#/pos', {
 			onBeforeLoad(win) {
-				// A fresh device from the fixture has no key yet: drop any key a previous run kept.
-				win.indexedDB?.deleteDatabase('hikashop-pos');
+				// A fresh device from the fixture has no key yet: drop any key a previous run kept,
+				// once, since the shop keeps the key the first test registers.
+				if (fresh) { fresh = false; win.indexedDB?.deleteDatabase('hikashop-pos'); }
 				win.indexedDB?.deleteDatabase('hikashop-cache');
+				win.indexedDB?.deleteDatabase('hikashop-pos-catalog');
 				for (const k of Object.keys(win.localStorage)) if (k.startsWith('hk.')) win.localStorage.removeItem(k);
 				win.localStorage.setItem('hk.data.stores', JSON.stringify([store]));
 				win.localStorage.setItem('hk.data.activeStore', store.id);
@@ -27,7 +30,7 @@ describe('Point of sale', () => {
 		});
 	}
 
-	it('opens, sells, refunds, moves cash in and out, then closes level', () => {
+	function openTill() {
 		visitTill();
 		cy.contains('h1', 'Open the till', { timeout: 30000 }).should('be.visible');
 		cy.contains('.hk-pos-pickbtn', env('posRegister')!).click();
@@ -37,6 +40,55 @@ describe('Point of sale', () => {
 		// Enter in any field opens the till.
 		cy.get('.hk-pos-cash .hk-pos-amount-input').type('100{enter}');
 		cy.contains('.hk-pos-bar button', 'Menu').should('be.visible');
+	}
+
+	// Close with exactly what the shop expects.
+	function closeLevel() {
+		cy.contains('.hk-pos-bar button', 'Menu').click();
+		cy.contains('[role="menuitem"]', 'Close the till').click();
+		cy.contains('dt', 'Expected in the drawer').next().invoke('text').then((expected) => {
+			cy.contains('button', 'Type the amount').click();
+			cy.get('.hk-pos-cash .hk-pos-amount-input').type(expected.replace(/[^0-9.,-]/g, ''));
+			cy.get('.hk-pos-diff').should('have.class', 'hk-pos-diff--ok');
+			cy.contains('button', 'Close the till').click();
+			cy.contains('h1', 'The till is closed').should('be.visible');
+		});
+	}
+
+	it('sells in cash while the shop is out of reach, and sends the sale when it is back', () => {
+		openTill();
+		// The catalogue copy is there once tiles carry prices.
+		cy.get('.hk-pos-tile-price', { timeout: 30000 }).should('have.length.greaterThan', 0);
+
+		// The shop goes away: every call to the connector fails as a dropped connection would.
+		let down = true;
+		cy.intercept({ url: /hikashop-api\/v1\// }, (req) => { if (down) req.destroy(); });
+		cy.get('.hk-pos-tile').not(':contains("Choose a variant")').not(':contains("Out of stock")').filter(':has(.hk-pos-tile-price)').first().click();
+		cy.contains('.hk-pos-offline-note', 'Priced on this till', { timeout: 20000 }).should('be.visible');
+		cy.contains('.hk-pos-net', 'Offline').should('be.visible');
+		cy.contains('button.hk-pos-pay', 'Pay').should('not.be.disabled').click();
+		cy.get('.hk-modal').within(() => {
+			cy.contains('Offline: cash only.').should('be.visible');
+			cy.contains('[role="tab"]', 'Card').should('not.exist');
+			cy.get('.hk-pos-quickbtn').first().click();
+			cy.contains('button', 'Record the sale').click();
+			cy.contains('Kept on this till').should('be.visible');
+			cy.contains(new RegExp(`Ticket ${env('posRegister')}-\\d+`)).should('be.visible');
+			cy.contains('button', 'Next sale').click();
+		});
+		cy.contains('.hk-pos-queue', '1 to send').should('be.visible');
+
+		// Back: the queue goes, the shop counts the sale.
+		cy.then(() => { down = false; });
+		cy.get('.hk-pos-queue').click();
+		cy.get('.hk-pos-queue', { timeout: 30000 }).should('not.exist');
+		cy.contains('.hk-pos-net', 'Online').should('exist');
+		cy.get('.hk-pos-bar', { timeout: 20000 }).should('contain', '1 sale');
+		closeLevel();
+	});
+
+	it('opens, sells, refunds, moves cash in and out, then closes level', () => {
+		openTill();
 
 		// A product with variants, found through the API since it may not be on the first page.
 		cy.request({

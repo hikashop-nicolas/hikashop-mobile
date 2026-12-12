@@ -8,16 +8,18 @@ import { usePosMoney } from './shared';
 export type TenderPhase =
 	| { kind: 'paying' }
 	| { kind: 'sending' }
-	| { kind: 'retry'; message: string }
-	| { kind: 'done'; result: PosSaleResult; change: number };
+	| { kind: 'done'; result: PosSaleResult; change: number }
+	// Made and kept on the till: the shop gets it with the queue.
+	| { kind: 'queued'; number: string; change: number };
 
 // The only dialog in a sale: what is due, how it is paid, the change, then the ticket.
-export function PosTender({ quote, decimals, phase, onConfirm, onRetry, onClose, onNext }: {
+// cashOnly: priced offline, where the plan takes cash alone.
+export function PosTender({ quote, decimals, phase, cashOnly, onConfirm, onClose, onNext }: {
 	quote: PosQuote;
 	decimals: number;
 	phase: TenderPhase;
+	cashOnly?: boolean;
 	onConfirm: (s: Settlement) => void;
-	onRetry: () => void;
 	onClose: () => void;
 	onNext: () => void;
 }) {
@@ -61,13 +63,18 @@ export function PosTender({ quote, decimals, phase, onConfirm, onRetry, onClose,
 		);
 	}
 
-	if (phase.kind === 'retry') {
+	if (phase.kind === 'queued') {
 		return (
-			<Modal title={t('pos.tender.retryTitle')} onClose={() => undefined}>
-				<div className="hk-form">
-					<p>{t('pos.tender.retryText')}</p>
-					<div className="hk-error-note">{phase.message}</div>
-					<Button variant="pri" block className="hk-pos-big" onClick={onRetry}><Icon name="upload" size={18} /> {t('pos.tender.sendAgain')}</Button>
+			<Modal title={t('pos.receipt.title')} onClose={onNext}>
+				<div className="hk-pos-receipt">
+					{phase.change > 0 ? (<>
+						<div className="hk-pos-change-label">{t('pos.tender.change')}</div>
+						<div className="hk-pos-change" aria-live="assertive">{money(phase.change)}</div>
+					</>) : <p className="hk-pos-change-label" aria-live="assertive">{t('pos.receipt.noChange')}</p>}
+					<p className="hk-pos-ticketno"><Icon name="check" size={18} /> {t('pos.receipt.ticket', { number: phase.number })}</p>
+					<p className="hk-pos-offline-note" role="status">{t('pos.receipt.queued')}</p>
+					<p className="hk-muted">{money(quote.total)}</p>
+					<Button autoFocus variant="pri" block className="hk-pos-big" onClick={onNext}>{t('pos.receipt.next')}</Button>
 				</div>
 			</Modal>
 		);
@@ -96,6 +103,7 @@ export function PosTender({ quote, decimals, phase, onConfirm, onRetry, onClose,
 					</ul>
 				)}
 
+				{cashOnly && <div className="hk-pos-offline-note" role="status">{t('pos.offline.cashOnly')}</div>}
 				{s.overpaid && <div className="hk-error-note" role="alert">{t('pos.tender.overpaid')}</div>}
 
 				{s.complete ? (
@@ -111,7 +119,7 @@ export function PosTender({ quote, decimals, phase, onConfirm, onRetry, onClose,
 				) : !s.overpaid && (
 					<>
 						<div className="hk-pos-chips" role="tablist" aria-label={t('pos.tender.title')}>
-							{TENDER_TYPES.map((k) => (
+							{TENDER_TYPES.filter((k) => !cashOnly || k === 'cash').map((k) => (
 								<button key={k} type="button" role="tab" aria-selected={type === k} className={`hk-chip${type === k ? ' hk-on' : ''}`} onClick={() => setType(k)}>{t(`pos.tender.${k}`)}</button>
 							))}
 						</div>

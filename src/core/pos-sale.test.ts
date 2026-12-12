@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { generateDeviceKey, sealTicket, GENESIS_HASH, parseCanonical } from 'hikashop-pos-signing';
 import { ApiError } from './api';
 import { MemoryKeyValueStore } from './storage';
-import { submitSale, submitTicket, pendingStore, draftOf } from './pos-sale';
+import { submitSale, submitTicket, ticketQueue, draftOf, enqueue, flushQueue } from './pos-sale';
 import type { SaleDeps } from './pos-sale';
 import { refundSettlement, settle, toUnits } from './pos';
 import type { PosChainHead, PosQuote, PosRefundQuote, PosSaleResult, PosSession } from './pos';
@@ -24,24 +24,27 @@ function result(sequence: number, hash: string, replay = false): PosSaleResult {
 }
 
 // A shop that answers from a script, and remembers what it was sent.
-function deps(answers: ((body: { payload: string }) => PosSaleResult | Error)[], serverHead: PosChainHead = head0) {
+function deps(answers: ((body: { payload: string }) => PosSaleResult | Error)[], serverHead: PosChainHead = head0, kv = new MemoryKeyValueStore()) {
 	const sent: string[] = [];
 	const kinds: string[] = [];
+	const queued: boolean[] = [];
 	const d: SaleDeps = {
 		send: async (body, kind) => {
 			sent.push(body.payload);
 			kinds.push(kind);
+			queued.push(!!body.queued);
 			const a = answers.shift()!(body);
 			if (a instanceof Error) throw a;
 			return a;
 		},
 		head: async () => serverHead,
 		seal: (payload, prev) => sealTicket(payload as never, prev, privateKey),
-		pending: pendingStore(new MemoryKeyValueStore(), 's1'),
+		queue: ticketQueue(kv, 's1'),
 		now: () => 1797070115000,
 	};
-	return { d, sent, kinds };
+	return { d, sent, kinds, queued, kv };
 }
+const waiting = async (d: SaleDeps) => (await d.queue.list()).length;
 
 describe('sending a sale', () => {
 	it('seals on the head it is given and moves the head on', async () => {
@@ -51,21 +54,23 @@ describe('sending a sale', () => {
 		if (out.kind === 'done') expect(out.head).toEqual({ last_sequence: 1, last_number: 'T1-1', last_hash: 'a'.repeat(64), next_sequence: 2 });
 		const t = parseCanonical(sent[0]);
 		expect(t).toMatchObject({ sequence: 1, number: 'T1-1', previous_hash: GENESIS_HASH, signing: '1.0.0' });
-		expect(await d.pending.get()).toBeNull();
+		expect(await waiting(d)).toBe(0);
 	});
 
-	it('keeps the ticket when the answer is lost, and sends the same bytes again', async () => {
-		const { d, sent } = deps([
+	it('keeps the ticket when the answer is lost, and sends the same bytes again as queued', async () => {
+		const { d, sent, queued } = deps([
 			() => new ApiError('network', 'down', 0),
 			() => result(1, 'b'.repeat(64), true),
 		]);
 		const first = await submitSale(d, session, head0, quote, paid);
-		expect(first.kind).toBe('retry');
-		expect(await d.pending.get()).not.toBeNull();
-		// The basket could have changed meanwhile: what goes is still what was sealed.
-		const second = await submitSale(d, session, head0, { ...quote, total: '9.99000' }, paid);
-		expect(second.kind).toBe('done');
+		expect(first.kind).toBe('queued');
+		if (first.kind === 'queued') expect(first.head.next_sequence).toBe(2);
+		expect(await waiting(d)).toBe(1);
+		const res = await flushQueue(d, session);
+		expect(res.sent).toHaveLength(1);
 		expect(sent[1]).toBe(sent[0]);
+		expect(queued).toEqual([false, true]);
+		expect(await waiting(d)).toBe(0);
 	});
 
 	it('takes the head from the shop after a chain refusal, and seals once more', async () => {
@@ -96,7 +101,7 @@ describe('sending a sale', () => {
 		]);
 		const out = await submitSale(d, session, head0, quote, paid);
 		expect(out).toMatchObject({ kind: 'refused', code: 'chain_break' });
-		expect(await d.pending.get()).toBeNull();
+		expect(await waiting(d)).toBe(0);
 	});
 
 	it('hands back the shop\'s fresh quote on a price difference', async () => {
@@ -104,14 +109,14 @@ describe('sending a sale', () => {
 		const { d } = deps([() => new ApiError('total_mismatch', 'prices differ', 409, { quote: fresh })]);
 		const out = await submitSale(d, session, head0, quote, paid);
 		expect(out).toEqual({ kind: 'requote', quote: fresh });
-		expect(await d.pending.get()).toBeNull();
+		expect(await waiting(d)).toBe(0);
 	});
 
 	it('drops a ticket the shop refused, with its reason', async () => {
 		const { d } = deps([() => new ApiError('basket_refused', 'only 1 left', 409, { messages: [{ message: 'only 1 left', product: 12 }] })]);
 		const out = await submitSale(d, session, head0, quote, paid);
 		expect(out).toMatchObject({ kind: 'refused', code: 'basket_refused' });
-		expect(await d.pending.get()).toBeNull();
+		expect(await waiting(d)).toBe(0);
 	});
 });
 
@@ -143,17 +148,92 @@ describe('sending a refund', () => {
 		expect(parseCanonical(sent[1])).toMatchObject({ type: 'refund', sequence: 7, restock: false, reason: 'Broken', previous_hash: 'c'.repeat(64) });
 	});
 
-	it('sends a waiting sale first, whatever is asked next', async () => {
-		const { d, kinds } = deps([() => new ApiError('network', 'down', 0), () => result(1, 'e'.repeat(64), true)]);
-		expect((await submitSale(d, session, head0, quote, paid)).kind).toBe('retry');
+	it('sends a waiting sale first, then chains the refund after it', async () => {
+		const { d, kinds, sent } = deps([() => new ApiError('network', 'down', 0), () => result(1, 'e'.repeat(64), true), () => result(2, 'f'.repeat(64))]);
+		const first = await submitSale(d, session, head0, quote, paid);
+		expect(first.kind).toBe('queued');
 		const out = await submitTicket(d, session, head0, { kind: 'refund', quote: rq, settlement: back, restock: true, reason: '' });
 		expect(out.kind).toBe('done');
-		expect(kinds).toEqual(['sale', 'sale']);
+		expect(kinds).toEqual(['sale', 'sale', 'refund']);
+		expect(parseCanonical(sent[2])).toMatchObject({ sequence: 2 });
 	});
 
 	it('reads a ticket kept by an older app as a sale', () => {
 		const old = { payload: '{}', signature: 's', hash: 'h', sequence: 1, quote, settlement: paid };
 		expect(draftOf(old).kind).toBe('sale');
 		expect(draftOf({ ...old, kind: 'refund', quote: rq, restock: false })).toMatchObject({ kind: 'refund', restock: false, reason: '' });
+	});
+});
+
+describe('the offline queue', () => {
+	it('chains offline sales locally and marks them offline in the signed ticket', async () => {
+		const { d } = deps([]);
+		const a = await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		const b = await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		expect(a.ticket.sequence).toBe(1);
+		expect(b.ticket.sequence).toBe(2);
+		const pb = parseCanonical(b.ticket.payload) as Record<string, unknown>;
+		expect(pb).toMatchObject({ offline: true, previous_hash: a.ticket.hash });
+		expect(b.head).toMatchObject({ last_hash: b.ticket.hash, next_sequence: 3 });
+	});
+
+	it('sends the queue in order when the shop is back, flagged as queued', async () => {
+		const { d, sent, queued } = deps([() => result(1, 'a'.repeat(64)), () => result(2, 'b'.repeat(64))]);
+		await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		const res = await flushQueue(d, session);
+		expect(res.sent.map((r) => r.sequence)).toEqual([1, 2]);
+		expect(res.head?.next_sequence).toBe(3);
+		expect(queued).toEqual([true, true]);
+		expect((parseCanonical(sent[1]) as Record<string, unknown>).sequence).toBe(2);
+		expect(await waiting(d)).toBe(0);
+	});
+
+	it('stops at the first ticket the shop cannot be reached for, and keeps the rest', async () => {
+		const { d } = deps([() => result(1, 'a'.repeat(64)), () => new ApiError('network', 'down', 0)]);
+		for (let i = 0; i < 3; i++) await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		const res = await flushQueue(d, session);
+		expect(res.sent).toHaveLength(1);
+		expect(res.left).toBe(2);
+		expect(res.stopped?.code).toBe('network');
+		expect((await d.queue.list())[0].sent).toBe(true);
+	});
+
+	it('seals the whole queue again on a moved chain, keeping when each sale was made', async () => {
+		const moved: PosChainHead = { last_sequence: 4, last_number: 'T1-4', last_hash: 'c'.repeat(64), next_sequence: 5 };
+		const { d, sent } = deps([
+			() => new ApiError('chain_gap', 'expects 5', 409, { chain: moved }),
+			() => result(5, 'd'.repeat(64)),
+			() => result(6, 'e'.repeat(64)),
+		]);
+		await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		const res = await flushQueue(d, session);
+		expect(res.sent).toHaveLength(2);
+		const t5 = parseCanonical(sent[1]) as Record<string, unknown>;
+		const t6 = parseCanonical(sent[2]) as Record<string, unknown>;
+		expect(t5).toMatchObject({ sequence: 5, previous_hash: 'c'.repeat(64), offline: true });
+		expect(t6.sequence).toBe(6);
+		expect(t6.created_at).toBe(t5.created_at);
+	});
+
+	it('sets aside a queued ticket the shop refuses for good, and goes on', async () => {
+		const { d } = deps([() => new ApiError('tenders_mismatch', 'no', 409), () => result(2, 'b'.repeat(64))]);
+		await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		const res = await flushQueue(d, session);
+		expect(res.stuck.map((s) => s.code)).toEqual(['tenders_mismatch']);
+		expect(res.sent).toHaveLength(1);
+		expect(await d.queue.stuck()).toHaveLength(1);
+	});
+
+	it('takes over the single ticket an older app kept', async () => {
+		const kv = new MemoryKeyValueStore();
+		await kv.set('pos.pending.s1', JSON.stringify({ payload: '{}', signature: 's', hash: 'h', sequence: 1, quote, settlement: paid }));
+		const q = ticketQueue(kv, 's1');
+		const list = await q.list();
+		expect(list).toHaveLength(1);
+		expect(list[0].sent).toBe(true);
+		expect(await kv.get('pos.pending.s1')).toBeNull();
 	});
 });

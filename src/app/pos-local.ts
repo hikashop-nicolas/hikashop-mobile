@@ -1,10 +1,30 @@
-import { WebKeyValueStore, EMPTY_BASKET } from '../core';
-import type { Basket, Store } from '../core';
+import { IdbKeyValueStore, WebKeyValueStore, EMPTY_BASKET, catalogStore } from '../core';
+import type { Basket, PosChainHead, PosSession, Store } from '../core';
 import { deviceKeys } from './pos-keys';
 
 // What the till keeps on this device, per shop: the basket being rung up, the sale waiting for an
 // answer and whether a session is open here. Small, so localStorage.
 export const posKv = new WebKeyValueStore('hk.pos.');
+
+// The till's copy of the catalogue, too big for localStorage.
+export const posCatalog = catalogStore(new IdbKeyValueStore('hikashop-pos-catalog', new WebKeyValueStore('hk.poscat.')));
+
+// What the till needs to start without the shop: the open session, its chain head, the currency.
+export interface TillState {
+	session: PosSession;
+	head: PosChainHead | null;
+	mainCurrency?: number;
+}
+
+export async function loadTill(storeId: string): Promise<TillState | null> {
+	const raw = await posKv.get(`till.${storeId}`);
+	if (!raw) return null;
+	try { return JSON.parse(raw) as TillState; } catch { return null; }
+}
+
+export function saveTill(storeId: string, t: TillState | null): Promise<void> {
+	return t ? posKv.set(`till.${storeId}`, JSON.stringify(t)) : posKv.remove(`till.${storeId}`);
+}
 
 // The shop sells in person, and this device was paired to sell (P9).
 export function canSell(store: Store | null | undefined): boolean {
@@ -45,5 +65,8 @@ export async function forgetTill(storeId: string): Promise<void> {
 	markSession(storeId, null);
 	await posKv.remove(`basket.${storeId}`);
 	await posKv.remove(`pos.pending.${storeId}`);
+	await posKv.remove(`pos.queue.${storeId}`);
+	await posKv.remove(`till.${storeId}`);
+	await posCatalog.clear(storeId);
 	await deviceKeys.remove(storeId);
 }
