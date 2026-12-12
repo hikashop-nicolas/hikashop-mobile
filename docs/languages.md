@@ -20,60 +20,60 @@ else; run the generator and the app picks them up.
 
 | Locale | Strings | Coverage | Then reads | Source |
 | --- | --- | --- | --- | --- |
-| af-ZA | 852 / 852 | 100% | — | Written here |
-| ar-AA | 852 / 852 (+84 plural) | 100% | — | Written here |
-| bg-BG | 852 / 852 | 100% | — | Written here |
-| bs-BA | 852 / 852 (+21 plural) | 100% | — | Written here |
-| ca-ES | 852 / 852 (+12 plural) | 100% | — | Written here |
-| cs-CZ | 852 / 852 (+33 plural) | 100% | — | Written here |
-| da-DK | 852 / 852 | 100% | — | Written here |
-| de-DE | 852 / 852 | 100% | — | Written here |
-| el-GR | 852 / 852 | 100% | — | Written here |
-| es-ES | 852 / 852 (+12 plural) | 100% | — | Written here |
-| eu-ES | 852 / 852 | 100% | — | Written here |
-| fa-IR | 852 / 852 | 100% | — | Written here |
-| fi-FI | 852 / 852 | 100% | — | Written here |
-| gl-ES | 852 / 852 | 100% | — | Written here |
-| he-IL | 852 / 852 (+21 plural) | 100% | — | Written here |
-| hi-IN | 852 / 852 | 100% | — | Written here |
-| hr-HR | 852 / 852 (+21 plural) | 100% | — | Written here |
-| hu-HU | 852 / 852 | 100% | — | Written here |
-| hy-AM | 852 / 852 | 100% | — | Written here, **not checked by a native speaker** |
-| it-IT | 852 / 852 (+12 plural) | 100% | — | Written here |
-| kz-KZ | 852 / 852 | 100% | — | Written here, **not checked by a native speaker** |
-| lt-LT | 852 / 852 (+28 plural) | 100% | — | Written here |
-| lv-LV | 852 / 852 (+21 plural) | 100% | — | Written here |
-| mk-MK | 852 / 852 | 100% | — | Written here |
-| nb-NO | 852 / 852 | 100% | — | Written here |
-| nl-NL | 852 / 852 | 100% | — | Written here |
-| pl-PL | 852 / 852 (+42 plural) | 100% | — | Written here |
-| pt-BR | 852 / 852 (+7 plural) | 100% | — | Written here |
-| pt-PT | 852 / 852 (+7 plural) | 100% | — | Written here |
-| ro-RO | 852 / 852 (+21 plural) | 100% | — | Written here |
-| ru-RU | 852 / 852 (+42 plural) | 100% | — | Written here |
-| sk-SK | 852 / 852 (+36 plural) | 100% | — | Written here |
-| sl-SI | 852 / 852 (+42 plural) | 100% | — | Written here |
-| sr-RS | 852 / 852 (+21 plural) | 100% | — | Written here |
-| sr-YU | 852 / 852 (+21 plural) | 100% | — | Written here |
-| srp-ME | 852 / 852 (+21 plural) | 100% | — | Written here |
-| sv-SE | 852 / 852 | 100% | — | Written here |
-| tr-TR | 852 / 852 | 100% | — | Written here |
-| uk-UA | 849 / 852 (+42 plural) | 100% | — | Written here |
-| id-ID | 838 / 852 | 98% | — | Written here |
-| ja-JP | 838 / 852 | 98% | — | Written here |
-| th-TH | 838 / 852 | 98% | — | Written here |
-| vi-VN | 838 / 852 | 98% | — | Written here |
-| zh-CN | 838 / 852 | 98% | — | Written here |
-| zh-TW | 838 / 852 | 98% | — | Written here |
-| ko-KR | 837 / 852 | 98% | — | Written here |
-| ms-MY | 837 / 852 | 98% | — | Written here |
-| ar-AR | 212 / 852 | 25% | ar-AA | From HikaShop only |
-| es-CL | 205 / 852 | 24% | es-ES | From HikaShop only |
-| de-AT | 202 / 852 | 24% | de-DE | From HikaShop only |
-| de-CH | 202 / 852 | 24% | de-DE | From HikaShop only |
-| nl-BE | 193 / 852 | 23% | nl-NL | From HikaShop only |
-| fr-FR | 187 / 852 | 22% | fr | From HikaShop only |
-| fr-CA | 186 / 852 | 22% | fr-FR | From HikaShop only |
-| ar-DZ | 165 / 852 | 19% | ar-AA | From HikaShop only |
-| nl-NL-flemish | 143 / 852 | 17% | nl-NL | From HikaShop only |
-| sq-AL | 25 / 852 | 3% | — | From HikaShop only |
+| af-ZA | 855 / 855 | 100% | — | Written here |
+| ar-AA | 855 / 855 (+84 plural) | 100% | — | Written here |
+| bg-BG | 855 / 855 | 100% | — | Written here |
+| bs-BA | 855 / 855 (+21 plural) | 100% | — | Written here |
+| ca-ES | 855 / 855 (+12 plural) | 100% | — | Written here |
+| cs-CZ | 855 / 855 (+33 plural) | 100% | — | Written here |
+| da-DK | 855 / 855 | 100% | — | Written here |
+| de-DE | 855 / 855 | 100% | — | Written here |
+| el-GR | 855 / 855 | 100% | — | Written here |
+| es-ES | 855 / 855 (+12 plural) | 100% | — | Written here |
+| eu-ES | 855 / 855 | 100% | — | Written here |
+| fa-IR | 855 / 855 | 100% | — | Written here |
+| fi-FI | 855 / 855 | 100% | — | Written here |
+| gl-ES | 855 / 855 | 100% | — | Written here |
+| he-IL | 855 / 855 (+21 plural) | 100% | — | Written here |
+| hi-IN | 855 / 855 | 100% | — | Written here |
+| hr-HR | 855 / 855 (+21 plural) | 100% | — | Written here |
+| hu-HU | 855 / 855 | 100% | — | Written here |
+| hy-AM | 855 / 855 | 100% | — | Written here, **not checked by a native speaker** |
+| it-IT | 855 / 855 (+12 plural) | 100% | — | Written here |
+| kz-KZ | 855 / 855 | 100% | — | Written here, **not checked by a native speaker** |
+| lt-LT | 855 / 855 (+28 plural) | 100% | — | Written here |
+| lv-LV | 855 / 855 (+21 plural) | 100% | — | Written here |
+| mk-MK | 855 / 855 | 100% | — | Written here |
+| nb-NO | 855 / 855 | 100% | — | Written here |
+| nl-NL | 855 / 855 | 100% | — | Written here |
+| pl-PL | 855 / 855 (+42 plural) | 100% | — | Written here |
+| pt-BR | 855 / 855 (+7 plural) | 100% | — | Written here |
+| pt-PT | 855 / 855 (+7 plural) | 100% | — | Written here |
+| ro-RO | 855 / 855 (+21 plural) | 100% | — | Written here |
+| ru-RU | 855 / 855 (+42 plural) | 100% | — | Written here |
+| sk-SK | 855 / 855 (+36 plural) | 100% | — | Written here |
+| sl-SI | 855 / 855 (+42 plural) | 100% | — | Written here |
+| sr-RS | 855 / 855 (+21 plural) | 100% | — | Written here |
+| sr-YU | 855 / 855 (+21 plural) | 100% | — | Written here |
+| srp-ME | 855 / 855 (+21 plural) | 100% | — | Written here |
+| sv-SE | 855 / 855 | 100% | — | Written here |
+| tr-TR | 855 / 855 | 100% | — | Written here |
+| uk-UA | 852 / 855 (+42 plural) | 100% | — | Written here |
+| id-ID | 841 / 855 | 98% | — | Written here |
+| ja-JP | 841 / 855 | 98% | — | Written here |
+| th-TH | 841 / 855 | 98% | — | Written here |
+| vi-VN | 841 / 855 | 98% | — | Written here |
+| zh-CN | 841 / 855 | 98% | — | Written here |
+| zh-TW | 841 / 855 | 98% | — | Written here |
+| ko-KR | 840 / 855 | 98% | — | Written here |
+| ms-MY | 840 / 855 | 98% | — | Written here |
+| ar-AR | 212 / 855 | 25% | ar-AA | From HikaShop only |
+| es-CL | 205 / 855 | 24% | es-ES | From HikaShop only |
+| de-AT | 202 / 855 | 24% | de-DE | From HikaShop only |
+| de-CH | 202 / 855 | 24% | de-DE | From HikaShop only |
+| nl-BE | 193 / 855 | 23% | nl-NL | From HikaShop only |
+| fr-FR | 187 / 855 | 22% | fr | From HikaShop only |
+| fr-CA | 186 / 855 | 22% | fr-FR | From HikaShop only |
+| ar-DZ | 165 / 855 | 19% | ar-AA | From HikaShop only |
+| nl-NL-flemish | 143 / 855 | 17% | nl-NL | From HikaShop only |
+| sq-AL | 25 / 855 | 3% | — | From HikaShop only |

@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Modal, Spinner, QrScanner, BARCODE_FORMATS, isQrScanSupported } from '../../ui';
-import { setQuantity, quoteRequest, quoteMatches, ApiError, offlineQuote, searchCatalog, findByCode, tilePrice, variantsOf as catalogVariants, variantLabel } from '../../core';
-import type { Basket, CatalogItem, PosQuote, ProductSummary, ProductVariant } from '../../core';
+import { setQuantity, quoteRequest, quoteMatches, ApiError, offlinePrice, searchCatalog, findByCode, tilePrice, variantsOf as catalogVariants, variantLabel } from '../../core';
+import type { Basket, CatalogItem, OfflineRefusal, PosQuote, ProductSummary, ProductVariant } from '../../core';
 import type { TillCatalog } from './useTillCatalog';
 import { SearchPicker } from '../SearchPicker';
 import { codeOf, posError, usePosMoney } from './shared';
@@ -22,7 +22,7 @@ const NO_QUOTE: QuoteState = { quote: null, pricing: false, error: '', lineNotes
 
 // Prices the basket through the shop as it changes, so the cart shows the shop's own figures and
 // Pay opens on a total the shop has already confirmed (MOBILE_POS_PLAN.md, the pricing round trip).
-// Without the shop, the till prices from its catalogue copy (cash only, no coupon).
+// Without the shop, the till prices from its catalogue copy: walk-in, cash only, offline coupons only.
 export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce: number, catalog: TillCatalog, offline: boolean, onReach: (ok: boolean) => void): QuoteState {
 	const { client } = useStores();
 	const t = useT();
@@ -32,11 +32,11 @@ export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce: numb
 	reach.current = onReach;
 	const local = useCallback((): QuoteState => {
 		const p = catalog.meta.pricing;
-		const q = p ? offlineQuote(catalog.items, basket, p) : null;
-		if (q) return { quote: q, pricing: false, error: '', lineNotes: {}, offline: true };
-		return { ...NO_QUOTE, offline: true, error: basket.coupon.trim() ? t('pos.offline.noCoupon') : t('pos.offline.cannotPrice') };
+		const r = p ? offlinePrice(catalog.items, basket, p, catalog.coupons) : { refused: 'no_price' as const };
+		if ('quote' in r) return { quote: r.quote, pricing: false, error: '', lineNotes: {}, offline: true };
+		return { ...NO_QUOTE, offline: true, error: t(offlineMessage(r.refused)) };
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [catalog.items, catalog.meta, key, t]);
+	}, [catalog.items, catalog.meta, catalog.coupons, key, t]);
 	useEffect(() => {
 		if (!client || !basket.lines.length) { setState(NO_QUOTE); return; }
 		if (offline) { setState(local()); return; }
@@ -69,6 +69,14 @@ export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce: numb
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [client, key, fresh, nonce, t, offline, local]);
 	return state;
+}
+
+// Why the till cannot price a basket on its own, in words.
+function offlineMessage(r: OfflineRefusal): string {
+	if (r === 'customer') return 'pos.offline.noCustomer';
+	if (r === 'coupon_unknown') return 'pos.offline.couponUnknown';
+	if (r === 'empty' || r === 'no_price') return 'pos.offline.cannotPrice';
+	return 'pos.offline.couponNotApplicable';
 }
 
 interface Pick { product: number; label: string; code?: string }
@@ -322,7 +330,7 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 						<button type="button" className="hk-pos-chip-x" aria-label={t('pos.cart.couponRemove')} onClick={() => { setCoupon(''); onChange({ ...basket, coupon: '' }); }}><Icon name="close" size={14} /></button>
 					</span>
 				) : (
-					<button type="button" className="hk-pos-chip" disabled={offline} onClick={() => setCouponOpen((o) => !o)} aria-expanded={couponOpen}><Icon name="discount" size={16} /> {t('pos.cart.couponAdd')}</button>
+					<button type="button" className="hk-pos-chip" onClick={() => setCouponOpen((o) => !o)} aria-expanded={couponOpen}><Icon name="discount" size={16} /> {t('pos.cart.couponAdd')}</button>
 				)}
 				<div className="hk-grow" />
 				{basket.lines.length > 0 && <button type="button" className="hk-appbar-act" onClick={onClear}>{t('pos.cart.clear')}</button>}

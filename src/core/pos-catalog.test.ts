@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { MemoryKeyValueStore } from './storage';
-import { CATALOG_BUCKETS, EMPTY_META, catalogStore, findByCode, loadCatalog, offlineQuote, searchCatalog, staleBuckets, syncCatalog, tilePrice, applyStock } from './pos-catalog';
+import { CATALOG_BUCKETS, EMPTY_META, catalogStore, findByCode, loadCatalog, offlinePrice, offlineQuote, searchCatalog, staleBuckets, syncCatalog, tilePrice, applyStock } from './pos-catalog';
 import type { CatalogApi, CatalogFingerprint, CatalogItem, CatalogPricing } from './pos-catalog';
+import type { CatalogCoupon } from './pos-coupon';
 import { EMPTY_BASKET } from './pos';
 import type { Basket } from './pos';
 
@@ -128,5 +129,56 @@ describe('syncing the copy', () => {
 	it('fetches everything again when what prices every product moved', () => {
 		const local = { ...EMPTY_META, hash: 'h', global: 'g1', buckets: hashes('a') };
 		expect(staleBuckets(local, fp(hashes('a'), 'g2'))).toHaveLength(64);
+	});
+});
+
+describe('tiers, coupons and customers offline', () => {
+	const plain = (name: string, unit: string) => ({ name, unit, net: unit, taxes: [] });
+	const mug: CatalogItem = { id: 70, parent: 0, name: 'Mug', code: 'MUG', gtin: '', quantity: -1, has_variants: false, values: [], image: '', cats: [5], brand: 9,
+		price: plain('Mug', '10.00000'), tiers: [{ min: 3, price: plain('Mug', '9.00000') }, { min: 6, price: plain('Mug', '8.00000') }] };
+	const capS: CatalogItem = { id: 81, parent: 80, name: 'Cap S', code: 'CAP-S', gtin: '', quantity: -1, has_variants: false, values: ['S'], image: '', cats: [6],
+		price: plain('Cap', '5.00000'), tiers: [{ min: 4, price: plain('Cap', '4.00000') }], tier_parent: 80 };
+	const capL: CatalogItem = { ...capS, id: 82, code: 'CAP-L', values: ['L'] };
+	const cap: CatalogItem = { ...capS, id: 80, parent: 0, has_variants: true, price: null, tiers: undefined, tier_parent: undefined };
+	const shelf = new Map([mug, cap, capS, capL].map((i) => [i.id, i]));
+	const coupon = (c: Partial<CatalogCoupon>): CatalogCoupon => ({ code: 'X', start: 0, end: 0, flat: '0', percent: '0', tax: 'none', rates: [], product_only: false, products: [],
+		exclude_products: [], categories: [], exclude_categories: [], min_order: '0', max_order: '0', min_products: 0, max_products: 0, auto: false, ...c });
+	const now = 1_800_000_000_000;
+
+	it('takes the tier the quantity reaches', () => {
+		expect(offlineQuote(shelf, basket([[70, 2]]), pricing)!.total).toBe('20.00000');
+		expect(offlineQuote(shelf, basket([[70, 3]]), pricing)!.total).toBe('27.00000');
+		expect(offlineQuote(shelf, basket([[70, 6]]), pricing)!.lines[0].unit_price).toBe('8.00000');
+	});
+
+	it('counts every variant of the parent towards its tier', () => {
+		const q = offlineQuote(shelf, basket([[81, 2], [82, 2]]), pricing)!;
+		expect(q.lines.map((l) => l.unit_price)).toEqual(['4.00000', '4.00000']);
+		expect(q.total).toBe('16.00000');
+	});
+
+	it('applies a coupon the till knows, whatever the case it is typed in', () => {
+		const r = offlinePrice(shelf, { ...basket([[70, 2]]), coupon: 'save10' }, pricing, [coupon({ code: 'SAVE10', percent: '10' })], now);
+		expect('quote' in r && r.quote).toMatchObject({ coupon: 'SAVE10', discount: '2.00000', total: '18.00000' });
+	});
+
+	it('refuses a coupon it does not know, or one out of its dates or scope', () => {
+		const b = { ...basket([[70, 1]]), coupon: 'SAVE' };
+		expect(offlinePrice(shelf, b, pricing, [], now)).toEqual({ refused: 'coupon_unknown' });
+		expect(offlinePrice(shelf, b, pricing, [coupon({ code: 'SAVE', flat: '1', end: now / 1000 - 10 })], now)).toEqual({ refused: 'expired' });
+		expect(offlinePrice(shelf, b, pricing, [coupon({ code: 'SAVE', flat: '1', start: now / 1000 + 10 })], now)).toEqual({ refused: 'not_yet' });
+		expect(offlinePrice(shelf, b, pricing, [coupon({ code: 'SAVE', flat: '1', min_order: '50' })], now)).toEqual({ refused: 'min_order' });
+		expect(offlinePrice(shelf, b, pricing, [coupon({ code: 'SAVE', flat: '1', categories: [6] })], now)).toEqual({ refused: 'categories' });
+		expect(offlinePrice(shelf, b, pricing, [coupon({ code: 'SAVE', flat: '20' })], now)).toEqual({ refused: 'too_big' });
+	});
+
+	it('loads an automatic coupon by itself when it applies', () => {
+		const auto = [coupon({ code: 'AUTO', flat: '3', auto: true, min_order: '25' })];
+		expect(offlinePrice(shelf, basket([[70, 2]]), pricing, auto, now)).toMatchObject({ quote: { coupon: '', discount: '0.00000', total: '20.00000' } });
+		expect(offlinePrice(shelf, basket([[70, 3]]), pricing, auto, now)).toMatchObject({ quote: { coupon: '', discount: '3.00000', total: '24.00000' } });
+	});
+
+	it('sells offline to walk-in customers only', () => {
+		expect(offlinePrice(shelf, { ...basket([[70, 1]]), customer: { id: 4, name: 'A' } } as Basket, pricing)).toEqual({ refused: 'customer' });
 	});
 });

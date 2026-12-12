@@ -5,6 +5,8 @@
 import { fromUnits, roundUnits, toUnits } from './pos';
 import type { Basket, PosQuote } from './pos';
 import type { KeyValueStore } from './storage';
+import { applyCoupon } from './pos-coupon';
+import type { CatalogCoupon, CLine, CTax, CTotal, CouponRefusal } from './pos-coupon';
 
 export const CATALOG_BUCKETS = 64;
 export const CATALOG_BUCKETS_PER_CALL = 16;
@@ -16,6 +18,8 @@ export interface CatalogPricing {
 	decimals: number;
 	increment: string;
 	discount_before_tax: number;
+	// From shops whose catalogue carries coupons.
+	coupon_before_tax?: number;
 	floating_tax_prices: number;
 }
 
@@ -39,11 +43,20 @@ export interface CatalogItem {
 	image: string;
 	// null: the shop has no price for it, so it cannot be sold offline.
 	price: CatalogPrice | null;
+	// The unit price from a quantity on, lowest first (shops that send them).
+	tiers?: { min: number; price: CatalogPrice }[];
+	// A variant priced by its parent: its tier is chosen on the quantity of all that parent's variants.
+	tier_parent?: number;
+	// Its categories and brand, for a coupon's scope.
+	cats?: number[];
+	brand?: number;
 }
 
 export interface CatalogFingerprint {
 	hash: string;
 	global: string;
+	// The hash of the coupons the till may take offline (shops from 6.9.0 on).
+	coupons?: string;
 	buckets: string[];
 	pricing: CatalogPricing;
 }
@@ -51,6 +64,7 @@ export interface CatalogFingerprint {
 export interface CatalogMeta {
 	hash: string;
 	global: string;
+	coupons?: string;
 	buckets: string[];
 	pricing: CatalogPricing | null;
 	syncedAt: number;
@@ -80,6 +94,8 @@ export interface CatalogStore {
 	putMeta(storeId: string, meta: CatalogMeta): Promise<void>;
 	bucket(storeId: string, b: number): Promise<CatalogItem[]>;
 	putBucket(storeId: string, b: number, rows: CatalogItem[]): Promise<void>;
+	coupons(storeId: string): Promise<CatalogCoupon[]>;
+	putCoupons(storeId: string, list: CatalogCoupon[]): Promise<void>;
 	clear(storeId: string): Promise<void>;
 }
 
@@ -94,6 +110,8 @@ export function catalogStore(kv: KeyValueStore): CatalogStore {
 		putMeta: (id, m) => kv.set(`${id}.meta`, JSON.stringify(m)),
 		bucket: (id, b) => read(`${id}.b${b}`, [] as CatalogItem[]),
 		putBucket: (id, b, rows) => kv.set(`${id}.b${b}`, JSON.stringify(rows)),
+		coupons: (id) => read(`${id}.coupons`, [] as CatalogCoupon[]),
+		putCoupons: (id, list) => kv.set(`${id}.coupons`, JSON.stringify(list)),
 		async clear(id) {
 			for (const k of await kv.keys()) if (k.startsWith(`${id}.`)) await kv.remove(k);
 		},
@@ -103,6 +121,7 @@ export function catalogStore(kv: KeyValueStore): CatalogStore {
 export interface CatalogApi {
 	fingerprint(): Promise<CatalogFingerprint>;
 	buckets(list: number[]): Promise<{ pricing: CatalogPricing; buckets: Record<string, { hash: string; rows: CatalogItem[] }> }>;
+	coupons?(): Promise<{ hash: string; coupons: CatalogCoupon[] }>;
 }
 
 // Bring the copy up to date: one call when nothing changed, the changed buckets otherwise. The
@@ -110,7 +129,7 @@ export interface CatalogApi {
 export async function syncCatalog(api: CatalogApi, store: CatalogStore, storeId: string, now = Date.now): Promise<{ meta: CatalogMeta; fetched: number }> {
 	const local = await store.meta(storeId);
 	const remote = await api.fingerprint();
-	const stale = staleBuckets(local, remote);
+	const stale = staleBuckets({ ...local, hash: local.coupons === remote.coupons ? local.hash : '' }, remote);
 	const hashes = local.buckets.length === CATALOG_BUCKETS ? local.buckets.slice() : new Array<string>(CATALOG_BUCKETS).fill('');
 	for (const part of chunk(stale, CATALOG_BUCKETS_PER_CALL)) {
 		const got = await api.buckets(part);
@@ -121,19 +140,25 @@ export async function syncCatalog(api: CatalogApi, store: CatalogStore, storeId:
 			hashes[b] = data.hash;
 		}
 	}
+	let coupons = local.coupons ?? '';
+	if (remote.coupons !== undefined && remote.coupons !== coupons && api.coupons) {
+		const got = await api.coupons();
+		await store.putCoupons(storeId, got.coupons);
+		coupons = got.hash;
+	}
 	// The hashes read with the rows win; any that moved meanwhile are caught by the next sync.
-	const same = hashes.every((h, i) => h === remote.buckets[i]);
-	const meta: CatalogMeta = { hash: same ? remote.hash : '', global: remote.global, buckets: hashes, pricing: remote.pricing, syncedAt: now() };
+	const same = hashes.every((h, i) => h === remote.buckets[i]) && (remote.coupons === undefined || coupons === remote.coupons);
+	const meta: CatalogMeta = { hash: same ? remote.hash : '', global: remote.global, coupons, buckets: hashes, pricing: remote.pricing, syncedAt: now() };
 	await store.putMeta(storeId, meta);
 	return { meta, fetched: stale.length };
 }
 
-export async function loadCatalog(store: CatalogStore, storeId: string): Promise<{ meta: CatalogMeta; items: Map<number, CatalogItem> }> {
+export async function loadCatalog(store: CatalogStore, storeId: string): Promise<{ meta: CatalogMeta; items: Map<number, CatalogItem>; coupons: CatalogCoupon[] }> {
 	const meta = await store.meta(storeId);
 	const items = new Map<number, CatalogItem>();
-	if (!meta.pricing) return { meta, items };
+	if (!meta.pricing) return { meta, items, coupons: [] };
 	for (let b = 0; b < CATALOG_BUCKETS; b++) for (const it of await store.bucket(storeId, b)) items.set(it.id, it);
-	return { meta, items };
+	return { meta, items, coupons: await store.coupons(storeId) };
 }
 
 // ---- finding things in it ----
@@ -209,57 +234,113 @@ function shopRound(units: number, p: CatalogPricing): number {
 	return roundUnits(units, 10 ** Math.max(0, 5 - p.decimals));
 }
 
+// Why a basket cannot be priced offline. customer: offline sales are to the walk-in customer only.
+export type OfflineRefusal = 'empty' | 'no_price' | 'customer' | 'coupon_unknown' | CouponRefusal;
+
+// The unit figures a line sells at: the tier its quantity reaches, counted with every variant of the
+// same parent (priced by it or not) when it is priced by that parent, as HikaShop's cart counts it.
+export function unitPriceOf(items: Map<number, CatalogItem>, b: Basket, product: number): CatalogPrice | null {
+	const it = items.get(product);
+	if (!it?.price) return null;
+	if (!it.tiers?.length) return it.price;
+	let q = 0;
+	for (const l of b.lines) {
+		if (l.product === product) q += l.quantity;
+		else if (it.tier_parent && items.get(l.product)?.parent === it.tier_parent) q += l.quantity;
+	}
+	let price = it.price;
+	for (const t of it.tiers) if (t.min <= q) price = t.price;
+	return price;
+}
+
 // The quote the shop would give for this basket, worked out from the copy: each line from the
-// unit figures times the quantity, the sale's taxes per rate from the lines, the total as the
-// lines without tax plus the taxes, every figure rounded to the coin at the end. Null when a line
-// has no price in the copy, or a coupon is on the basket (the shop alone can check one).
-export function offlineQuote(items: Map<number, CatalogItem>, b: Basket, p: CatalogPricing): PosQuote | null {
-	if (!b.lines.length || b.coupon.trim()) return null;
+// unit figures of its tier times the quantity, the sale's taxes per rate from the lines, the total as
+// the lines without tax plus the taxes, then the coupon (typed, or one the shop loads by itself), every
+// figure rounded to the coin at the end. Refused when a line has no price in the copy, a customer is
+// attached, or the coupon is not one the till can check alone.
+export function offlinePrice(items: Map<number, CatalogItem>, b: Basket, p: CatalogPricing, coupons: CatalogCoupon[] = [], now = Date.now()): { quote: PosQuote } | { refused: OfflineRefusal } {
+	if (!b.lines.length) return { refused: 'empty' };
+	if (b.customer) return { refused: 'customer' };
 	const step = 10 ** Math.max(0, 5 - p.decimals);
 	const S = (u: number) => roundUnits(u, step);
 	const rates = new Map<string, { rate: string; amount: number; base: number }>();
 	let net = 0;
 	let gross = 0;
 	const lines: PosQuote['lines'] = [];
+	const clines: CLine[] = [];
 	for (const l of b.lines) {
-		const pr = items.get(l.product)?.price;
-		if (!pr) return null;
+		const it = items.get(l.product);
+		const pr = unitPriceOf(items, b, l.product);
+		if (!it || !pr) return { refused: 'no_price' };
 		const q = l.quantity;
 		const unit = shopRound(toUnits(pr.unit), p);
 		const lineTaxes: { name: string; base: string; amount: string }[] = [];
+		const ctaxes = new Map<string, CTax>();
 		for (const tx of pr.taxes) {
 			const a = shopRound(shopRound(toUnits(tx.amount), p) * q, p);
 			const base = shopRound(shopRound(toUnits(tx.base), p) * q, p);
 			lineTaxes.push({ name: tx.name, base: fromUnits(S(base)), amount: fromUnits(S(a)) });
+			ctaxes.set(tx.name, { rate: Number(tx.rate), amount: a / 1e5, base: base / 1e5 });
 			const r = rates.get(tx.name) ?? { rate: tx.rate, amount: 0, base: 0 };
 			r.amount += a;
 			r.base += base;
 			rates.set(tx.name, r);
 		}
-		net += shopRound(shopRound(toUnits(pr.net), p) * q, p);
+		const lineNet = shopRound(shopRound(toUnits(pr.net), p) * q, p);
+		net += lineNet;
 		const lineTotal = shopRound(unit * q, p);
 		gross += lineTotal;
 		lines.push({ product: l.product, quantity: q, name: pr.name, unit_price: fromUnits(S(unit)), total: fromUnits(S(lineTotal)), taxes: lineTaxes });
+		clines.push({ product: l.product, parent: it.parent, qty: q, net: lineNet / 1e5, gross: lineTotal / 1e5, taxes: ctaxes, cats: it.cats ?? [], brand: it.brand ?? 0 });
 	}
-	const names = [...rates.keys()].sort();
-	let tax = 0;
 	let taxRaw = 0;
+	for (const r of rates.values()) taxRaw += r.amount;
+	const total: CTotal = { net: net / 1e5, gross: (rates.size ? net + taxRaw : gross) / 1e5, taxes: new Map() };
+	for (const [name, r] of rates) total.taxes.set(name, { rate: Number(r.rate), amount: r.amount / 1e5, base: r.base / 1e5 });
+
+	let discount = 0;
+	let final = total;
+	const typed = b.coupon.trim();
+	const parentOf = (id: number) => { const it = items.get(id); return it ? { cats: it.cats ?? [], brand: it.brand ?? 0 } : null; };
+	if (typed) {
+		const c = coupons.find((x) => x.code.toLowerCase() === typed.toLowerCase());
+		if (!c) return { refused: 'coupon_unknown' };
+		const r = applyCoupon(c, clines, total, parentOf, p, now);
+		if (!r.ok) return { refused: r.reason };
+		final = r.total;
+		discount = r.discount;
+	} else {
+		// No coupon typed: the first one the shop loads by itself that applies.
+		for (const c of coupons) {
+			if (!c.auto) continue;
+			const r = applyCoupon(c, clines, total, parentOf, p, now);
+			if (r.ok) { final = r.total; discount = r.discount; break; }
+		}
+	}
+	const U = (x: number) => S(toUnits(x));
+	const names = [...final.taxes.keys()].sort();
+	let tax = 0;
 	const taxes = names.map((name) => {
-		const r = rates.get(name)!;
-		tax += S(r.amount);
-		taxRaw += r.amount;
-		return { name, rate: r.rate, base: fromUnits(S(r.base)), amount: fromUnits(S(r.amount)) };
+		const r = final.taxes.get(name)!;
+		const amount = U(r.amount);
+		tax += amount;
+		return { name, rate: rates.get(name)?.rate ?? fromUnits(toUnits(r.rate)), base: fromUnits(U(r.base)), amount: fromUnits(amount) };
 	});
-	const total = names.length ? net + taxRaw : gross;
-	return {
+	const coupon = typed ? coupons.find((x) => x.code.toLowerCase() === typed.toLowerCase())!.code : '';
+	return { quote: {
 		currency: p.currency,
-		customer: b.customer?.id ?? 0,
-		coupon: '',
+		customer: 0,
+		coupon,
 		lines,
-		discount: '0.00000',
+		discount: fromUnits(U(discount)),
 		taxes,
 		tax: fromUnits(tax),
-		total: fromUnits(S(total)),
+		total: fromUnits(U(final.gross)),
 		cash_increment: p.increment,
-	};
+	} };
+}
+
+export function offlineQuote(items: Map<number, CatalogItem>, b: Basket, p: CatalogPricing, coupons: CatalogCoupon[] = [], now = Date.now()): PosQuote | null {
+	const r = offlinePrice(items, b, p, coupons, now);
+	return 'quote' in r ? r.quote : null;
 }

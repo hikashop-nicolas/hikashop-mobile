@@ -16,6 +16,7 @@ import type {
 import type { LowStockItem } from './notify-settings';
 import type { PosRegister, PosOperator, PosSession, PosQuote, PosSaleResult, PosDenomination, PosTicketSummary, PosTicketDetail, PosRefundQuote, PosRefundResult, PosMovement, MovementType } from './pos';
 import type { CatalogFingerprint, CatalogPricing, CatalogItem } from './pos-catalog';
+import type { CatalogCoupon } from './pos-coupon';
 import type { AbandonBody, PosReceipt, PosReport } from './pos-receipt';
 
 export class ApiError extends Error {
@@ -220,6 +221,11 @@ export class ApiClient {
 	}
 
 	// Signed tickets this till gives up on, journalled before it forgets them. Recording twice is harmless.
+	// The coupons the till may take offline, with their scope resolved (shops from 6.9.0 on).
+	async posCatalogCoupons(): Promise<{ hash: string; coupons: CatalogCoupon[]; withheld: number }> {
+		return (await this.request<{ hash: string; coupons: CatalogCoupon[]; withheld: number }>('GET', 'pos/catalog/coupons')).data;
+	}
+
 	async posAbandon(body: AbandonBody): Promise<{ recorded: number; already: number; kept: number }> {
 		return (await this.request<{ recorded: number; already: number; kept: number }>('POST', 'pos/tickets/abandoned', { body, again: true })).data;
 	}
