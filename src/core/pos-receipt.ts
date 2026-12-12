@@ -2,7 +2,7 @@
 // (MOBILE_POS_PLAN.md, step 8).
 import { ApiError } from './api';
 import type { SealedSale, StuckTicket, TicketQueue, FlushResult } from './pos-sale';
-import type { PosSession, PosTender } from './pos';
+import type { PosClockSummary, PosSession, PosTender } from './pos';
 
 export interface PosShopIdentity {
 	name: string;
@@ -12,7 +12,7 @@ export interface PosShopIdentity {
 // A ticket as the shop prints it, or as the till prints a sale the shop has not seen yet.
 export interface PosReceipt {
 	number: string;
-	type: 'sale' | 'refund';
+	type: 'sale' | 'refund' | 'training';
 	// 1 for the original; more is a duplicate.
 	copy: number;
 	duplicate: boolean;
@@ -157,6 +157,9 @@ export interface PosReport {
 	hash: string;
 	previous_hash: string;
 	closure_id: number;
+	// Beside the sealed report, never in it: training tickets and clock problems of the session.
+	training?: { count: number; total: string; switched_on: number };
+	clock?: PosClockSummary;
 }
 
 // ---- unpairing (carry-over of step 7) ----

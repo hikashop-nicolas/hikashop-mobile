@@ -161,7 +161,7 @@ export async function flushQueue(deps: SaleDeps, session: PosSession, live = '')
 		} catch (e) {
 			if (!(e instanceof ApiError)) throw e;
 			const rec = recoveryOf(e.code, e.status);
-			if (rec === 'retry' || rec === 'key' || rec === 'session') {
+			if (rec === 'retry' || rec === 'key' || rec === 'session' || rec === 'training') {
 				// A live ticket the shop never answered is now a kept ticket like the others.
 				out.left = list.length;
 				out.stopped = { code: e.code, message: e.message };

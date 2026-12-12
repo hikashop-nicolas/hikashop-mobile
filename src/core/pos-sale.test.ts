@@ -301,3 +301,14 @@ describe('the offline queue', () => {
 		expect(await kv.get('pos.pending.s1')).toBeNull();
 	});
 });
+
+describe('a queue met by training mode', () => {
+	it('stays on the till, in order, until training is switched off', async () => {
+		const { d } = deps([() => new ApiError('training_on', 'training', 409)]);
+		await enqueue(d, session, head0, { kind: 'sale', quote, settlement: paid, offline: true });
+		const res = await flushQueue(d, session);
+		expect(res.stopped?.code).toBe('training_on');
+		expect(await waiting(d)).toBe(1);
+		expect(await d.queue.stuck()).toHaveLength(0);
+	});
+});

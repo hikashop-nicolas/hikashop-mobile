@@ -14,11 +14,13 @@ export type TenderPhase =
 
 // The only dialog in a sale: what is due, how it is paid, the change, then the ticket.
 // cashOnly: priced offline, where the plan takes cash alone.
-export function PosTender({ quote, decimals, phase, cashOnly, onConfirm, onClose, onNext, onPrint }: {
+export function PosTender({ quote, decimals, phase, cashOnly, training, onConfirm, onClose, onNext, onPrint }: {
 	quote: PosQuote;
 	decimals: number;
 	phase: TenderPhase;
 	cashOnly?: boolean;
+	// Training mode: the ticket is practice, said on every step.
+	training?: boolean;
 	onConfirm: (s: Settlement) => void;
 	onClose: () => void;
 	onNext: () => void;
@@ -51,13 +53,14 @@ export function PosTender({ quote, decimals, phase, cashOnly, onConfirm, onClose
 	if (phase.kind === 'done') {
 		const r = phase.result;
 		return (
-			<Modal title={t('pos.receipt.title')} onClose={onNext}>
+			<Modal title={training ? t('pos.training.ticket') : t('pos.receipt.title')} onClose={onNext}>
 				<div className="hk-pos-receipt">
 					{phase.change > 0 ? (<>
 						<div className="hk-pos-change-label">{t('pos.tender.change')}</div>
 						<div className="hk-pos-change" aria-live="assertive">{money(phase.change)}</div>
 					</>) : <p className="hk-pos-change-label" aria-live="assertive">{t('pos.receipt.noChange')}</p>}
 					<p className="hk-pos-ticketno"><Icon name="check" size={18} /> {t('pos.receipt.ticket', { number: r.number })}{r.order_number ? ` · ${t('pos.receipt.order', { number: r.order_number })}` : ''}</p>
+					{training && <p className="hk-pos-training-note" role="status">{t('pos.training.notSale')}</p>}
 					<p className="hk-muted">{money(r.total)}</p>
 					<Button autoFocus variant="pri" block className="hk-pos-big" onClick={onNext}>{t('pos.receipt.next')}</Button>
 					{onPrint && <Button block onClick={onPrint}><Icon name="print" size={18} /> {t('pos.print.receipt')}</Button>}
@@ -107,6 +110,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, onConfirm, onClose
 					</ul>
 				)}
 
+				{training && <div className="hk-pos-training-note" role="status">{t('pos.training.notSale')}</div>}
 				{cashOnly && <div className="hk-pos-offline-note" role="status">{t('pos.offline.cashOnly')}</div>}
 				{s.overpaid && <div className="hk-error-note" role="alert">{t('pos.tender.overpaid')}</div>}
 

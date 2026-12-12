@@ -216,6 +216,54 @@ describe('Point of sale', () => {
 		cy.contains('h1', 'The till is closed').should('be.visible');
 	});
 
+	it('trains on its own chain: banner, training receipt, nothing in the sales or the drawer', () => {
+		openTill();
+		cy.get('.hk-pos-tile-price', { timeout: 30000 }).should('have.length.greaterThan', 0);
+		cy.contains('.hk-pos-bar button', 'Menu').click();
+		cy.contains('[role="menuitemcheckbox"]', 'Start training').click();
+		cy.get('[data-testid="pos-training-banner"]', { timeout: 20000 }).should('contain', 'Training mode').and('contain', 'Training tickets: 0');
+		cy.get('.hk-pos').should('have.class', 'hk-pos--training');
+		// what would make a real record is not offered meanwhile
+		cy.contains('.hk-pos-bar button', 'Menu').click();
+		cy.contains('[role="menuitem"]', 'Refund a sale').should('be.disabled');
+		cy.contains('[role="menuitem"]', 'Cash in and out').should('be.disabled');
+		cy.get('body').type('{esc}');
+
+		cy.get('.hk-pos-tile').not(':contains("Choose a variant")').not(':contains("Out of stock")').filter(':has(.hk-pos-tile-price)').first().click();
+		cy.contains('button.hk-pos-pay', 'Pay').should('not.be.disabled').click();
+		cy.get('.hk-modal').within(() => {
+			cy.contains('TRAINING: not a sale').should('be.visible');
+			cy.get('.hk-pos-quickbtn').first().click();
+			cy.contains('button', 'Record the sale').click();
+			cy.contains(new RegExp(`Ticket ${env('posRegister')}-F\\d+`), { timeout: 20000 }).should('be.visible');
+			cy.contains('TRAINING: not a sale').should('be.visible');
+		});
+		cy.contains('button', 'Print the receipt').click();
+		cy.get('[data-testid="pos-receipt"]').should('contain', 'FORMATION / TRAINING, not a sale').and('contain', 'Training ticket');
+		cy.get('.hk-modal').last().find('button[aria-label="Close"]').click();
+		cy.contains('button', 'Next sale').click();
+		cy.get('[data-testid="pos-training-banner"]').should('contain', 'Training tickets: 1');
+		cy.get('.hk-pos-bar').should('not.contain', '1 sale');
+
+		// The X report counts it apart, outside the totals.
+		cy.contains('.hk-pos-bar button', 'Menu').click();
+		cy.contains('[role="menuitem"]', 'X report').click();
+		cy.get('[data-testid="pos-report-training"]', { timeout: 20000 }).should('contain', 'Training tickets: 1');
+		cy.get('[data-testid="pos-report"]').should('contain', '0 sales');
+		cy.contains('button', 'Back').click();
+
+		cy.contains('.hk-pos-bar button', 'Menu').click();
+		cy.contains('[role="menuitemcheckbox"]', 'Stop training').click();
+		cy.get('[data-testid="pos-training-banner"]').should('not.exist');
+		// the drawer expects the float alone: the training cash never reached it
+		cy.contains('.hk-pos-bar button', 'Menu').click();
+		cy.contains('[role="menuitem"]', 'Close the till').click();
+		cy.get('[data-testid="pos-close-training"]').should('contain', 'Training tickets: 1');
+		cy.contains('dt', 'Expected in the drawer').next().invoke('text').should('match', /100/);
+		cy.contains('button', 'Back').click();
+		closeLevel();
+	});
+
 	it('prices a tier and a coupon offline exactly as the shop does', () => {
 		cy.request({
 			url: `${env('posStoreUrl')}/index.php/hikashop-api/v1/products?limit=20&search=PX%20tiered%20soap`,

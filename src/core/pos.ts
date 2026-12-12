@@ -50,6 +50,29 @@ export interface PosSession {
 	counted_cash?: string;
 	difference?: string;
 	warnings?: { code: string; message: string; drift?: number }[];
+	// Training mode (fiscal follow-ups): its own chain, never a sale.
+	training?: PosTrainingState;
+	// Clock problems journalled for the session, counted by kind.
+	clock?: PosClockSummary;
+}
+
+export interface PosTrainingState {
+	on: boolean;
+	allowed: boolean;
+	offline: boolean;
+	tables: string;
+	label: string;
+	// The training chain head of the register, open sessions only.
+	chain?: PosChainHead;
+	count: number;
+	total: string;
+	switched_on: number;
+}
+
+export interface PosClockSummary { clock_order: number; clock_back: number; clock_drift: number; clock_jump: number }
+
+export function clockProblems(c?: PosClockSummary | null): number {
+	return c ? c.clock_order + c.clock_back + c.clock_drift + c.clock_jump : 0;
 }
 
 export interface PosLineTax {
@@ -443,6 +466,12 @@ export function ticketPayload(ctx: TicketContext, quote: PosQuote, s: Settlement
 	return out;
 }
 
+// A training ticket: a sale's fields on the register's training chain, numbered CODE-F{n}.
+export function trainingPayload(ctx: TicketContext, quote: PosQuote, s: Settlement): Record<string, unknown> {
+	const code = ctx.session.register.code;
+	return { ...ticketPayload(ctx, quote, s), type: 'training', training: true, number: `${code}-F${ctx.sequence}` };
+}
+
 // ---- refusals ----
 
 export type Recovery =
@@ -452,6 +481,7 @@ export type Recovery =
 	| 'basket' // fix the basket and try again
 	| 'retry' // nothing happened, or it may have: send the same ticket again
 	| 'session' // no open session any more
+	| 'training' // the till is in training mode: real tickets wait until it is switched off
 	| 'repair' // only pairing again helps
 	| 'stop'; // a bug or a version mismatch: say so
 
@@ -468,6 +498,8 @@ export function recoveryOf(code: string, status = 0): Recovery {
 		case 'refund_exceeds': case 'not_a_sale': case 'ticket_not_found': case 'empty_refund': case 'currency_mismatch':
 			return 'basket';
 		case 'no_session': case 'session_closed': return 'session';
+		case 'training_on': return 'training';
+		case 'training_off': case 'training_offline': case 'training_tab': case 'training_not_allowed': return 'basket';
 		case 'invalid_buckets': return 'stop';
 		case 'network': case 'sale_failed': case 'refund_failed': case 'bad_response': case 'http_error': return 'retry';
 	}

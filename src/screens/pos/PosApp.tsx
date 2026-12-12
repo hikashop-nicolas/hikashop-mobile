@@ -4,8 +4,8 @@ import { sealTicket } from 'hikashop-pos-signing';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
-import { EMPTY_BASKET, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, recoveryOf, reportStuck, submitTicket, ticketQueue, toUnits } from '../../core';
-import type { Basket, FloorTable, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft } from '../../core';
+import { EMPTY_BASKET, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt } from '../../core';
+import type { Basket, FloorTable, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft, TrainingTicket } from '../../core';
 import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
 import type { DeviceKeyRecord } from '../../app/pos-keys';
@@ -72,6 +72,9 @@ export default function PosApp() {
 	const [view, setView] = useState<'catalogue' | 'cart'>('catalogue');
 	// ordering at the table: the shop has the Restaurant plugin's tables switched on
 	const [tablesOn, setTablesOn] = useState(false);
+	// training mode: the last training ticket, printed by the till itself
+	const [trainingTicket, setTrainingTicket] = useState<TrainingTicket | null>(null);
+	const [switching, setSwitching] = useState(false);
 	const storeId = active?.id ?? '';
 	const queue = useMemo(() => ticketQueue(posKv, storeId), [storeId]);
 	const onReach = useCallback((ok: boolean) => setReachable(ok), []);
@@ -83,7 +86,8 @@ export default function PosApp() {
 	const increment = cur?.rounding_increment ?? 0;
 	const money = usePosMoney(currency);
 	const quote = useLiveQuote(basket, fresh, nonce, catalog, !online, onReach);
-	const tables = useTables(client, tablesOn && !!session && online && (phase === 'sell' || phase === 'tables'), notifySettings.sound !== false);
+	const training = !!session?.training?.on;
+	const tables = useTables(client, tablesOn && !training && !!session && online && (phase === 'sell' || phase === 'tables'), notifySettings.sound !== false);
 
 	const setBasket = useCallback((b: Basket) => {
 		setBasketState(b);
@@ -193,6 +197,7 @@ export default function PosApp() {
 				try { await repairKey(); flushing$.current = false; await flush(true); return; } catch { /* stays queued */ }
 			}
 			if (why === 'session') { setNotice({ text: posError(t, res.stopped!.code) }); void start(); }
+			if (why === 'training') setNotice({ text: posError(t, 'training_on') });
 		} catch {
 			// A fault of the device, not of the shop: the queue stays as it is.
 		} finally {
@@ -235,7 +240,52 @@ export default function PosApp() {
 		return out;
 	}
 
+	// Training on or off: online only, with nothing of the real chain waiting to be sent.
+	async function toggleTraining(): Promise<void> {
+		if (!client || !session || switching) return;
+		setSwitching(true);
+		try {
+			const st = await client.posTraining(!training);
+			setSession({ ...session, training: st });
+			setNotice({ text: st.on ? t('pos.training.started') : t('pos.training.stopped') });
+			if (st.on) setBasket({ ...basket, tab: null });
+		} catch (e) {
+			setNotice({ text: posError(t, codeOf(e)) });
+		} finally {
+			setSwitching(false);
+		}
+	}
+
+	// A training ticket: signed on the training chain, sent at once, printed by the till.
+	async function sendTraining(q: PosQuote, s: Settlement): Promise<void> {
+		if (!client || !key || !session) return;
+		if (!online) { setTender(null); setNotice({ text: posError(t, 'training_offline') }); return; }
+		if (basket.tab) { setTender(null); setNotice({ text: posError(t, 'training_tab') }); return; }
+		setTender({ quote: q, phase: { kind: 'sending' } });
+		const head = session.training?.chain ?? { last_sequence: 0, last_number: '', last_hash: '0'.repeat(64), next_sequence: 1 };
+		const out = await submitTraining({ send: (b) => client.posTrainingSale(b), seal: (payload, prev) => sealTicket(payload as never, prev, key.pair.privateKey) }, session, head, q, s);
+		if (out.kind === 'done') {
+			setTrainingTicket(out.ticket);
+			const tr = session.training!;
+			setSession({ ...session, training: { ...tr, chain: out.head, count: tr.count + 1, total: fromUnits(toUnits(tr.total) + toUnits(q.total)) } });
+			setTender({ quote: q, phase: { kind: 'done', result: out.ticket.result, change: toUnits(out.ticket.result.change) } });
+			return;
+		}
+		setTender(null);
+		if (out.kind === 'requote') { setFresh(out.quote); setNotice({ text: t('pos.requote', { amount: money(out.quote.total) }) }); return; }
+		if (out.code === 'training_off') refreshSession();
+		setNotice({ text: posError(t, out.code) });
+		setNonce((n) => n + 1);
+	}
+
+	async function printTraining(): Promise<void> {
+		if (!trainingTicket || !session) return;
+		const shop = (await loadShopIdentity(storeId)) ?? { name: active?.name ?? '', address: [] };
+		setPrinting(trainingReceipt(trainingTicket, session, shop));
+	}
+
 	async function send(q: PosQuote, s: Settlement, offline: boolean): Promise<void> {
+		if (training) return sendTraining(q, s);
 		setTender({ quote: q, phase: { kind: 'sending' }, offline });
 		const tab = basket.tab ? { id: basket.tab.id, rounds: basket.tab.rounds } : undefined;
 		if (offline) {
@@ -323,7 +373,7 @@ export default function PosApp() {
 	flushRef.current = flush;
 	const probe = catalog.sync;
 	useEffect(() => {
-		if (phase !== 'sell' || !network) return;
+		if (phase !== 'sell' || !network || training) return;
 		if (online && queued.length) void flushRef.current();
 		if (online && !queued.length) return;
 		const id = setInterval(() => {
@@ -331,7 +381,7 @@ export default function PosApp() {
 			else void probe();
 		}, PROBE_EVERY);
 		return () => clearInterval(id);
-	}, [phase, network, online, queued.length, probe]);
+	}, [phase, network, online, queued.length, probe, training]);
 
 	function nextSale() {
 		setTender(null);
@@ -359,6 +409,7 @@ export default function PosApp() {
 		close: async (table, reason) => { if (client) { await client.closeTable(table, reason); await tables.refresh(); } },
 		mark: async (round, status) => { if (client) { await client.setRoundStatus(round, status); await tables.refresh(); } },
 		pay: (table: FloorTable, tab: TableTab) => {
+			if (training) { setNotice({ text: posError(t, 'training_tab') }); setPhase('sell'); return; }
 			if (basket.lines.length && basket.tab?.id !== tab.id) setNotice({ text: t('pos.cart.cleared'), undo: basket });
 			setBasket({ ...basketOfTab(tab), tab: { id: tab.id, rounds: payableRounds(tab), name: table.name } });
 			setView('cart');
@@ -374,7 +425,7 @@ export default function PosApp() {
 	const q = quote.quote;
 
 	return (
-		<div className="hk-pos" data-view={view}>
+		<div className={`hk-pos${training ? ' hk-pos--training' : ''}`} data-view={view}>
 			<header className="hk-pos-bar">
 				<Icon name="till" size={22} />
 				{session ? (
@@ -394,7 +445,7 @@ export default function PosApp() {
 					</button>
 				)}
 				{stuck > 0 && <span className="hk-pos-net hk-pos-net--off" role="status">{t('pos.queue.stuck', { count: stuck })}</span>}
-				{tablesOn && session && (phase === 'sell' || phase === 'tables') && (
+				{tablesOn && session && !training && (phase === 'sell' || phase === 'tables') && (
 					<button type="button" className={`hk-btn hk-btn--sm hk-pos-tables-btn${phase === 'tables' ? ' hk-btn--pri' : ''}`} aria-pressed={phase === 'tables'}
 						aria-label={tables.unseen ? `${t('pos.tables.title')}, ${t('pos.tables.unseen', { count: tables.unseen })}` : t('pos.tables.title')}
 						onClick={() => setPhase(phase === 'tables' ? 'sell' : 'tables')}>
@@ -402,9 +453,19 @@ export default function PosApp() {
 						{tables.unseen > 0 && <span className="hk-pos-tables-n" aria-hidden="true">{tables.unseen}</span>}
 					</button>
 				)}
-				{phase === 'sell' && <TillMenu onPick={(p) => setPhase(p)} />}
+				{phase === 'sell' && (
+					<TillMenu onPick={(p) => (p === 'training' ? void toggleTraining() : setPhase(p))}
+						training={session?.training ? { on: training, allowed: session.training.allowed, disabled: switching || !online || (!training && queued.length > 0) } : undefined} />
+				)}
 				<button type="button" className="hk-iconbtn" onClick={leave} aria-label={t('pos.leave')} title={t('pos.leave')}><Icon name="close" size={22} /></button>
 			</header>
+
+			{training && session && (
+				<div className="hk-pos-training" role="status" data-testid="pos-training-banner">
+					<b>{t('pos.training.banner')}</b>
+					<span>{t('pos.training.bannerText', { count: session.training?.count ?? 0 })}</span>
+				</div>
+			)}
 
 			{phase === 'loading' && <div className="hk-pos-center"><Spinner /><span className="hk-muted">{t('pos.loading')}</span></div>}
 
@@ -501,7 +562,9 @@ export default function PosApp() {
 					onConfirm={(s) => void send(tender.quote, s, !!tender.offline)}
 					onClose={() => setTender(null)}
 					onNext={nextSale}
-					onPrint={tender.phase.kind === 'done' ? () => void printFromShop((tender.phase as { result: { number: string } }).result.number)
+					training={training}
+					onPrint={training && tender.phase.kind === 'done' ? () => void printTraining()
+						: tender.phase.kind === 'done' ? () => void printFromShop((tender.phase as { result: { number: string } }).result.number)
 						: tender.phase.kind === 'queued' ? () => void printQueued((tender.phase as { number: string }).number, (tender.phase as { hash?: string }).hash) : undefined} />
 			)}
 

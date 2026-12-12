@@ -19,6 +19,8 @@ import type { CatalogFingerprint, CatalogPricing, CatalogItem } from './pos-cata
 import type { CatalogCoupon } from './pos-coupon';
 import type { AbandonBody, PosReceipt, PosReport } from './pos-receipt';
 import type { TablesFloor, TableTab, TableRound, RoundStatus } from './pos-tables';
+import type { PosTrainingResult } from './pos-training';
+import type { PosTrainingState } from './pos';
 
 export class ApiError extends Error {
 	code: string;
@@ -174,6 +176,16 @@ export class ApiClient {
 	// queued: a ticket kept by the till and sent again, accepted at its signed price.
 	async posSale(body: { payload: string; signature: string; queued?: boolean; printed?: boolean; tab?: { id: number; rounds: number[] } }): Promise<PosSaleResult> {
 		return (await this.request<PosSaleResult>('POST', 'pos/sales', { body })).data;
+	}
+
+	// Training mode on or off for the open session; the shop journals the switch.
+	async posTraining(on: boolean): Promise<PosTrainingState> {
+		return (await this.request<PosTrainingState>('POST', 'pos/training', { body: { on }, again: true })).data;
+	}
+
+	// A signed training ticket: kept apart by the shop, in no total, order or stock.
+	async posTrainingSale(body: { payload: string; signature: string }): Promise<PosTrainingResult> {
+		return (await this.request<PosTrainingResult>('POST', 'pos/training/sales', { body })).data;
 	}
 
 	// Ordering at the table: the floor with each open tab, a sitting opened or closed, a round marked.

@@ -74,6 +74,7 @@ export function PosClose({ session, decimals, increment, unsynced, onBack, onClo
 				{expected !== null && <div><dt>{t('pos.close.expected')}</dt><dd><b>{money(expected)}</b></dd></div>}
 				{s.sales && <div className="hk-muted"><dt>{t('pos.close.salesTotal')} ({t('pos.bar.sales', { count: s.sales.count })})</dt><dd>{money(s.sales.total)}</dd></div>}
 				{s.refunds && s.refunds.count > 0 && <div className="hk-muted"><dt>{t('pos.close.refundsTotal')} ({t('pos.close.refunds', { count: s.refunds.count })})</dt><dd>−{money(s.refunds.total)}</dd></div>}
+				{s.training && s.training.count > 0 && <div className="hk-muted" data-testid="pos-close-training"><dt>{t('pos.training.tickets', { count: s.training.count })} ({t('pos.training.notSaleShort')})</dt><dd>{money(s.training.total)}</dd></div>}
 			</dl>
 			<CashCounter label={t('pos.close.counted')} value={counted} onChange={setCounted} decimals={decimals} increment={increment} format={money} />
 			{diff !== null && (

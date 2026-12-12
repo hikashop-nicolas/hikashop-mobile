@@ -263,3 +263,13 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 	body.hk-printing .hk-paper, body.hk-printing .hk-paper * { visibility: visible !important; }
 	body.hk-printing .hk-paper { position: absolute; left: 0; top: 0; width: 74mm; max-width: none; box-shadow: none; padding: 0; }
 }
+
+/* Training mode: a striped orange band and bar that no one takes for a real till. */
+.hk-pos--training .hk-pos-bar { background: repeating-linear-gradient(-45deg, var(--hk-warn-soft), var(--hk-warn-soft) 14px, var(--hk-surface) 14px, var(--hk-surface) 28px); border-bottom: 3px solid var(--hk-warn); }
+.hk-pos-training { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--hk-s1) var(--hk-s3); padding: var(--hk-s2) var(--hk-s4); background: var(--hk-warn); color: var(--hk-surface); text-align: center; }
+.hk-pos-training b { letter-spacing: .12em; text-transform: uppercase; }
+.hk-pos-training span { font-size: .9rem; }
+.hk-pos-training-note { font-weight: 700; color: var(--hk-warn); background: var(--hk-warn-soft); border: 2px dashed var(--hk-warn); border-radius: var(--hk-r-sm, 6px); padding: var(--hk-s2) var(--hk-s3); margin: 0; text-align: center; }
+.hk-pos-menu-item--training { border-top: 1px solid var(--hk-line); color: var(--hk-warn); font-weight: 600; }
+.hk-pos-menu-item:disabled { opacity: .45; cursor: default; }
+.hk-paper-training { font-size: 1.1em; }

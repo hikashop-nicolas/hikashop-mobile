@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { useT } from '../../i18n';
 import type { TFunc } from '../../i18n';
 import { Button, Icon, Modal } from '../../ui';
-import { receiptBody, ratePercent, toUnits, fromUnits } from '../../core';
+import { clockProblems, receiptBody, ratePercent, toUnits, fromUnits } from '../../core';
 import type { ApiClient, PosReceipt, PosReport, PosSessionReport } from '../../core';
 import { codeOf, posError, usePosMoney } from './shared';
 
@@ -39,13 +39,16 @@ export function ReceiptPaper({ receipt }: { receipt: PosReceipt }) {
 	const b = receiptBody(receipt);
 	const money = usePosMoney(b.currency || undefined);
 	const refund = receipt.type === 'refund';
+	const training = receipt.type === 'training';
+	const mark = training ? <p className="hk-paper-dup hk-paper-training">{t('pos.training.receipt')}</p> : null;
 	return (
-		<div className="hk-paper" data-testid="pos-receipt">
+		<div className={`hk-paper${training ? ' hk-paper--training' : ''}`} data-testid="pos-receipt">
+			{mark}
 			{receipt.duplicate && <p className="hk-paper-dup">{t('pos.print.duplicate', { copy: receipt.copy })}</p>}
 			<p className="hk-paper-center"><b>{receipt.shop.name}</b>{receipt.shop.address.map((l, i) => <span key={i}><br />{l}</span>)}</p>
 			<hr />
 			<p>
-				{refund ? t('pos.print.refund') : t('pos.print.sale')} <b>{receipt.number}</b><br />
+				{training ? t('pos.training.ticket') : refund ? t('pos.print.refund') : t('pos.print.sale')} <b>{receipt.number}</b><br />
 				{dateTime(b.created)}<br />
 				{t('pos.print.register', { name: `${receipt.register.name} (${receipt.register.code})` })}<br />
 				{t('pos.print.operator', { name: receipt.operator.name })}
@@ -92,6 +95,7 @@ export function ReceiptPaper({ receipt }: { receipt: PosReceipt }) {
 			</p>
 			{b.offline && <p className="hk-paper-small">{t('pos.print.offline')}</p>}
 			{receipt.local && <p className="hk-paper-small">{t('pos.print.local')}</p>}
+			{mark}
 		</div>
 	);
 }
@@ -105,7 +109,7 @@ export function ReceiptSheet({ receipt: first, client, onClose }: { receipt: Pos
 	const [busy, setBusy] = useState('');
 	const [note, setNote] = useState('');
 	const [err, setErr] = useState('');
-	const online = !!client && !receipt.local;
+	const online = !!client && !receipt.local && receipt.type !== 'training';
 
 	async function send() {
 		if (!client) return;
@@ -202,6 +206,23 @@ export function ReportPaper({ report }: { report: PosReport }) {
 			<Row label={t('pos.report.net')} value={money(r.perpetual.total)} strong />
 			<Row label={t('pos.report.salesAll')} value={money(r.perpetual.sales)} />
 			<Row label={t('pos.report.refundsAll')} value={money(r.perpetual.refunds)} />
+			{report.training && (report.training.count > 0 || report.training.switched_on > 0) && (
+				<div data-testid="pos-report-training">
+					<h3>{t('pos.training.title')}</h3>
+					<p className="hk-paper-small">{t('pos.training.notInTotals')}</p>
+					<Row label={t('pos.training.tickets', { count: report.training.count })} value={money(report.training.total)} />
+					<Row label={t('pos.training.switchedOn')} value={report.training.switched_on} />
+				</div>
+			)}
+			{clockProblems(report.clock) > 0 && (
+				<div data-testid="pos-report-clock">
+					<h3>{t('pos.clock.title')}</h3>
+					{report.clock!.clock_order > 0 && <Row label={t('pos.clock.order')} value={report.clock!.clock_order} />}
+					{report.clock!.clock_back > 0 && <Row label={t('pos.clock.back')} value={report.clock!.clock_back} />}
+					{report.clock!.clock_drift > 0 && <Row label={t('pos.clock.drift')} value={report.clock!.clock_drift} />}
+					{report.clock!.clock_jump > 0 && <Row label={t('pos.clock.jump')} value={report.clock!.clock_jump} />}
+				</div>
+			)}
 			{report.hash && (
 				<p className="hk-paper-small">
 					{t('pos.print.hash')}: {short(report.hash)}<br />

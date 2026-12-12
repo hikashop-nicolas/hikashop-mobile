@@ -3,7 +3,8 @@ import { useT } from '../../i18n';
 import { Icon } from '../../ui';
 import type { IconName } from '../../ui';
 
-type Pick = 'refund' | 'cash' | 'tickets' | 'report' | 'close';
+export type TillPick = 'refund' | 'cash' | 'tickets' | 'report' | 'close' | 'training';
+type Pick = TillPick;
 const ITEMS: { key: Pick; icon: IconName; label: string }[] = [
 	{ key: 'refund', icon: 'refund', label: 'pos.menu.refund' },
 	{ key: 'cash', icon: 'cash', label: 'pos.menu.cash' },
@@ -12,8 +13,11 @@ const ITEMS: { key: Pick; icon: IconName; label: string }[] = [
 	{ key: 'close', icon: 'till', label: 'pos.bar.close' },
 ];
 
+export interface TillTraining { on: boolean; allowed: boolean; disabled: boolean }
+
 // What the till does besides selling, one tap away from the bar and out of the way of the sale.
-export function TillMenu({ onPick }: { onPick: (p: Pick) => void }) {
+// In training, what would make a real record (refund, cash) is not offered.
+export function TillMenu({ onPick, training }: { onPick: (p: Pick) => void; training?: TillTraining }) {
 	const t = useT();
 	const [open, setOpen] = useState(false);
 	const box = useRef<HTMLDivElement>(null);
@@ -38,10 +42,17 @@ export function TillMenu({ onPick }: { onPick: (p: Pick) => void }) {
 				<div className="hk-pos-menu-list" role="menu">
 					{ITEMS.map((it, i) => (
 						<button key={it.key} ref={i === 0 ? first : undefined} type="button" role="menuitem" className="hk-pos-menu-item"
+							disabled={!!training?.on && (it.key === 'refund' || it.key === 'cash')}
 							onClick={() => { setOpen(false); onPick(it.key); }}>
 							<Icon name={it.icon} size={20} /> {t(it.label)}
 						</button>
 					))}
+					{training?.allowed && (
+						<button type="button" role="menuitemcheckbox" aria-checked={training.on} className="hk-pos-menu-item hk-pos-menu-item--training" disabled={training.disabled}
+							onClick={() => { setOpen(false); onPick('training'); }}>
+							<Icon name="report" size={20} /> {training.on ? t('pos.training.stop') : t('pos.training.start')}
+						</button>
+					)}
 				</div>
 			)}
 		</div>
