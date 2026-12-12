@@ -19,6 +19,8 @@ export const messages: Partial<Messages> = {
 	'pos.cart.couponAdd': "Kupon",
 	'pos.cart.total': "Totali",
 	'pos.open.locked': "Bllokuar",
+	'pos.print.total': "Totali",
+	'pos.report.tenders': "Pagesat",
 	'pos.retry': "Provoni sërish",
 	'pos.tender.card_external': "Karta",
 	'pos.tender.title': "Pagesa",
