@@ -38,3 +38,6 @@ keystore.b64
 
 # device test screenshots
 tools/device/screenshots
+
+# The vendored signing module ships its build (packages/*/VENDORED.md).
+!packages/*/dist

@@ -38,6 +38,7 @@
 		"@capacitor/status-bar": "^7.0.6",
 		"barcode-detector": "3.2.3",
 		"cropt": "^1.3.0",
+		"hikashop-pos-signing": "file:packages/hikashop-pos-signing",
 		"react": "^19.2.7",
 		"react-dom": "^19.2.7",
 		"react-router-dom": "^7.18.1"

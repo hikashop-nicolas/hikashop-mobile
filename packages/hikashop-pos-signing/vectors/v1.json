@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "about": "Test vectors for the HikaShop POS signing module, profile v1. See README.md.",
+  "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "key": {
+    "algorithm": "ES256",
+    "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhtX9OVQTlaX0JWmvdayzRH1DPpQv57r/NRLXLsuNmF5ttKRtFbGOIxdsGX0zUZoaCfv3xo2QC2x6wjfvNy0uyw==",
+    "fingerprint": "add1d0eb61a4b16e2ad0167378b74d5af3bd43f6b6bb15d4d7d296c8bbfff326"
+  },
+  "canonical": [
+    {
+      "name": "key_order",
+      "input": "{\"b\":1,\"a\":2,\"c\":{\"z\":true,\"y\":null}}",
+      "canonical": "{\"a\":2,\"b\":1,\"c\":{\"y\":null,\"z\":true}}",
+      "sha256": "e238c7551aeab3a4d63763242b13268386f4975976255faf6cd722430bbe8800"
+    },
+    {
+      "name": "key_order_ascii",
+      "input": "{\"ab\":3,\"a_b\":1,\"a1\":2,\"a\":4}",
+      "canonical": "{\"a\":4,\"a1\":2,\"a_b\":1,\"ab\":3}",
+      "sha256": "5724135484ad0cc763b0db6450e39b96cb13b1c9b33f5f22cb75ff68830ec92d"
+    },
+    {
+      "name": "whitespace",
+      "input": "{\n  \"a\" : [ 1 , 2 ] ,\t\"b\" : false\r\n}",
+      "canonical": "{\"a\":[1,2],\"b\":false}",
+      "sha256": "94ddbefa996ecc80821bedff456f7c32d9bfc7565d846cf6de1fe9ce81f2580b"
+    },
+    {
+      "name": "integers",
+      "input": "{\"zero\":0,\"neg\":-42,\"max\":9007199254740991,\"min\":-9007199254740991,\"negzero\":-0}",
+      "canonical": "{\"max\":9007199254740991,\"min\":-9007199254740991,\"neg\":-42,\"negzero\":0,\"zero\":0}",
+      "sha256": "0c7fed7fca018cc5dd4aa4708ec5e627beeddcf4c048261537ba8cc40e6bc079"
+    },
+    {
+      "name": "escapes",
+      "input": "{\"s\":\"q \\\" b \\\\ s \\/ t \\t n \\n r \\r bs \\b ff \\f nul \\u0000 us \\u001F del \u007f\"}",
+      "canonical": "{\"s\":\"q \\\" b \\\\ s / t \\t n \\n r \\r bs \\b ff \\f nul \\u0000 us \\u001f del \u007f\"}",
+      "sha256": "a995b08e72196bd697936b81d42a5a134cb392a6cf7b05c81a8821ca1a663675"
+    },
+    {
+      "name": "unicode",
+      "input": "{\"s\":\"caf\\u00E9 \\u2713 \\u65e5\\u672c \\ud83d\\ude00 \\u2028 \\u2029\"}",
+      "canonical": "{\"s\":\"caf\u00e9 \u2713 \u65e5\u672c \ud83d\ude00 \u2028 \u2029\"}",
+      "sha256": "bc6f9a4742dcbcf6ccc06852ff961d2269d90e406c025cfc3b9901c82eae2751"
+    },
+    {
+      "name": "raw_unicode",
+      "input": "{\"s\":\"Cr\u00e8me br\u00fbl\u00e9e\"}",
+      "canonical": "{\"s\":\"Cr\u00e8me br\u00fbl\u00e9e\"}",
+      "sha256": "080c9deabcf8cde25160859a0d04c8427603335cf1f482896d94480b3e7cccf9"
+    },
+    {
+      "name": "empty_containers",
+      "input": "{\"o\":{},\"a\":[],\"n\":[[],{},[{}]]}",
+      "canonical": "{\"a\":[],\"n\":[[],{},[{}]],\"o\":{}}",
+      "sha256": "616c3aea2d8a87d9dafc941727f62c13bb158c977db29688545f7d9733f9c8e5"
+    },
+    {
+      "name": "amounts_are_strings",
+      "input": "{\"total\":\"12.30000\",\"rate\":\"0.20000\",\"qty\":3}",
+      "canonical": "{\"qty\":3,\"rate\":\"0.20000\",\"total\":\"12.30000\"}",
+      "sha256": "2a8da33628e27e4b5fda361d342dcd47a6fea52f3643c55dd43c9b4c3757741d"
+    },
+    {
+      "name": "array_order_kept",
+      "input": "{\"a\":[3,1,2,\"b\",\"a\",null,true]}",
+      "canonical": "{\"a\":[3,1,2,\"b\",\"a\",null,true]}",
+      "sha256": "8e20eaeb1ff8b4acc4105b42c5a28ac6250c8e1efb1b55936acf21c63a9ddb53"
+    },
+    {
+      "name": "nested_32",
+      "input": "{\"a\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}",
+      "canonical": "{\"a\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}",
+      "sha256": "91ef44a43121d37b9a759a0b32e2986dd3f2c3819f6553053865b6bab41e3d18"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "float",
+      "input": "{\"a\":1.5}"
+    },
+    {
+      "name": "float_negative",
+      "input": "{\"a\":-0.25}"
+    },
+    {
+      "name": "integer_too_big",
+      "input": "{\"a\":9007199254740992}"
+    },
+    {
+      "name": "integer_too_small",
+      "input": "{\"a\":-9007199254740992}"
+    },
+    {
+      "name": "lone_high_surrogate",
+      "input": "{\"a\":\"x\\ud800y\"}"
+    },
+    {
+      "name": "lone_low_surrogate",
+      "input": "{\"a\":\"\\udc00\"}"
+    },
+    {
+      "name": "key_uppercase",
+      "input": "{\"A\":1}"
+    },
+    {
+      "name": "key_starts_with_digit",
+      "input": "{\"1a\":1}"
+    },
+    {
+      "name": "key_starts_with_underscore",
+      "input": "{\"_a\":1}"
+    },
+    {
+      "name": "key_proto",
+      "input": "{\"__proto__\":1}"
+    },
+    {
+      "name": "key_dash",
+      "input": "{\"a-b\":1}"
+    },
+    {
+      "name": "key_empty",
+      "input": "{\"\":1}"
+    },
+    {
+      "name": "key_non_ascii",
+      "input": "{\"\u00e9\":1}"
+    },
+    {
+      "name": "key_too_long",
+      "input": "{\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\":1}"
+    },
+    {
+      "name": "top_level_array",
+      "input": "[1]"
+    },
+    {
+      "name": "top_level_string",
+      "input": "\"x\""
+    },
+    {
+      "name": "top_level_number",
+      "input": "1"
+    },
+    {
+      "name": "nested_33",
+      "input": "{\"a\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"
+    }
+  ],
+  "not_canonical": [
+    {
+      "name": "unsorted",
+      "text": "{\"b\":1,\"a\":2}"
+    },
+    {
+      "name": "space",
+      "text": "{\"a\": 1}"
+    },
+    {
+      "name": "trailing_newline",
+      "text": "{\"a\":1}\n"
+    },
+    {
+      "name": "float_form_of_integer",
+      "text": "{\"a\":1.0}"
+    },
+    {
+      "name": "exponent",
+      "text": "{\"a\":1e3}"
+    },
+    {
+      "name": "escaped_non_ascii",
+      "text": "{\"a\":\"\\u00e9\"}"
+    },
+    {
+      "name": "escaped_slash",
+      "text": "{\"a\":\"\\/\"}"
+    },
+    {
+      "name": "uppercase_hex_escape",
+      "text": "{\"a\":\"\\u001F\"}"
+    },
+    {
+      "name": "long_escape_for_short",
+      "text": "{\"a\":\"\\u000a\"}"
+    },
+    {
+      "name": "duplicate_key",
+      "text": "{\"a\":1,\"a\":1}"
+    },
+    {
+      "name": "negative_zero",
+      "text": "{\"a\":-0}"
+    },
+    {
+      "name": "leading_bom",
+      "text": "\ufeff{\"a\":1}"
+    }
+  ],
+  "chain": [
+    {
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.60000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.60000\",\"type\":\"sale\",\"v\":1}",
+      "sha256": "e830de1edea44324e5f96277282b886acf8ef9c9e19e1aef01349ec871b3b889",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "signature": "avC2BWqWzZqNKBzQNz2FPiuVeGCKEEk3sH-nxvi9WJk4fgj5nvhvCu5yCm5CnpyL6RkpHCPiLnhYh-uGAHzLBA"
+    },
+    {
+      "payload": "{\"created_at\":1797000065000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Croque \\\"maison\\\" \u00e0 l'ancienne\",\"price\":\"11.75000\",\"product\":44,\"quantity\":2,\"tax\":\"2.13636\",\"tax_rate\":\"0.10000\",\"total\":\"23.50000\"}],\"number\":\"T1-2\",\"operator\":157,\"previous_hash\":\"e830de1edea44324e5f96277282b886acf8ef9c9e19e1aef01349ec871b3b889\",\"register\":\"T1\",\"sequence\":2,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"2.13636\",\"base\":\"21.36364\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"20.00000\",\"type\":\"meal_voucher\"},{\"amount\":\"3.50000\",\"reference\":\"\",\"type\":\"card_external\"}],\"total\":\"23.50000\",\"type\":\"sale\",\"v\":1}",
+      "sha256": "4eb3ddeb65a3a88c75259988ab0f5f488b353a4f23aae654a4c2189860665f2a",
+      "previous_hash": "e830de1edea44324e5f96277282b886acf8ef9c9e19e1aef01349ec871b3b889",
+      "signature": "Frs255UKgJ6hdPiqsLOOqRhPbgqmHk4pY0viSiuHP70qKJ06t87fgrnjmdK3svNIRmkZ5LMgG7cIvJIF19DFrw"
+    },
+    {
+      "payload": "{\"created_at\":1797000130000,\"currency\":\"EUR\",\"device\":12,\"lines\":[],\"number\":\"T1-3\",\"operator\":157,\"previous_hash\":\"4eb3ddeb65a3a88c75259988ab0f5f488b353a4f23aae654a4c2189860665f2a\",\"register\":\"T1\",\"sequence\":3,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[],\"tenders\":[],\"total\":\"0.00000\",\"type\":\"sale\",\"v\":1}",
+      "sha256": "7556b01cc3a55a91424d9bcd3a75aac69d5a29ad498a1ccc2e68f39948ce6c66",
+      "previous_hash": "4eb3ddeb65a3a88c75259988ab0f5f488b353a4f23aae654a4c2189860665f2a",
+      "signature": "twbtYvCD_lg3jbgde5e5yjS9P3U-Vsy8HyPK7_73btNmxQ8lU-yyV0pxhWA6GUihLH8efgltUvPNwt5Z94Tl_A"
+    }
+  ],
+  "signatures": [
+    {
+      "name": "valid",
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.60000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.60000\",\"type\":\"sale\",\"v\":1}",
+      "signature": "Jz4mmsOSGZJK5Q60z4zB51WLvfPICNNLOdRMAm12XXWD4-XLPTCF0O6aSK_lFyOCRHToB9PbQeSmj2nB5gbO5w",
+      "result": "ok"
+    },
+    {
+      "name": "high_s",
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.60000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.60000\",\"type\":\"sale\",\"v\":1}",
+      "signature": "Jz4mmsOSGZJK5Q60z4zB51WLvfPICNNLOdRMAm12XXV8HBozws96MBFlt1Aa6Nx9eHISpdM8XKBNKmEBFlxWag",
+      "result": "ok"
+    },
+    {
+      "name": "bit_flipped",
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.60000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.60000\",\"type\":\"sale\",\"v\":1}",
+      "signature": "Jz4mmsOSGZJK5Q60z4zB51WLvfPICNNLOdRMAm12XXWD4-XLPTCF0O6aSK_lFyOCRHToB9PbQeSmj2nB5gbO5g",
+      "result": "bad_signature"
+    },
+    {
+      "name": "payload_changed",
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.50000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.50000\",\"type\":\"sale\",\"v\":1}",
+      "signature": "Jz4mmsOSGZJK5Q60z4zB51WLvfPICNNLOdRMAm12XXWD4-XLPTCF0O6aSK_lFyOCRHToB9PbQeSmj2nB5gbO5w",
+      "result": "bad_signature"
+    },
+    {
+      "name": "other_ticket",
+      "payload": "{\"created_at\":1797000065000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Croque \\\"maison\\\" \u00e0 l'ancienne\",\"price\":\"11.75000\",\"product\":44,\"quantity\":2,\"tax\":\"2.13636\",\"tax_rate\":\"0.10000\",\"total\":\"23.50000\"}],\"number\":\"T1-2\",\"operator\":157,\"previous_hash\":\"e830de1edea44324e5f96277282b886acf8ef9c9e19e1aef01349ec871b3b889\",\"register\":\"T1\",\"sequence\":2,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"2.13636\",\"base\":\"21.36364\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"20.00000\",\"type\":\"meal_voucher\"},{\"amount\":\"3.50000\",\"reference\":\"\",\"type\":\"card_external\"}],\"total\":\"23.50000\",\"type\":\"sale\",\"v\":1}",
+      "signature": "Jz4mmsOSGZJK5Q60z4zB51WLvfPICNNLOdRMAm12XXWD4-XLPTCF0O6aSK_lFyOCRHToB9PbQeSmj2nB5gbO5w",
+      "result": "bad_signature"
+    },
+    {
+      "name": "der_encoded",
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.60000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.60000\",\"type\":\"sale\",\"v\":1}",
+      "signature": "MEUCICc-JprDkhmSSuUOtM-MwedVi73zyAjTSznUTAJtdl11AiEAg-Plyz0whdDumkiv5RcjgkR06AfT20Hkpo9pweYGzuc",
+      "result": "bad_signature_encoding"
+    },
+    {
+      "name": "short",
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.60000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.60000\",\"type\":\"sale\",\"v\":1}",
+      "signature": "Jz4mmsOSGZJK5Q60z4zB51WLvfPICNNLOdRMAm12XXWD4-XLPTCF0O6aSK_lFyOCRHToB9PbQeSmj2nB5gbO",
+      "result": "bad_signature_encoding"
+    },
+    {
+      "name": "padded_base64",
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.60000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.60000\",\"type\":\"sale\",\"v\":1}",
+      "signature": "Jz4mmsOSGZJK5Q60z4zB51WLvfPICNNLOdRMAm12XXWD4-XLPTCF0O6aSK_lFyOCRHToB9PbQeSmj2nB5gbO5w==",
+      "result": "bad_signature_encoding"
+    },
+    {
+      "name": "standard_base64",
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.60000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.60000\",\"type\":\"sale\",\"v\":1}",
+      "signature": "+//7//v/+//7//v/+//7//v/+//7//v/+//7//v/+//7//v/+//7//v/+//7//v/+//7//v/+//7//v/+//7/w",
+      "result": "bad_signature_encoding"
+    },
+    {
+      "name": "zero",
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.60000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.60000\",\"type\":\"sale\",\"v\":1}",
+      "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "result": "bad_signature"
+    },
+    {
+      "name": "not_canonical",
+      "payload": "{\"created_at\":1797000000000,\"currency\":\"EUR\",\"device\":12,\"lines\":[{\"name\":\"Espresso\",\"price\":\"1.80000\",\"product\":31,\"quantity\":2,\"tax\":\"0.32727\",\"tax_rate\":\"0.10000\",\"total\":\"3.60000\"}],\"number\":\"T1-1\",\"operator\":157,\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register\":\"T1\",\"sequence\":1,\"session\":17,\"signing\":\"1.0.0\",\"taxes\":[{\"amount\":\"0.32727\",\"base\":\"3.27273\",\"rate\":\"0.10000\"}],\"tenders\":[{\"amount\":\"3.60000\",\"given\":\"5.00000\",\"type\":\"cash\"}],\"total\":\"3.60000\",\"type\":\"sale\",\"v\":1 }",
+      "signature": "Jz4mmsOSGZJK5Q60z4zB51WLvfPICNNLOdRMAm12XXWD4-XLPTCF0O6aSK_lFyOCRHToB9PbQeSmj2nB5gbO5w",
+      "result": "not_canonical"
+    }
+  ]
+}

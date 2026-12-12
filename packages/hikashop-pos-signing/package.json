@@ -1,0 +1,22 @@
+{
+  "name": "hikashop-pos-signing",
+  "version": "1.0.0",
+  "description": "Ticket signing for the HikaShop point of sale: canonical serialization, hash chain and device signature (ECDSA P-256 through WebCrypto), with the test vectors the server's verifier also passes.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vectors/v1.json": "./vectors/v1.json"
+  },
+  "files": [
+    "dist",
+    "vectors"
+  ],
+  "sideEffects": false
+}
