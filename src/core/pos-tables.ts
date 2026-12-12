@@ -1,10 +1,26 @@
 // Ordering at the table (hikashop _plans/inprogress/PHASE_R_PLAN.md): the floor the Restaurant plugin draws, each
 // table with its open tab, the rounds guests send from their phones, and the bill paid as one sale of the till.
 
-import type { Basket } from './pos';
+import type { Basket, BasketLine } from './pos';
+import { sameLine } from './pos';
 
 export type RoundStatus = 'sent' | 'seen' | 'served' | 'cancelled';
 export type TableShape = 'round' | 'square' | 'long' | 'banquette' | 'stool';
+
+export interface TableRoundOption {
+	product: number;
+	quantity: number;
+	name: string;
+	unit: string;
+}
+
+// a choice of a dish (a HikaShop item custom field): its value as stored, and in words
+export interface TableRoundField {
+	key: string;
+	name: string;
+	value: string;
+	text: string;
+}
 
 export interface TableRoundLine {
 	product: number;
@@ -12,11 +28,16 @@ export interface TableRoundLine {
 	name: string;
 	unit: string;
 	note: string;
+	options?: TableRoundOption[];
+	fields?: TableRoundField[];
 }
 
 export interface TableRound {
 	id: number;
 	tab: number;
+	// the table whose QR code sent it, and the phone (0 when not known)
+	table?: number;
+	phone?: number;
 	number: number;
 	status: RoundStatus;
 	created: number;
@@ -32,17 +53,30 @@ export interface TableTab {
 	opened_by: number;
 	opened_by_name: string;
 	guests: number;
+	// the tables of the sitting, first opened first: more than one when joined
+	tables?: { id: number; name: string }[];
+	claim?: number;
 	phones: number;
-	pin: string;
-	pin_locked: boolean;
+	phone_list?: TablePhone[];
 	unseen: number;
 	total: string;
 	rounds: TableRound[];
-	// the dishes of the rounds not cancelled, summed by product: the basket of the bill
-	lines: { product: number; quantity: number; name: string }[];
+	// the dishes of the rounds not cancelled, summed by product and choices, each option a line: the bill's basket
+	lines: { product: number; quantity: number; name: string; fields?: Record<string, string>; detail?: string }[];
 	closed?: number;
 	ticket?: string;
 	order_id?: number;
+}
+
+// a phone that joined the sitting with the table's QR code
+export interface TablePhone {
+	id: number;
+	label: string;
+	table: number;
+	joined: number;
+	seen: number;
+	removed: boolean;
+	rounds: number;
 }
 
 export interface FloorTable {
@@ -71,7 +105,6 @@ export interface FloorRoom {
 
 export interface TablesFloor {
 	rooms: FloorRoom[];
-	pin: boolean;
 	now: number;
 	currency: number;
 }
@@ -86,11 +119,25 @@ export function allTables(floor: TablesFloor | null): FloorTable[] {
 	return floor ? floor.rooms.flatMap((r) => r.tables) : [];
 }
 
-// The rounds not seen yet, oldest first, each with its table: the feed of the till.
+// The names of a sitting's tables: "T1 + T2" when joined.
+export function tabTables(t: FloorTable): string {
+	const list = t.tab?.tables ?? [];
+	return list.length > 1 ? list.map((x) => x.name).join(' + ') : t.name;
+}
+
+// The rounds not seen yet, oldest first, each with its table: the feed of the till. A joined sitting's round once,
+// under the table whose QR code sent it.
 export function roundFeed(floor: TablesFloor | null): { table: FloorTable; round: TableRound }[] {
 	const out: { table: FloorTable; round: TableRound }[] = [];
-	for (const t of allTables(floor)) {
-		for (const r of t.tab?.rounds ?? []) if (r.status === 'sent') out.push({ table: t, round: r });
+	const done = new Set<number>();
+	const tables = allTables(floor);
+	for (const t of tables) {
+		if (!t.tab || done.has(t.tab.id)) continue;
+		done.add(t.tab.id);
+		for (const r of t.tab.rounds) {
+			if (r.status !== 'sent') continue;
+			out.push({ table: tables.find((x) => x.id === r.table && x.tab?.id === t.tab?.id) ?? t, round: r });
+		}
 	}
 	return out.sort((a, b) => a.round.created - b.round.created || a.round.id - b.round.id);
 }
@@ -107,24 +154,44 @@ export function payableRounds(tab: TableTab): number[] {
 	return tab.rounds.filter((r) => r.status !== 'cancelled').map((r) => r.id);
 }
 
-// The basket of a table's bill: its dishes summed by product.
+// The basket of a table's bill: its dishes summed by product and choices, each option a line of its own.
 export function basketOfTab(tab: TableTab): Basket {
 	return {
-		lines: tab.lines.filter((l) => l.quantity > 0).map((l) => ({ product: l.product, quantity: l.quantity, label: l.name })),
+		lines: tab.lines.filter((l) => l.quantity > 0).map((l) => {
+			const line: BasketLine = { product: l.product, quantity: l.quantity, label: l.name };
+			if (l.fields && Object.keys(l.fields).length) {
+				line.fields = l.fields;
+				if (l.detail) line.detail = l.detail;
+			}
+			return line;
+		}),
 		coupon: '',
 		customer: null,
 	};
 }
 
+// The choices of a round's line as the till's basket keeps them: name key => value.
+function fieldsOf(l: TableRoundLine): Record<string, string> | undefined {
+	if (!l.fields?.length) return undefined;
+	const out: Record<string, string> = {};
+	for (const f of l.fields) out[f.key] = f.value;
+	return out;
+}
+
 // The basket again after the guests sent more: the new rounds' dishes added to what the operator has.
 export function mergeRounds(basket: Basket, rounds: TableRound[]): Basket {
 	const lines = basket.lines.map((l) => ({ ...l }));
+	const add = (product: number, quantity: number, label: string, fields?: Record<string, string>, detail?: string) => {
+		const at = lines.findIndex((x) => sameLine(x, product, fields));
+		if (at >= 0) lines[at].quantity += quantity;
+		else lines.push(fields ? { product, quantity, label, fields, detail } : { product, quantity, label });
+	};
 	for (const r of rounds) {
 		if (r.status === 'cancelled') continue;
 		for (const l of r.lines) {
-			const at = lines.findIndex((x) => x.product === l.product);
-			if (at >= 0) lines[at].quantity += l.quantity;
-			else lines.push({ product: l.product, quantity: l.quantity, label: l.name });
+			const f = fieldsOf(l);
+			add(l.product, l.quantity, l.name, f, f ? l.fields?.map((x) => (x.name ? `${x.name}: ` : '') + x.text).join(', ') : undefined);
+			for (const o of l.options ?? []) add(o.product, o.quantity, o.name);
 		}
 	}
 	return { ...basket, lines };

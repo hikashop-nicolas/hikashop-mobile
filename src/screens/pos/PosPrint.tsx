@@ -59,7 +59,7 @@ export function ReceiptPaper({ receipt }: { receipt: PosReceipt }) {
 			<hr />
 			{b.lines.map((l, i) => (
 				<div key={i} className="hk-paper-line">
-					<div>{l.name}</div>
+					<div>{l.name}{l.detail && <><br /><small>{l.detail}</small></>}</div>
 					<Row label={`${l.quantity} x ${money(l.unit_price)}`} value={money(l.total)} />
 				</div>
 			))}

@@ -121,7 +121,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, onConfir
 							<div className="hk-pos-change" aria-live="assertive">{money(s.change)}</div>
 						</>) : <p className="hk-pos-change-label">{t('pos.receipt.noChange')}</p>}
 						<Button variant="pri" block className="hk-pos-big" disabled={sending} onClick={() => onConfirm(s)}>
-							<Icon name="check" size={20} /> {sending ? t('pos.tender.recording') : t('pos.tender.confirm')}
+							<Icon name="check" size={20} /> {sending ? t('pos.tender.recording') : t(training ? 'pos.tender.confirmTraining' : 'pos.tender.confirm')}
 						</Button>
 					</div>
 				) : !s.overpaid && (

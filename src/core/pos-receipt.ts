@@ -31,7 +31,7 @@ export interface PosReceipt {
 	local?: boolean;
 }
 
-export interface ReceiptLine { name: string; quantity: number; unit_price: string; total: string }
+export interface ReceiptLine { name: string; quantity: number; unit_price: string; total: string; detail?: string }
 export interface ReceiptTax { name: string; rate: string; base: string; amount: string }
 
 // What a receipt says, read from its signed text.
@@ -56,7 +56,7 @@ export function receiptBody(r: PosReceipt): ReceiptBody {
 	const arr = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 	return {
 		created: typeof p.created_at === 'number' ? p.created_at : r.received * 1000,
-		lines: arr<Record<string, unknown>>(p.lines).map((l) => ({ name: str(l.name), quantity: Number(l.quantity) || 0, unit_price: str(l.unit_price, '0'), total: str(l.total, '0') })),
+		lines: arr<Record<string, unknown>>(p.lines).map((l) => ({ name: str(l.name), quantity: Number(l.quantity) || 0, unit_price: str(l.unit_price, '0'), total: str(l.total, '0'), ...(str(l.detail) ? { detail: str(l.detail) } : {}) })),
 		taxes: arr<Record<string, unknown>>(p.taxes).map((t) => ({ name: str(t.name), rate: str(t.rate, '0'), base: str(t.base, '0'), amount: str(t.amount, '0') })),
 		tenders: arr<PosTender>(p.tenders),
 		total: str(p.total, '0'),

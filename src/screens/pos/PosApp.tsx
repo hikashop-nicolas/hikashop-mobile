@@ -4,7 +4,7 @@ import { sealTicket } from 'hikashop-pos-signing';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
-import { EMPTY_BASKET, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt } from '../../core';
+import { EMPTY_BASKET, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, tabTables, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt } from '../../core';
 import type { Basket, FloorTable, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft, TrainingTicket } from '../../core';
 import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
@@ -408,10 +408,13 @@ export default function PosApp() {
 		open: async (table, guests) => { if (client) { await client.openTable(table, guests); await tables.refresh(); } },
 		close: async (table, reason) => { if (client) { await client.closeTable(table, reason); await tables.refresh(); } },
 		mark: async (round, status) => { if (client) { await client.setRoundStatus(round, status); await tables.refresh(); } },
+		join: async (table, other) => { if (client) { await client.joinTable(table, other); await tables.refresh(); } },
+		unjoin: async (table) => { if (client) { await client.unjoinTable(table); await tables.refresh(); } },
+		removePhone: async (phone) => { if (client) { await client.removeTablePhone(phone); await tables.refresh(); } },
 		pay: (table: FloorTable, tab: TableTab) => {
 			if (training) { setNotice({ text: posError(t, 'training_tab') }); setPhase('sell'); return; }
 			if (basket.lines.length && basket.tab?.id !== tab.id) setNotice({ text: t('pos.cart.cleared'), undo: basket });
-			setBasket({ ...basketOfTab(tab), tab: { id: tab.id, rounds: payableRounds(tab), name: table.name } });
+			setBasket({ ...basketOfTab(tab), tab: { id: tab.id, rounds: payableRounds(tab), name: tabTables(table) } });
 			setView('cart');
 			setPhase('sell');
 		},

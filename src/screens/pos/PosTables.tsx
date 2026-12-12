@@ -1,19 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner } from '../../ui';
-import { CHAIR_D, chairs, roundFeed, tableState } from '../../core';
-import type { FloorRoom, FloorTable, RoundStatus, TableRound, TableTab, TablesFloor } from '../../core';
+import { CHAIR_D, chairs, roundFeed, tabTables, tableState } from '../../core';
+import type { FloorRoom, FloorTable, RoundStatus, TableRound, TableRoundLine, TableTab, TablesFloor } from '../../core';
 import { clockTime, codeOf, posError } from './shared';
 
 export interface TablesActions {
 	open: (table: number, guests: number) => Promise<void>;
 	close: (table: number, reason: string) => Promise<void>;
 	mark: (round: number, status: RoundStatus) => Promise<void>;
+	join: (table: number, other: number) => Promise<void>;
+	unjoin: (table: number) => Promise<void>;
+	removePhone: (phone: number) => Promise<void>;
 	pay: (table: FloorTable, tab: TableTab) => void;
 }
 
 // The floor as the Restaurant plugin draws it (media/js/floor.js), each table coloured by its sitting.
-function FloorPlan({ room, selected, onPick, label }: { room: FloorRoom; selected: number; onPick: (id: number) => void; label: (t: FloorTable) => string }) {
+function FloorPlan({ room, selected, onPick, label, money }: { room: FloorRoom; selected: number; onPick: (id: number) => void; label: (t: FloorTable) => string; money: (v: string) => string }) {
 	const w = room.width + 60;
 	const h = room.height + 60;
 	return (
@@ -43,12 +46,17 @@ function FloorPlan({ room, selected, onPick, label }: { room: FloorRoom; selecte
 								: <rect x={-t.w / 2} y={-t.h / 2} width={t.w} height={t.h} rx={6} className="hk-tables-top" />}
 						</g>
 						<text x={t.x} y={t.y + (stool ? 6 : t.tab ? -2 : 8)} className="hk-tables-name" textAnchor="middle" aria-hidden="true">{t.name}</text>
-						{t.tab && !stool && <text x={t.x} y={t.y + 20} className="hk-tables-badge" textAnchor="middle" aria-hidden="true">{unseen ? `● ${unseen}` : `${t.tab.guests || ''}`}</text>}
+						{t.tab && !stool && <text x={t.x} y={t.y + 20} className="hk-tables-badge" textAnchor="middle" aria-hidden="true">{unseen ? `● ${unseen} · ` : ''}{money(t.tab.total)}</text>}
 					</g>
 				);
 			})}
 		</svg>
 	);
+}
+
+// A dish's options and choices in words: "Fries · Cooking: Rare".
+function lineExtras(l: TableRoundLine): string {
+	return [...(l.options ?? []).map((o) => o.name), ...(l.fields ?? []).map((f) => (f.name ? `${f.name}: ` : '') + f.text)].join(' · ');
 }
 
 // In the feed (table given) a round is seen or served; in the table's panel it can also be cancelled.
@@ -62,13 +70,16 @@ function RoundCard({ round, money, onMark, busy, table }: { round: TableRound; m
 				<span className={`hk-tables-status is-${round.status}`}>{t(`pos.tables.status.${round.status}`)}</span>
 			</div>
 			<ul className="hk-tables-lines">
-				{round.lines.map((l, i) => (
-					<li key={i}>
-						<span className="hk-tables-qty">{l.quantity} ×</span>
-						<span className="hk-tables-dish">{l.name}{l.note && <small>{l.note}</small>}</span>
-						<span className="hk-tables-amount">{money(String(Number(l.unit) * l.quantity))}</span>
-					</li>
-				))}
+				{round.lines.map((l, i) => {
+					const extra = lineExtras(l);
+					return (
+						<li key={i}>
+							<span className="hk-tables-qty">{l.quantity} ×</span>
+							<span className="hk-tables-dish">{l.name}{extra && <small>{extra}</small>}{l.note && <small>{l.note}</small>}</span>
+							<span className="hk-tables-amount">{money(String((Number(l.unit) + (l.options ?? []).reduce((s, o) => s + Number(o.unit), 0)) * l.quantity))}</span>
+						</li>
+					);
+				})}
 			</ul>
 			{round.status !== 'served' && round.status !== 'cancelled' && (
 				<div className="hk-tables-round-acts">
@@ -82,15 +93,16 @@ function RoundCard({ round, money, onMark, busy, table }: { round: TableRound; m
 }
 
 // The panel of the table picked: open it, follow its rounds, pay or close it.
-function TablePanel({ table, actions, money, pinOn }: { table: FloorTable; actions: TablesActions; money: (v: string) => string; pinOn: boolean }) {
+function TablePanel({ table, actions, money, free }: { table: FloorTable; actions: TablesActions; money: (v: string) => string; free: FloorTable[] }) {
 	const t = useT();
+	const [joining, setJoining] = useState(0);
 	const [guests, setGuests] = useState(Math.max(1, table.min || 2));
 	const [busy, setBusy] = useState(false);
 	const [err, setErr] = useState('');
 	const [closing, setClosing] = useState(false);
 	const [reason, setReason] = useState('');
 	const tab = table.tab;
-	useEffect(() => { setGuests(Math.max(1, table.min || 2)); setClosing(false); setReason(''); setErr(''); }, [table.id, table.min]);
+	useEffect(() => { setGuests(Math.max(1, table.min || 2)); setClosing(false); setReason(''); setErr(''); setJoining(0); }, [table.id, table.min]);
 
 	async function run(f: () => Promise<void>) {
 		setBusy(true);
@@ -102,7 +114,7 @@ function TablePanel({ table, actions, money, pinOn }: { table: FloorTable; actio
 	return (
 		<section className="hk-tables-panel" aria-labelledby="hk-tables-panel-h">
 			<div className="hk-tables-panel-head">
-				<h2 id="hk-tables-panel-h" className="hk-pos-h1">{t('pos.tables.table', { name: table.name })}</h2>
+				<h2 id="hk-tables-panel-h" className="hk-pos-h1">{t('pos.tables.table', { name: tabTables(table) })}</h2>
 				<span className={`hk-tables-state is-${tableState(table)}`}>{t(`pos.tables.state.${tableState(table)}`)}</span>
 			</div>
 			{err && <div className="hk-error-note" role="alert">{err}</div>}
@@ -123,9 +135,41 @@ function TablePanel({ table, actions, money, pinOn }: { table: FloorTable; actio
 					<dl className="hk-pos-summary">
 						<div><dt>{t('pos.tables.opened')}</dt><dd>{clockTime(tab.opened)}{tab.opened_by_name ? ` · ${tab.opened_by_name}` : ''}</dd></div>
 						<div><dt>{t('pos.tables.guests')}</dt><dd>{tab.guests || '-'}{tab.phones ? ` · ${t('pos.tables.phones', { count: tab.phones })}` : ''}</dd></div>
-						{pinOn && tab.pin && <div><dt>{t('pos.tables.pin')}</dt><dd><b className="hk-tables-pin">{tab.pin}</b>{tab.pin_locked && <span className="hk-pos-out"> {t('pos.tables.pinLocked')}</span>}</dd></div>}
 						<div><dt>{t('pos.tables.total')}</dt><dd><b>{money(tab.total)}</b></dd></div>
 					</dl>
+					<div className="hk-tables-join">
+						{(tab.tables ?? []).length > 1 && (tab.tables ?? []).map((x) => (
+							<Button key={x.id} size="sm" disabled={busy} onClick={() => void run(() => actions.unjoin(x.id))}>{t('pos.tables.unjoin', { name: x.name })}</Button>
+						))}
+						{free.length > 0 && (
+							<form className="hk-tables-joinform" onSubmit={(e) => { e.preventDefault(); if (joining) void run(() => actions.join(table.id, joining)); }}>
+								<label className="hk-sr-only" htmlFor="hk-tables-join">{t('pos.tables.joinWith')}</label>
+								<select id="hk-tables-join" className="hk-input" value={joining} onChange={(e) => setJoining(Number(e.target.value))}>
+									<option value={0}>{t('pos.tables.joinWith')}</option>
+									{free.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+								</select>
+								<Button type="submit" size="sm" disabled={busy || !joining}>{t('pos.tables.join')}</Button>
+							</form>
+						)}
+					</div>
+					{(tab.phone_list ?? []).length > 0 && (
+						<section className="hk-tables-phones" aria-labelledby="hk-tables-phones-h">
+							<h3 id="hk-tables-phones-h" className="hk-pos-label">{t('pos.tables.phonesTitle')}</h3>
+							<ul>
+								{(tab.phone_list ?? []).map((p, i) => {
+									const name = p.label || t('pos.tables.phoneN', { n: i + 1 });
+									const at = (tab.tables ?? []).find((x) => x.id === p.table);
+									return (
+										<li key={p.id} className={p.removed ? 'is-removed' : ''}>
+											<span className="hk-tables-phone-name">{name}<small>{[at && (tab.tables ?? []).length > 1 ? at.name : '', clockTime(p.joined), t('pos.tables.phoneRounds', { count: p.rounds })].filter(Boolean).join(' · ')}</small></span>
+											{p.removed ? <span className="hk-muted">{t('pos.tables.phoneRemoved')}</span>
+												: <Button size="sm" variant="danger" disabled={busy} aria-label={t('pos.tables.removePhoneX', { name })} onClick={() => void run(() => actions.removePhone(p.id))}>{t('pos.tables.removePhone')}</Button>}
+										</li>
+									);
+								})}
+							</ul>
+						</section>
+					)}
 					{tab.rounds.length === 0 ? <p className="hk-muted">{t('pos.tables.noRounds')}</p> : (
 						<ol className="hk-tables-rounds" aria-label={t('pos.tables.rounds')}>
 							{tab.rounds.slice().reverse().map((r) => <RoundCard key={r.id} round={r} money={money} busy={busy} onMark={(s) => void run(() => actions.mark(r.id, s))} />)}
@@ -173,7 +217,9 @@ export function PosTables({ floor, error, actions, money, onBack }: {
 	const label = (x: FloorTable) => {
 		const st = tableState(x);
 		const parts = [t('pos.tables.table', { name: x.name }), t(`pos.tables.state.${st}`)];
+		if (x.tab && (x.tab.tables ?? []).length > 1) parts.push(t('pos.tables.joinedWith', { names: tabTables(x) }));
 		if (x.tab?.unseen) parts.push(t('pos.tables.unseen', { count: x.tab.unseen }));
+		if (x.tab) parts.push(t('pos.tables.totalIs', { amount: money(x.tab.total) }));
 		return parts.join(', ');
 	};
 	function pick(id: number) {
@@ -205,7 +251,7 @@ export function PosTables({ floor, error, actions, money, onBack }: {
 			{floor && room && (
 				<div className="hk-tables-body">
 					<div className="hk-tables-floor">
-						<FloorPlan room={room} selected={selected} onPick={pick} label={label} />
+						<FloorPlan room={room} selected={selected} onPick={pick} label={label} money={money} />
 						<ul className="hk-tables-legend" aria-hidden="true">
 							<li><span className="hk-tables-dot is-free" />{t('pos.tables.state.free')}</li>
 							<li><span className="hk-tables-dot is-open" />{t('pos.tables.state.open')}</li>
@@ -224,7 +270,7 @@ export function PosTables({ floor, error, actions, money, onBack }: {
 								</ol>
 							)}
 						</section>
-						{table ? <TablePanel table={table} actions={actions} money={money} pinOn={!!floor.pin} /> : <p className="hk-muted hk-tables-pickhint">{t('pos.tables.pick')}</p>}
+						{table ? <TablePanel table={table} actions={actions} money={money} free={rooms.flatMap((r) => r.tables).filter((x) => !x.tab)} /> : <p className="hk-muted hk-tables-pickhint">{t('pos.tables.pick')}</p>}
 					</div>
 				</div>
 			)}

@@ -1,17 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { basketOfTab, chairs, mergeRounds, newRoundIds, payableRounds, roundFeed, tableState } from './pos-tables';
+import { basketOfTab, chairs, mergeRounds, newRoundIds, payableRounds, roundFeed, tabTables, tableState } from './pos-tables';
+import { quoteRequest, sameLine, setQuantity } from './pos';
 import type { FloorTable, TableRound, TableTab, TablesFloor } from './pos-tables';
 
 const round = (id: number, status: TableRound['status'], created: number, lines: [number, number, string][] = []): TableRound => ({
 	id, tab: 1, number: id, status, created, total: '0', lines: lines.map(([product, quantity, name]) => ({ product, quantity, name, unit: '1', note: '' })),
 });
-const tab = (rounds: TableRound[], lines: TableTab['lines'] = [], unseen = 0): TableTab => ({
-	id: 1, table: 1, status: 'open', opened: 0, opened_by: 0, opened_by_name: '', guests: 2, phones: 0, pin: '', pin_locked: false, unseen, total: '0', rounds, lines,
+const tab = (rounds: TableRound[], lines: TableTab['lines'] = [], unseen = 0, id = 0): TableTab => ({
+	id: id || 1 + Math.max(0, ...rounds.map((r) => r.id)), table: 1, status: 'open', opened: 0, opened_by: 0, opened_by_name: '', guests: 2, phones: 0, unseen, total: '0', rounds, lines,
 });
 const table = (id: number, t: TableTab | null, extra: Partial<FloorTable> = {}): FloorTable => ({
 	id, name: `T${id}`, min: 1, max: 4, joins: [], x: 0, y: 0, w: 80, h: 80, rotation: 0, shape: 'square', tab: t, ...extra,
 });
-const floor = (tables: FloorTable[]): TablesFloor => ({ rooms: [{ id: 1, name: 'Room', width: 800, height: 600, imageUrl: '', tables }], pin: false, now: 0, currency: 1 });
+const floor = (tables: FloorTable[]): TablesFloor => ({ rooms: [{ id: 1, name: 'Room', width: 800, height: 600, imageUrl: '', tables }], now: 0, currency: 1 });
 
 describe('tables at the till', () => {
 	it('colours a table by its sitting', () => {
@@ -44,6 +45,32 @@ describe('tables at the till', () => {
 		const m = mergeRounds(b, [round(4, 'sent', 4, [[7, 1, 'Soup'], [9, 3, 'Wine']]), round(5, 'cancelled', 5, [[9, 9, 'Wine']])]);
 		expect(m.lines).toEqual([{ product: 7, quantity: 3, label: 'Soup' }, { product: 9, quantity: 3, label: 'Wine' }]);
 		expect(b.lines[0].quantity).toBe(2);
+	});
+
+	it('lists a joined sitting\'s round once, under the table that sent it', () => {
+		const shared = tab([{ ...round(6, 'sent', 6), table: 2 }], [], 1, 50);
+		shared.tables = [{ id: 1, name: 'T1' }, { id: 2, name: 'T2' }];
+		const f = floor([table(1, shared), table(2, shared)]);
+		expect(roundFeed(f).map((x) => [x.table.name, x.round.id])).toEqual([['T2', 6]]);
+		expect(tabTables(f.rooms[0].tables[0])).toBe('T1 + T2');
+	});
+
+	it('keeps a dish\'s choices on its own line, and its options as lines of their own', () => {
+		const b = basketOfTab(tab([], [{ product: 7, quantity: 2, name: 'Steak', fields: { cook: 'rare' }, detail: 'Cooking: Rare' }]));
+		expect(b.lines).toEqual([{ product: 7, quantity: 2, label: 'Steak', fields: { cook: 'rare' }, detail: 'Cooking: Rare' }]);
+		const r = round(8, 'sent', 8);
+		r.lines = [
+			{ product: 7, quantity: 1, name: 'Steak', unit: '20', note: '', fields: [{ key: 'cook', name: 'Cooking', value: 'rare', text: 'Rare' }], options: [{ product: 11, quantity: 1, name: 'Fries', unit: '3' }] },
+			{ product: 7, quantity: 1, name: 'Steak', unit: '20', note: '', fields: [{ key: 'cook', name: 'Cooking', value: 'well', text: 'Well done' }] },
+		];
+		const m = mergeRounds(b, [r]);
+		expect(m.lines.map((l) => [l.product, l.quantity, l.fields?.cook ?? ''])).toEqual([[7, 3, 'rare'], [11, 1, ''], [7, 1, 'well']]);
+		expect(m.lines[2].detail).toBe('Cooking: Well done');
+		expect(quoteRequest(m).lines[0]).toEqual({ product: 7, quantity: 3, fields: { cook: 'rare' } });
+		expect(quoteRequest(m).lines[1]).toEqual({ product: 11, quantity: 1 });
+		const less = setQuantity(m, 7, 0, { cook: 'well' });
+		expect(less.lines).toHaveLength(2);
+		expect(sameLine(less.lines[0], 7, { cook: 'rare' }) && !sameLine(less.lines[0], 7)).toBe(true);
 	});
 
 	it('seats a table as the Restaurant plugin draws it', () => {

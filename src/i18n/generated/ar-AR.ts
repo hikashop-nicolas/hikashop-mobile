@@ -138,6 +138,7 @@ export const messages: Partial<Messages> = {
 	'pos.report.tenders': "المدفوعات",
 	'pos.retry': "حاول مرة أخرى",
 	'pos.sell.outOfStock': "غير متوفر في المخزون",
+	'pos.tables.removePhone': "إزالة",
 	'pos.tables.state.free': "مجاني",
 	'pos.tables.status.cancelled': "الغاء",
 	'pos.tables.status.sent': "جديد",

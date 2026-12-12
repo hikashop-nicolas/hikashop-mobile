@@ -201,6 +201,20 @@ export class ApiClient {
 		return (await this.request<TableTab>('POST', `pos/tables/${table}/close`, { body: { reason } })).data;
 	}
 
+	// Join a table to an open table's sitting (one bill), or take it out again before the bill is paid.
+	async joinTable(table: number, other: number): Promise<TableTab> {
+		return (await this.request<TableTab>('POST', `pos/tables/${table}/join`, { body: { table: other } })).data;
+	}
+
+	async unjoinTable(table: number): Promise<TableTab> {
+		return (await this.request<TableTab>('POST', `pos/tables/${table}/unjoin`, { body: {} })).data;
+	}
+
+	// Take a phone off its table: its code stops working.
+	async removeTablePhone(id: number): Promise<TableTab> {
+		return (await this.request<TableTab>('POST', `pos/tables/phones/${id}/remove`, { body: {} })).data;
+	}
+
 	async getTableTab(id: number): Promise<TableTab> {
 		return (await this.request<TableTab>('GET', `pos/tables/tabs/${id}`)).data;
 	}

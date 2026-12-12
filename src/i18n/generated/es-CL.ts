@@ -134,6 +134,7 @@ export const messages: Partial<Messages> = {
 	'pos.report.tenders': "Pagos",
 	'pos.retry': "Volver a intentarlo",
 	'pos.sell.outOfStock': "Sin existencias",
+	'pos.tables.removePhone': "Eliminar",
 	'pos.tables.state.free': "Gratis",
 	'pos.tables.status.cancelled': "Cancelado",
 	'pos.tables.status.sent': "Nuevo",

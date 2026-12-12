@@ -5,7 +5,7 @@
 //   php tools/phase-r-check.php --site=/usr/local/var/www/pos_j6 [--table=15]
 //
 // Prints JSON. The integrity check is run without journalling it, so reading changes nothing.
-$opts = getopt('', array('site:', 'table::'));
+$opts = getopt('', array('site:', 'table::', 'seat::'));
 if(empty($opts['site'])) {
 	fwrite(STDERR, "usage: php tools/phase-r-check.php --site=/path/to/site [--table=id]\n");
 	exit(1);
@@ -57,6 +57,23 @@ if(!empty($opts['table'])) {
 		if(is_array($p) && (int)(isset($p['tab']) ? $p['tab'] : 0) === $id)
 			$out['events'][] = $e->event_type;
 	}
+	// the lines of the HikaShop order the bill made, with the dish's choice when the shop has that field
+	$order = $tab ? (int)$tab[0]->tab_order_id : 0;
+	$db->setQuery('SHOW COLUMNS FROM '.hikashop_table('order_product')." LIKE 'prcooking'");
+	$cooking = $db->loadResult() ? ', prcooking' : '';
+	$out['order_lines'] = $order ? $all('SELECT product_id, order_product_name, order_product_quantity, order_product_price, order_product_tax'.$cooking.' FROM '.hikashop_table('order_product').' WHERE order_id = '.$order.' ORDER BY order_product_id') : array();
+	$out['order_total'] = $order ? $all('SELECT order_full_price FROM '.hikashop_table('order').' WHERE order_id = '.$order)[0]->order_full_price : null;
+}
+// a booking marked seated, as the Tonight screen's button does it: its tables open for ordering
+if(!empty($opts['seat'])) {
+	$dir = is_file("$site/wp-config.php") ? "$site/wp-content/plugins/hikashop/back/extensions/plg_hikashop_restaurant/" : "$site/plugins/hikashop/restaurant/";
+	require_once $dir.'restaurant_class.php';
+	require_once $dir.'restaurant_tabs.php';
+	$class = new hikashopPlg_restaurantClass();
+	$set = $class->setClaimStatus((int)$opts['seat'], 'seated');
+	$tabs = new hikashopPlg_restaurantTabs($class);
+	$res = $tabs->seat((int)$opts['seat'], 0);
+	$out['seat'] = array('set' => $set, 'tables' => empty($res['tab']) ? array() : array_values($tabs->tableNames($tabs->tableIdsOf($res['tab']))), 'busy' => $res['busy']);
 }
 $r = HikashopPosIntegrity::run(0, false);
 $out['integrity'] = array('ok' => $r['ok']);

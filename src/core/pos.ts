@@ -89,12 +89,19 @@ export interface PosQuoteLine {
 	total: string;
 	// The line's own share of each rate (shops from step 7 on), which a refund of the line gives back.
 	taxes?: PosLineTax[];
+	// A dish's choices (HikaShop item custom fields), and the same in words, as the receipt shows them.
+	fields?: Record<string, string>;
+	detail?: string;
 }
 
-// A line as it is signed: its taxes only when the shop sent them.
+// A line as it is signed: its taxes only when the shop sent them, its choices only when it has some.
 export function signedLine(l: PosQuoteLine): Record<string, unknown> {
 	const out: Record<string, unknown> = { product: l.product, quantity: l.quantity, name: l.name, unit_price: l.unit_price, total: l.total };
 	if (l.taxes) out.taxes = l.taxes.map((t) => ({ name: t.name, base: t.base, amount: t.amount }));
+	if (l.fields && Object.keys(l.fields).length) {
+		out.fields = sortedFields(l.fields);
+		out.detail = l.detail ?? '';
+	}
 	return out;
 }
 
@@ -154,6 +161,7 @@ export interface PosTicketLine {
 	total: string;
 	refunded: number;
 	refundable: number;
+	detail?: string;
 }
 
 export interface PosTicketDetail extends PosTicketSummary {
@@ -315,6 +323,9 @@ export interface BasketLine {
 	// What the operator picked, shown until the shop's quote names it.
 	label: string;
 	code?: string;
+	// a dish's choices (from a table's rounds): the line is that product with these values
+	fields?: Record<string, string>;
+	detail?: string;
 }
 
 export interface Basket {
@@ -327,9 +338,25 @@ export interface Basket {
 
 export const EMPTY_BASKET: Basket = { lines: [], coupon: '', customer: null };
 
-// One line per product: the shop refuses a product twice, so adding again raises the quantity.
+// Choices with their keys in order, as the shop compares them.
+export function sortedFields(f: Record<string, string>): Record<string, string> {
+	const out: Record<string, string> = {};
+	for (const k of Object.keys(f).sort()) if (f[k] !== '') out[k] = f[k];
+	return out;
+}
+
+function fieldsKey(f?: Record<string, string>): string {
+	return f ? JSON.stringify(sortedFields(f)) : '{}';
+}
+
+// Whether a basket line is this product with these choices (none: a line without choices).
+export function sameLine(l: BasketLine, product: number, fields?: Record<string, string>): boolean {
+	return l.product === product && fieldsKey(l.fields) === fieldsKey(fields);
+}
+
+// One line per product and choices: the shop refuses one twice, so adding again raises the quantity.
 export function addToBasket(b: Basket, item: { product: number; label: string; code?: string }, quantity = 1): Basket {
-	const at = b.lines.findIndex((l) => l.product === item.product);
+	const at = b.lines.findIndex((l) => sameLine(l, item.product));
 	if (at >= 0) {
 		const lines = b.lines.slice();
 		lines[at] = { ...lines[at], quantity: lines[at].quantity + quantity };
@@ -338,15 +365,17 @@ export function addToBasket(b: Basket, item: { product: number; label: string; c
 	return { ...b, lines: [...b.lines, { product: item.product, quantity, label: item.label, code: item.code }] };
 }
 
-export function setQuantity(b: Basket, product: number, quantity: number): Basket {
-	if (quantity <= 0) return { ...b, lines: b.lines.filter((l) => l.product !== product) };
-	return { ...b, lines: b.lines.map((l) => (l.product === product ? { ...l, quantity: Math.min(quantity, 100000) } : l)) };
+export function setQuantity(b: Basket, product: number, quantity: number, fields?: Record<string, string>): Basket {
+	if (quantity <= 0) return { ...b, lines: b.lines.filter((l) => !sameLine(l, product, fields)) };
+	return { ...b, lines: b.lines.map((l) => (sameLine(l, product, fields) ? { ...l, quantity: Math.min(quantity, 100000) } : l)) };
 }
 
+type QuoteLineIn = { product: number; quantity: number; fields?: Record<string, string> };
+
 // What POST /pos/quote takes, and nothing more: a field the shop does not act on is refused.
-export function quoteRequest(b: Basket): { lines: { product: number; quantity: number }[]; customer?: number; coupon?: string } {
-	const req: { lines: { product: number; quantity: number }[]; customer?: number; coupon?: string } = {
-		lines: b.lines.map((l) => ({ product: l.product, quantity: l.quantity })),
+export function quoteRequest(b: Basket): { lines: QuoteLineIn[]; customer?: number; coupon?: string } {
+	const req: { lines: QuoteLineIn[]; customer?: number; coupon?: string } = {
+		lines: b.lines.map((l) => (l.fields && Object.keys(l.fields).length ? { product: l.product, quantity: l.quantity, fields: sortedFields(l.fields) } : { product: l.product, quantity: l.quantity })),
 	};
 	if (b.customer) req.customer = b.customer.id;
 	if (b.coupon.trim()) req.coupon = b.coupon.trim();
@@ -358,7 +387,7 @@ export function quoteMatches(q: PosQuote, b: Basket): boolean {
 	if (q.lines.length !== b.lines.length) return false;
 	if ((b.customer?.id ?? 0) !== q.customer) return false;
 	if (b.coupon.trim().toLowerCase() !== q.coupon.toLowerCase()) return false;
-	return b.lines.every((l, i) => q.lines[i].product === l.product && q.lines[i].quantity === l.quantity);
+	return b.lines.every((l, i) => q.lines[i].quantity === l.quantity && sameLine(l, q.lines[i].product, q.lines[i].fields));
 }
 
 // ---- tenders ----

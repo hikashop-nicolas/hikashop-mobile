@@ -359,19 +359,20 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 					const ql = q?.lines[i];
 					const name = ql?.name || l.label;
 					return (
-						<li key={l.product} className={`hk-pos-line${quote.lineNotes[l.product] ? ' hk-pos-line--warn' : ''}`}>
+						<li key={`${l.product}${l.fields ? JSON.stringify(l.fields) : ''}`} className={`hk-pos-line${quote.lineNotes[l.product] ? ' hk-pos-line--warn' : ''}`}>
 							<div className="hk-pos-line-main">
 								<span className="hk-pos-line-name">{name}</span>
+								{(ql?.detail || l.detail) && <span className="hk-pos-line-sub">{ql?.detail || l.detail}</span>}
 								<span className="hk-pos-line-sub">{ql ? `${l.quantity} × ${money(ql.unit_price)}` : l.code ?? ''}</span>
 								{quote.lineNotes[l.product] && <span className="hk-pos-line-note" role="alert">{quote.lineNotes[l.product]}</span>}
 							</div>
 							<div className="hk-pos-qty">
-								<button type="button" className="hk-iconbtn" aria-label={l.quantity === 1 ? t('pos.cart.remove', { name }) : t('pos.cart.less')} onClick={() => onChange(setQuantity(basket, l.product, l.quantity - 1))}>
+								<button type="button" className="hk-iconbtn" aria-label={l.quantity === 1 ? t('pos.cart.remove', { name }) : t('pos.cart.less')} onClick={() => onChange(setQuantity(basket, l.product, l.quantity - 1, l.fields))}>
 									{l.quantity === 1 ? <Icon name="trash" size={18} /> : <span aria-hidden="true">−</span>}
 								</button>
 								<input className="hk-pos-qty-input" inputMode="numeric" aria-label={t('pos.cart.quantity', { name })} value={l.quantity}
-									onChange={(e) => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); if (n > 0) onChange(setQuantity(basket, l.product, n)); }} />
-								<button type="button" className="hk-iconbtn" aria-label={t('pos.cart.more')} onClick={() => onChange(setQuantity(basket, l.product, l.quantity + 1))}><Icon name="plus" size={18} /></button>
+									onChange={(e) => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); if (n > 0) onChange(setQuantity(basket, l.product, n, l.fields)); }} />
+								<button type="button" className="hk-iconbtn" aria-label={t('pos.cart.more')} onClick={() => onChange(setQuantity(basket, l.product, l.quantity + 1, l.fields))}><Icon name="plus" size={18} /></button>
 							</div>
 							<span className="hk-pos-line-total">{ql ? money(ql.total) : ''}</span>
 						</li>

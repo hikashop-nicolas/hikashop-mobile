@@ -273,3 +273,11 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 .hk-pos-menu-item--training { border-top: 1px solid var(--hk-line); color: var(--hk-warn); font-weight: 600; }
 .hk-pos-menu-item:disabled { opacity: .45; cursor: default; }
 .hk-paper-training { font-size: 1.1em; }
+.hk-tables-join { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.hk-tables-joinform { display: flex; gap: 8px; align-items: center; }
+.hk-tables-joinform select { min-height: 40px; max-width: 12rem; }
+.hk-tables-phones ul { list-style: none; margin: 4px 0 12px; padding: 0; }
+.hk-tables-phones li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--hk-line, rgba(0,0,0,.1)); }
+.hk-tables-phones li.is-removed .hk-tables-phone-name { opacity: .6; text-decoration: line-through; }
+.hk-tables-phone-name { display: flex; flex-direction: column; min-width: 0; }
+.hk-tables-phone-name small { color: var(--hk-muted, #666); }
