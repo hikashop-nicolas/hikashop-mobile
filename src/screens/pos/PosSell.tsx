@@ -83,8 +83,11 @@ function offlineMessage(r: OfflineRefusal): string {
 
 interface Pick { product: number; label: string; code?: string }
 
-// The catalogue: search, a grid of what matches, variants, and the scanner. Adding keeps focus in
-// the search, so the next scan or the next word goes where it should.
+// Focus the search only where typing is cheap: on a touch phone it opens the keyboard over the till
+const typingDevice = () => typeof window.matchMedia !== 'function' || window.matchMedia('(pointer: fine)').matches;
+
+// The catalogue: search, a grid of what matches, variants, and the scanner. On a desk till adding
+// keeps focus in the search for the next word; a reader is caught anywhere by the key listener.
 export function Catalogue({ onAdd, catalog, offline, currency }: { onAdd: (p: Pick) => void; catalog: TillCatalog; offline: boolean; currency?: string }) {
 	const { client } = useStores();
 	const t = useT();
@@ -113,7 +116,7 @@ export function Catalogue({ onAdd, catalog, offline, currency }: { onAdd: (p: Pi
 	const add = useCallback((p: Pick) => {
 		onAdd(p);
 		setQuery('');
-		search.current?.focus();
+		if (typingDevice()) search.current?.focus();
 	}, [onAdd]);
 
 	// A barcode, from the camera, a reader typing into the search, or a reader typing anywhere.
@@ -191,7 +194,7 @@ export function Catalogue({ onAdd, catalog, offline, currency }: { onAdd: (p: Pi
 		<div className="hk-pos-cat">
 			<div className="hk-pos-searchbar">
 				<Icon name="search" size={20} />
-				<input ref={search} className="hk-pos-search" value={query} autoFocus placeholder={t('pos.sell.search')} aria-label={t('pos.sell.search')}
+				<input ref={search} className="hk-pos-search" value={query} autoFocus={typingDevice()} placeholder={t('pos.sell.search')} aria-label={t('pos.sell.search')}
 					autoCapitalize="off" autoCorrect="off" onChange={(e) => setQuery(e.target.value)}
 					onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void enter(); } }} />
 				{isQrScanSupported() && (
@@ -231,9 +234,9 @@ export function Catalogue({ onAdd, catalog, offline, currency }: { onAdd: (p: Pi
 					))}
 				</div>
 			)}
-			{variantsOf && copy && <LocalVariantPicker product={variantsOf} catalog={catalog} currency={currency} onClose={() => { setVariantsOf(null); search.current?.focus(); }}
+			{variantsOf && copy && <LocalVariantPicker product={variantsOf} catalog={catalog} currency={currency} onClose={() => { setVariantsOf(null); if (typingDevice()) search.current?.focus(); }}
 				onPick={(v) => { setVariantsOf(null); add({ product: v.id, label: variantLabel(catalog.items.get(v.parent), v), code: v.code }); }} />}
-			{variantsOf && !copy && <VariantPicker product={variantsOf} onClose={() => { setVariantsOf(null); search.current?.focus(); }}
+			{variantsOf && !copy && <VariantPicker product={variantsOf} onClose={() => { setVariantsOf(null); if (typingDevice()) search.current?.focus(); }}
 				onPick={(v, label) => { setVariantsOf(null); add({ product: v.id, label, code: v.code }); }} />}
 			{scanning && (
 				<Modal title={t('pos.sell.scan')} onClose={() => setScanning(false)}>
