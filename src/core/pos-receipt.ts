@@ -3,6 +3,7 @@
 import { ApiError } from './api';
 import type { SealedSale, StuckTicket, TicketQueue, FlushResult } from './pos-sale';
 import type { PosClockSummary, PosSession, PosTender } from './pos';
+import type { PosFiscal } from './pos-fiscal';
 
 export interface PosShopIdentity {
 	name: string;
@@ -31,6 +32,10 @@ export interface PosReceipt {
 	local?: boolean;
 	// Integrated card payments or refunds of the ticket, as the card receipt prints them.
 	cards?: PosReceiptCard[];
+	// The fiscal signing service's evidence (fiskaltrust...), and what a ticket printed before the
+	// shop had it says instead.
+	fiscal?: PosFiscal | null;
+	fiscal_offline?: string;
 }
 
 export interface PosReceiptCard { kind: 'payment' | 'refund'; provider: string; id: string; amount: string; brand: string; last4: string; auth: string; entry: string; application: string; aid: string; account_type?: string }
@@ -113,6 +118,7 @@ export function localReceipt(t: SealedSale, session: Pick<PosSession, 'register'
 		operator: { id: session.operator.id, name: session.operator.name },
 		shop,
 		local: true,
+		...(session.register.fiscal?.offline_mention ? { fiscal_offline: session.register.fiscal.offline_mention } : {}),
 	};
 }
 

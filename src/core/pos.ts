@@ -1,5 +1,6 @@
 // The till's logic, with no React: amounts, cash rounding, tenders, the ticket payload and what to
 // do with each refusal of the shop (MOBILE_POS_PLAN.md, step 5). Online only.
+import type { PosFiscal, PosRegisterFiscal } from './pos-fiscal';
 
 // online: paid by a guest from the table's page (a HikaShop order), never picked at the till
 export type TenderType = 'cash' | 'card_external' | 'meal_voucher' | 'cheque' | 'online' | 'card_terminal';
@@ -29,7 +30,8 @@ export interface PosOperator {
 export interface PosSession {
 	id: number;
 	status: 'open' | 'closed';
-	register: { id: number; name: string; code: string };
+	// fiscal: who signs this register's receipts (fiskaltrust...), where the shop has one
+	register: { id: number; name: string; code: string; fiscal?: PosRegisterFiscal | null };
 	operator: { id: number; name: string };
 	device_id: number;
 	opened: number;
@@ -151,6 +153,8 @@ export interface PosSaleResult {
 	received: number;
 	verifier: string;
 	replay: boolean;
+	// the fiscal signing service's answer, where the register has one
+	fiscal?: PosFiscal | null;
 }
 
 // ---- refunds and cash movements (step 6) ----
@@ -194,6 +198,7 @@ export interface PosTicketDetail extends PosTicketSummary {
 	// a share of a table's bill (no restock), and the tips it carried (never refunded)
 	share?: boolean;
 	tips?: PosTip[];
+	fiscal?: PosFiscal | null;
 }
 
 export interface PosRefundQuote {

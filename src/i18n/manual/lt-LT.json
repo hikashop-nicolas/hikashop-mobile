@@ -960,5 +960,12 @@
 	"nav.expand": "Išskleisti meniu",
 	"pos.menu.more": "Daugiau veiksmų",
 	"pos.keyConflict.text": "Parduotuvė jau turi šios kasos pasirašymo raktą, ir tai ne šios naršyklės raktas: kasa buvo nustatyta kitoje naršyklėje ar kitame įrenginyje, arba šios naršyklės duomenys buvo ištrinti. Parduotuvė niekada nepakeičia kasos rakto, todėl čia čekių pasirašyti negalima. Iš naujo susiekite šią kasą nauju kodu iš parduotuvės administravimo. Jau išsiųsti čekiai lieka galioti.",
-	"pos.keyConflict.repair": "Iš naujo susieti kasą"
+	"pos.keyConflict.repair": "Iš naujo susieti kasą",
+	"pos.fiscal.late": "Pasirašyta pavėluotai",
+	"pos.fiscal.qr": "Fiskalinio parašo QR kodas",
+	"pos.fiscal.waiting": "Laukiama fiskalinio parašo",
+	"pos.fiscal.status.signed": "Fiskalinis parašas: pasirašyta",
+	"pos.fiscal.status.pending": "Fiskalinis parašas: laukiama. Kai bus pasirašyta, kvitą atspausdinkite iš naujo.",
+	"pos.fiscal.status.failed": "Fiskalinis parašas: pasirašymo paslauga jį atmetė. Parduotuvės administravime nurodyta priežastis.",
+	"pos.fiscal.number": "Parašo numeris {number}"
 }

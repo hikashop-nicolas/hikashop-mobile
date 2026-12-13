@@ -1096,4 +1096,11 @@ export const fr: Messages = {
 	'pos.menu.more': "Plus d'actions",
 	'pos.keyConflict.text': "La boutique a déjà une clé de signature pour cette caisse, et ce n'est pas celle de ce navigateur : la caisse a été installée dans un autre navigateur ou sur un autre appareil, ou les données de ce navigateur ont été effacées. La boutique ne remplace jamais la clé d'une caisse, les tickets ne peuvent donc pas être signés ici. Associez à nouveau cette caisse avec un nouveau code pris dans l'administration de la boutique. Les tickets déjà envoyés restent valables.",
 	'pos.keyConflict.repair': "Associer à nouveau cette caisse",
+	'pos.fiscal.late': "Signé en différé",
+	'pos.fiscal.qr': "QR code de la signature fiscale",
+	'pos.fiscal.waiting': "En attente de la signature fiscale",
+	'pos.fiscal.status.signed': "Signature fiscale : signée",
+	'pos.fiscal.status.pending': "Signature fiscale : en attente. Réimprimez le ticket une fois signé.",
+	'pos.fiscal.status.failed': "Signature fiscale : refusée par le service de signature. L'administration de la boutique indique pourquoi.",
+	'pos.fiscal.number': "Numéro de signature {number}",
 };

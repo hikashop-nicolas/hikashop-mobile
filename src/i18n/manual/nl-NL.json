@@ -919,5 +919,12 @@
 	"nav.expand": "Menu uitklappen",
 	"pos.menu.more": "Meer acties",
 	"pos.keyConflict.text": "De winkel heeft al een ondertekeningssleutel voor deze kassa, en dat is niet die van deze browser: de kassa is ingesteld in een andere browser of op een ander apparaat, of de gegevens van deze browser zijn gewist. De winkel vervangt de sleutel van een kassa nooit, dus hier kunnen geen bonnen worden ondertekend. Koppel deze kassa opnieuw met een nieuwe code uit het beheer van de winkel. Bonnen die al verzonden zijn, blijven geldig.",
-	"pos.keyConflict.repair": "Kassa opnieuw koppelen"
+	"pos.keyConflict.repair": "Kassa opnieuw koppelen",
+	"pos.fiscal.late": "Later ondertekend",
+	"pos.fiscal.qr": "QR-code van de fiscale handtekening",
+	"pos.fiscal.waiting": "Wachten op de fiscale handtekening",
+	"pos.fiscal.status.signed": "Fiscale handtekening: ondertekend",
+	"pos.fiscal.status.pending": "Fiscale handtekening: in behandeling. Druk het bonnetje opnieuw af zodra het ondertekend is.",
+	"pos.fiscal.status.failed": "Fiscale handtekening: geweigerd door de ondertekeningsdienst. Het beheer van de winkel toont waarom.",
+	"pos.fiscal.number": "Handtekeningnummer {number}"
 }

@@ -66,5 +66,6 @@ export function trainingReceipt(t: TrainingTicket, session: Pick<PosSession, 're
 		register: { name: session.register.name, code: session.register.code },
 		operator: { id: session.operator.id, name: session.operator.name },
 		shop,
+		fiscal: t.result.fiscal ?? null,
 	};
 }

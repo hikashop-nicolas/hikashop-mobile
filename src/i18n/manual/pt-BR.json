@@ -932,5 +932,12 @@
 	"nav.expand": "Expandir o menu",
 	"pos.menu.more": "Mais ações",
 	"pos.keyConflict.text": "A loja já tem uma chave de assinatura para este caixa, e não é a deste navegador: o caixa foi configurado em outro navegador ou em outro dispositivo, ou os dados deste navegador foram apagados. A loja nunca substitui a chave de um caixa, então os tíquetes não podem ser assinados aqui. Associe este caixa novamente com um novo código da administração da loja. Os tíquetes já enviados continuam válidos.",
-	"pos.keyConflict.repair": "Associar este caixa novamente"
+	"pos.keyConflict.repair": "Associar este caixa novamente",
+	"pos.fiscal.late": "Assinado com atraso",
+	"pos.fiscal.qr": "Código QR da assinatura fiscal",
+	"pos.fiscal.waiting": "Aguardando a assinatura fiscal",
+	"pos.fiscal.status.signed": "Assinatura fiscal: assinada",
+	"pos.fiscal.status.pending": "Assinatura fiscal: pendente. Imprima o cupom novamente quando estiver assinado.",
+	"pos.fiscal.status.failed": "Assinatura fiscal: recusada pelo serviço de assinatura. A administração da loja mostra o motivo.",
+	"pos.fiscal.number": "Número da assinatura {number}"
 }

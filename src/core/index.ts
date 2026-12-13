@@ -21,3 +21,4 @@ export * from './pos-training';
 export * from './pos-tables';
 export * from './pos-card';
 export * from './pos-denominations';
+export * from './pos-fiscal';

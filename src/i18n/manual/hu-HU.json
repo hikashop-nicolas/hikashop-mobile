@@ -925,5 +925,12 @@
 	"nav.expand": "Menü kibontása",
 	"pos.menu.more": "További műveletek",
 	"pos.keyConflict.text": "Az áruháznak már van aláírókulcsa ehhez a pénztárhoz, és az nem az ebben a böngészőben lévő: a pénztárat egy másik böngészőben vagy eszközön állították be, vagy törölték ennek a böngészőnek az adatait. Az áruház soha nem cseréli le egy pénztár kulcsát, ezért itt nem lehet blokkokat aláírni. Párosítsa újra ezt a pénztárat az áruház adminisztrációjából kapott új kóddal. A már elküldött blokkok érvényesek maradnak.",
-	"pos.keyConflict.repair": "Pénztár újrapárosítása"
+	"pos.keyConflict.repair": "Pénztár újrapárosítása",
+	"pos.fiscal.late": "Utólag aláírva",
+	"pos.fiscal.qr": "A pénzügyi aláírás QR-kódja",
+	"pos.fiscal.waiting": "Várakozás a pénzügyi aláírásra",
+	"pos.fiscal.status.signed": "Pénzügyi aláírás: aláírva",
+	"pos.fiscal.status.pending": "Pénzügyi aláírás: függőben. Nyomtassa ki újra a bizonylatot, amint alá van írva.",
+	"pos.fiscal.status.failed": "Pénzügyi aláírás: az aláírási szolgáltatás elutasította. A bolt adminisztrációja megmutatja az okát.",
+	"pos.fiscal.number": "Aláírás száma: {number}"
 }

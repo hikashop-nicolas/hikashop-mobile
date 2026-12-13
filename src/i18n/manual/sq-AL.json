@@ -1078,5 +1078,12 @@
 	"unsaved.stay": "Vazhdo redaktimin",
 	"unsaved.title": "Ndryshime të paruajtura",
 	"pos.keyConflict.text": "Dyqani ka tashmë një çelës nënshkrimi për këtë arkë, dhe nuk është ai i këtij shfletuesi: arka u konfigurua në një shfletues tjetër ose në një pajisje tjetër, ose të dhënat e këtij shfletuesi u fshinë. Dyqani nuk e zëvendëson kurrë çelësin e një arke, ndaj këtu nuk mund të nënshkruhen kuponë. Çiftojeni përsëri këtë arkë me një kod të ri nga administrimi i dyqanit. Kuponët e dërguar tashmë mbeten të vlefshëm.",
-	"pos.keyConflict.repair": "Çifto përsëri arkën"
+	"pos.keyConflict.repair": "Çifto përsëri arkën",
+	"pos.fiscal.late": "Nënshkruar me vonesë",
+	"pos.fiscal.qr": "Kodi QR i nënshkrimit fiskal",
+	"pos.fiscal.waiting": "Në pritje të nënshkrimit fiskal",
+	"pos.fiscal.status.signed": "Nënshkrimi fiskal: i nënshkruar",
+	"pos.fiscal.status.pending": "Nënshkrimi fiskal: në pritje. Printojeni sërish kuponin pasi të nënshkruhet.",
+	"pos.fiscal.status.failed": "Nënshkrimi fiskal: u refuzua nga shërbimi i nënshkrimit. Paneli i administrimit të dyqanit tregon arsyen.",
+	"pos.fiscal.number": "Numri i nënshkrimit {number}"
 }

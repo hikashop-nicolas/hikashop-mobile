@@ -947,5 +947,12 @@
 	"nav.expand": "Extinde meniul",
 	"pos.menu.more": "Mai multe acțiuni",
 	"pos.keyConflict.text": "Magazinul are deja o cheie de semnare pentru această casă de marcat, și nu este cea din acest browser: casa a fost configurată în alt browser sau pe alt dispozitiv, ori datele acestui browser au fost șterse. Magazinul nu înlocuiește niciodată cheia unei case de marcat, așa că aici nu se pot semna bonuri. Asociați din nou această casă cu un cod nou din administrarea magazinului. Bonurile deja trimise rămân valabile.",
-	"pos.keyConflict.repair": "Asociază din nou casa"
+	"pos.keyConflict.repair": "Asociază din nou casa",
+	"pos.fiscal.late": "Semnat cu întârziere",
+	"pos.fiscal.qr": "Cod QR al semnăturii fiscale",
+	"pos.fiscal.waiting": "Se așteaptă semnătura fiscală",
+	"pos.fiscal.status.signed": "Semnătură fiscală: semnat",
+	"pos.fiscal.status.pending": "Semnătură fiscală: în așteptare. Tipăriți din nou bonul după ce este semnat.",
+	"pos.fiscal.status.failed": "Semnătură fiscală: refuzată de serviciul de semnare. Administrarea magazinului arată motivul.",
+	"pos.fiscal.number": "Numărul semnăturii {number}"
 }

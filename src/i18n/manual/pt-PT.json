@@ -932,5 +932,12 @@
 	"nav.expand": "Expandir o menu",
 	"pos.menu.more": "Mais ações",
 	"pos.keyConflict.text": "A loja já tem uma chave de assinatura para esta caixa, e não é a deste navegador: a caixa foi configurada noutro navegador ou noutro dispositivo, ou os dados deste navegador foram apagados. A loja nunca substitui a chave de uma caixa, por isso não é possível assinar talões aqui. Associe esta caixa novamente com um novo código da administração da loja. Os talões já enviados continuam válidos.",
-	"pos.keyConflict.repair": "Associar esta caixa novamente"
+	"pos.keyConflict.repair": "Associar esta caixa novamente",
+	"pos.fiscal.late": "Assinado com atraso",
+	"pos.fiscal.qr": "Código QR da assinatura fiscal",
+	"pos.fiscal.waiting": "A aguardar a assinatura fiscal",
+	"pos.fiscal.status.signed": "Assinatura fiscal: assinada",
+	"pos.fiscal.status.pending": "Assinatura fiscal: pendente. Imprima novamente o talão quando estiver assinado.",
+	"pos.fiscal.status.failed": "Assinatura fiscal: recusada pelo serviço de assinatura. A administração da loja indica o motivo.",
+	"pos.fiscal.number": "Número da assinatura {number}"
 }

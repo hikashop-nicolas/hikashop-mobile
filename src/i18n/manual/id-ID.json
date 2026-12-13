@@ -920,5 +920,12 @@
 	"nav.expand": "Luaskan menu",
 	"pos.menu.more": "Tindakan lainnya",
 	"pos.keyConflict.text": "Toko sudah memiliki kunci tanda tangan untuk kasir ini, dan itu bukan kunci di browser ini: kasir disiapkan di browser lain atau di perangkat lain, atau data browser ini telah dihapus. Toko tidak pernah mengganti kunci kasir, jadi struk tidak dapat ditandatangani di sini. Pasangkan lagi kasir ini dengan kode baru dari halaman admin toko. Struk yang sudah dikirim tetap berlaku.",
-	"pos.keyConflict.repair": "Pasangkan lagi kasir ini"
+	"pos.keyConflict.repair": "Pasangkan lagi kasir ini",
+	"pos.fiscal.late": "Ditandatangani terlambat",
+	"pos.fiscal.qr": "Kode QR tanda tangan fiskal",
+	"pos.fiscal.waiting": "Menunggu tanda tangan fiskal",
+	"pos.fiscal.status.signed": "Tanda tangan fiskal: ditandatangani",
+	"pos.fiscal.status.pending": "Tanda tangan fiskal: tertunda. Cetak ulang struk setelah ditandatangani.",
+	"pos.fiscal.status.failed": "Tanda tangan fiskal: ditolak oleh layanan penandatanganan. Panel admin toko menunjukkan alasannya.",
+	"pos.fiscal.number": "Nomor tanda tangan {number}"
 }

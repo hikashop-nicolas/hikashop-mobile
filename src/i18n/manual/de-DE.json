@@ -913,5 +913,12 @@
 	"discount.products": "Produkte",
 	"shortcut.goProducts": "Produkte",
 	"pos.keyConflict.text": "Der Shop hat für diese Kasse bereits einen Signaturschlüssel, und es ist nicht der dieses Browsers: Die Kasse wurde in einem anderen Browser oder auf einem anderen Gerät eingerichtet, oder die Daten dieses Browsers wurden gelöscht. Der Shop ersetzt den Schlüssel einer Kasse nie, daher können hier keine Belege signiert werden. Verbinden Sie diese Kasse mit einem neuen Code aus der Shop-Verwaltung erneut. Bereits gesendete Belege bleiben gültig.",
-	"pos.keyConflict.repair": "Kasse erneut verbinden"
+	"pos.keyConflict.repair": "Kasse erneut verbinden",
+	"pos.fiscal.late": "Nachträglich signiert",
+	"pos.fiscal.qr": "QR-Code der fiskalischen Signatur",
+	"pos.fiscal.waiting": "Warten auf die fiskalische Signatur",
+	"pos.fiscal.status.signed": "Fiskalische Signatur: signiert",
+	"pos.fiscal.status.pending": "Fiskalische Signatur: ausstehend. Drucken Sie den Beleg erneut, sobald er signiert ist.",
+	"pos.fiscal.status.failed": "Fiskalische Signatur: vom Signaturdienst abgelehnt. Die Shop-Verwaltung zeigt den Grund.",
+	"pos.fiscal.number": "Signaturnummer {number}"
 }

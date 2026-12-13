@@ -924,5 +924,12 @@
 	"nav.expand": "Udvid menuen",
 	"pos.menu.more": "Flere handlinger",
 	"pos.keyConflict.text": "Butikken har allerede en signeringsnøgle for denne kasse, og det er ikke den i denne browser: kassen blev sat op i en anden browser eller på en anden enhed, eller denne browsers data er blevet slettet. Butikken udskifter aldrig en kasses nøgle, så kvitteringer kan ikke signeres her. Tilknyt denne kasse igen med en ny kode fra butikkens administration. Kvitteringer, der allerede er sendt, forbliver gyldige.",
-	"pos.keyConflict.repair": "Tilknyt kassen igen"
+	"pos.keyConflict.repair": "Tilknyt kassen igen",
+	"pos.fiscal.late": "Signeret forsinket",
+	"pos.fiscal.qr": "QR-kode for den fiskale signatur",
+	"pos.fiscal.waiting": "Venter på den fiskale signatur",
+	"pos.fiscal.status.signed": "Fiskal signatur: signeret",
+	"pos.fiscal.status.pending": "Fiskal signatur: afventer. Udskriv bonen igen, når den er signeret.",
+	"pos.fiscal.status.failed": "Fiskal signatur: afvist af signeringstjenesten. Butikkens administration viser hvorfor.",
+	"pos.fiscal.number": "Signaturnummer {number}"
 }

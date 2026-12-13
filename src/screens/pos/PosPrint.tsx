@@ -7,6 +7,7 @@ import { cardOfTender, clockProblems, receiptBody, ratePercent, toUnits, fromUni
 import type { ApiClient, PosReceipt, PosReceiptCard, PosReport, PosSessionReport } from '../../core';
 import { codeOf, dateTime, posError, usePosMoney } from './shared';
 import { printPage } from '../../app/print';
+import { FiscalPaper } from './FiscalPaper';
 
 // Prints only the paper on screen, at receipt width (print.css rules under .hk-printing).
 export function printPaper(): void {
@@ -106,6 +107,7 @@ export function ReceiptPaper({ receipt }: { receipt: PosReceipt }) {
 				{receipt.previous_hash && <>{t('pos.print.previous')}: {short(receipt.previous_hash)}<br /></>}
 				{receipt.signing && t('pos.print.signing', { version: receipt.signing })}
 			</p>
+			<FiscalPaper receipt={receipt} t={t} />
 			{b.offline && <p className="hk-paper-small">{t('pos.print.offline')}</p>}
 			{receipt.local && <p className="hk-paper-small">{t('pos.print.local')}</p>}
 			{mark}

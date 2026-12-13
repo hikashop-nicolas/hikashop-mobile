@@ -4,7 +4,7 @@ import { sealTicket } from 'hikashop-pos-signing';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
-import { EMPTY_BASKET, tryUnpair, paymentsToSign, settle, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, tabTables, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt } from '../../core';
+import { EMPTY_BASKET, tryUnpair, paymentsToSign, settle, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, tabTables, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt, readFiscal, readRegisterFiscal, awaitFiscal } from '../../core';
 import type { Basket, FloorTable, PosCardSetup, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft, TrainingTicket } from '../../core';
 import { canSell, tillOnly, UnsentTicketsError, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
@@ -86,6 +86,8 @@ export default function PosApp() {
 	const [tipPresets, setTipPresets] = useState<number[] | null>(null);
 	// integrated card readers: the providers the shop has (capability), then their readers once a session is open
 	const [cardsCap, setCardsCap] = useState(false);
+	// The shop signs tickets with a fiscal service (fiskaltrust...) and sends its evidence to print.
+	const [fiscalOn, setFiscalOn] = useState(false);
 	const [cards, setCards] = useState<PosCardSetup | null>(null);
 	// training mode: the last training ticket, printed by the till itself
 	const [trainingTicket, setTrainingTicket] = useState<TrainingTicket | null>(null);
@@ -141,6 +143,7 @@ export default function PosApp() {
 			setTablesOn(!!site.capabilities?.tables);
 			setTipPresets(Array.isArray(site.capabilities?.pos_tips) ? site.capabilities.pos_tips : null);
 			setCardsCap((site.capabilities?.pos_cards?.length ?? 0) > 0 || !!site.capabilities?.pos_card_reference);
+			setFiscalOn(!!site.capabilities?.pos_fiscal);
 			if (!site.capabilities?.pos) { setBlocked(t('pos.notAvailable')); setPhase('blocked'); return; }
 			setKey(await ensureDeviceKey(deviceKeys, active.id, (k) => client.registerPosKey(k)));
 			const s = await client.getPosSession();
@@ -310,7 +313,7 @@ export default function PosApp() {
 	async function printTraining(): Promise<void> {
 		if (!trainingTicket || !session) return;
 		const shop = (await loadShopIdentity(storeId)) ?? { name: active?.name ?? '', address: [] };
-		setPrinting(trainingReceipt(trainingTicket, session, shop));
+		setPrinting(withFiscal(trainingReceipt(trainingTicket, session, shop)));
 	}
 
 	async function send(q: PosQuote, s: Settlement, offline: boolean): Promise<void> {
@@ -380,12 +383,24 @@ export default function PosApp() {
 		setNonce((n) => n + 1);
 	}
 
+	// The fiscal lines print only where the shop says it signs with a service.
+	const withFiscal = (r: PosReceipt): PosReceipt => (fiscalOn
+		? { ...r, fiscal: readFiscal(r.fiscal) }
+		: { ...r, fiscal: null, fiscal_offline: undefined });
+
 	// A receipt from the shop: it counts the print, a second one is a duplicate.
 	async function printFromShop(number: string): Promise<void> {
 		if (!client) return;
 		try {
-			const r = await client.posPrint(number);
+			let r = withFiscal(await client.posPrint(number));
 			void saveShopIdentity(storeId, r.shop);
+			// Not signed yet: the shop is still waiting for the service, give it the register's time.
+			const wait = fiscalOn ? readRegisterFiscal(session?.register.fiscal)?.wait ?? 0 : 0;
+			if (r.fiscal?.status === 'pending' && wait > 0) {
+				setNotice({ text: t('pos.fiscal.waiting') });
+				r = { ...r, fiscal: await awaitFiscal(r.fiscal, async () => readFiscal((await client.getPosTicket(number)).fiscal), wait) };
+				setNotice(null);
+			}
 			setPrinting(r);
 		} catch (e) {
 			setNotice({ text: posError(t, codeOf(e)) });
@@ -398,7 +413,7 @@ export default function PosApp() {
 		if (!kept || !session) return printFromShop(number);
 		await markPrinted(queue, kept.hash);
 		const shop = (await loadShopIdentity(storeId)) ?? { name: active?.name ?? '', address: [] };
-		setPrinting(localReceipt({ ...kept, printed: true }, session, shop));
+		setPrinting(withFiscal(localReceipt({ ...kept, printed: true }, session, shop)));
 	}
 
 	// Tickets set aside earlier, with nothing else to send: reported once the shop answers.
@@ -606,7 +621,7 @@ export default function PosApp() {
 			)}
 
 			{phase === 'refund' && session && (
-				<PosRefund currency={currency} registerCode={session.register.code} waiting={queued.length > 0} offline={!online} submit={submit} onBack={() => setPhase('sell')} />
+				<PosRefund currency={currency} fiscal={fiscalOn} registerCode={session.register.code} waiting={queued.length > 0} offline={!online} submit={submit} onBack={() => setPhase('sell')} />
 			)}
 
 			{phase === 'cash' && session && (
@@ -628,7 +643,7 @@ export default function PosApp() {
 			)}
 
 			{phase === 'tickets' && session && (
-				<PosTickets client={online ? client : null} currency={session.currency} onPrinted={(r) => { void saveShopIdentity(storeId, r.shop); setPrinting(r); }} onBack={() => setPhase('sell')} />
+				<PosTickets client={online ? client : null} currency={session.currency} onPrinted={(r) => { void saveShopIdentity(storeId, r.shop); setPrinting(withFiscal(r)); }} onBack={() => setPhase('sell')} />
 			)}
 
 			{phase === 'sell' && session && (

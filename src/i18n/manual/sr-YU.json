@@ -988,5 +988,12 @@
 	"nav.expand": "Proširi meni",
 	"pos.menu.more": "Više radnji",
 	"pos.keyConflict.text": "Prodavnica već ima ključ za potpisivanje za ovu kasu, i to nije ključ iz ovog pregledača: kasa je podešena u drugom pregledaču ili na drugom uređaju, ili su podaci ovog pregledača obrisani. Prodavnica nikada ne zamenjuje ključ kase, pa se računi ovde ne mogu potpisivati. Ponovo uparite ovu kasu novim kodom iz administracije prodavnice. Već poslati računi ostaju važeći.",
-	"pos.keyConflict.repair": "Ponovo upari kasu"
+	"pos.keyConflict.repair": "Ponovo upari kasu",
+	"pos.fiscal.late": "Naknadno potpisano",
+	"pos.fiscal.qr": "QR kod fiskalnog potpisa",
+	"pos.fiscal.waiting": "Čeka se fiskalni potpis",
+	"pos.fiscal.status.signed": "Fiskalni potpis: potpisano",
+	"pos.fiscal.status.pending": "Fiskalni potpis: na čekanju. Ponovo odštampajte račun kada bude potpisan.",
+	"pos.fiscal.status.failed": "Fiskalni potpis: odbila ga je usluga potpisivanja. Administracija prodavnice prikazuje razlog.",
+	"pos.fiscal.number": "Broj potpisa {number}"
 }

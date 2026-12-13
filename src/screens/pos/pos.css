@@ -292,6 +292,9 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 .hk-paper-row--strong { font-weight: 700; }
 .hk-paper-line { margin-top: 2px; }
 .hk-paper-small { font-size: 11px; margin-top: 4px !important; }
+.hk-paper-fiscal { overflow-wrap: anywhere; margin-top: 4px; }
+/* 32 mm on paper: a fiscal QR (KassenSichV, RKSV) must be at least 3 cm wide */
+.hk-paper-qr { display: block; width: 32mm; height: 32mm; margin: 4px auto; }
 .hk-paper-card { font-size: 11px; padding-left: 8px; margin-bottom: 2px; }
 .hk-paper-taxes { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 4px; }
 .hk-paper-taxes th, .hk-paper-taxes td { text-align: right; padding: 0 0 0 4px; font-weight: 400; }
@@ -344,3 +347,6 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 .hk-tables-parts { list-style: none; margin: 0; padding: 0; }
 .hk-tables-parts li { display: flex; justify-content: space-between; gap: var(--hk-s2); padding: 2px 0; font-variant-numeric: tabular-nums; }
 .hk-tables-paying { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hk-s2); padding: var(--hk-s2) var(--hk-s3); border-radius: var(--hk-r2); background: var(--hk-warn-soft); }
+
+/* where a ticket's fiscal signature stands, on its screen */
+.hk-pos-fiscal { margin: 0 0 var(--hk-s3); padding: var(--hk-s2) var(--hk-s3); border-radius: var(--hk-r2); background: var(--hk-surface-2); border: 1px solid var(--hk-line); overflow-wrap: anywhere; }

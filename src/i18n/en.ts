@@ -1102,4 +1102,11 @@ export const en: Messages = {
 	'pos.menu.more': "More actions",
 	'pos.keyConflict.text': "The shop already has a signing key for this till, and it is not the one in this browser: the till was set up in another browser or on another device, or this browser's data was cleared. The shop never replaces a till's key, so tickets cannot be signed here. Pair this till again with a new code from the shop's back office. Tickets already sent stay valid.",
 	'pos.keyConflict.repair': "Pair this till again",
+	'pos.fiscal.late': "Signed late",
+	'pos.fiscal.qr': "Fiscal signature QR code",
+	'pos.fiscal.waiting': "Waiting for the fiscal signature",
+	'pos.fiscal.status.signed': "Fiscal signature: signed",
+	'pos.fiscal.status.pending': "Fiscal signature: pending. Print the ticket again once it is signed.",
+	'pos.fiscal.status.failed': "Fiscal signature: refused by the signing service. The back office shows why.",
+	'pos.fiscal.number': "Signature number {number}",
 };

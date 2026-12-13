@@ -923,5 +923,12 @@
 	"nav.expand": "Espandi il menu",
 	"pos.menu.more": "Altre azioni",
 	"pos.keyConflict.text": "Il negozio ha già una chiave di firma per questa cassa, e non è quella di questo browser: la cassa è stata configurata in un altro browser o su un altro dispositivo, oppure i dati di questo browser sono stati cancellati. Il negozio non sostituisce mai la chiave di una cassa, quindi qui non si possono firmare scontrini. Associ di nuovo questa cassa con un nuovo codice preso dall'amministrazione del negozio. Gli scontrini già inviati restano validi.",
-	"pos.keyConflict.repair": "Associa di nuovo la cassa"
+	"pos.keyConflict.repair": "Associa di nuovo la cassa",
+	"pos.fiscal.late": "Firmato in ritardo",
+	"pos.fiscal.qr": "Codice QR della firma fiscale",
+	"pos.fiscal.waiting": "In attesa della firma fiscale",
+	"pos.fiscal.status.signed": "Firma fiscale: firmato",
+	"pos.fiscal.status.pending": "Firma fiscale: in attesa. Ristampa lo scontrino una volta firmato.",
+	"pos.fiscal.status.failed": "Firma fiscale: rifiutata dal servizio di firma. L'amministrazione del negozio ne indica il motivo.",
+	"pos.fiscal.number": "Numero di firma {number}"
 }

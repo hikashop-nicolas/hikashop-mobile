@@ -980,5 +980,12 @@
 	"nav.expand": "Amplia el menú",
 	"pos.menu.more": "Més accions",
 	"pos.keyConflict.text": "La botiga ja té una clau de signatura per a aquesta caixa, i no és la d'aquest navegador: la caixa es va configurar en un altre navegador o en un altre dispositiu, o les dades d'aquest navegador s'han esborrat. La botiga no substitueix mai la clau d'una caixa, així que aquí no es poden signar tiquets. Torneu a vincular aquesta caixa amb un codi nou de l'administració de la botiga. Els tiquets ja enviats continuen sent vàlids.",
-	"pos.keyConflict.repair": "Torna a vincular aquesta caixa"
+	"pos.keyConflict.repair": "Torna a vincular aquesta caixa",
+	"pos.fiscal.late": "Signat amb retard",
+	"pos.fiscal.qr": "Codi QR de la signatura fiscal",
+	"pos.fiscal.waiting": "S'està esperant la signatura fiscal",
+	"pos.fiscal.status.signed": "Signatura fiscal: signada",
+	"pos.fiscal.status.pending": "Signatura fiscal: pendent. Torneu a imprimir el tiquet un cop signat.",
+	"pos.fiscal.status.failed": "Signatura fiscal: rebutjada pel servei de signatura. L'administració de la botiga n'indica el motiu.",
+	"pos.fiscal.number": "Número de signatura {number}"
 }

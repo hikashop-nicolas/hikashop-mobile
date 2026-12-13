@@ -961,5 +961,12 @@
 	"nav.expand": "Zabaldu menua",
 	"pos.menu.more": "Ekintza gehiago",
 	"pos.keyConflict.text": "Dendak badu dagoeneko sinadura-gako bat kutxa honetarako, eta ez da nabigatzaile honetakoa: kutxa beste nabigatzaile batean edo beste gailu batean konfiguratu zen, edo nabigatzaile honen datuak ezabatu dira. Dendak ez du inoiz kutxa baten gakoa ordezten, beraz, hemen ezin da tiketik sinatu. Parekatu berriro kutxa hau dendaren administrazioko kode berri batekin. Dagoeneko bidalitako tiketek baliozkoak izaten jarraitzen dute.",
-	"pos.keyConflict.repair": "Parekatu berriro kutxa hau"
+	"pos.keyConflict.repair": "Parekatu berriro kutxa hau",
+	"pos.fiscal.late": "Berandu sinatua",
+	"pos.fiscal.qr": "Sinadura fiskalaren QR kodea",
+	"pos.fiscal.waiting": "Sinadura fiskalaren zain",
+	"pos.fiscal.status.signed": "Sinadura fiskala: sinatua",
+	"pos.fiscal.status.pending": "Sinadura fiskala: zain. Inprimatu berriro tiketa sinatu ondoren.",
+	"pos.fiscal.status.failed": "Sinadura fiskala: sinadura-zerbitzuak baztertu du. Dendaren administrazioak arrazoia erakusten du.",
+	"pos.fiscal.number": "Sinadura-zenbakia {number}"
 }

@@ -959,5 +959,12 @@
 	"nav.expand": "Rozbalit nabídku",
 	"pos.menu.more": "Další akce",
 	"pos.keyConflict.text": "Obchod už má pro tuto pokladnu podpisový klíč a není to ten v tomto prohlížeči: pokladna byla nastavena v jiném prohlížeči nebo na jiném zařízení, nebo byla data tohoto prohlížeče smazána. Obchod klíč pokladny nikdy nenahrazuje, proto zde nelze podepisovat účtenky. Spárujte tuto pokladnu znovu s novým kódem z administrace obchodu. Již odeslané účtenky zůstávají platné.",
-	"pos.keyConflict.repair": "Znovu spárovat pokladnu"
+	"pos.keyConflict.repair": "Znovu spárovat pokladnu",
+	"pos.fiscal.late": "Podepsáno dodatečně",
+	"pos.fiscal.qr": "QR kód fiskálního podpisu",
+	"pos.fiscal.waiting": "Čeká se na fiskální podpis",
+	"pos.fiscal.status.signed": "Fiskální podpis: podepsáno",
+	"pos.fiscal.status.pending": "Fiskální podpis: čeká se. Po podepsání účtenku vytiskněte znovu.",
+	"pos.fiscal.status.failed": "Fiskální podpis: služba pro podepisování jej odmítla. Administrace obchodu uvádí proč.",
+	"pos.fiscal.number": "Číslo podpisu {number}"
 }

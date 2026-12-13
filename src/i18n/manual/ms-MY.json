@@ -914,5 +914,12 @@
 	"nav.expand": "Kembangkan menu",
 	"pos.menu.more": "Lagi tindakan",
 	"pos.keyConflict.text": "Kedai sudah mempunyai kunci tandatangan untuk daftar tunai ini, dan ia bukan kunci dalam pelayar ini: daftar tunai disediakan dalam pelayar lain atau pada peranti lain, atau data pelayar ini telah dipadam. Kedai tidak pernah menggantikan kunci daftar tunai, jadi tiket tidak boleh ditandatangani di sini. Gandingkan semula daftar tunai ini dengan kod baharu daripada pentadbiran kedai. Tiket yang sudah dihantar kekal sah.",
-	"pos.keyConflict.repair": "Gandingkan semula daftar tunai"
+	"pos.keyConflict.repair": "Gandingkan semula daftar tunai",
+	"pos.fiscal.late": "Ditandatangani lewat",
+	"pos.fiscal.qr": "Kod QR tandatangan fiskal",
+	"pos.fiscal.waiting": "Menunggu tandatangan fiskal",
+	"pos.fiscal.status.signed": "Tandatangan fiskal: ditandatangani",
+	"pos.fiscal.status.pending": "Tandatangan fiskal: belum selesai. Cetak semula resit setelah ditandatangani.",
+	"pos.fiscal.status.failed": "Tandatangan fiskal: ditolak oleh perkhidmatan tandatangan. Panel pentadbir kedai menunjukkan sebabnya.",
+	"pos.fiscal.number": "Nombor tandatangan {number}"
 }

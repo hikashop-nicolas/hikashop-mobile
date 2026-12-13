@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner } from '../../ui';
-import { TENDER_TYPES, cardKey, fromUnits, normalizeTicketNumber, refundQuoteMatches, refundRequest, refundSettlement, toUnits } from '../../core';
+import { TENDER_TYPES, cardKey, fromUnits, normalizeTicketNumber, refundQuoteMatches, refundRequest, refundSettlement, toUnits, readFiscal } from '../../core';
 import type { PosRefundQuote, PosRefundResult, PosTicketDetail, PosTicketSummary, SaleOutcome, Settlement, TenderType, TicketDraft } from '../../core';
 import { useClockTime, codeOf, posError, usePosMoney } from './shared';
+import { FiscalStatus } from './FiscalPaper';
 
 type Step =
 	| { kind: 'find' }
@@ -14,7 +15,7 @@ type Step =
 
 // A refund: find the sale (this session's list, its number typed or scanned), pick what comes back,
 // say how the money goes back, and seal it as a ticket of its own (MOBILE_POS_PLAN.md, P4).
-export function PosRefund({ currency, registerCode, waiting, offline, submit, onBack }: {
+export function PosRefund({ currency, registerCode, waiting, offline, submit, onBack, fiscal = false }: {
 	currency?: string;
 	registerCode: string;
 	// A ticket of this till is still waiting for the shop: it goes first.
@@ -23,6 +24,8 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 	offline: boolean;
 	submit: (draft: TicketDraft) => Promise<SaleOutcome>;
 	onBack: () => void;
+	// the shop signs with a fiscal service: show where the ticket's signature stands
+	fiscal?: boolean;
 }) {
 	const { client } = useStores();
 	const t = useT();
@@ -222,6 +225,7 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 					<span className="hk-muted">{clock(Math.round(ticket.created / 1000))} · {money(ticket.total)}{ticket.order_number ? ` · ${t('pos.receipt.order', { number: ticket.order_number })}` : ''}</span>
 				</div>
 			</div>
+			{fiscal && <FiscalStatus fiscal={readFiscal(ticket.fiscal)} t={t} />}
 
 			{!ticket.refundable ? (
 				<div className="hk-error-note" role="status">{t('pos.refund.nothingLeft')}</div>

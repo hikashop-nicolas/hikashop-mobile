@@ -961,5 +961,12 @@
 	"nav.expand": "Rozbaliť ponuku",
 	"pos.menu.more": "Ďalšie akcie",
 	"pos.keyConflict.text": "Obchod už má pre túto pokladňu podpisový kľúč a nie je to ten v tomto prehliadači: pokladňa bola nastavená v inom prehliadači alebo na inom zariadení, alebo boli údaje tohto prehliadača vymazané. Obchod kľúč pokladne nikdy nenahrádza, preto tu nemožno podpisovať doklady. Spárujte túto pokladňu znova s novým kódom z administrácie obchodu. Už odoslané doklady zostávajú platné.",
-	"pos.keyConflict.repair": "Znova spárovať pokladňu"
+	"pos.keyConflict.repair": "Znova spárovať pokladňu",
+	"pos.fiscal.late": "Podpísané dodatočne",
+	"pos.fiscal.qr": "QR kód fiškálneho podpisu",
+	"pos.fiscal.waiting": "Čaká sa na fiškálny podpis",
+	"pos.fiscal.status.signed": "Fiškálny podpis: podpísané",
+	"pos.fiscal.status.pending": "Fiškálny podpis: čaká sa. Po podpísaní pokladničný doklad vytlačte znova.",
+	"pos.fiscal.status.failed": "Fiškálny podpis: služba na podpisovanie ho odmietla. Administrácia obchodu uvádza prečo.",
+	"pos.fiscal.number": "Číslo podpisu {number}"
 }
