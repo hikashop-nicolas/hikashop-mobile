@@ -108,7 +108,7 @@ if(!is_array($params)) $params = array();
 if($q("SHOW TABLES LIKE '{$p}hikashop_restaurant_screen'")->fetch_row())
 	$q("DELETE FROM {$p}hikashop_restaurant_screen WHERE screen_name = 'PR Kitchen'");
 $q("DELETE FROM {$p}hikashop_payment WHERE payment_name = 'PR check'");
-$con = $q("SELECT extension_id, params FROM {$p}extensions WHERE type = 'plugin' AND folder = 'system' AND element = 'hikashop_connector'")->fetch_row();
+$con = $q("SELECT extension_id, params FROM {$p}extensions WHERE type = 'plugin' AND folder = 'hikashop' AND element = 'pos'")->fetch_row();
 $conParams = $con ? (json_decode((string)$con[1], true) ?: array()) : array();
 $setCon = function($on) use ($q, $db, $p, $con, &$conParams) {
 	if(!$con) return;

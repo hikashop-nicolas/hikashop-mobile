@@ -239,8 +239,7 @@ try {
 	if (ch.length) ok('the provider charged each sale once', ch.filter((p) => p.status === 'succeeded').length === st.cards.filter((c) => c.card_kind === 'payment' && ['captured'].includes(c.card_state)).length, JSON.stringify(ch.map((p) => [p.metadata.hk_card, p.status])));
 
 	// ---- 6. a refund to the card ----
-	await staff.getByRole('button', { name: 'Menu' }).click();
-	await staff.getByRole('menuitem', { name: 'Refund a sale' }).click();
+	await staff.locator('.hk-pos-bar [data-act="refund"]').click();
 	await staff.getByLabel('Ticket number').fill(s1);
 	await staff.getByRole('button', { name: 'Find' }).click();
 	await staff.getByRole('button', { name: 'Everything' }).click();
@@ -300,8 +299,7 @@ try {
 
 	// ---- 8. training: simulated on the till, no reader asked ----
 	const before = (await newCharges()).length;
-	await staff.getByRole('button', { name: 'Menu' }).click();
-	await staff.getByRole('menuitemcheckbox', { name: 'Start training' }).click();
+	await staff.locator('.hk-pos-bar [data-act="training"]').click();
 	await staff.getByRole('button', { name: /Start training|Switch on/ }).last().click().catch(() => {});
 	await staff.locator('.hk-pos-training').first().waitFor({ timeout: 20000 });
 	await addItem();
@@ -316,21 +314,18 @@ try {
 	st = check();
 	const tr = st.training.find((x) => x.number === s8);
 	ok(`training ${s8}: a practice card tender, no provider asked`, tr?.tenders.some((x) => x.type === 'card_terminal' && x.provider === 'training') && (await newCharges()).length === before, JSON.stringify(tr));
-	await staff.getByRole('button', { name: 'Menu' }).click();
-	await staff.getByRole('menuitemcheckbox', { name: 'Stop training' }).click();
+	await staff.locator('.hk-pos-bar [data-act="training"]').click();
 	await staff.getByRole('button', { name: /Stop training|Switch off/ }).last().click().catch(() => {});
 
 	// ---- the X report counts the card payments not kept ----
-	await staff.getByRole('button', { name: 'Menu' }).click();
-	await staff.getByRole('menuitem', { name: /X report/ }).click();
+	await staff.locator('.hk-pos-bar [data-act="report"]').click();
 	await staff.locator('[data-testid="pos-report-cards"]').waitFor({ timeout: 20000 }).catch(() => {});
 	await shot(staff, '13-xreport');
 	ok('the X report lists the card payments not kept', await staff.locator('[data-testid="pos-report-cards"]').count() === 1);
 	await staff.getByRole('button', { name: 'Back' }).first().click();
 
 	// close the till level
-	await staff.getByRole('button', { name: 'Menu' }).click();
-	await staff.getByRole('menuitem', { name: 'Close the till' }).click();
+	await staff.locator('.hk-pos-bar [data-act="close"]').click();
 	const expected = (await staff.locator('dt', { hasText: 'Expected in the drawer' }).locator('xpath=following-sibling::dd').textContent()) ?? '';
 	await staff.getByRole('button', { name: 'Type the amount' }).click();
 	await staff.locator('.hk-pos-cash .hk-pos-amount-input').fill(expected.replace(/[^0-9.,-]/g, ''));

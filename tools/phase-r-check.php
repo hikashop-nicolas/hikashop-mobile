@@ -20,7 +20,7 @@ ob_start();
 if(is_file("$site/wp-config.php")) {
 	define('WP_USE_THEMES', false);
 	require "$site/wp-load.php";
-	$inc = "$site/wp-content/plugins/hikashop/back/extensions/plg_system_hikashop_connector/includes/";
+	$inc = "$site/wp-content/plugins/hikashop/back/extensions/plg_hikashop_pos/includes/";
 } else {
 	define('_JEXEC', 1);
 	define('JPATH_BASE', $site);
@@ -34,9 +34,9 @@ if(is_file("$site/wp-config.php")) {
 	$app->createExtensionNamespaceMap();
 	if(!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 	require_once JPATH_ADMINISTRATOR.'/components/com_hikashop/helpers/helper.php';
-	$inc = "$site/plugins/system/hikashop_connector/includes/";
+	$inc = "$site/plugins/hikashop/pos/includes/";
 }
-foreach(array('fiscal/PosIntegrity.php', 'fiscal/PosArchives.php', 'fiscal/PosAnchors.php', 'fiscal/PosJournal.php', 'fiscal/PosClosures.php', 'pos/PosStore.php', 'ConnectorSchema.php') as $f)
+foreach(array('fiscal/PosIntegrity.php', 'fiscal/PosArchives.php', 'fiscal/PosAnchors.php', 'fiscal/PosJournal.php', 'fiscal/PosClosures.php', 'pos/PosStore.php', 'PosSchema.php') as $f)
 	require_once $inc.$f;
 ob_end_clean();
 $db = \Joomla\CMS\Factory::getDBO();

@@ -324,8 +324,7 @@ try {
 
 	// refund of one part: the share, without restocking
 	await staff.locator('.hk-tables-head .hk-iconbtn').click().catch(() => {});
-	await staff.getByRole('button', { name: 'Menu' }).click();
-	await staff.getByRole('menuitem', { name: 'Refund a sale' }).click();
+	await staff.locator('.hk-pos-bar [data-act="refund"]').click();
 	await staff.getByLabel('Ticket number').fill(p2);
 	await staff.getByRole('button', { name: 'Find' }).click();
 	await staff.getByRole('button', { name: 'Everything' }).click();
@@ -385,8 +384,7 @@ try {
 
 	// the X report keeps tips apart
 	await staff.locator('.hk-tables-head .hk-iconbtn').click().catch(() => {});
-	await staff.getByRole('button', { name: 'Menu' }).click();
-	await staff.getByRole('menuitem', { name: 'X report' }).click();
+	await staff.locator('.hk-pos-bar [data-act="report"]').click();
 	await staff.getByText(/Tip \(\d+\)/).first().waitFor({ timeout: 20000 });
 	ok('the X report lists tips apart from the tenders', (await staff.getByText(/Tip \(\d+\)/).count()) >= 1);
 	await shot(staff, 'staff-16-xreport');
@@ -395,8 +393,7 @@ try {
 
 	// close the till level, as the fixture opened it
 	await staff.locator('.hk-tables-head .hk-iconbtn').click();
-	await staff.getByRole('button', { name: 'Menu' }).click();
-	await staff.getByRole('menuitem', { name: 'Close the till' }).click();
+	await staff.locator('.hk-pos-bar [data-act="close"]').click();
 	const expected = (await staff.locator('dt', { hasText: 'Expected in the drawer' }).locator('xpath=following-sibling::dd').textContent()) ?? '';
 	await staff.getByRole('button', { name: 'Type the amount' }).click();
 	await staff.locator('.hk-pos-cash .hk-pos-amount-input').fill(expected.replace(/[^0-9.,-]/g, ''));
