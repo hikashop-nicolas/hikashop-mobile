@@ -33,7 +33,7 @@ export interface PosReceipt {
 	cards?: PosReceiptCard[];
 }
 
-export interface PosReceiptCard { kind: 'payment' | 'refund'; provider: string; id: string; amount: string; brand: string; last4: string; auth: string; entry: string; application: string; aid: string }
+export interface PosReceiptCard { kind: 'payment' | 'refund'; provider: string; id: string; amount: string; brand: string; last4: string; auth: string; entry: string; application: string; aid: string; account_type?: string }
 
 // The card a card_terminal tender was paid with, from the receipt's card list.
 export function cardOfTender(r: Pick<PosReceipt, 'cards'>, tender: PosTender): PosReceiptCard | null {

@@ -23,13 +23,13 @@ function tenderLabel(t: TFunc, type: string): string {
 	return s === key ? type : s;
 }
 
-// Under a card tender: the card, how it was read, the application and the authorisation.
+// Under a card tender: the card, how it was read, the application, account type and authorisation.
 function CardLines({ card, t }: { card: PosReceiptCard | null; t: TFunc }) {
 	if (!card) return null;
 	return (
 		<div className="hk-paper-card">
 			{card.last4 && <div>{card.brand ? `${card.brand.toUpperCase()} ` : ''}**** **** **** {card.last4}{card.entry ? ` · ${card.entry.replace(/_/g, ' ')}` : ''}</div>}
-			{(card.application || card.aid) && <div>{card.application}{card.aid ? ` ${t('pos.card.aid')} ${card.aid}` : ''}</div>}
+			{(card.application || card.aid || card.account_type) && <div>{[card.application, card.aid ? `${t('pos.card.aid')} ${card.aid}` : '', card.account_type ?? ''].filter(Boolean).join(' · ')}</div>}
 			{card.auth && <div>{t('pos.card.auth')} {card.auth}</div>}
 			<div>{t('pos.card.ref')} {card.id}</div>
 		</div>
