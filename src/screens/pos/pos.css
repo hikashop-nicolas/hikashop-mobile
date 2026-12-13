@@ -25,6 +25,8 @@
 
 /* Opening and closing */
 .hk-pos-open { flex: 1; overflow-y: auto; width: 100%; max-width: 760px; margin: 0 auto; padding: var(--hk-s5) var(--hk-s4); display: flex; flex-direction: column; gap: var(--hk-s4); }
+/* A screen's closing actions stay in view while its content scrolls (X/Z report, close, landscape). */
+.hk-pos-open > .hk-pos-actions:last-child { position: sticky; bottom: calc(-1 * var(--hk-s5)); z-index: 1; margin-bottom: calc(-1 * var(--hk-s5)); padding: var(--hk-s2) 0 var(--hk-s3); background: var(--hk-bg); border-top: 1px solid var(--hk-line); }
 .hk-pos-step { display: flex; flex-direction: column; gap: var(--hk-s2); }
 .hk-pos-pick, .hk-pos-variants { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--hk-s2); }
 .hk-pos-pickbtn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: var(--hk-s3); border: 2px solid var(--hk-line); border-radius: var(--hk-r2); background: var(--hk-surface); color: var(--hk-ink); font: inherit; text-align: start; cursor: pointer; }
