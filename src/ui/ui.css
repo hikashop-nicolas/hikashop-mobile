@@ -25,9 +25,10 @@
 .hk-body.hk-center { justify-content: center; align-items: center; text-align: center; gap: var(--hk-s4); }
 
 .hk-tabbar { display: flex; border-top: 1px solid var(--hk-line); background: var(--hk-surface); }
-.hk-tab { flex: 1; background: none; border: none; padding: var(--hk-s2) 0 calc(var(--hk-s2) + env(safe-area-inset-bottom, 0)); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--hk-faint); cursor: pointer; min-height: var(--hk-tap); }
+.hk-tab { flex: 1; min-width: 0; background: none; border: none; padding: var(--hk-s2) 0 calc(var(--hk-s2) + env(safe-area-inset-bottom, 0)); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--hk-faint); cursor: pointer; min-height: var(--hk-tap); }
 .hk-tab.hk-on { color: var(--hk-accent); }
-.hk-tab .hk-tab-ic { display: inline-flex; line-height: 0; padding: 6px 16px; border-radius: 999px; transition: background-color .12s ease; }
+/* The pill narrows when many tabs share a phone's width, so the last one is never pushed off screen. */
+.hk-tab .hk-tab-ic { display: inline-flex; line-height: 0; padding: 6px min(16px, 2.5vw); border-radius: 999px; transition: background-color .12s ease; }
 /* With no label under it, colour alone is a thin signal for which tab is current, so the active
    icon also gets a pill behind it. */
 .hk-tab.hk-on .hk-tab-ic { background: var(--hk-accent-soft); }
