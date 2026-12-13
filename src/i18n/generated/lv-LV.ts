@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Jauna kategorija",
 	'category.pageInfo': "Informācija preces lapā",
 	'category.parent': "Augstākā kategorija",
+	'chart.range': "no {from} līdz {to}",
 	'common.add': "Pievienot  ",
 	'common.back': "Atpakaļ",
 	'common.cancel': "Atcelt",

@@ -921,5 +921,6 @@
 	"pos.fiscal.status.signed": "稅務簽章：已簽署",
 	"pos.fiscal.status.pending": "稅務簽章：等待中。簽署後請重新列印收據。",
 	"pos.fiscal.status.failed": "稅務簽章：遭簽署服務拒絕。商店後台會顯示原因。",
-	"pos.fiscal.number": "簽章編號 {number}"
+	"pos.fiscal.number": "簽章編號 {number}",
+	"chart.range": "{from}至{to}"
 }

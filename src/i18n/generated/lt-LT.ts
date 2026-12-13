@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Nauja kategorija",
 	'category.pageInfo': "Informacija prekės puslapyje",
 	'category.parent': "Pagrindinė kategorija",
+	'chart.range': "nuo {from} iki {to}",
 	'common.add': "Įvesti",
 	'common.back': "Atgal",
 	'common.cancel': "Išeiti",

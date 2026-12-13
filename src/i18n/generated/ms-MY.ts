@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Kategori baharu",
 	'category.pageInfo': "Maklumat halaman produk",
 	'category.parent': "kategori induk",
+	'chart.range': "{from} hingga {to}",
 	'common.add': "Tambah",
 	'common.back': "Kembali",
 	'common.cancel': "Batal",

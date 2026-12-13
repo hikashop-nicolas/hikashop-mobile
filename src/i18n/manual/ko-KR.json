@@ -1032,5 +1032,6 @@
 	"pos.fiscal.status.signed": "재정 서명: 서명됨",
 	"pos.fiscal.status.pending": "재정 서명: 대기 중. 서명된 후 영수증을 다시 인쇄하세요.",
 	"pos.fiscal.status.failed": "재정 서명: 서명 서비스에서 거부했습니다. 상점 관리 화면에 이유가 표시됩니다.",
-	"pos.fiscal.number": "서명 번호 {number}"
+	"pos.fiscal.number": "서명 번호 {number}",
+	"chart.range": "{from}~{to}"
 }

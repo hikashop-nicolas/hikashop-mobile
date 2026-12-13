@@ -939,5 +939,6 @@
 	"pos.fiscal.status.signed": "Assinatura fiscal: assinada",
 	"pos.fiscal.status.pending": "Assinatura fiscal: pendente. Imprima novamente o talão quando estiver assinado.",
 	"pos.fiscal.status.failed": "Assinatura fiscal: recusada pelo serviço de assinatura. A administração da loja indica o motivo.",
-	"pos.fiscal.number": "Número da assinatura {number}"
+	"pos.fiscal.number": "Número da assinatura {number}",
+	"chart.range": "de {from} a {to}"
 }

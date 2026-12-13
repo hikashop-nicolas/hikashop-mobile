@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Nieuwe categorie",
 	'category.pageInfo': "Informatie op de productpagina",
 	'category.parent': "Ouder categorie",
+	'chart.range': "{from} tot {to}",
 	'common.add': "Toevoegen",
 	'common.back': "Terug",
 	'common.cancel': "Annuleren",

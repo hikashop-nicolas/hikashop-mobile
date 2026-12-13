@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Նոր կատեգորիա",
 	'category.pageInfo': "Ապրանքի էջի տեղեկությունը",
 	'category.parent': "Վերին կատեգորիա",
+	'chart.range': "{from} – {to}",
 	'common.add': "Ավելացնել",
 	'common.back': "Վերադառնալ",
 	'common.cancel': "Դադարեցնել",

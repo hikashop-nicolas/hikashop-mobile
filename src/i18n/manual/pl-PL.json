@@ -974,5 +974,6 @@
 	"pos.fiscal.status.signed": "Podpis fiskalny: podpisano",
 	"pos.fiscal.status.pending": "Podpis fiskalny: oczekuje. Wydrukuj paragon ponownie po podpisaniu.",
 	"pos.fiscal.status.failed": "Podpis fiskalny: odrzucony przez usługę podpisu. Panel administracyjny sklepu pokazuje przyczynę.",
-	"pos.fiscal.number": "Numer podpisu {number}"
+	"pos.fiscal.number": "Numer podpisu {number}",
+	"chart.range": "od {from} do {to}"
 }

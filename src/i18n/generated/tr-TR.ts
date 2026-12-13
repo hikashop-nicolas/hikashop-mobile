@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Yeni kategori",
 	'category.pageInfo': "Ürün sayfası bilgisi",
 	'category.parent': "Üst kategori",
+	'chart.range': "{from} – {to}",
 	'common.add': "Ekle",
 	'common.back': "Geri",
 	'common.cancel': "İptal",

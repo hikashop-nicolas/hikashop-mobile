@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Nova categoria",
 	'category.pageInfo': "Informações na página do produto",
 	'category.parent': "Categoria superior",
+	'chart.range': "de {from} a {to}",
 	'common.add': "Adicionar",
 	'common.back': "Voltar",
 	'common.cancel': "Cancelar",

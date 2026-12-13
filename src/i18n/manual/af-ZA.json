@@ -1076,5 +1076,6 @@
 	"pos.fiscal.status.signed": "Fiskale handtekening: onderteken",
 	"pos.fiscal.status.pending": "Fiskale handtekening: hangende. Druk die kaartjie weer sodra dit onderteken is.",
 	"pos.fiscal.status.failed": "Fiskale handtekening: deur die ondertekeningsdiens geweier. Die agterkantoor wys waarom.",
-	"pos.fiscal.number": "Handtekeningnommer {number}"
+	"pos.fiscal.number": "Handtekeningnommer {number}",
+	"chart.range": "{from} tot {to}"
 }

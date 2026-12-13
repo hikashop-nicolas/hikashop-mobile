@@ -932,5 +932,6 @@
 	"pos.fiscal.status.signed": "Verotuksellinen allekirjoitus: allekirjoitettu",
 	"pos.fiscal.status.pending": "Verotuksellinen allekirjoitus: odottaa. Tulosta kuitti uudelleen, kun se on allekirjoitettu.",
 	"pos.fiscal.status.failed": "Verotuksellinen allekirjoitus: allekirjoituspalvelu hylkäsi sen. Kaupan hallinta näyttää syyn.",
-	"pos.fiscal.number": "Allekirjoituksen numero {number}"
+	"pos.fiscal.number": "Allekirjoituksen numero {number}",
+	"chart.range": "{from}–{to}"
 }

@@ -962,5 +962,6 @@
 	"pos.fiscal.status.signed": "Sinatura fiscal: asinada",
 	"pos.fiscal.status.pending": "Sinatura fiscal: pendente. Volva imprimir o tíquet cando estea asinado.",
 	"pos.fiscal.status.failed": "Sinatura fiscal: rexeitada polo servizo de sinatura. A administración da tenda indica o motivo.",
-	"pos.fiscal.number": "Número de sinatura {number}"
+	"pos.fiscal.number": "Número de sinatura {number}",
+	"chart.range": "de {from} a {to}"
 }

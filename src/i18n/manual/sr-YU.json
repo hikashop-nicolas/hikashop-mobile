@@ -995,5 +995,6 @@
 	"pos.fiscal.status.signed": "Fiskalni potpis: potpisano",
 	"pos.fiscal.status.pending": "Fiskalni potpis: na čekanju. Ponovo odštampajte račun kada bude potpisan.",
 	"pos.fiscal.status.failed": "Fiskalni potpis: odbila ga je usluga potpisivanja. Administracija prodavnice prikazuje razlog.",
-	"pos.fiscal.number": "Broj potpisa {number}"
+	"pos.fiscal.number": "Broj potpisa {number}",
+	"chart.range": "od {from} do {to}"
 }

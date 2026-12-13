@@ -918,5 +918,6 @@
 	"pos.fiscal.status.signed": "税務署名：署名済み",
 	"pos.fiscal.status.pending": "税務署名：保留中。署名後にレシートを再印刷してください。",
 	"pos.fiscal.status.failed": "税務署名：署名サービスに拒否されました。理由はショップの管理画面に表示されます。",
-	"pos.fiscal.number": "署名番号 {number}"
+	"pos.fiscal.number": "署名番号 {number}",
+	"chart.range": "{from}〜{to}"
 }

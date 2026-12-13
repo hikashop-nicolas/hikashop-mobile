@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "新しいカテゴリー",
 	'category.pageInfo': "商品ページの案内",
 	'category.parent': "主カテゴリ",
+	'chart.range': "{from}〜{to}",
 	'common.add': "追加",
 	'common.back': "戻る",
 	'common.cancel': "キャンセル",

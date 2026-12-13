@@ -931,5 +931,6 @@
 	"pos.fiscal.status.signed": "Fiskal signatur: signeret",
 	"pos.fiscal.status.pending": "Fiskal signatur: afventer. Udskriv bonen igen, når den er signeret.",
 	"pos.fiscal.status.failed": "Fiskal signatur: afvist af signeringstjenesten. Butikkens administration viser hvorfor.",
-	"pos.fiscal.number": "Signaturnummer {number}"
+	"pos.fiscal.number": "Signaturnummer {number}",
+	"chart.range": "{from} til {to}"
 }

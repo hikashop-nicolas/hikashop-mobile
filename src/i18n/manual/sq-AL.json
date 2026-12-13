@@ -1085,5 +1085,6 @@
 	"pos.fiscal.status.signed": "Nënshkrimi fiskal: i nënshkruar",
 	"pos.fiscal.status.pending": "Nënshkrimi fiskal: në pritje. Printojeni sërish kuponin pasi të nënshkruhet.",
 	"pos.fiscal.status.failed": "Nënshkrimi fiskal: u refuzua nga shërbimi i nënshkrimit. Paneli i administrimit të dyqanit tregon arsyen.",
-	"pos.fiscal.number": "Numri i nënshkrimit {number}"
+	"pos.fiscal.number": "Numri i nënshkrimit {number}",
+	"chart.range": "nga {from} deri më {to}"
 }

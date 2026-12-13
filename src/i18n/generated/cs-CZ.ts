@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Nová kategorie",
 	'category.pageInfo': "Informace na stránce produktu",
 	'category.parent': "Nadřazená kategorie",
+	'chart.range': "{from} až {to}",
 	'common.add': "Přidat",
 	'common.back': "Zpět",
 	'common.cancel': "Zrušit",

@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Danh mục mới",
 	'category.pageInfo': "Thông tin trang sản phẩm",
 	'category.parent': "Danh mục cha",
+	'chart.range': "{from} đến {to}",
 	'common.add': "Thêm",
 	'common.back': "Quay lại",
 	'common.cancel': "Hủy bỏ",

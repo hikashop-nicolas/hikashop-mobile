@@ -932,5 +932,6 @@
 	"pos.fiscal.status.signed": "Pénzügyi aláírás: aláírva",
 	"pos.fiscal.status.pending": "Pénzügyi aláírás: függőben. Nyomtassa ki újra a bizonylatot, amint alá van írva.",
 	"pos.fiscal.status.failed": "Pénzügyi aláírás: az aláírási szolgáltatás elutasította. A bolt adminisztrációja megmutatja az okát.",
-	"pos.fiscal.number": "Aláírás száma: {number}"
+	"pos.fiscal.number": "Aláírás száma: {number}",
+	"chart.range": "{from} – {to}"
 }

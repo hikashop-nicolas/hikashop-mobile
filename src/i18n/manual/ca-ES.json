@@ -987,5 +987,6 @@
 	"pos.fiscal.status.signed": "Signatura fiscal: signada",
 	"pos.fiscal.status.pending": "Signatura fiscal: pendent. Torneu a imprimir el tiquet un cop signat.",
 	"pos.fiscal.status.failed": "Signatura fiscal: rebutjada pel servei de signatura. L'administració de la botiga n'indica el motiu.",
-	"pos.fiscal.number": "Número de signatura {number}"
+	"pos.fiscal.number": "Número de signatura {number}",
+	"chart.range": "de {from} a {to}"
 }

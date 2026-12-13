@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "새 분류",
 	'category.pageInfo': "상품 페이지 안내",
 	'category.parent': "상위 분류",
+	'chart.range': "{from}~{to}",
 	'common.add': "추가",
 	'common.back': "뒤로",
 	'common.cancel': "취소",

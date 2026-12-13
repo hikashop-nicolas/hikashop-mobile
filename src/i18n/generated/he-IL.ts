@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "קטגוריה חדשה",
 	'category.pageInfo': "מידע בעמוד המוצר",
 	'category.parent': "קטגוריית אב",
+	'chart.range': "מ-{from} עד {to}",
 	'common.add': "הוספה",
 	'common.back': "חזרה",
 	'common.cancel': "ביטול",

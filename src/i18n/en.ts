@@ -515,6 +515,7 @@ export const en: Messages = {
 	'dashboard.revenueOverTime': 'Revenue',
 	'dashboard.peak': 'Peak',
 	'dashboard.noRevenue': 'No revenue in this period.',
+	'chart.range': '{from} to {to}',
 	'dashboard.deltaNew': 'new',
 
 	// Looking at an image full screen, rather than as a thumbnail.

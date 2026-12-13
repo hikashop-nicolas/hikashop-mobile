@@ -931,5 +931,6 @@
 	"pos.fiscal.status.signed": "Firma fiscal: firmada",
 	"pos.fiscal.status.pending": "Firma fiscal: pendiente. Vuelva a imprimir el tique cuando esté firmado.",
 	"pos.fiscal.status.failed": "Firma fiscal: rechazada por el servicio de firma. La administración de la tienda indica el motivo.",
-	"pos.fiscal.number": "Número de firma {number}"
+	"pos.fiscal.number": "Número de firma {number}",
+	"chart.range": "de {from} a {to}"
 }

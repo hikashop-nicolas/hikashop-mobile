@@ -924,5 +924,6 @@
 	"pos.fiscal.status.signed": "Chữ ký tài chính: đã ký",
 	"pos.fiscal.status.pending": "Chữ ký tài chính: đang chờ. Hãy in lại hóa đơn sau khi đã ký.",
 	"pos.fiscal.status.failed": "Chữ ký tài chính: bị dịch vụ ký từ chối. Trang quản trị cửa hàng cho biết lý do.",
-	"pos.fiscal.number": "Số chữ ký {number}"
+	"pos.fiscal.number": "Số chữ ký {number}",
+	"chart.range": "{from} đến {to}"
 }

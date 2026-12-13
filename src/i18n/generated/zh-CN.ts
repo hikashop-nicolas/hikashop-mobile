@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "新建分类",
 	'category.pageInfo': "商品页面说明",
 	'category.parent': "上级类别",
+	'chart.range': "{from}至{to}",
 	'common.add': "添加",
 	'common.back': "返回",
 	'common.cancel': "取消",

@@ -933,5 +933,6 @@
 	"pos.fiscal.status.signed": "امضای مالیاتی: امضا شده",
 	"pos.fiscal.status.pending": "امضای مالیاتی: در انتظار. پس از امضا، رسید را دوباره چاپ کنید.",
 	"pos.fiscal.status.failed": "امضای مالیاتی: سرویس امضا آن را رد کرد. بخش مدیریت فروشگاه دلیل را نشان می‌دهد.",
-	"pos.fiscal.number": "شمارهٔ امضا {number}"
+	"pos.fiscal.number": "شمارهٔ امضا {number}",
+	"chart.range": "از {from} تا {to}"
 }

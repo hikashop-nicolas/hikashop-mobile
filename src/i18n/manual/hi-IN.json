@@ -943,5 +943,6 @@
 	"pos.fiscal.status.signed": "राजकोषीय हस्ताक्षर: हस्ताक्षरित",
 	"pos.fiscal.status.pending": "राजकोषीय हस्ताक्षर: लंबित। हस्ताक्षर होने के बाद रसीद फिर से प्रिंट करें।",
 	"pos.fiscal.status.failed": "राजकोषीय हस्ताक्षर: हस्ताक्षर सेवा ने अस्वीकार किया। स्टोर का बैक ऑफ़िस कारण दिखाता है।",
-	"pos.fiscal.number": "हस्ताक्षर संख्या {number}"
+	"pos.fiscal.number": "हस्ताक्षर संख्या {number}",
+	"chart.range": "{from} से {to} तक"
 }

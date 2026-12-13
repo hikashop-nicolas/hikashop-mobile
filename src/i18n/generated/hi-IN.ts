@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "नई श्रेणी",
 	'category.pageInfo': "उत्पाद पृष्ठ की जानकारी",
 	'category.parent': "जनक श्रेणी",
+	'chart.range': "{from} से {to} तक",
 	'common.add': "जोड़ें",
 	'common.back': "पीछे",
 	'common.cancel': "रद्द करें",

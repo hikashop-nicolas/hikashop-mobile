@@ -931,5 +931,6 @@
 	"pos.fiscal.status.signed": "Fiskal signatur: signerad",
 	"pos.fiscal.status.pending": "Fiskal signatur: väntar. Skriv ut kvittot igen när det är signerat.",
 	"pos.fiscal.status.failed": "Fiskal signatur: avvisad av signeringstjänsten. Butikens administration visar varför.",
-	"pos.fiscal.number": "Signaturnummer {number}"
+	"pos.fiscal.number": "Signaturnummer {number}",
+	"chart.range": "{from} till {to}"
 }

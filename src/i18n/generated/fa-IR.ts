@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "دستهٔ جدید",
 	'category.pageInfo': "توضیح صفحهٔ محصول",
 	'category.parent': "شاخه اصلی مجموعه ها",
+	'chart.range': "از {from} تا {to}",
 	'common.add': "اضافه کردن",
 	'common.back': "بازگشت",
 	'common.cancel': "لغو",

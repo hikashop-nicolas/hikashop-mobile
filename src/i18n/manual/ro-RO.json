@@ -954,5 +954,6 @@
 	"pos.fiscal.status.signed": "Semnătură fiscală: semnat",
 	"pos.fiscal.status.pending": "Semnătură fiscală: în așteptare. Tipăriți din nou bonul după ce este semnat.",
 	"pos.fiscal.status.failed": "Semnătură fiscală: refuzată de serviciul de semnare. Administrarea magazinului arată motivul.",
-	"pos.fiscal.number": "Numărul semnăturii {number}"
+	"pos.fiscal.number": "Numărul semnăturii {number}",
+	"chart.range": "de la {from} până la {to}"
 }

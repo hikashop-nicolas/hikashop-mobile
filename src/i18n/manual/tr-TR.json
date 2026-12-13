@@ -933,5 +933,6 @@
 	"pos.fiscal.status.signed": "Mali imza: imzalandı",
 	"pos.fiscal.status.pending": "Mali imza: beklemede. İmzalandıktan sonra fişi yeniden yazdırın.",
 	"pos.fiscal.status.failed": "Mali imza: imza hizmeti tarafından reddedildi. Mağaza yönetim paneli nedenini gösterir.",
-	"pos.fiscal.number": "İmza numarası {number}"
+	"pos.fiscal.number": "İmza numarası {number}",
+	"chart.range": "{from} – {to}"
 }

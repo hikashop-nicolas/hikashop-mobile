@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Kategori e re",
 	'category.pageInfo': "Informacioni i faqes së produktit",
 	'category.parent': "Kategoria mëmë",
+	'chart.range': "nga {from} deri më {to}",
 	'common.add': "Shto",
 	'common.back': "Prapa",
 	'common.cancel': "Anulo",

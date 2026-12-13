@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "หมวดหมู่ใหม่",
 	'category.pageInfo': "ข้อมูลหน้าสินค้า",
 	'category.parent': "หมวดหมู่แม่",
+	'chart.range': "{from} ถึง {to}",
 	'common.add': "เพิ่ม",
 	'common.back': "กลับไป",
 	'common.cancel': "ยกเลิก",

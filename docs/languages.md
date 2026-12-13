@@ -20,60 +20,60 @@ else; run the generator and the app picks them up.
 
 | Locale | Strings | Coverage | Then reads | Source |
 | --- | --- | --- | --- | --- |
-| af-ZA | 1077 / 1077 | 100% | — | Written here |
-| ar-AA | 1077 / 1077 (+84 plural) | 100% | — | Written here |
-| bg-BG | 1077 / 1077 | 100% | — | Written here |
-| bs-BA | 1077 / 1077 (+21 plural) | 100% | — | Written here |
-| ca-ES | 1077 / 1077 (+12 plural) | 100% | — | Written here |
-| cs-CZ | 1077 / 1077 (+33 plural) | 100% | — | Written here |
-| da-DK | 1077 / 1077 | 100% | — | Written here |
-| de-DE | 1077 / 1077 | 100% | — | Written here |
-| el-GR | 1077 / 1077 | 100% | — | Written here |
-| es-ES | 1077 / 1077 (+12 plural) | 100% | — | Written here |
-| eu-ES | 1077 / 1077 | 100% | — | Written here |
-| fa-IR | 1077 / 1077 | 100% | — | Written here |
-| fi-FI | 1077 / 1077 | 100% | — | Written here |
-| gl-ES | 1077 / 1077 | 100% | — | Written here |
-| he-IL | 1077 / 1077 (+21 plural) | 100% | — | Written here |
-| hi-IN | 1077 / 1077 | 100% | — | Written here |
-| hr-HR | 1077 / 1077 (+21 plural) | 100% | — | Written here |
-| hu-HU | 1077 / 1077 | 100% | — | Written here |
-| hy-AM | 1077 / 1077 | 100% | — | Written here, **not checked by a native speaker** |
-| it-IT | 1077 / 1077 (+12 plural) | 100% | — | Written here |
-| kz-KZ | 1077 / 1077 | 100% | — | Written here, **not checked by a native speaker** |
-| lt-LT | 1077 / 1077 (+28 plural) | 100% | — | Written here |
-| lv-LV | 1077 / 1077 (+21 plural) | 100% | — | Written here |
-| mk-MK | 1077 / 1077 | 100% | — | Written here |
-| nb-NO | 1077 / 1077 | 100% | — | Written here |
-| nl-NL | 1077 / 1077 | 100% | — | Written here |
-| pl-PL | 1077 / 1077 (+42 plural) | 100% | — | Written here |
-| pt-BR | 1077 / 1077 (+7 plural) | 100% | — | Written here |
-| pt-PT | 1077 / 1077 (+7 plural) | 100% | — | Written here |
-| ro-RO | 1077 / 1077 (+21 plural) | 100% | — | Written here |
-| ru-RU | 1077 / 1077 (+42 plural) | 100% | — | Written here |
-| sk-SK | 1077 / 1077 (+36 plural) | 100% | — | Written here |
-| sl-SI | 1077 / 1077 (+42 plural) | 100% | — | Written here |
-| sq-AL | 1077 / 1077 | 100% | — | Written here, **not checked by a native speaker** |
-| sr-RS | 1077 / 1077 (+21 plural) | 100% | — | Written here |
-| sr-YU | 1077 / 1077 (+21 plural) | 100% | — | Written here |
-| srp-ME | 1077 / 1077 (+21 plural) | 100% | — | Written here |
-| sv-SE | 1077 / 1077 | 100% | — | Written here |
-| tr-TR | 1077 / 1077 | 100% | — | Written here |
-| uk-UA | 1077 / 1077 (+42 plural) | 100% | — | Written here |
-| id-ID | 1063 / 1077 | 99% | — | Written here |
-| ja-JP | 1063 / 1077 | 99% | — | Written here |
-| th-TH | 1063 / 1077 | 99% | — | Written here |
-| vi-VN | 1063 / 1077 | 99% | — | Written here |
-| zh-CN | 1063 / 1077 | 99% | — | Written here |
-| zh-TW | 1063 / 1077 | 99% | — | Written here |
-| ko-KR | 1062 / 1077 | 99% | — | Written here |
-| ms-MY | 1062 / 1077 | 99% | — | Written here |
-| ar-AR | 207 / 1077 | 19% | ar-AA | From HikaShop only |
-| es-CL | 200 / 1077 | 19% | es-ES | From HikaShop only |
-| de-AT | 197 / 1077 | 18% | de-DE | Written here |
-| de-CH | 197 / 1077 | 18% | de-DE | Written here |
-| nl-BE | 188 / 1077 | 17% | nl-NL | From HikaShop only |
-| fr-FR | 182 / 1077 | 17% | fr | From HikaShop only |
-| fr-CA | 181 / 1077 | 17% | fr-FR | From HikaShop only |
-| ar-DZ | 160 / 1077 | 15% | ar-AA | From HikaShop only |
-| nl-NL-flemish | 137 / 1077 | 13% | nl-NL | From HikaShop only |
+| af-ZA | 1078 / 1078 | 100% | — | Written here |
+| ar-AA | 1078 / 1078 (+84 plural) | 100% | — | Written here |
+| bg-BG | 1078 / 1078 | 100% | — | Written here |
+| bs-BA | 1078 / 1078 (+21 plural) | 100% | — | Written here |
+| ca-ES | 1078 / 1078 (+12 plural) | 100% | — | Written here |
+| cs-CZ | 1078 / 1078 (+33 plural) | 100% | — | Written here |
+| da-DK | 1078 / 1078 | 100% | — | Written here |
+| de-DE | 1078 / 1078 | 100% | — | Written here |
+| el-GR | 1078 / 1078 | 100% | — | Written here |
+| es-ES | 1078 / 1078 (+12 plural) | 100% | — | Written here |
+| eu-ES | 1078 / 1078 | 100% | — | Written here |
+| fa-IR | 1078 / 1078 | 100% | — | Written here |
+| fi-FI | 1078 / 1078 | 100% | — | Written here |
+| gl-ES | 1078 / 1078 | 100% | — | Written here |
+| he-IL | 1078 / 1078 (+21 plural) | 100% | — | Written here |
+| hi-IN | 1078 / 1078 | 100% | — | Written here |
+| hr-HR | 1078 / 1078 (+21 plural) | 100% | — | Written here |
+| hu-HU | 1078 / 1078 | 100% | — | Written here |
+| hy-AM | 1078 / 1078 | 100% | — | Written here, **not checked by a native speaker** |
+| it-IT | 1078 / 1078 (+12 plural) | 100% | — | Written here |
+| kz-KZ | 1078 / 1078 | 100% | — | Written here, **not checked by a native speaker** |
+| lt-LT | 1078 / 1078 (+28 plural) | 100% | — | Written here |
+| lv-LV | 1078 / 1078 (+21 plural) | 100% | — | Written here |
+| mk-MK | 1078 / 1078 | 100% | — | Written here |
+| nb-NO | 1078 / 1078 | 100% | — | Written here |
+| nl-NL | 1078 / 1078 | 100% | — | Written here |
+| pl-PL | 1078 / 1078 (+42 plural) | 100% | — | Written here |
+| pt-BR | 1078 / 1078 (+7 plural) | 100% | — | Written here |
+| pt-PT | 1078 / 1078 (+7 plural) | 100% | — | Written here |
+| ro-RO | 1078 / 1078 (+21 plural) | 100% | — | Written here |
+| ru-RU | 1078 / 1078 (+42 plural) | 100% | — | Written here |
+| sk-SK | 1078 / 1078 (+36 plural) | 100% | — | Written here |
+| sl-SI | 1078 / 1078 (+42 plural) | 100% | — | Written here |
+| sq-AL | 1078 / 1078 | 100% | — | Written here, **not checked by a native speaker** |
+| sr-RS | 1078 / 1078 (+21 plural) | 100% | — | Written here |
+| sr-YU | 1078 / 1078 (+21 plural) | 100% | — | Written here |
+| srp-ME | 1078 / 1078 (+21 plural) | 100% | — | Written here |
+| sv-SE | 1078 / 1078 | 100% | — | Written here |
+| tr-TR | 1078 / 1078 | 100% | — | Written here |
+| uk-UA | 1078 / 1078 (+42 plural) | 100% | — | Written here |
+| id-ID | 1064 / 1078 | 99% | — | Written here |
+| ja-JP | 1064 / 1078 | 99% | — | Written here |
+| th-TH | 1064 / 1078 | 99% | — | Written here |
+| vi-VN | 1064 / 1078 | 99% | — | Written here |
+| zh-CN | 1064 / 1078 | 99% | — | Written here |
+| zh-TW | 1064 / 1078 | 99% | — | Written here |
+| ko-KR | 1063 / 1078 | 99% | — | Written here |
+| ms-MY | 1063 / 1078 | 99% | — | Written here |
+| ar-AR | 207 / 1078 | 19% | ar-AA | From HikaShop only |
+| es-CL | 200 / 1078 | 19% | es-ES | From HikaShop only |
+| de-AT | 197 / 1078 | 18% | de-DE | Written here |
+| de-CH | 197 / 1078 | 18% | de-DE | Written here |
+| nl-BE | 188 / 1078 | 17% | nl-NL | From HikaShop only |
+| fr-FR | 182 / 1078 | 17% | fr | From HikaShop only |
+| fr-CA | 181 / 1078 | 17% | fr-FR | From HikaShop only |
+| ar-DZ | 160 / 1078 | 15% | ar-AA | From HikaShop only |
+| nl-NL-flemish | 137 / 1078 | 13% | nl-NL | From HikaShop only |

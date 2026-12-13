@@ -919,5 +919,6 @@
 	"pos.fiscal.status.signed": "ลายมือชื่อทางภาษี: ลงนามแล้ว",
 	"pos.fiscal.status.pending": "ลายมือชื่อทางภาษี: รอดำเนินการ พิมพ์ใบเสร็จอีกครั้งเมื่อลงนามแล้ว",
 	"pos.fiscal.status.failed": "ลายมือชื่อทางภาษี: บริการลงนามปฏิเสธ หน้าผู้ดูแลร้านแสดงเหตุผล",
-	"pos.fiscal.number": "หมายเลขลายมือชื่อ {number}"
+	"pos.fiscal.number": "หมายเลขลายมือชื่อ {number}",
+	"chart.range": "{from} ถึง {to}"
 }

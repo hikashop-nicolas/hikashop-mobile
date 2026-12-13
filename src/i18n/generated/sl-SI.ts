@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Nova kategorija",
 	'category.pageInfo': "Informacije na strani izdelka",
 	'category.parent': "Nadrejena kategorija",
+	'chart.range': "od {from} do {to}",
 	'common.add': "Dodaj",
 	'common.back': "Nazaj",
 	'common.cancel': "Prekliči",

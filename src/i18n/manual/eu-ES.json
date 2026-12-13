@@ -968,5 +968,6 @@
 	"pos.fiscal.status.signed": "Sinadura fiskala: sinatua",
 	"pos.fiscal.status.pending": "Sinadura fiskala: zain. Inprimatu berriro tiketa sinatu ondoren.",
 	"pos.fiscal.status.failed": "Sinadura fiskala: sinadura-zerbitzuak baztertu du. Dendaren administrazioak arrazoia erakusten du.",
-	"pos.fiscal.number": "Sinadura-zenbakia {number}"
+	"pos.fiscal.number": "Sinadura-zenbakia {number}",
+	"chart.range": "{from} eta {to} artean"
 }

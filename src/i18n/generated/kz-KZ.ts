@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Жаңа санат",
 	'category.pageInfo': "Тауар бетіндегі ақпарат",
 	'category.parent': "Аналық дәреже",
+	'chart.range': "{from} – {to}",
 	'common.add': "Қосу",
 	'common.back': "Артқа",
 	'common.cancel': "Жою",

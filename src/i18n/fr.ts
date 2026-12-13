@@ -513,6 +513,7 @@ export const fr: Messages = {
 	'dashboard.revenueOverTime': 'Chiffre d\'affaires',
 	'dashboard.peak': 'Maximum',
 	'dashboard.noRevenue': 'Aucun chiffre d\'affaires sur cette période.',
+	'chart.range': 'de {from} à {to}',
 	'dashboard.deltaNew': 'nouveau',
 
 	// Regarder une image en plein écran, plutôt qu'en vignette.

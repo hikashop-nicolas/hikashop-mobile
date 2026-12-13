@@ -926,5 +926,6 @@
 	"pos.fiscal.status.signed": "Fiscale handtekening: ondertekend",
 	"pos.fiscal.status.pending": "Fiscale handtekening: in behandeling. Druk het bonnetje opnieuw af zodra het ondertekend is.",
 	"pos.fiscal.status.failed": "Fiscale handtekening: geweigerd door de ondertekeningsdienst. Het beheer van de winkel toont waarom.",
-	"pos.fiscal.number": "Handtekeningnummer {number}"
+	"pos.fiscal.number": "Handtekeningnummer {number}",
+	"chart.range": "{from} tot {to}"
 }

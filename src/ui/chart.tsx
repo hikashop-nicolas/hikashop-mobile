@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
+import { useT } from '../i18n';
 
 // Charts drawn as inline SVG rather than with a charting library: the dashboard needs two shapes,
 // the app has to work offline, and a library would be a large dependency to carry for them.
@@ -32,11 +33,13 @@ export function AreaChart({ points, peak, emptyLabel, describe }: {
 	// numbers, which for money is the wrong shape.
 	describe?: (p: Point) => string;
 }) {
+	const t = useT();
 	const gradientId = useId();
 	const tableId = useId();
 
 	if (points.length === 0) return <div className="hk-empty">{emptyLabel}</div>;
 
+	const range = t('chart.range', { from: points[0].label, to: points[points.length - 1].label });
 	const max = Math.max(...points.map((p) => p.value), 0);
 	const innerW = W - PAD_X * 2;
 	const innerH = H - PAD_TOP - PAD_BOTTOM;
@@ -61,7 +64,7 @@ export function AreaChart({ points, peak, emptyLabel, describe }: {
 				preserveAspectRatio="none"
 				role="img"
 				aria-describedby={tableId}
-				aria-label={`${points[0].label} to ${points[points.length - 1].label}`}
+				aria-label={range}
 			>
 				<defs>
 					<linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -84,7 +87,7 @@ export function AreaChart({ points, peak, emptyLabel, describe }: {
 			{/* The same series as a table, for a screen reader and for anyone who wants the
 			    figures rather than the shape. A curve is not a text alternative to itself. */}
 			<table id={tableId} className="hk-sr-only">
-				<caption>{`${points[0].label} to ${points[points.length - 1].label}`}</caption>
+				<caption>{range}</caption>
 				<tbody>
 					{points.map((p, i) => (
 						<tr key={i}>

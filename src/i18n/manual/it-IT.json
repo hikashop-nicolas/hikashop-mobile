@@ -930,5 +930,6 @@
 	"pos.fiscal.status.signed": "Firma fiscale: firmato",
 	"pos.fiscal.status.pending": "Firma fiscale: in attesa. Ristampa lo scontrino una volta firmato.",
 	"pos.fiscal.status.failed": "Firma fiscale: rifiutata dal servizio di firma. L'amministrazione del negozio ne indica il motivo.",
-	"pos.fiscal.number": "Numero di firma {number}"
+	"pos.fiscal.number": "Numero di firma {number}",
+	"chart.range": "da {from} a {to}"
 }

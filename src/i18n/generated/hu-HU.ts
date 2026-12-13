@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Új kategória",
 	'category.pageInfo': "A termékoldal tájékoztatója",
 	'category.parent': "Szülő kategória",
+	'chart.range': "{from} – {to}",
 	'common.add': "Hozzáadás",
 	'common.back': "Vissza",
 	'common.cancel': "Mégse",

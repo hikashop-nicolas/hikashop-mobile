@@ -975,5 +975,6 @@
 	"pos.fiscal.status.signed": "Davčni podpis: podpisano",
 	"pos.fiscal.status.pending": "Davčni podpis: na čakanju. Ko bo podpisan, račun natisnite znova.",
 	"pos.fiscal.status.failed": "Davčni podpis: storitev za podpisovanje ga je zavrnila. Skrbništvo trgovine prikazuje razlog.",
-	"pos.fiscal.number": "Številka podpisa {number}"
+	"pos.fiscal.number": "Številka podpisa {number}",
+	"chart.range": "od {from} do {to}"
 }

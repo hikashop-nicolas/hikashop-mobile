@@ -967,5 +967,6 @@
 	"pos.fiscal.status.signed": "Fiskalinis parašas: pasirašyta",
 	"pos.fiscal.status.pending": "Fiskalinis parašas: laukiama. Kai bus pasirašyta, kvitą atspausdinkite iš naujo.",
 	"pos.fiscal.status.failed": "Fiskalinis parašas: pasirašymo paslauga jį atmetė. Parduotuvės administravime nurodyta priežastis.",
-	"pos.fiscal.number": "Parašo numeris {number}"
+	"pos.fiscal.number": "Parašo numeris {number}",
+	"chart.range": "nuo {from} iki {to}"
 }

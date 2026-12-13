@@ -920,5 +920,6 @@
 	"pos.fiscal.status.signed": "Fiskalische Signatur: signiert",
 	"pos.fiscal.status.pending": "Fiskalische Signatur: ausstehend. Drucken Sie den Beleg erneut, sobald er signiert ist.",
 	"pos.fiscal.status.failed": "Fiskalische Signatur: vom Signaturdienst abgelehnt. Die Shop-Verwaltung zeigt den Grund.",
-	"pos.fiscal.number": "Signaturnummer {number}"
+	"pos.fiscal.number": "Signaturnummer {number}",
+	"chart.range": "{from} bis {to}"
 }

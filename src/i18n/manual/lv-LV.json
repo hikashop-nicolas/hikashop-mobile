@@ -955,5 +955,6 @@
 	"pos.fiscal.status.signed": "Fiskālais paraksts: parakstīts",
 	"pos.fiscal.status.pending": "Fiskālais paraksts: gaida. Kad tas būs parakstīts, izdrukājiet čeku vēlreiz.",
 	"pos.fiscal.status.failed": "Fiskālais paraksts: parakstīšanas pakalpojums to noraidīja. Veikala administrācijā redzams iemesls.",
-	"pos.fiscal.number": "Paraksta numurs {number}"
+	"pos.fiscal.number": "Paraksta numurs {number}",
+	"chart.range": "no {from} līdz {to}"
 }

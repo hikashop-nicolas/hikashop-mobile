@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Kategoria berria",
 	'category.pageInfo': "Produktuaren orriko informazioa",
 	'category.parent': "Goragoko kategoria",
+	'chart.range': "{from} eta {to} artean",
 	'common.add': "Erantsi",
 	'common.back': "Itzuli",
 	'common.cancel': "Utzi",

@@ -991,5 +991,6 @@
 	"pos.fiscal.status.signed": "Фіскальний підпис: підписано",
 	"pos.fiscal.status.pending": "Фіскальний підпис: очікується. Надрукуйте чек повторно, коли його буде підписано.",
 	"pos.fiscal.status.failed": "Фіскальний підпис: відхилено службою підпису. Причину показано в панелі керування магазином.",
-	"pos.fiscal.number": "Номер підпису {number}"
+	"pos.fiscal.number": "Номер підпису {number}",
+	"chart.range": "{from} – {to}"
 }

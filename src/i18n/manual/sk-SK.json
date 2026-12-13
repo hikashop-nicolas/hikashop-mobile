@@ -968,5 +968,6 @@
 	"pos.fiscal.status.signed": "Fiškálny podpis: podpísané",
 	"pos.fiscal.status.pending": "Fiškálny podpis: čaká sa. Po podpísaní pokladničný doklad vytlačte znova.",
 	"pos.fiscal.status.failed": "Fiškálny podpis: služba na podpisovanie ho odmietla. Administrácia obchodu uvádza prečo.",
-	"pos.fiscal.number": "Číslo podpisu {number}"
+	"pos.fiscal.number": "Číslo podpisu {number}",
+	"chart.range": "{from} až {to}"
 }

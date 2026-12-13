@@ -1019,5 +1019,6 @@
 	"pos.fiscal.status.signed": "التوقيع الضريبي: موقّع",
 	"pos.fiscal.status.pending": "التوقيع الضريبي: قيد الانتظار. اطبع الإيصال مرة أخرى بعد توقيعه.",
 	"pos.fiscal.status.failed": "التوقيع الضريبي: رفضته خدمة التوقيع. توضح لوحة إدارة المتجر السبب.",
-	"pos.fiscal.number": "رقم التوقيع {number}"
+	"pos.fiscal.number": "رقم التوقيع {number}",
+	"chart.range": "من {from} إلى {to}"
 }

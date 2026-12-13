@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Uusi kategoria",
 	'category.pageInfo': "Tuotesivun tiedot",
 	'category.parent': "Emokategoria",
+	'chart.range': "{from}–{to}",
 	'common.add': "Lisää",
 	'common.back': "Takaisin",
 	'common.cancel': "Peruuta",

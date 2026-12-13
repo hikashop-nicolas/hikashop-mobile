@@ -927,5 +927,6 @@
 	"pos.fiscal.status.signed": "Tanda tangan fiskal: ditandatangani",
 	"pos.fiscal.status.pending": "Tanda tangan fiskal: tertunda. Cetak ulang struk setelah ditandatangani.",
 	"pos.fiscal.status.failed": "Tanda tangan fiskal: ditolak oleh layanan penandatanganan. Panel admin toko menunjukkan alasannya.",
-	"pos.fiscal.number": "Nomor tanda tangan {number}"
+	"pos.fiscal.number": "Nomor tanda tangan {number}",
+	"chart.range": "{from} sampai {to}"
 }

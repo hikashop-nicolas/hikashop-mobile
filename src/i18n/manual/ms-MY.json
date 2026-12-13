@@ -921,5 +921,6 @@
 	"pos.fiscal.status.signed": "Tandatangan fiskal: ditandatangani",
 	"pos.fiscal.status.pending": "Tandatangan fiskal: belum selesai. Cetak semula resit setelah ditandatangani.",
 	"pos.fiscal.status.failed": "Tandatangan fiskal: ditolak oleh perkhidmatan tandatangan. Panel pentadbir kedai menunjukkan sebabnya.",
-	"pos.fiscal.number": "Nombor tandatangan {number}"
+	"pos.fiscal.number": "Nombor tandatangan {number}",
+	"chart.range": "{from} hingga {to}"
 }

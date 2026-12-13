@@ -40,6 +40,7 @@ export const messages: Partial<Messages> = {
 	'category.newCategory': "Νέα κατηγορία",
 	'category.pageInfo': "Πληροφορίες σελίδας προϊόντος",
 	'category.parent': "Γονική κατηγορία",
+	'chart.range': "{from} έως {to}",
 	'common.add': "Προσθήκη",
 	'common.back': "Πίσω",
 	'common.cancel': "Άκυρο",
