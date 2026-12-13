@@ -96,7 +96,10 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 			if (!secret.current) throw Object.assign(new Error('secret'), { code: 'card_failed' });
 			await collectOnPhone(client!, p.provider, setup.providers.find((x) => x.name === p.provider)?.test ?? false, secret.current);
 		} catch (e) {
-			failed = codeOf(e) !== 'generic' ? codeOf(e) : (e instanceof Error ? e.message : 'card_failed');
+			// the SDK's own codes (generic_error) say nothing: its message does, and a cancel is not a failure
+			const code = codeOf(e);
+			const message = e instanceof Error ? e.message : '';
+			failed = code.startsWith('card_') ? code : /cancel/i.test(message) ? 'cancelled' : (message || 'card_failed');
 		}
 		for (let i = 0; i < 6 && alive.current; i++) {
 			const now = await client!.posCardPayment(p.id).catch(() => null);
@@ -108,7 +111,7 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 		// nothing was taken: the payment is cancelled on the shop so it cannot be taken later
 		const done = await client!.posCardCancel(p.id).catch(() => null);
 		if (done && cardTaken(done)) { follow(done); return; }
-		setRun({ kind: 'error', message: failed.startsWith('card_') ? posError(t, failed) : t('pos.card.phoneFailed', { message: failed || '?' }) });
+		setRun({ kind: 'error', message: failed === 'cancelled' ? t('pos.card.problem.cancelled') : failed.startsWith('card_') ? posError(t, failed) : t('pos.card.phoneFailed', { message: failed || '?' }) });
 	}
 
 	async function stop(p: PosCardPayment) {
