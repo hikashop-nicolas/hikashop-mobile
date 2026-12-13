@@ -8,7 +8,9 @@
 //   php ../hikashop/plugins/plg_hikashoppayment_stripecheckout/tests/terminal_setup.php --site=S
 //   node tools/card-exit.mjs --site=S --pos=pos.json --tables=tables.json --app=http://localhost:5173 [--standin-state=F] [--shots=dir]
 //
-// The device token in pos.json is only handed to the browser, never printed.
+// On Stripe's test mode, run it under the Atlas wrapper (php ~/dev/atlas/bin/sandbox-env.php stripe-terminal -- node ...):
+// the charges are then counted from Stripe with SANDBOX_SECRET_KEY. The device token in pos.json and the key are
+// only handed to the browser and to Stripe, never printed.
 import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -36,14 +38,29 @@ const ok = (name, cond, more = '') => { if (cond) passed++; else failed++; conso
 const shot = async (page, name) => { if (shots) await page.screenshot({ path: join(shots, `${tag}-${name}.png`) }); };
 const since = Math.floor(Date.now() / 1000) - 2;
 const check = () => JSON.parse(execFileSync('php', [new URL('./card-check.php', import.meta.url).pathname, `--site=${site}`, `--since=${since}`], { encoding: 'utf8' }));
-// what the stand-in charged for this test: payment intents by status
-const charged = () => {
+// what the provider charged for this test: payment intents with a card row of the shop, oldest first
+const stripeKey = process.env.SANDBOX_SECRET_KEY ?? '';
+const charged = async () => {
+	if (stripeKey.startsWith('sk_test_') && !standinState) {
+		const out = [];
+		let after = '';
+		for (let i = 0; i < 10; i++) {
+			const r = await fetch(`https://api.stripe.com/v1/payment_intents?limit=100&created[gte]=${since}${after ? `&starting_after=${after}` : ''}`, { headers: { Authorization: `Bearer ${stripeKey}` } });
+			const j = await r.json();
+			out.push(...(j.data ?? []));
+			if (!j.has_more || !j.data?.length) break;
+			after = j.data[j.data.length - 1].id;
+		}
+		// the account may serve other shops: only this shop's payments
+		const mine = new Set(check().cards.map((c) => c.card_payment_id));
+		return out.filter((p) => mine.has(p.id)).reverse();
+	}
 	if (!standinState || !existsSync(standinState)) return null;
 	const s = JSON.parse(readFileSync(standinState, 'utf8'));
 	return Object.values(s.pi ?? {}).filter((p) => Number(p.metadata?.hk_card ?? 0) > 0);
 };
-const chargedBefore = charged()?.length ?? 0;
-const newCharges = () => (charged() ?? []).slice(chargedBefore);
+const chargedBefore = (await charged())?.length ?? 0;
+const newCharges = async () => ((await charged()) ?? []).slice(chargedBefore);
 
 const t1 = fixture.tables.find((t) => t.name === 'PR1');
 const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
@@ -69,7 +86,8 @@ try {
 	await staff.goto(`${app}/#/pos`);
 	await staff.getByRole('heading', { name: 'Open the till' }).waitFor({ timeout: 30000 });
 	await staff.locator('.hk-pos-pickbtn', { hasText: pos.posRegister }).click();
-	await staff.locator('.hk-pos-pickbtn', { hasText: pos.posOperator }).click();
+	// exact: another register's button may say "Open by <operator>"
+	await staff.locator('.hk-pos-pickbtn').filter({ has: staff.getByText(pos.posOperator, { exact: true }) }).click();
 	await staff.locator('input[type="password"]').fill(String(pos.posPin));
 	await staff.getByRole('button', { name: 'Type the amount' }).click();
 	await staff.locator('.hk-pos-cash .hk-pos-amount-input').fill('100');
@@ -217,7 +235,7 @@ try {
 	st = check();
 	const c5 = st.cards.filter((c) => c.ticket_number && c.ticket_number.replace(/^.*-/, '') === s5.replace(/^.*-/, ''));
 	ok(`a lost answer is sent again: one card payment, one ticket (${s5})`, lostStart >= 2 && c5.length === 1 && st.tenders.filter((x) => x.ticket_number === c5[0]?.ticket_number).length === 1, JSON.stringify({ lostStart, lostSale, c5 }));
-	const ch = newCharges();
+	const ch = await newCharges();
 	if (ch.length) ok('the provider charged each sale once', ch.filter((p) => p.status === 'succeeded').length === st.cards.filter((c) => c.card_kind === 'payment' && ['captured'].includes(c.card_state)).length, JSON.stringify(ch.map((p) => [p.metadata.hk_card, p.status])));
 
 	// ---- 6. a refund to the card ----
@@ -281,7 +299,7 @@ try {
 	await staff.locator('button.hk-pos-pay').waitFor({ timeout: 20000 });
 
 	// ---- 8. training: simulated on the till, no reader asked ----
-	const before = newCharges().length;
+	const before = (await newCharges()).length;
 	await staff.getByRole('button', { name: 'Menu' }).click();
 	await staff.getByRole('menuitemcheckbox', { name: 'Start training' }).click();
 	await staff.getByRole('button', { name: /Start training|Switch on/ }).last().click().catch(() => {});
@@ -297,7 +315,7 @@ try {
 	await next();
 	st = check();
 	const tr = st.training.find((x) => x.number === s8);
-	ok(`training ${s8}: a practice card tender, no provider asked`, tr?.tenders.some((x) => x.type === 'card_terminal' && x.provider === 'training') && newCharges().length === before, JSON.stringify(tr));
+	ok(`training ${s8}: a practice card tender, no provider asked`, tr?.tenders.some((x) => x.type === 'card_terminal' && x.provider === 'training') && (await newCharges()).length === before, JSON.stringify(tr));
 	await staff.getByRole('button', { name: 'Menu' }).click();
 	await staff.getByRole('menuitemcheckbox', { name: 'Stop training' }).click();
 	await staff.getByRole('button', { name: /Stop training|Switch off/ }).last().click().catch(() => {});
