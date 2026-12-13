@@ -80,6 +80,8 @@ export const messages: Partial<Messages> = {
 	'orders.filter.created': "Aangemaakt",
 	'orders.filter.shipped': "Verzonden",
 	'orders.none': "Geen orders gevonden",
+	'pos.card.attempt.cancelled': "Geannuleerd",
+	'pos.card.tryAgain': "Opnieuw proberen",
 	'pos.cart.catalogue': "Producten",
 	'pos.cart.couponApply': "Toepassen",
 	'pos.cart.discount': "Korting",

@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { useT } from '../../i18n';
 import type { TFunc } from '../../i18n';
 import { Button, Icon, Modal } from '../../ui';
-import { clockProblems, receiptBody, ratePercent, toUnits, fromUnits } from '../../core';
-import type { ApiClient, PosReceipt, PosReport, PosSessionReport } from '../../core';
+import { cardOfTender, clockProblems, receiptBody, ratePercent, toUnits, fromUnits } from '../../core';
+import type { ApiClient, PosReceipt, PosReceiptCard, PosReport, PosSessionReport } from '../../core';
 import { codeOf, posError, usePosMoney } from './shared';
 
 // Prints only the paper on screen, at receipt width (print.css rules under .hk-printing).
@@ -21,6 +21,19 @@ function tenderLabel(t: TFunc, type: string): string {
 	const key = `pos.tender.${type}`;
 	const s = t(key);
 	return s === key ? type : s;
+}
+
+// Under a card tender: the card, how it was read, the application and the authorisation.
+function CardLines({ card, t }: { card: PosReceiptCard | null; t: TFunc }) {
+	if (!card) return null;
+	return (
+		<div className="hk-paper-card">
+			{card.last4 && <div>{card.brand ? `${card.brand.toUpperCase()} ` : ''}**** **** **** {card.last4}{card.entry ? ` · ${card.entry.replace(/_/g, ' ')}` : ''}</div>}
+			{(card.application || card.aid) && <div>{card.application}{card.aid ? ` ${t('pos.card.aid')} ${card.aid}` : ''}</div>}
+			{card.auth && <div>{t('pos.card.auth')} {card.auth}</div>}
+			<div>{t('pos.card.ref')} {card.id}</div>
+		</div>
+	);
 }
 
 function dateTime(ms: number): string {
@@ -84,6 +97,7 @@ export function ReceiptPaper({ receipt }: { receipt: PosReceipt }) {
 			{b.tenders.map((p, i) => (
 				<div key={i}>
 					<Row label={tenderLabel(t, p.type)} value={money(p.amount)} />
+					<CardLines card={cardOfTender(receipt, p)} t={t} />
 					{p.given && toUnits(p.given) > toUnits(p.amount) && (<>
 						<Row label={t('pos.print.given')} value={money(p.given)} />
 						<Row label={t('pos.tender.change')} value={money(toUnits(p.given) - toUnits(p.amount))} />
@@ -222,6 +236,12 @@ export function ReportPaper({ report }: { report: PosReport }) {
 					<p className="hk-paper-small">{t('pos.training.notInTotals')}</p>
 					<Row label={t('pos.training.tickets', { count: report.training.count })} value={money(report.training.total)} />
 					<Row label={t('pos.training.switchedOn')} value={report.training.switched_on} />
+				</div>
+			)}
+			{report.cards && (
+				<div data-testid="pos-report-cards">
+					<h3>{t('pos.card.notKept')}</h3>
+					{(['declined', 'cancelled', 'voided', 'failed'] as const).map((k) => report.cards![k] > 0 && <Row key={k} label={t(`pos.card.attempt.${k}`)} value={report.cards![k]} />)}
 				</div>
 			)}
 			{clockProblems(report.clock) > 0 && (

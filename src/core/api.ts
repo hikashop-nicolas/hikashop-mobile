@@ -17,6 +17,7 @@ import type { LowStockItem } from './notify-settings';
 import type { PosRegister, PosOperator, PosSession, PosQuote, PosSaleResult, PosDenomination, PosTicketSummary, PosTicketDetail, PosRefundQuote, PosRefundResult, PosMovement, MovementType } from './pos';
 import type { CatalogFingerprint, CatalogPricing, CatalogItem } from './pos-catalog';
 import type { CatalogCoupon } from './pos-coupon';
+import type { PosCardPayment, PosCardSetup, PosTestCard } from './pos-card';
 import type { AbandonBody, PosReceipt, PosReport } from './pos-receipt';
 import type { TablesFloor, TableTab, TableRound, RoundStatus, TablePaymentClaim } from './pos-tables';
 import type { PosTrainingResult } from './pos-training';
@@ -186,6 +187,43 @@ export class ApiClient {
 	// A signed training ticket: kept apart by the shop, in no total, order or stock.
 	async posTrainingSale(body: { payload: string; signature: string }): Promise<PosTrainingResult> {
 		return (await this.request<PosTrainingResult>('POST', 'pos/training/sales', { body })).data;
+	}
+
+	// ---- card payments on an integrated reader ----
+
+	async posCardSetup(): Promise<PosCardSetup> {
+		return (await this.request<PosCardSetup>('GET', 'pos/card/providers')).data;
+	}
+
+	// Sent again with the same key after a lost answer: the shop answers the same payment.
+	async posCardStart(body: { provider: string; reader: string; amount: string; tip?: string; key: string; sale_key?: string; transport?: 'server' | 'sdk' }): Promise<PosCardPayment> {
+		return (await this.request<PosCardPayment>('POST', 'pos/card/payments', { body, again: true })).data;
+	}
+
+	async posCardPayment(id: number): Promise<PosCardPayment> {
+		return (await this.request<PosCardPayment>('GET', `pos/card/payments/${id}`)).data;
+	}
+
+	async posCardRetry(id: number): Promise<PosCardPayment> {
+		return (await this.request<PosCardPayment>('POST', `pos/card/payments/${id}/retry`, { body: {}, again: true })).data;
+	}
+
+	// Stops a payment on its reader, or gives back one taken and on no ticket.
+	async posCardCancel(id: number): Promise<PosCardPayment> {
+		return (await this.request<PosCardPayment>('POST', `pos/card/payments/${id}/cancel`, { body: {}, again: true })).data;
+	}
+
+	async posCardSimulate(id: number, card: PosTestCard): Promise<PosCardPayment> {
+		return (await this.request<PosCardPayment>('POST', `pos/card/payments/${id}/simulate`, { body: { card } })).data;
+	}
+
+	async posCardRefund(body: { original: string; payment_id: string; amount: string; key: string }): Promise<PosCardPayment> {
+		return (await this.request<PosCardPayment>('POST', 'pos/card/refunds', { body, again: true })).data;
+	}
+
+	// A short-lived token for a reader the device drives itself (Tap to Pay).
+	async posCardToken(provider: string): Promise<{ secret: string; location: string }> {
+		return (await this.request<{ secret: string; location: string }>('POST', `pos/card/${encodeURIComponent(provider)}/connection-token`, { body: {} })).data;
 	}
 
 	// Ordering at the table: the floor with each open tab, a sitting opened or closed, a round marked.

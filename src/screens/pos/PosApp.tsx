@@ -5,7 +5,7 @@ import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
 import { EMPTY_BASKET, paymentsToSign, settle, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, tabTables, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt } from '../../core';
-import type { Basket, FloorTable, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft, TrainingTicket } from '../../core';
+import type { Basket, FloorTable, PosCardSetup, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft, TrainingTicket } from '../../core';
 import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
 import type { DeviceKeyRecord } from '../../app/pos-keys';
@@ -74,6 +74,9 @@ export default function PosApp() {
 	const [tablesOn, setTablesOn] = useState(false);
 	// tips at the till: the percentages offered (Connector setting), null when off
 	const [tipPresets, setTipPresets] = useState<number[] | null>(null);
+	// integrated card readers: the providers the shop has (capability), then their readers once a session is open
+	const [cardsCap, setCardsCap] = useState(false);
+	const [cards, setCards] = useState<PosCardSetup | null>(null);
 	// training mode: the last training ticket, printed by the till itself
 	const [trainingTicket, setTrainingTicket] = useState<TrainingTicket | null>(null);
 	const [switching, setSwitching] = useState(false);
@@ -126,6 +129,7 @@ export default function PosApp() {
 			setMainCurrency(site.currency?.default);
 			setTablesOn(!!site.capabilities?.tables);
 			setTipPresets(Array.isArray(site.capabilities?.pos_tips) ? site.capabilities.pos_tips : null);
+			setCardsCap((site.capabilities?.pos_cards?.length ?? 0) > 0 || !!site.capabilities?.pos_card_reference);
 			if (!site.capabilities?.pos) { setBlocked(t('pos.notAvailable')); setPhase('blocked'); return; }
 			setKey(await ensureDeviceKey(deviceKeys, active.id, (k) => client.registerPosKey(k)));
 			const s = await client.getPosSession();
@@ -260,6 +264,15 @@ export default function PosApp() {
 	}
 
 	// A training ticket: signed on the training chain, sent at once, printed by the till.
+	// The readers of this register, asked again each time a sale is paid (a reader may have been paired).
+	const paying = tender?.phase.kind === 'paying' && !tender.offline;
+	useEffect(() => {
+		if (!client || !cardsCap || !session || !online || (phase !== 'sell' && phase !== 'tables') || !paying) return;
+		let alive = true;
+		client.posCardSetup().then((c) => { if (alive) setCards(c); }).catch(() => { if (alive) setCards(null); });
+		return () => { alive = false; };
+	}, [client, cardsCap, session?.id, online, phase, paying]);
+
 	async function sendTraining(q: PosQuote, s: Settlement): Promise<void> {
 		if (!client || !key || !session) return;
 		if (!online) { setTender(null); setNotice({ text: posError(t, 'training_offline') }); return; }
@@ -316,6 +329,15 @@ export default function PosApp() {
 		}
 		if (out.kind === 'queued') {
 			setTender({ quote: q, phase: { kind: 'queued', number: `${session!.register.code}-${out.ticket.sequence}`, change: s.change, hash: out.ticket.hash } });
+			return;
+		}
+		// A card was taken for this sale: the payments stay, for the operator to settle or give back.
+		if (s.tenders.some((x) => x.type === 'card_terminal')) {
+			const nq = out.kind === 'requote' ? out.quote as PosQuote : q;
+			if (out.kind === 'requote') setFresh(nq);
+			else setNonce((n) => n + 1);
+			const error = out.kind === 'requote' ? t('pos.requote', { amount: money(nq.total) }) : posError(t, out.code);
+			setTender({ quote: nq, phase: { kind: 'paying', error } });
 			return;
 		}
 		setTender(null);
@@ -608,7 +630,7 @@ export default function PosApp() {
 			)}
 
 			{tender && (
-				<PosTender quote={tender.quote} decimals={decimals} phase={tender.phase} cashOnly={!!tender.offline} tipPresets={tender.offline ? null : tipPresets}
+				<PosTender quote={tender.quote} decimals={decimals} phase={tender.phase} cashOnly={!!tender.offline} tipPresets={tender.offline ? null : tipPresets} cards={cards}
 					onConfirm={(s) => void send(tender.quote, s, !!tender.offline)}
 					onClose={() => setTender(null)}
 					onNext={nextSale}

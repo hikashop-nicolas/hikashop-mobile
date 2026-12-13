@@ -2,7 +2,7 @@
 // do with each refusal of the shop (MOBILE_POS_PLAN.md, step 5). Online only.
 
 // online: paid by a guest from the table's page (a HikaShop order), never picked at the till
-export type TenderType = 'cash' | 'card_external' | 'meal_voucher' | 'cheque' | 'online';
+export type TenderType = 'cash' | 'card_external' | 'meal_voucher' | 'cheque' | 'online' | 'card_terminal';
 export const TENDER_TYPES: TenderType[] = ['cash', 'card_external', 'meal_voucher', 'cheque'];
 
 export interface PosChainHead {
@@ -133,6 +133,10 @@ export interface PosTender {
 	amount: string;
 	given?: string;
 	reference?: string;
+	// card_terminal: the provider and its payment (a refund adds the refund the provider made)
+	provider?: string;
+	payment_id?: string;
+	refund_id?: string;
 }
 
 export interface PosSaleResult {
@@ -182,7 +186,7 @@ export interface PosTicketDetail extends PosTicketSummary {
 	order_number: string;
 	customer: number;
 	tax: string;
-	tenders: { type: TenderType; amount: string }[];
+	tenders: { type: TenderType; amount: string; provider?: string; payment_id?: string; card?: { left: string; brand: string; last4: string } }[];
 	lines: PosTicketLine[];
 	refunds: { number: string; total: string; received: number }[];
 	refunded_total: string;
@@ -240,10 +244,11 @@ export function refundQuoteMatches(q: PosRefundQuote, original: string, picked: 
 }
 
 // A refund is given back in one way. Cash is rounded to the coin like a sale; nothing is handed over.
-export function refundSettlement(total: number, increment: number, type: TenderType, reference = ''): Settlement {
+export function refundSettlement(total: number, increment: number, type: TenderType, reference = '', card?: { provider: string; payment_id: string; refund_id: string }): Settlement {
 	const amount = type === 'cash' && increment > 0 ? roundUnits(total, increment) : total;
 	const tender: PosTender = { type, amount: fromUnits(amount) };
-	if (type !== 'cash' && reference.trim()) tender.reference = reference.trim().slice(0, 64);
+	if (type === 'card_terminal' && card) Object.assign(tender, card);
+	else if (type !== 'cash' && reference.trim()) tender.reference = reference.trim().slice(0, 64);
 	return { rounding: amount - total, remaining: 0, change: 0, complete: amount > 0, overpaid: false, tenders: [tender] };
 }
 
@@ -433,6 +438,8 @@ export interface Payment {
 	// Cash: what the customer handed over. Others: what was charged.
 	units: number;
 	reference?: string;
+	// card_terminal: the payment taken on a reader, and what the receipt says of the card
+	card?: { provider: string; paymentId: string; id: number; brand?: string; last4?: string };
 }
 
 export interface Settlement {
@@ -466,7 +473,8 @@ export function settle(bill: number, increment: number, payments: Payment[], tip
 	const nonCash = nonCashList.reduce((s, p) => s + p.units, 0);
 	const tenders: PosTender[] = nonCashList.map((p) => {
 		const t: PosTender = { type: p.type, amount: fromUnits(p.units) };
-		if (p.reference?.trim()) t.reference = p.reference.trim().slice(0, 64);
+		if (p.card) { t.provider = p.card.provider; t.payment_id = p.card.paymentId; }
+		else if (p.reference?.trim()) t.reference = p.reference.trim().slice(0, 64);
 		return t;
 	});
 	const byType = new Map<TenderType, number>();

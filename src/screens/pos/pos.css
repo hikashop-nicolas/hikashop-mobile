@@ -257,6 +257,7 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 .hk-paper-row--strong { font-weight: 700; }
 .hk-paper-line { margin-top: 2px; }
 .hk-paper-small { font-size: 11px; margin-top: 4px !important; }
+.hk-paper-card { font-size: 11px; padding-left: 8px; margin-bottom: 2px; }
 .hk-paper-taxes { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 4px; }
 .hk-paper-taxes th, .hk-paper-taxes td { text-align: right; padding: 0 0 0 4px; font-weight: 400; }
 .hk-paper-taxes th:first-child, .hk-paper-taxes td:first-child { text-align: left; padding-left: 0; }
@@ -295,6 +296,11 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 /* Tips and split bills (PHASE_R_PLAN.md round 3) */
 .hk-pos-tipline { font-weight: 600; }
 .hk-pos-tips { display: flex; flex-direction: column; gap: var(--hk-s2); }
+/* a card payment on a reader */
+.hk-pos-card { display: flex; flex-direction: column; align-items: stretch; gap: var(--hk-s2); text-align: center; padding: var(--hk-s2) 0; }
+.hk-pos-card-amount { font-size: 2.6rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hk-pos-card-wait { display: flex; align-items: center; justify-content: center; gap: var(--hk-s2); font-weight: 600; }
+.hk-pos-card-test { display: flex; flex-direction: column; gap: var(--hk-s1, 4px); align-items: center; }
 .hk-pos-tipinput { max-width: 12rem; }
 .hk-tables-split { display: flex; flex-direction: column; gap: var(--hk-s2); padding: var(--hk-s3); border: 1px solid var(--hk-line); border-radius: var(--hk-r2); }
 .hk-tables-splitlines { list-style: none; margin: 0; padding: 0; }

@@ -29,6 +29,17 @@ export interface PosReceipt {
 	shop: PosShopIdentity;
 	// Printed by the till from its own copy: the shop has not recorded it yet.
 	local?: boolean;
+	// Integrated card payments or refunds of the ticket, as the card receipt prints them.
+	cards?: PosReceiptCard[];
+}
+
+export interface PosReceiptCard { kind: 'payment' | 'refund'; provider: string; id: string; amount: string; brand: string; last4: string; auth: string; entry: string; application: string; aid: string }
+
+// The card a card_terminal tender was paid with, from the receipt's card list.
+export function cardOfTender(r: Pick<PosReceipt, 'cards'>, tender: PosTender): PosReceiptCard | null {
+	if (tender.type !== 'card_terminal') return null;
+	const id = tender.refund_id ?? tender.payment_id;
+	return r.cards?.find((c) => c.id === id) ?? null;
 }
 
 export interface ReceiptLine { name: string; quantity: number; unit_price: string; total: string; detail?: string; of?: string }
@@ -167,6 +178,8 @@ export interface PosReport {
 	// Beside the sealed report, never in it: training tickets and clock problems of the session.
 	training?: { count: number; total: string; switched_on: number };
 	clock?: PosClockSummary;
+	// card payments started and not kept: declined, cancelled, given back, failed
+	cards?: { declined: number; cancelled: number; voided: number; failed: number } | null;
 }
 
 // ---- unpairing (carry-over of step 7) ----

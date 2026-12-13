@@ -15,6 +15,7 @@ export const messages: Partial<Messages> = {
 	'order.coupon': "Kupon",
 	'order.notifyCustomer': "Njofto klientin",
 	'order.total': "Totali",
+	'pos.card.tryAgain': "Provoni sërish",
 	'pos.cart.coupon': "Kupon",
 	'pos.cart.couponAdd': "Kupon",
 	'pos.cart.total': "Totali",

@@ -109,6 +109,8 @@ export const messages: Partial<Messages> = {
 	'orders.guestCustomer': "Invitado",
 	'orders.none': "No se encontraron compras",
 	'orders.title': "Compras",
+	'pos.card.attempt.cancelled': "Cancelado",
+	'pos.card.tryAgain': "Volver a intentarlo",
 	'pos.cart.catalogue': "Productos",
 	'pos.cart.clear': "Limpiar",
 	'pos.cart.coupon': "Cupón",

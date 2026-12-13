@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner } from '../../ui';
-import { TENDER_TYPES, normalizeTicketNumber, refundQuoteMatches, refundRequest, refundSettlement, toUnits } from '../../core';
-import type { PosRefundQuote, PosRefundResult, PosTicketDetail, PosTicketSummary, SaleOutcome, TenderType, TicketDraft } from '../../core';
+import { TENDER_TYPES, cardKey, fromUnits, normalizeTicketNumber, refundQuoteMatches, refundRequest, refundSettlement, toUnits } from '../../core';
+import type { PosRefundQuote, PosRefundResult, PosTicketDetail, PosTicketSummary, SaleOutcome, Settlement, TenderType, TicketDraft } from '../../core';
 import { clockTime, codeOf, posError, usePosMoney } from './shared';
 
 type Step =
@@ -41,6 +41,9 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 	const [reason, setReason] = useState('');
 	const [notice, setNotice] = useState('');
 	const numberInput = useRef<HTMLInputElement>(null);
+	// the card payment of the sale the money goes back to, and the key of that refund attempt
+	const [cardPick, setCardPick] = useState(0);
+	const refundKey = useRef<{ for: string; key: string } | null>(null);
 
 	useEffect(() => {
 		if (!client || step.kind !== 'find') return;
@@ -66,6 +69,7 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 			setRestock(!ticket.share);
 			setReference('');
 			setType(ticket.tenders[0]?.type && ticket.tenders[0].type !== 'online' ? ticket.tenders[0].type : 'cash');
+			setCardPick(0);
 			setStep({ kind: 'pick', ticket });
 		} catch (e) {
 			setErr(posError(t, codeOf(e)));
@@ -97,12 +101,38 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 	const inc = quote ? toUnits(quote.cash_increment) : 0;
 	const settlement = quote ? refundSettlement(total, inc, type, reference) : null;
 	const given = settlement ? toUnits(settlement.tenders[0].amount) : 0;
+	// the sale's payments on a reader, each with what is left to give back to its card
+	const cardTenders = (ticket?.tenders ?? []).filter((x) => x.type === 'card_terminal' && x.payment_id && x.provider && x.card);
+	const card = type === 'card_terminal' ? cardTenders[cardPick] ?? null : null;
+	const cardShort = !!card && given > toUnits(card.card!.left);
+	const types: TenderType[] = cardTenders.length ? TENDER_TYPES.flatMap((k): TenderType[] => (k === 'card_external' ? [k, 'card_terminal'] : [k])) : TENDER_TYPES;
+
+	// The money goes back to the card first; the refund ticket then names that refund.
+	async function cardRefund(): Promise<Settlement | null> {
+		if (!client || !ticket || !card) return null;
+		const amount = fromUnits(given);
+		const id = `${ticket.number}:${card.payment_id}:${amount}`;
+		if (refundKey.current?.for !== id) refundKey.current = { for: id, key: cardKey() };
+		try {
+			const r = await client.posCardRefund({ original: ticket.number, payment_id: card.payment_id!, amount, key: refundKey.current.key });
+			if (r.state === 'refund_failed' || !r.refund_id) { refundKey.current = null; setErr(t('pos.card.refundFailed', { error: r.message || r.decline })); return null; }
+			return refundSettlement(total, inc, 'card_terminal', '', { provider: card.provider!, payment_id: card.payment_id!, refund_id: r.refund_id });
+		} catch (e) {
+			const code = codeOf(e);
+			if (code !== 'network') refundKey.current = null;
+			setErr(posError(t, code));
+			return null;
+		}
+	}
 
 	async function confirm() {
 		if (!ticket || !quote || !settlement) return;
 		setStep({ kind: 'sending', ticket });
 		setNotice('');
-		const out = await submit({ kind: 'refund', quote, settlement, restock, reason });
+		setErr('');
+		const paid = type === 'card_terminal' ? await cardRefund() : settlement;
+		if (!paid) { setStep({ kind: 'pick', ticket }); return; }
+		const out = await submit({ kind: 'refund', quote, settlement: paid, restock, reason });
 		if (out.kind === 'done') {
 			setStep({ kind: 'done', result: out.result as PosRefundResult, given, type });
 			return;
@@ -235,11 +265,22 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 				<div className="hk-pos-step">
 					<span className="hk-pos-label">{t('pos.refund.how')}</span>
 					<div className="hk-pos-chips" role="radiogroup" aria-label={t('pos.refund.how')}>
-						{TENDER_TYPES.map((k) => (
+						{types.map((k) => (
 							<button key={k} type="button" role="radio" aria-checked={type === k} className={`hk-chip${type === k ? ' hk-on' : ''}`} disabled={sending} onClick={() => setType(k)}>{t(`pos.tender.${k}`)}</button>
 						))}
 					</div>
-					{type !== 'cash' && <input className="hk-input" value={reference} maxLength={64} placeholder={t('pos.tender.reference')} aria-label={t('pos.tender.reference')} disabled={sending} onChange={(e) => setReference(e.target.value)} />}
+					{type === 'card_terminal' && cardTenders.length > 1 && (
+						<div className="hk-pos-chips" role="radiogroup" aria-label={t('pos.card.which')}>
+							{cardTenders.map((c, i) => (
+								<button key={c.payment_id} type="button" role="radio" aria-checked={cardPick === i} className={`hk-chip${cardPick === i ? ' hk-on' : ''}`} disabled={sending} onClick={() => setCardPick(i)}>
+									{c.card!.brand} •••• {c.card!.last4} · {money(c.card!.left)}
+								</button>
+							))}
+						</div>
+					)}
+					{card && <p className="hk-muted">{t('pos.card.refundTo', { card: `${card.card!.brand} •••• ${card.card!.last4}`, left: money(card.card!.left) })}</p>}
+					{cardShort && <div className="hk-error-note" role="alert">{t('pos.card.refundTooMuch')}</div>}
+					{type !== 'cash' && type !== 'card_terminal' && <input className="hk-input" value={reference} maxLength={64} placeholder={t('pos.tender.reference')} aria-label={t('pos.tender.reference')} disabled={sending} onChange={(e) => setReference(e.target.value)} />}
 				</div>
 
 				<div className="hk-pos-totals hk-pos-refund-total">
@@ -253,7 +294,7 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 			{offline ? <div className="hk-error-note" role="alert">{t('pos.refund.offline')}</div> : waiting && <div className="hk-error-note" role="alert">{t('pos.refund.waiting')}</div>}
 			{err && <div className="hk-error-note" role="alert">{err}</div>}
 			{ticket.refundable && (
-				<Button variant="pri" block className="hk-pos-big" disabled={!quote || pricing || sending || waiting || offline || !settlement?.complete}
+				<Button variant="pri" block className="hk-pos-big" disabled={!quote || pricing || sending || waiting || offline || !settlement?.complete || cardShort}
 					onClick={() => void confirm()}>
 					<Icon name="refund" size={20} /> {sending ? t('pos.refund.recording') : t('pos.refund.confirm', { amount: money(given) })}
 				</Button>

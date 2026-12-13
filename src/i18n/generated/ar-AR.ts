@@ -110,6 +110,8 @@ export const messages: Partial<Messages> = {
 	'orders.guestCustomer': "زائر",
 	'orders.none': "لا توجد طلبات",
 	'orders.title': "الطلبات",
+	'pos.card.attempt.cancelled': "الغاء",
+	'pos.card.tryAgain': "حاول مرة أخرى",
 	'pos.cart.catalogue': "المنتوجات",
 	'pos.cart.clear': "مسح",
 	'pos.cart.coupon': "قسيمة",

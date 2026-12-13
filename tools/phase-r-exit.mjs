@@ -253,7 +253,7 @@ try {
 		await payBtn.click();
 		const m = staff.locator('.hk-modal');
 		if (tip) await m.locator('.hk-pos-tips button', { hasText: tip }).click();
-		if (card) await m.getByRole('tab', { name: 'Card' }).click();
+		if (card) await m.getByRole('tab', { name: 'Card', exact: true }).click();
 		const ex = m.locator('.hk-pos-quickbtn--exact');
 		await (await ex.count() ? ex : m.locator('.hk-pos-quickbtn').first()).click();
 		if (shotName) await shot(staff, shotName);

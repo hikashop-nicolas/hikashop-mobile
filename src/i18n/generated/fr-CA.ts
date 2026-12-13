@@ -99,6 +99,8 @@ export const messages: Partial<Messages> = {
 	'orders.guestCustomer': "Invité",
 	'orders.none': "Pas de commande",
 	'orders.title': "Commandes",
+	'pos.card.attempt.cancelled': "annulée",
+	'pos.card.tryAgain': "Réessayer",
 	'pos.cart.catalogue': "Produits",
 	'pos.cart.clear': "Effacer",
 	'pos.cart.couponApply': "Appliquer",

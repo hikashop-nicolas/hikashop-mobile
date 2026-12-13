@@ -105,6 +105,8 @@ export const messages: Partial<Messages> = {
 	'orders.guestCustomer': "Gast",
 	'orders.none': "Keine Bestellungen gefunden!",
 	'orders.title': "Bestellungen",
+	'pos.card.attempt.cancelled': "Storniert",
+	'pos.card.tryAgain': "Erneut versuchen",
 	'pos.cart.catalogue': "Produkt",
 	'pos.cart.clear': "Löschen",
 	'pos.cart.coupon': "Gutschein",

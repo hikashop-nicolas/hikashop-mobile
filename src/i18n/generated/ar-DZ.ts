@@ -91,6 +91,8 @@ export const messages: Partial<Messages> = {
 	'orders.filter.shipped': "شحن",
 	'orders.none': "لا توجد طلبات",
 	'orders.title': "الطلبات",
+	'pos.card.attempt.cancelled': "الغاء",
+	'pos.card.tryAgain': "حاول مرة أخرى",
 	'pos.cart.catalogue': "المنتوجات",
 	'pos.cart.coupon': "قسيمة",
 	'pos.cart.couponAdd': "قسيمة",

@@ -1,12 +1,15 @@
 import { useState } from 'react';
+import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Modal } from '../../ui';
-import { TENDER_TYPES, cashDue, parseAmount, quickCash, settle, toUnits } from '../../core';
-import type { Payment, PosQuote, PosSaleResult, Settlement, TenderType } from '../../core';
-import { usePosMoney } from './shared';
+import { TENDER_TYPES, cardKey, cashDue, parseAmount, quickCash, serverReaders, settle, toUnits } from '../../core';
+import type { Payment, PosCardSetup, PosQuote, PosSaleResult, Settlement, TenderType } from '../../core';
+import { PosCardPay } from './PosCardPay';
+import { codeOf, posError, usePosMoney } from './shared';
 
 export type TenderPhase =
-	| { kind: 'paying' }
+	// error: the shop refused the ticket; the payments made (a card taken) are kept
+	| { kind: 'paying'; error?: string }
 	| { kind: 'sending' }
 	| { kind: 'done'; result: PosSaleResult; change: number }
 	// Made and kept on the till: the shop gets it with the queue.
@@ -14,7 +17,7 @@ export type TenderPhase =
 
 // The only dialog in a sale: what is due, how it is paid, the change, then the ticket.
 // cashOnly: priced offline, where the plan takes cash alone.
-export function PosTender({ quote, decimals, phase, cashOnly, training, tipPresets, onConfirm, onClose, onNext, onPrint }: {
+export function PosTender({ quote, decimals, phase, cashOnly, training, tipPresets, cards, onConfirm, onClose, onNext, onPrint }: {
 	quote: PosQuote;
 	decimals: number;
 	phase: TenderPhase;
@@ -23,6 +26,8 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 	training?: boolean;
 	// Tips at the till (Connector setting): the percentages offered, null when off.
 	tipPresets?: number[] | null;
+	// Integrated card readers of the shop (null: none, or not known yet).
+	cards?: PosCardSetup | null;
 	onConfirm: (s: Settlement) => void;
 	onClose: () => void;
 	onNext: () => void;
@@ -30,6 +35,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 	onPrint?: () => void;
 }) {
 	const t = useT();
+	const { client } = useStores();
 	const money = usePosMoney(quote.currency);
 	const total = toUnits(quote.total);
 	const inc = toUnits(quote.cash_increment);
@@ -40,6 +46,14 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 	const [tip, setTip] = useState(0);
 	const [tipPick, setTipPick] = useState<number | 'other' | null>(null);
 	const [tipText, setTipText] = useState('');
+	// a card payment under way on a reader: the amount on it and the part that is a tip
+	const [cardRun, setCardRun] = useState<{ units: number; tip: number } | null>(null);
+	const [saleKey] = useState(() => cardKey());
+	const [cardErr, setCardErr] = useState('');
+	const [voiding, setVoiding] = useState(false);
+	const cardOn = !cashOnly && !!cards && (serverReaders(cards).length > 0 || !!training);
+	const types: TenderType[] = cardOn ? TENDER_TYPES.flatMap((k): TenderType[] => (k === 'card_external' ? [k, 'card_terminal'] : [k])) : TENDER_TYPES;
+	const referenceMissing = type === 'card_external' && !!cards?.reference_required && !reference.trim();
 	const step = 10 ** (5 - decimals);
 	const tipOf = (pct: number) => Math.round((total * pct) / 100 / step) * step;
 	function pickTip(p: number | 'other' | null) {
@@ -57,10 +71,41 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 	const typed = parseAmount(amount, decimals);
 
 	function pay(units: number) {
-		if (!(units > 0)) return;
+		if (!(units > 0) || referenceMissing) return;
+		if (type === 'card_terminal') {
+			// the tip rides on the card amount, as far as it goes
+			const tipOnCards = payments.filter((p) => p.type === 'card_terminal').reduce((a, p) => a + p.units, 0);
+			setCardRun({ units, tip: Math.max(0, Math.min(units, tip - tipOnCards)) });
+			setAmount('');
+			return;
+		}
 		setPayments((p) => [...p, { type, units, reference: type === 'cash' ? undefined : reference }]);
 		setAmount('');
 		setReference('');
+	}
+
+	// A card taken for this sale goes back to the card when the sale is given up or the payment removed.
+	async function giveBack(list: Payment[]): Promise<boolean> {
+		const taken = list.filter((p) => p.card && p.card.provider !== 'training' && p.card.id > 0);
+		if (!taken.length || !client) return true;
+		setVoiding(true);
+		setCardErr('');
+		try {
+			for (const p of taken) await client.posCardCancel(p.card!.id);
+			return true;
+		} catch (e) {
+			setCardErr(t('pos.card.giveBackFailed', { error: posError(t, codeOf(e)) }));
+			return false;
+		} finally {
+			setVoiding(false);
+		}
+	}
+	async function remove(i: number) {
+		if (await giveBack([payments[i]])) setPayments(payments.filter((_, j) => j !== i));
+	}
+	async function close() {
+		if (cardRun || voiding) return;
+		if (await giveBack(payments)) onClose();
 	}
 
 	if (phase.kind === 'done') {
@@ -102,7 +147,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 
 	const sending = phase.kind === 'sending';
 	return (
-		<Modal title={t('pos.tender.title')} onClose={sending ? () => undefined : onClose} size="wide">
+		<Modal title={t('pos.tender.title')} onClose={sending || cardRun ? () => undefined : () => void close()} size="wide">
 			<div className="hk-pos-tender">
 				<div className="hk-pos-due">
 					<span className="hk-pos-label">{t('pos.tender.due')}</span>
@@ -111,7 +156,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 					{tip > 0 && <span className="hk-pos-tipline">{t('pos.tender.tipLine', { tip: money(tip), amount: money(total + tip) })}</span>}
 				</div>
 
-				{tipPresets && !sending && (
+				{tipPresets && !sending && !cardRun && (
 					<div className="hk-pos-tips">
 						<span className="hk-pos-label" id="hk-pos-tip-l">{t('pos.tender.tip')}</span>
 						<div className="hk-pos-chips" role="group" aria-labelledby="hk-pos-tip-l">
@@ -132,9 +177,9 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 					<ul className="hk-pos-payments">
 						{payments.map((p, i) => (
 							<li key={i}>
-								<span>{t(`pos.tender.${p.type}`)}{p.reference ? ` · ${p.reference}` : ''}</span>
+								<span>{t(`pos.tender.${p.type}`)}{p.card?.last4 ? ` · ${p.card.brand ? `${p.card.brand} ` : ''}•••• ${p.card.last4}` : p.reference ? ` · ${p.reference}` : ''}</span>
 								<b>{money(p.units)}</b>
-								{!sending && <button type="button" className="hk-iconbtn" aria-label={t('pos.tender.removePayment')} onClick={() => setPayments(payments.filter((_, j) => j !== i))}><Icon name="close" size={16} /></button>}
+								{!sending && !cardRun && <button type="button" className="hk-iconbtn" disabled={voiding} aria-label={t(p.card ? 'pos.card.remove' : 'pos.tender.removePayment')} onClick={() => void remove(i)}><Icon name="close" size={16} /></button>}
 							</li>
 						))}
 						{s.rounding !== 0 && <li className="hk-muted"><span>{t('pos.tender.rounding')}</span><b>{money(s.rounding)}</b></li>}
@@ -145,8 +190,14 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 				{training && <div className="hk-pos-training-note" role="status">{t('pos.training.notSale')}</div>}
 				{cashOnly && <div className="hk-pos-offline-note" role="status">{t('pos.offline.cashOnly')}</div>}
 				{s.overpaid && <div className="hk-error-note" role="alert">{t('pos.tender.overpaid')}</div>}
+				{phase.kind === 'paying' && phase.error && <div className="hk-error-note" role="alert">{phase.error}</div>}
+				{cardErr && <div className="hk-error-note" role="alert">{cardErr}</div>}
 
-				{s.complete ? (
+				{cardRun && cards ? (
+					<PosCardPay setup={cards} units={cardRun.units} tip={cardRun.tip} money={money} training={training} saleKey={saleKey}
+						onTaken={(p) => { setPayments((list) => [...list, p]); setCardRun(null); }}
+						onBack={() => setCardRun(null)} />
+				) : s.complete ? (
 					<div className="hk-pos-receipt">
 						{s.change > 0 ? (<>
 							<div className="hk-pos-change-label">{t('pos.tender.change')}</div>
@@ -159,7 +210,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 				) : !s.overpaid && (
 					<>
 						<div className="hk-pos-chips" role="tablist" aria-label={t('pos.tender.title')}>
-							{TENDER_TYPES.filter((k) => !cashOnly || k === 'cash').map((k) => (
+							{types.filter((k) => !cashOnly || k === 'cash').map((k) => (
 								<button key={k} type="button" role="tab" aria-selected={type === k} className={`hk-chip${type === k ? ' hk-on' : ''}`} onClick={() => setType(k)}>{t(`pos.tender.${k}`)}</button>
 							))}
 						</div>
@@ -171,15 +222,16 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 										{i === 0 && <small>{t('pos.tender.exact')}</small>}{money(u)}
 									</button>
 								))
-								: <button type="button" className="hk-pos-quickbtn hk-pos-quickbtn--exact" onClick={() => pay(left)} disabled={left <= 0}><small>{t('pos.tender.exact')}</small>{money(left)}</button>}
+								: <button type="button" className="hk-pos-quickbtn hk-pos-quickbtn--exact" onClick={() => pay(left)} disabled={left <= 0 || referenceMissing}><small>{t('pos.tender.exact')}</small>{money(left)}</button>}
 						</div>
 						<form className="hk-pos-pay-form" onSubmit={(e) => { e.preventDefault(); if (typed) pay(typed); }}>
 							<label className="hk-pos-label" htmlFor="pos-amount">{type === 'cash' ? t('pos.tender.given') : t('pos.tender.amount')}</label>
 							<div className="hk-pos-pay-row">
 								<input id="pos-amount" className="hk-input hk-pos-amount-input" inputMode="decimal" autoComplete="off" value={amount} onChange={(e) => setAmount(e.target.value)} />
-								{type !== 'cash' && <input className="hk-input" value={reference} maxLength={64} placeholder={t('pos.tender.reference')} aria-label={t('pos.tender.reference')} onChange={(e) => setReference(e.target.value)} />}
-								<Button type="submit" disabled={!typed}>{t('pos.tender.add', { method: t(`pos.tender.${type}`) })}</Button>
+								{type !== 'cash' && type !== 'card_terminal' && <input className="hk-input" value={reference} maxLength={64} placeholder={t('pos.tender.reference')} aria-label={t('pos.tender.reference')} onChange={(e) => setReference(e.target.value)} />}
+								<Button type="submit" disabled={!typed || referenceMissing}>{t(type === 'card_terminal' ? 'pos.card.chargeTyped' : 'pos.tender.add', { method: t(`pos.tender.${type}`) })}</Button>
 							</div>
+							{referenceMissing && <p className="hk-muted hk-pos-hint">{t('pos.card.referenceRequired')}</p>}
 						</form>
 					</>
 				)}
