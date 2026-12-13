@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Debug builds only: a name that tells the dev build from the Play app on the launcher. -->
+<resources>
+    <string name="app_name">HikaShop dev</string>
+    <string name="title_activity_main">HikaShop dev</string>
+</resources>

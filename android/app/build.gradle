@@ -38,6 +38,10 @@ android {
         }
     }
     buildTypes {
+        // Own id, so a debug build installs beside the Play app instead of over it
+        debug {
+            applicationIdSuffix = ".dev"
+        }
         release {
             minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

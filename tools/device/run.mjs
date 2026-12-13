@@ -28,7 +28,9 @@ const HIKASHOP = process.env.HIKASHOP_REPO ?? path.join(homedir(), 'dev/hikashop
 const ADB = process.env.ADB ?? path.join(homedir(), 'Library/Android/sdk/platform-tools/adb');
 const JAVA_HOME = process.env.JAVA_HOME ?? '/Applications/Android Studio.app/Contents/jbr/Contents/Home';
 const ANDROID_HOME = process.env.ANDROID_HOME ?? path.join(homedir(), 'Library/Android/sdk');
-const APP_ID = 'com.hikashop.app';
+// The debug build's id (applicationIdSuffix .dev), never the Play app's
+const APP_ID = 'com.hikashop.app.dev';
+const ACTIVITY = `${APP_ID}/com.hikashop.app.MainActivity`;
 const SHOTS = path.join(REPO, 'tools/device/screenshots');
 
 const args = process.argv.slice(2);
@@ -445,7 +447,7 @@ async function main() {
 		throw new Error('the phone is locked; unlock it and leave it on the charger, then run again');
 	}
 	await adb('shell', 'pm', 'clear', APP_ID);
-	await adb('shell', 'am', 'start', '-n', `${APP_ID}/.MainActivity`);
+	await adb('shell', 'am', 'start', '-n', ACTIVITY);
 	await new Promise((r) => setTimeout(r, 6000));
 	const socket = await appSocket();
 	if (!socket) throw new Error('the app is not exposing a debuggable WebView; is this the debug build?');
@@ -462,7 +464,7 @@ async function main() {
 		async restart() {
 			await adb('shell', 'am', 'force-stop', APP_ID);
 			await new Promise((r) => setTimeout(r, 1500));
-			await adb('shell', 'am', 'start', '-n', `${APP_ID}/.MainActivity`);
+			await adb('shell', 'am', 'start', '-n', ACTIVITY);
 			await new Promise((r) => setTimeout(r, 6000));
 			const sock = await appSocket();
 			await adb('forward', '--remove-all').catch(() => {});

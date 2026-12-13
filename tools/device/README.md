@@ -28,6 +28,11 @@ Two things make that work in the debug build only:
   app itself from `http://localhost` is what keeps the shop from being a mixed-content
   request; the release build stays on `https`.
 
+## Which app it touches
+
+Only the debug build, `com.hikashop.app.dev`. It installs beside the Play app
+`com.hikashop.app`, and the runner never starts, stops or clears that one.
+
 ## How it drives the app
 
 The debug build exposes its WebView on a devtools socket. The runner forwards it

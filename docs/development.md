@@ -18,6 +18,13 @@ npm run build && npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 
+The debug build's id is `com.hikashop.app.dev` and its launcher name is "HikaShop dev"
+(`applicationIdSuffix` in `android/app/build.gradle`, the name in
+`android/app/src/debug/res/values/strings.xml`), so it installs beside the Play app
+`com.hikashop.app` without replacing it or touching its data. Start it with
+`adb shell am start -n com.hikashop.app.dev/com.hikashop.app.MainActivity`, and remove it with
+`adb uninstall com.hikashop.app.dev`.
+
 See [../android/RELEASE.md](../android/RELEASE.md) for signed builds and the release script.
 
 ## Tests that need a shop
