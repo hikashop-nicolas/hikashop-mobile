@@ -41,17 +41,19 @@ export function TillMenu({ onPick, training }: { onPick: (p: Pick) => void; trai
 		<div className="hk-pos-acts" ref={box}>
 			{ITEMS.map((it) => (
 				<button key={it.key} type="button" data-act={it.key} className={`hk-iconbtn hk-pos-act${it.more ? ' hk-pos-act--more' : ''}`}
-					disabled={off(it.key)} onClick={() => onPick(it.key)}>
+					disabled={off(it.key)} onClick={() => onPick(it.key)} aria-label={t(it.label)} title={t(it.label)}>
 					<Icon name={it.icon} size={22} />
 				</button>
 			))}
 			{training?.allowed && (
 				<button type="button" data-act="training" className={`hk-iconbtn hk-pos-act hk-pos-act--more hk-pos-act--training${training.on ? ' hk-on' : ''}`}
-					aria-pressed={training.on} disabled={training.disabled} onClick={() => onPick('training')}>
+					aria-pressed={training.on} disabled={training.disabled} onClick={() => onPick('training')}
+					aria-label={t('pos.training.banner')} title={training.on ? t('pos.training.stop') : t('pos.training.start')}>
 					<Icon name="training" size={22} />
 				</button>
 			)}
-			<button type="button" className="hk-iconbtn hk-pos-act-morebtn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+			<button type="button" className="hk-iconbtn hk-pos-act-morebtn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}
+				aria-label={t('pos.menu.more')} title={t('pos.menu.more')}>
 				<Icon name="more" size={22} />
 			</button>
 			{open && <CloseOnBack onClose={() => setOpen(false)} />}

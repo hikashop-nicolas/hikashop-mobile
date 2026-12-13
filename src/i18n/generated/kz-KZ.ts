@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Кассадан шығу",
 	'pos.loading': "Касса іске қосылуда…",
 	'pos.menu.cash': "Қолма-қол ақшаны енгізу және алу",
+	'pos.menu.more': "Басқа әрекеттер",
 	'pos.menu.refund': "Сатуды қайтару",
 	'pos.menu.report': "X есебі",
 	'pos.menu.tickets': "Чекті қайта басып шығару",

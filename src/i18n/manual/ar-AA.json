@@ -1009,5 +1009,6 @@
 	"pos.error.card_phone_unsupported": "لا يمكن لهذا الهاتف قبول البطاقات عبر Tap to Pay (NFC أو إصدار Android أو إعدادات الأمان).",
 	"pos.error.card_phone_restart": "انتقل المتجر بين وضع الاختبار والوضع الفعلي: أعد تشغيل التطبيق لقبول البطاقات على هذا الهاتف.",
 	"nav.collapse": "طي القائمة",
-	"nav.expand": "توسيع القائمة"
+	"nav.expand": "توسيع القائمة",
+	"pos.menu.more": "المزيد من الإجراءات"
 }

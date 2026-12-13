@@ -945,5 +945,6 @@
 	"pos.error.card_phone_unsupported": "Šis tālrunis nevar pieņemt kartes ar Tap to Pay (NFC, Android versija vai drošības iestatījumi).",
 	"pos.error.card_phone_restart": "Veikals pārslēdzās starp testa un reālo režīmu: restartējiet lietotni, lai šajā tālrunī pieņemtu kartes.",
 	"nav.collapse": "Sakļaut izvēlni",
-	"nav.expand": "Izvērst izvēlni"
+	"nav.expand": "Izvērst izvēlni",
+	"pos.menu.more": "Citas darbības"
 }

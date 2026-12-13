@@ -566,6 +566,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "계산대 나가기",
 	'pos.loading': "계산대를 시작하는 중…",
 	'pos.menu.cash': "현금 입출금",
+	'pos.menu.more': "추가 작업",
 	'pos.menu.refund': "판매 환불",
 	'pos.menu.report': "X 보고서",
 	'pos.menu.tickets': "영수증 다시 인쇄",

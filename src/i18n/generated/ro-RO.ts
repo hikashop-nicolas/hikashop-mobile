@@ -578,6 +578,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Părăsiți casa de marcat",
 	'pos.loading': "Se pornește casa de marcat…",
 	'pos.menu.cash': "Intrări și ieșiri de numerar",
+	'pos.menu.more': "Mai multe acțiuni",
 	'pos.menu.refund': "Rambursați o vânzare",
 	'pos.menu.report': "Raport X",
 	'pos.menu.tickets': "Reimprimați un bon",

@@ -923,5 +923,6 @@
 	"pos.error.card_phone_unsupported": "این گوشی نمی‌تواند با Tap to Pay کارت بپذیرد (NFC، نسخه Android یا تنظیمات امنیتی).",
 	"pos.error.card_phone_restart": "فروشگاه بین حالت آزمایشی و واقعی جابه‌جا شده است: برای پذیرش کارت روی این گوشی، برنامه را دوباره راه‌اندازی کنید.",
 	"nav.collapse": "جمع کردن منو",
-	"nav.expand": "باز کردن منو"
+	"nav.expand": "باز کردن منو",
+	"pos.menu.more": "اقدامات بیشتر"
 }

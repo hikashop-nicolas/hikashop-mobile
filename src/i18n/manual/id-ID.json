@@ -917,5 +917,6 @@
 	"pos.error.card_phone_unsupported": "Ponsel ini tidak dapat menerima kartu dengan Tap to Pay (NFC, versi Android, atau pengaturan keamanan).",
 	"pos.error.card_phone_restart": "Toko beralih antara mode uji dan mode langsung: mulai ulang aplikasi untuk menerima kartu di ponsel ini.",
 	"nav.collapse": "Ciutkan menu",
-	"nav.expand": "Luaskan menu"
+	"nav.expand": "Luaskan menu",
+	"pos.menu.more": "Tindakan lainnya"
 }

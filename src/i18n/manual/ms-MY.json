@@ -911,5 +911,6 @@
 	"pos.error.card_phone_unsupported": "Telefon ini tidak dapat menerima kad dengan Tap to Pay (NFC, versi Android atau tetapan keselamatan).",
 	"pos.error.card_phone_restart": "Kedai bertukar antara mod ujian dan mod langsung: mulakan semula aplikasi untuk menerima kad pada telefon ini.",
 	"nav.collapse": "Kuncupkan menu",
-	"nav.expand": "Kembangkan menu"
+	"nav.expand": "Kembangkan menu",
+	"pos.menu.more": "Lagi tindakan"
 }

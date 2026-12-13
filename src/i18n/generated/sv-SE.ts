@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Lämna kassan",
 	'pos.loading': "Startar kassan…",
 	'pos.menu.cash': "In- och utbetalningar",
+	'pos.menu.more': "Fler åtgärder",
 	'pos.menu.refund': "Återbetala en försäljning",
 	'pos.menu.report': "X-rapport",
 	'pos.menu.tickets': "Skriv ut ett kvitto igen",

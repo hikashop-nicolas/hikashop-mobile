@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Kilépés a pénztárból",
 	'pos.loading': "Pénztár indítása…",
 	'pos.menu.cash': "Pénzbetét és pénzkivét",
+	'pos.menu.more': "További műveletek",
 	'pos.menu.refund': "Eladás visszatérítése",
 	'pos.menu.report': "X-jelentés",
 	'pos.menu.tickets': "Blokk újranyomtatása",

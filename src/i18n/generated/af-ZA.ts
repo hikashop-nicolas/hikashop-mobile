@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Verlaat die kas",
 	'pos.loading': "Begin tans die kas…",
 	'pos.menu.cash': "Kontant in en uit",
+	'pos.menu.more': "Meer aksies",
 	'pos.menu.refund': "Betaal 'n verkoop terug",
 	'pos.menu.report': "X-verslag",
 	'pos.menu.tickets': "Druk 'n kwitansie weer",

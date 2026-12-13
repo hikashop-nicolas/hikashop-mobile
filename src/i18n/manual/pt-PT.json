@@ -929,5 +929,6 @@
 	"pos.error.card_phone_unsupported": "Este telemóvel não pode aceitar cartões com Tap to Pay (NFC, versão do Android ou definições de segurança).",
 	"pos.error.card_phone_restart": "A loja mudou entre o modo de teste e o modo real: reinicie a aplicação para aceitar cartões neste telemóvel.",
 	"nav.collapse": "Recolher o menu",
-	"nav.expand": "Expandir o menu"
+	"nav.expand": "Expandir o menu",
+	"pos.menu.more": "Mais ações"
 }

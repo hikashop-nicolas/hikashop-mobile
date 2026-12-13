@@ -914,5 +914,6 @@
 	"pos.error.card_phone_unsupported": "Điện thoại này không thể nhận thẻ bằng Tap to Pay (NFC, phiên bản Android hoặc cài đặt bảo mật).",
 	"pos.error.card_phone_restart": "Cửa hàng đã chuyển giữa chế độ thử nghiệm và chế độ thật: hãy khởi động lại ứng dụng để nhận thẻ trên điện thoại này.",
 	"nav.collapse": "Thu gọn menu",
-	"nav.expand": "Mở rộng menu"
+	"nav.expand": "Mở rộng menu",
+	"pos.menu.more": "Thêm thao tác"
 }

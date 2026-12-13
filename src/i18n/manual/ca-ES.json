@@ -977,5 +977,6 @@
 	"pos.error.card_phone_unsupported": "Aquest telèfon no pot cobrar targetes amb Tap to Pay (NFC, versió d'Android o configuració de seguretat).",
 	"pos.error.card_phone_restart": "La botiga ha canviat entre el mode de prova i el mode real: reinicieu l'aplicació per cobrar targetes en aquest telèfon.",
 	"nav.collapse": "Redueix el menú",
-	"nav.expand": "Amplia el menú"
+	"nav.expand": "Amplia el menú",
+	"pos.menu.more": "Més accions"
 }

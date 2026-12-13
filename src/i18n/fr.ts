@@ -1093,4 +1093,5 @@ export const fr: Messages = {
 	'pos.error.card_phone_restart': "La boutique est passée du mode test au mode réel ou l'inverse : redémarrez l'application pour encaisser sur ce téléphone.",
 	'nav.collapse': "Réduire le menu",
 	'nav.expand': "Développer le menu",
+	'pos.menu.more': "Plus d'actions",
 };

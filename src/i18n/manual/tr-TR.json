@@ -923,5 +923,6 @@
 	"pos.error.card_phone_unsupported": "Bu telefon Tap to Pay ile kart kabul edemiyor (NFC, Android sürümü veya güvenlik ayarları).",
 	"pos.error.card_phone_restart": "Mağaza test ve canlı mod arasında geçiş yaptı: bu telefonda kart kabul etmek için uygulamayı yeniden başlatın.",
 	"nav.collapse": "Menüyü daralt",
-	"nav.expand": "Menüyü genişlet"
+	"nav.expand": "Menüyü genişlet",
+	"pos.menu.more": "Diğer işlemler"
 }

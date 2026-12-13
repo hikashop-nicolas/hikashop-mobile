@@ -602,6 +602,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "مغادرة الصندوق",
 	'pos.loading': "جارٍ تشغيل الصندوق…",
 	'pos.menu.cash': "إيداع النقد وسحبه",
+	'pos.menu.more': "المزيد من الإجراءات",
 	'pos.menu.refund': "استرداد عملية بيع",
 	'pos.menu.report': "تقرير X",
 	'pos.menu.tickets': "إعادة طباعة إيصال",

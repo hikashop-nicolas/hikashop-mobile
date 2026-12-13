@@ -567,6 +567,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "レジを出る",
 	'pos.loading': "レジを起動しています…",
 	'pos.menu.cash': "現金の入出金",
+	'pos.menu.more': "その他の操作",
 	'pos.menu.refund': "販売を返金",
 	'pos.menu.report': "Xレポート",
 	'pos.menu.tickets': "伝票を再印刷",

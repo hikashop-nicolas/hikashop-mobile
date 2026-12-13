@@ -581,6 +581,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Palikti kasą",
 	'pos.loading': "Paleidžiama kasa…",
 	'pos.menu.cash': "Grynųjų įnešimas ir išėmimas",
+	'pos.menu.more': "Daugiau veiksmų",
 	'pos.menu.refund': "Grąžinti pardavimą",
 	'pos.menu.report': "X ataskaita",
 	'pos.menu.tickets': "Spausdinti čekį dar kartą",

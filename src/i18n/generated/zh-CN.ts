@@ -567,6 +567,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "离开收银台",
 	'pos.loading': "正在启动收银台…",
 	'pos.menu.cash': "现金存取",
+	'pos.menu.more': "更多操作",
 	'pos.menu.refund': "销售退款",
 	'pos.menu.report': "X 报表",
 	'pos.menu.tickets': "重新打印小票",

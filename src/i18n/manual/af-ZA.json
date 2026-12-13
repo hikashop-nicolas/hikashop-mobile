@@ -1066,5 +1066,6 @@
 	"pos.error.card_phone_unsupported": "Hierdie foon kan nie kaarte met Tap to Pay neem nie (NFC, Android-weergawe of sekuriteitsinstellings).",
 	"pos.error.card_phone_restart": "Die winkel het tussen toets- en lewendige modus oorgeskakel: herbegin die app om kaarte op hierdie foon te neem.",
 	"nav.collapse": "Vou die kieslys in",
-	"nav.expand": "Vou die kieslys oop"
+	"nav.expand": "Vou die kieslys oop",
+	"pos.menu.more": "Meer aksies"
 }

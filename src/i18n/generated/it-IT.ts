@@ -573,6 +573,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Esci dalla cassa",
 	'pos.loading': "Avvio della cassa…",
 	'pos.menu.cash': "Entrate e uscite di contanti",
+	'pos.menu.more': "Altre azioni",
 	'pos.menu.refund': "Rimborsa una vendita",
 	'pos.menu.report': "Rapporto X",
 	'pos.menu.tickets': "Ristampa uno scontrino",

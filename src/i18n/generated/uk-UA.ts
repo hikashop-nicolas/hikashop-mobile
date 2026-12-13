@@ -585,6 +585,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Вийти з каси",
 	'pos.loading': "Запуск каси…",
 	'pos.menu.cash': "Внесення і видача готівки",
+	'pos.menu.more': "Інші дії",
 	'pos.menu.refund': "Повернення продажу",
 	'pos.menu.report': "X-звіт",
 	'pos.menu.tickets': "Надрукувати чек ще раз",

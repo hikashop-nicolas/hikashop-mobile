@@ -496,6 +496,8 @@ export default function PosApp() {
 	});
 
 	const count = basket.lines.reduce((a, l) => a + l.quantity, 0);
+	// Named for a screen reader too, now that the bar no longer prints it.
+	const who = session ? [session.register.name, session.operator.name, t('pos.bar.since', { time: clockTime(session.opened) }), session.sales ? t('pos.bar.sales', { count: session.sales.count }) : ''].filter(Boolean).join(' · ') : '';
 	const q = quote.quote;
 
 	return (
@@ -503,7 +505,7 @@ export default function PosApp() {
 			<header className="hk-pos-bar">
 				{/* The register and the operator stay one hover or long press away, and on the X report and the close screen. */}
 				{session ? (
-					<span className="hk-pos-bar-id" title={[session.register.name, session.operator.name, t('pos.bar.since', { time: clockTime(session.opened) }), session.sales ? t('pos.bar.sales', { count: session.sales.count }) : ''].filter(Boolean).join(' · ')}>
+					<span className="hk-pos-bar-id" role="img" aria-label={who} title={who}>
 						<Icon name="till" size={22} />
 					</span>
 				) : <><Icon name="till" size={22} /><b className="hk-pos-bar-who">{t('pos.title')}</b></>}

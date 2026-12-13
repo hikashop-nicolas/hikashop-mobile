@@ -578,6 +578,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Atstāt kasi",
 	'pos.loading': "Startē kasi…",
 	'pos.menu.cash': "Naudas iemaksa un izmaksa",
+	'pos.menu.more': "Citas darbības",
 	'pos.menu.refund': "Atmaksāt pārdošanu",
 	'pos.menu.report': "X atskaite",
 	'pos.menu.tickets': "Izdrukāt čeku vēlreiz",

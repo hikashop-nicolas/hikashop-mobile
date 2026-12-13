@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Irten kutxatik",
 	'pos.loading': "Kutxa abiarazten…",
 	'pos.menu.cash': "Eskudiru-sarrerak eta -irteerak",
+	'pos.menu.more': "Ekintza gehiago",
 	'pos.menu.refund': "Itzuli salmenta bat",
 	'pos.menu.report': "X txostena",
 	'pos.menu.tickets': "Inprimatu tiketa berriro",

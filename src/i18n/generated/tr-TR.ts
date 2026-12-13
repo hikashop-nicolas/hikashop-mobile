@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Kasadan çık",
 	'pos.loading': "Kasa başlatılıyor…",
 	'pos.menu.cash': "Nakit giriş ve çıkış",
+	'pos.menu.more': "Diğer işlemler",
 	'pos.menu.refund': "Satış iadesi",
 	'pos.menu.report': "X raporu",
 	'pos.menu.tickets': "Bir fişi yeniden yazdır",

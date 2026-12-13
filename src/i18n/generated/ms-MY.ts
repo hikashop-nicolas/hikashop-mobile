@@ -566,6 +566,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Keluar dari daftar tunai",
 	'pos.loading': "Memulakan daftar tunai…",
 	'pos.menu.cash': "Tunai masuk dan keluar",
+	'pos.menu.more': "Lagi tindakan",
 	'pos.menu.refund': "Bayar balik jualan",
 	'pos.menu.report': "Laporan X",
 	'pos.menu.tickets': "Cetak semula tiket",

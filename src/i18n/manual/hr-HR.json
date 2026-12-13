@@ -945,5 +945,6 @@
 	"pos.error.card_phone_unsupported": "Ovaj telefon ne može primati kartice putem Tap to Pay (NFC, verzija Androida ili sigurnosne postavke).",
 	"pos.error.card_phone_restart": "Trgovina je prešla između testnog i stvarnog načina rada: ponovno pokrenite aplikaciju kako biste primali kartice na ovom telefonu.",
 	"nav.collapse": "Sažmi izbornik",
-	"nav.expand": "Proširi izbornik"
+	"nav.expand": "Proširi izbornik",
+	"pos.menu.more": "Više radnji"
 }

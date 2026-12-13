@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Դուրս գալ դրամարկղից",
 	'pos.loading': "Դրամարկղը գործարկվում է…",
 	'pos.menu.cash': "Կանխիկի մուտք և ելք",
+	'pos.menu.more': "Այլ գործողություններ",
 	'pos.menu.refund': "Վերադարձնել վաճառքի գումարը",
 	'pos.menu.report': "X հաշվետվություն",
 	'pos.menu.tickets': "Կրկին տպել կտրոնը",

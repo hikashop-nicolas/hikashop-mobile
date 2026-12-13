@@ -916,5 +916,6 @@
 	"pos.error.card_phone_unsupported": "Deze telefoon kan geen kaartbetalingen aannemen met Tap to Pay (NFC, Android-versie of beveiligingsinstellingen).",
 	"pos.error.card_phone_restart": "De winkel is gewisseld tussen test- en livemodus: start de app opnieuw om op deze telefoon kaartbetalingen aan te nemen.",
 	"nav.collapse": "Menu inklappen",
-	"nav.expand": "Menu uitklappen"
+	"nav.expand": "Menu uitklappen",
+	"pos.menu.more": "Meer acties"
 }

@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "خروج از صندوق",
 	'pos.loading': "در حال راه‌اندازی صندوق…",
 	'pos.menu.cash': "ورود و خروج نقد",
+	'pos.menu.more': "اقدامات بیشتر",
 	'pos.menu.refund': "بازپرداخت یک فروش",
 	'pos.menu.report': "گزارش X",
 	'pos.menu.tickets': "چاپ دوبارهٔ یک فیش",

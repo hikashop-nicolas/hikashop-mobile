@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "काउंटर से बाहर निकलें",
 	'pos.loading': "काउंटर शुरू हो रहा है…",
 	'pos.menu.cash': "नकदी जमा और निकासी",
+	'pos.menu.more': "और कार्य",
 	'pos.menu.refund': "बिक्री का रिफ़ंड करें",
 	'pos.menu.report': "X रिपोर्ट",
 	'pos.menu.tickets': "टिकट दोबारा प्रिंट करें",

@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Έξοδος από το ταμείο",
 	'pos.loading': "Εκκίνηση του ταμείου…",
 	'pos.menu.cash': "Είσοδος και έξοδος μετρητών",
+	'pos.menu.more': "Περισσότερες ενέργειες",
 	'pos.menu.refund': "Επιστροφή πώλησης",
 	'pos.menu.report': "Αναφορά X",
 	'pos.menu.tickets': "Επανεκτύπωση απόδειξης",

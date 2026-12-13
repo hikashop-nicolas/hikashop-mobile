@@ -567,6 +567,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "ออกจากเครื่องคิดเงิน",
 	'pos.loading': "กำลังเริ่มเครื่องคิดเงิน…",
 	'pos.menu.cash': "นำเงินสดเข้าและออก",
+	'pos.menu.more': "การดำเนินการเพิ่มเติม",
 	'pos.menu.refund': "คืนเงินการขาย",
 	'pos.menu.report': "รายงาน X",
 	'pos.menu.tickets': "พิมพ์ใบเสร็จอีกครั้ง",

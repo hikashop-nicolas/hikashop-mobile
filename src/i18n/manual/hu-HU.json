@@ -922,5 +922,6 @@
 	"pos.error.card_phone_unsupported": "Ez a telefon nem tud kártyát elfogadni Tap to Pay segítségével (NFC, Android-verzió vagy biztonsági beállítások).",
 	"pos.error.card_phone_restart": "Az áruház teszt és éles mód között váltott: indítsa újra az alkalmazást, hogy ezen a telefonon kártyát fogadhasson el.",
 	"nav.collapse": "Menü összecsukása",
-	"nav.expand": "Menü kibontása"
+	"nav.expand": "Menü kibontása",
+	"pos.menu.more": "További műveletek"
 }

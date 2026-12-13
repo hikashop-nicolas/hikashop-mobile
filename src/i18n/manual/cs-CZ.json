@@ -956,5 +956,6 @@
 	"pos.error.card_phone_unsupported": "Tento telefon nemůže přijímat karty přes Tap to Pay (NFC, verze Androidu nebo nastavení zabezpečení).",
 	"pos.error.card_phone_restart": "Obchod přepnul mezi testovacím a ostrým režimem: restartujte aplikaci, abyste mohli na tomto telefonu přijímat karty.",
 	"nav.collapse": "Sbalit nabídku",
-	"nav.expand": "Rozbalit nabídku"
+	"nav.expand": "Rozbalit nabídku",
+	"pos.menu.more": "Další akce"
 }

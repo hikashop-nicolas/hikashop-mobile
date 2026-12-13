@@ -911,5 +911,6 @@
 	"pos.error.card_phone_unsupported": "這支手機無法透過 Tap to Pay 收款（NFC、Android 版本或安全性設定）。",
 	"pos.error.card_phone_restart": "商店已在測試模式與正式模式之間切換：請重新啟動應用程式，才能在這支手機上收款。",
 	"nav.collapse": "收合選單",
-	"nav.expand": "展開選單"
+	"nav.expand": "展開選單",
+	"pos.menu.more": "更多動作"
 }

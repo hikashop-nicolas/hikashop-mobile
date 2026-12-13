@@ -570,6 +570,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Напушти ја касата",
 	'pos.loading': "Касата се стартува…",
 	'pos.menu.cash': "Внесување и подигање готовина",
+	'pos.menu.more': "Повеќе дејства",
 	'pos.menu.refund': "Поврат на продажба",
 	'pos.menu.report': "Х-извештај",
 	'pos.menu.tickets': "Испечати ја сметката повторно",

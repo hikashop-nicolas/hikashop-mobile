@@ -586,6 +586,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Wyjdź z kasy",
 	'pos.loading': "Uruchamianie kasy…",
 	'pos.menu.cash': "Wpłaty i wypłaty",
+	'pos.menu.more': "Więcej działań",
 	'pos.menu.refund': "Zwrot sprzedaży",
 	'pos.menu.report': "Raport X",
 	'pos.menu.tickets': "Wydrukuj paragon ponownie",

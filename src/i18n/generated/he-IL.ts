@@ -578,6 +578,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "יציאה מהקופה",
 	'pos.loading': "הקופה עולה…",
 	'pos.menu.cash': "הכנסה והוצאה של מזומן",
+	'pos.menu.more': "פעולות נוספות",
 	'pos.menu.refund': "זיכוי מכירה",
 	'pos.menu.report': "דוח X",
 	'pos.menu.tickets': "הדפסה חוזרת של קבלה",

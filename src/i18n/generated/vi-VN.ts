@@ -567,6 +567,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Rời quầy thu ngân",
 	'pos.loading': "Đang khởi động quầy thu ngân…",
 	'pos.menu.cash': "Nộp và rút tiền mặt",
+	'pos.menu.more': "Thêm thao tác",
 	'pos.menu.refund': "Hoàn tiền giao dịch",
 	'pos.menu.report': "Báo cáo X",
 	'pos.menu.tickets': "In lại hóa đơn",

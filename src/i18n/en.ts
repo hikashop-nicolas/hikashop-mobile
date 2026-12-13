@@ -1099,4 +1099,5 @@ export const en: Messages = {
 	'pos.error.card_phone_restart': "The shop switched between test and live mode: restart the app to take cards on this phone.",
 	'nav.collapse': "Collapse the menu",
 	'nav.expand': "Expand the menu",
+	'pos.menu.more': "More actions",
 };

@@ -920,5 +920,6 @@
 	"pos.error.card_phone_unsupported": "Questo telefono non può incassare carte con Tap to Pay (NFC, versione di Android o impostazioni di sicurezza).",
 	"pos.error.card_phone_restart": "Il negozio è passato tra modalità test e modalità live: riavvii l'app per incassare carte su questo telefono.",
 	"nav.collapse": "Comprimi il menu",
-	"nav.expand": "Espandi il menu"
+	"nav.expand": "Espandi il menu",
+	"pos.menu.more": "Altre azioni"
 }

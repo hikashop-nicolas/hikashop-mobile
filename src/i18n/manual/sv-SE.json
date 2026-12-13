@@ -921,5 +921,6 @@
 	"pos.error.card_phone_unsupported": "Den här telefonen kan inte ta emot kort med Tap to Pay (NFC, Android-version eller säkerhetsinställningar).",
 	"pos.error.card_phone_restart": "Butiken har växlat mellan test- och liveläge: starta om appen för att ta emot kort på den här telefonen.",
 	"nav.collapse": "Fäll ihop menyn",
-	"nav.expand": "Fäll ut menyn"
+	"nav.expand": "Fäll ut menyn",
+	"pos.menu.more": "Fler åtgärder"
 }

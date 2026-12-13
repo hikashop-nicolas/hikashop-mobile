@@ -582,6 +582,7 @@ export const messages: Partial<Messages> = {
 	'pos.leave': "Opustiť pokladňu",
 	'pos.loading': "Spúšťa sa pokladňa…",
 	'pos.menu.cash': "Vklady a výbery",
+	'pos.menu.more': "Ďalšie akcie",
 	'pos.menu.refund': "Vrátiť predaj",
 	'pos.menu.report': "Správa X",
 	'pos.menu.tickets': "Znova vytlačiť doklad",
