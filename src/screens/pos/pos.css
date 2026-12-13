@@ -246,6 +246,30 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 	.hk-pos-pick--3 { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* A short screen (a phone on its side): the whole sale scrolls, so the lines keep their height, and the totals stay put. */
+@media (max-height: 560px) {
+	.hk-pos-cart { overflow-y: auto; }
+	.hk-pos-lines { flex: 1 0 auto; overflow: visible; }
+	.hk-pos-cart-head { padding-block: var(--hk-s2); }
+	.hk-pos-totals { position: sticky; bottom: 0; z-index: 1; padding-block: var(--hk-s2); gap: 0; }
+	.hk-pos-trow { font-size: .85rem; }
+	.hk-pos-total { font-size: 1rem; padding-top: 0; }
+	.hk-pos-total > span:last-child { font-size: 1.35rem; }
+	.hk-pos-pay { min-height: 48px; font-size: 1.1rem; margin-top: var(--hk-s1); }
+}
+@media (max-height: 560px) and (min-width: 900px) {
+	.hk-pos-panes { grid-template-columns: minmax(0, 1fr) minmax(340px, 42%); }
+}
+/* A narrow sale column with height to spare: the quantity and the line total go under the name. */
+.hk-pos-cart { container-type: inline-size; }
+@media (min-height: 561px) {
+	@container (max-width: 399px) {
+		.hk-pos-line { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--hk-s1); }
+		.hk-pos-line-main { grid-column: 1 / -1; }
+		.hk-pos-line-total { grid-column: -2; }
+	}
+}
+
 /* ---- Receipts and reports: one paper column at receipt width (80 mm rolls) ---- */
 .hk-pos-print { display: flex; flex-direction: column; gap: var(--hk-s3); }
 .hk-paper {
