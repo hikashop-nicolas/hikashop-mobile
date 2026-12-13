@@ -40,6 +40,21 @@ npm run a11y         # accessibility audit: axe over 32 screen states, both them
 npm run screenshots  # regenerates the images in the README
 ```
 
+The point of sale suite (`cypress/e2e/pos.cy.ts`) sets up its own till. Prepare the test shop
+once with `php tools/pos-fixture.php --site=/usr/local/var/www/pos_j6 --url=http://localhost:8080/pos_j6`
+(it switches the till on and makes an operator), and put `posStoreUrl`, `posOperator` and `posPin`
+in `cypress.env.json`. Then, with `npm run dev` running:
+
+```sh
+npx cypress run --spec cypress/e2e/pos.cy.ts
+```
+
+Each run adds a register and a paired device of its own through `tools/pos-e2e-till.php` (the
+test browser makes a new signing key every time, and the shop keeps one key per device), and
+unpublishes both at the end, a crashed run included. It reads the site from `posSite`, or from
+the folder of `posStoreUrl` under `/usr/local/var/www`. It never changes an operator or another
+device.
+
 To fill a local HikaShop with a shop that looks like a shop (products, categories, customers,
 a year of orders), use the seeder in the HikaShop repository:
 

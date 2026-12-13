@@ -18,4 +18,12 @@ npm run e2e        # headless (cypress run)
 npm run cypress    # interactive (cypress open)
 ```
 
+The point of sale spec (`e2e/pos.cy.ts`) also needs `posStoreUrl`, `posOperator` and `posPin` (an operator made once by `tools/pos-fixture.php`). It makes its own register and device for each run and unpublishes them afterwards; no till token goes in the file. Run it alone with:
+
+```bash
+npx cypress run --spec cypress/e2e/pos.cy.ts
+```
+
+See [docs/development.md](../docs/development.md#tests-that-need-a-shop) for the details.
+
 The specs are deliberately data-agnostic (they assert "at least one row", open the first item, etc.) so they pass against any seeded store rather than depending on specific records.

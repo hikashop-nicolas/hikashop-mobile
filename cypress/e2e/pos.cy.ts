@@ -1,12 +1,25 @@
 // The till against a real connector: open a session, sell with a variant, take two tenders,
-// refund part of the sale, move cash in and out, and close with the counted cash. Needs the pos* keys that tools/pos-fixture.php prints for a
-// local test shop (merge them into cypress.env.json); skipped without them. The offline pricing test
-// also needs the PX products of tools/pos-pricing-fixture.php, and skips itself without them.
+// refund part of the sale, move cash in and out, and close with the counted cash. Needs posStoreUrl,
+// posOperator and posPin in cypress.env.json for a local test shop (tools/pos-fixture.php prepares
+// one, once); skipped without them. Each run makes its own register and device and unpublishes
+// them at the end (tools/pos-e2e-till.php). The offline pricing test also needs the PX products of
+// tools/pos-pricing-fixture.php, and skips itself without them.
 const env = (k: string) => Cypress.env(k) as string | undefined;
 
 describe('Point of sale', () => {
+	let till: { deviceId: number; registerId: number } | null = null;
 	before(function () {
-		if (!env('posToken')) this.skip();
+		if (!env('posStoreUrl') || !env('posOperator') || !env('posPin')) this.skip();
+		cy.task('posTillSetup').then((t) => {
+			const made = t as { posToken: string; posRegister: string; deviceId: number; registerId: number } | null;
+			if (!made) throw new Error('No local site to make a till on: set posSite in cypress.env.json.');
+			till = { deviceId: made.deviceId, registerId: made.registerId };
+			Cypress.env('posToken', made.posToken);
+			Cypress.env('posRegister', made.posRegister);
+		});
+	});
+	after(() => {
+		if (till) cy.task('posTillTeardown', till);
 	});
 
 	let fresh = true;
@@ -17,8 +30,8 @@ describe('Point of sale', () => {
 		};
 		cy.visit('/#/pos', {
 			onBeforeLoad(win) {
-				// A fresh device from the fixture has no key yet: drop any key a previous run kept,
-				// once, since the shop keeps the key the first test registers.
+				// This run's device has no key yet: drop any key a previous run kept, once, since
+				// the shop keeps the key the first test registers.
 				if (fresh) { fresh = false; win.indexedDB?.deleteDatabase('hikashop-pos'); }
 				win.indexedDB?.deleteDatabase('hikashop-cache');
 				win.indexedDB?.deleteDatabase('hikashop-pos-catalog');

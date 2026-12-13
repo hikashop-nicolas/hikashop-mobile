@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { defineConfig } from 'cypress';
 
 // End-to-end smoke suite. It drives the real app (Vite dev server) against a real connector,
@@ -13,5 +14,31 @@ export default defineConfig({
 		video: false,
 		screenshotOnRunFailure: false,
 		defaultCommandTimeout: 10000,
+		setupNodeEvents(on, config) {
+			// The POS suite makes its own register and device per run (tools/pos-e2e-till.php), on
+			// the local site posSite, or the folder of posStoreUrl under /usr/local/var/www.
+			const site = (config.env.posSite as string | undefined)
+				?? (config.env.posStoreUrl ? `/usr/local/var/www/${new URL(config.env.posStoreUrl as string).pathname.replace(/^\/+|\/+$/g, '')}` : '');
+			const made: { deviceId: number; registerId: number }[] = [];
+			const till = (args: string[]) => execFileSync('php', ['tools/pos-e2e-till.php', `--site=${site}`, ...args], { encoding: 'utf8' });
+			const teardown = (t: { deviceId: number; registerId: number }) => {
+				till(['--teardown', `--device=${t.deviceId}`, `--register=${t.registerId}`]);
+				const i = made.findIndex((m) => m.deviceId === t.deviceId);
+				if (i >= 0) made.splice(i, 1);
+				return null;
+			};
+			on('task', {
+				posTillSetup() {
+					if (!site) return null;
+					const t = JSON.parse(till(['--setup'])) as { posToken: string; posRegister: string; deviceId: number; registerId: number };
+					made.push({ deviceId: t.deviceId, registerId: t.registerId });
+					return t;
+				},
+				posTillTeardown: teardown,
+			});
+			// Whatever a crashed spec left behind.
+			on('after:run', () => { for (const t of [...made]) teardown(t); });
+			return config;
+		},
 	},
 });
