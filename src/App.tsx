@@ -13,7 +13,7 @@ import { useOrderPoll } from './app/use-order-poll';
 import { usePushSync } from './app/use-push-sync';
 import { I18nProvider, useT } from './i18n';
 import { TabBar, Spinner, Icon, CurrencyProvider, StoreLogo } from './ui';
-import type { TabDef, IconName } from './ui';
+import type { TabDef } from './ui';
 import type { Currency } from './core';
 import { Connect } from './screens/Connect';
 import { Dashboard } from './screens/Dashboard';
@@ -40,32 +40,15 @@ import { ErrorBoundary } from './ui/error-boundary';
 import { DataChangedProvider } from './app/data-changed';
 import { UnsavedPrompt } from './ui/unsaved-prompt';
 import { canSell, tillOnly } from './app/pos-local';
+import { TAB_DEFS, visibleTabs } from './app/tabs';
+import type { TabDefinition } from './app/tabs';
 
 // The till is a mode of its own, loaded only by a shop that sells in person (MOBILE_POS_PLAN.md P10).
 const PosApp = lazy(() => import('./screens/pos/PosApp'));
 
-// `acl` is the kind of record in the vocabulary of HikaShop's access levels; a tab whose kind the
-// operator may not view is not offered. Stores has none: it is where you go to switch or leave a
-// shop, which no shop setting should be able to take away.
-// `till` is offered only where the shop sells in person and this device was paired to sell.
-const TAB_DEFS: { key: string; icon: IconName; labelKey: string; acl?: string; till?: boolean }[] = [
-	{ key: 'dashboard', icon: 'dashboard', labelKey: 'tabs.dashboard', acl: 'dashboard' },
-	{ key: 'orders', icon: 'orders', labelKey: 'tabs.orders', acl: 'order' },
-	{ key: 'pos', icon: 'till', labelKey: 'tabs.pos', till: true },
-	{ key: 'products', icon: 'products', labelKey: 'tabs.products', acl: 'product' },
-	{ key: 'categories', icon: 'categories', labelKey: 'tabs.categories', acl: 'category' },
-	{ key: 'customers', icon: 'customers', labelKey: 'tabs.customers', acl: 'user' },
-	{ key: 'discounts', icon: 'discount', labelKey: 'tabs.discounts', acl: 'discount' },
-	{ key: 'stores', icon: 'store', labelKey: 'tabs.stores' },
-];
-
-// The shop enforces this; the app only avoids offering what it would be refused. An older
-// connector reports nothing, which is read as allowed.
-function useVisibleTabs(): typeof TAB_DEFS {
+function useVisibleTabs(): TabDefinition[] {
 	const { active } = useStores();
-	const perms = active?.permissions;
-	const sells = canSell(active);
-	return TAB_DEFS.filter((d) => (!d.till || sells) && (!perms || !d.acl || perms[d.acl]?.view !== false));
+	return visibleTabs(active);
 }
 
 // How long a section takes to change places. Shorter than opening a record, which is a bigger
@@ -272,6 +255,8 @@ function Shell() {
 		);
 	}
 	// Full screen, with no way into the management screens but the till's own exit.
+	// A shop that turned the till off, or a record paired before it said, has no till to open.
+	if (active && loc.pathname.startsWith('/pos') && !canSell(active)) return <Navigate to="/dashboard" replace />;
 	if (active && loc.pathname.startsWith('/pos')) {
 		return (
 			<div className="hk-app hk-app--pos">

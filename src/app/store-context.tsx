@@ -121,6 +121,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 	// day it was paired. Re-read it once per store per app start, and only write when something
 	// actually differs so this does not turn into a refresh loop.
 	const synced = useRef<Set<string>>(new Set());
+	// Coming back to the app reads it again, so a shop that turned the till off hides it then.
+	const [syncTick, setSyncTick] = useState(0);
+	useEffect(() => {
+		const onShow = () => {
+			if (document.visibilityState !== 'visible') return;
+			synced.current.clear();
+			setSyncTick((n) => n + 1);
+		};
+		document.addEventListener('visibilitychange', onShow);
+		return () => document.removeEventListener('visibilitychange', onShow);
+	}, []);
 	useEffect(() => {
 		if (!client || !active || synced.current.has(active.id)) return;
 		const store = active;
@@ -149,7 +160,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 			await refresh();
 		}).catch(() => { /* offline, or an old connector: keep what pairing captured */ });
 		return () => { alive = false; };
-	}, [client, active, refresh]);
+	}, [client, active, refresh, syncTick]);
 
 	const setActive = useCallback(async (id: string) => {
 		await registry.setActive(id);
