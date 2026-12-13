@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useT } from '../i18n';
 import { Icon } from './icons';
+import { useBackLayer } from './back-layers';
 
 export interface ViewableImage {
 	url: string;
@@ -25,6 +26,7 @@ export function ImageViewer({ images, start = 0, onClose }: {
 		setAt((i) => (count === 0 ? 0 : (i + by + count) % count));
 	}, [count]);
 
+	useBackLayer(onClose);
 	useEffect(() => {
 		function onKey(e: KeyboardEvent) {
 			if (e.key === 'Escape') onClose();

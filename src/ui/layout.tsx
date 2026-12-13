@@ -5,6 +5,7 @@ import { Icon } from './icons';
 import type { IconName } from './icons';
 import { useT } from '../i18n';
 import { DetailLandmark } from './split';
+import { useBackLayer } from './back-layers';
 
 export function Screen({ title, left, right, children, center, scrollResetKey }: {
 	title?: ReactNode;
@@ -71,6 +72,7 @@ export function Modal({ title, onClose, footer, children, size = 'default' }: {
 	const t = useT();
 	const titleId = useId();
 	const box = useRef<HTMLDivElement>(null);
+	useBackLayer(onClose);
 
 	// Captured on the first render, not in the effect: a dialog with an autofocused field has
 	// already taken focus by the time effects run, so reading it there would "restore" focus to
