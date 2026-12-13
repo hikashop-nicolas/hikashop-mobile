@@ -578,6 +578,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Účet stolu nelze ve školicím režimu zaplatit.",
 	'pos.error.unsupported_field': "Obchod je starší než tato aplikace a odmítl účtenku. Aktualizujte HikaShop.",
 	'pos.error.verifier_unavailable': "Obchod nemůže ověřovat podpisy pokladen: jeho server nemá OpenSSL s klíči EC.",
+	'pos.keyConflict.repair': "Znovu spárovat pokladnu",
+	'pos.keyConflict.text': "Obchod už má pro tuto pokladnu podpisový klíč a není to ten v tomto prohlížeči: pokladna byla nastavena v jiném prohlížeči nebo na jiném zařízení, nebo byla data tohoto prohlížeče smazána. Obchod klíč pokladny nikdy nenahrazuje, proto zde nelze podepisovat účtenky. Spárujte tuto pokladnu znovu s novým kódem z administrace obchodu. Již odeslané účtenky zůstávají platné.",
 	'pos.leave': "Opustit pokladnu",
 	'pos.loading': "Spouštění pokladny…",
 	'pos.menu.cash': "Vklady a výběry hotovosti",

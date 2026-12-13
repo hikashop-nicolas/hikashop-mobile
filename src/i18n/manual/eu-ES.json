@@ -959,5 +959,7 @@
 	"pos.error.card_phone_restart": "Denda proba modutik benetako modura edo alderantziz aldatu da: berrabiarazi aplikazioa telefono honetan txartelak kobratzeko.",
 	"nav.collapse": "Tolestu menua",
 	"nav.expand": "Zabaldu menua",
-	"pos.menu.more": "Ekintza gehiago"
+	"pos.menu.more": "Ekintza gehiago",
+	"pos.keyConflict.text": "Dendak badu dagoeneko sinadura-gako bat kutxa honetarako, eta ez da nabigatzaile honetakoa: kutxa beste nabigatzaile batean edo beste gailu batean konfiguratu zen, edo nabigatzaile honen datuak ezabatu dira. Dendak ez du inoiz kutxa baten gakoa ordezten, beraz, hemen ezin da tiketik sinatu. Parekatu berriro kutxa hau dendaren administrazioko kode berri batekin. Dagoeneko bidalitako tiketek baliozkoak izaten jarraitzen dute.",
+	"pos.keyConflict.repair": "Parekatu berriro kutxa hau"
 }

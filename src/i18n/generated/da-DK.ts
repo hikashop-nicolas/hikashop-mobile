@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Et bords regning kan ikke betales i træningstilstand.",
 	'pos.error.unsupported_field': "Butikken er ældre end denne app og afviste kvitteringen. Opdater HikaShop.",
 	'pos.error.verifier_unavailable': "Butikken kan ikke kontrollere kassesignaturer: dens server har ikke OpenSSL med EC-nøgler.",
+	'pos.keyConflict.repair': "Tilknyt kassen igen",
+	'pos.keyConflict.text': "Butikken har allerede en signeringsnøgle for denne kasse, og det er ikke den i denne browser: kassen blev sat op i en anden browser eller på en anden enhed, eller denne browsers data er blevet slettet. Butikken udskifter aldrig en kasses nøgle, så kvitteringer kan ikke signeres her. Tilknyt denne kasse igen med en ny kode fra butikkens administration. Kvitteringer, der allerede er sendt, forbliver gyldige.",
 	'pos.leave': "Forlad kassen",
 	'pos.loading': "Starter kassen…",
 	'pos.menu.cash': "Indbetaling og udbetaling",

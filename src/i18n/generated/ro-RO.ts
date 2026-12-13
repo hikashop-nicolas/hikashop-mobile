@@ -575,6 +575,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Nota unei mese nu poate fi plătită în modul instruire.",
 	'pos.error.unsupported_field': "Magazinul este mai vechi decât această aplicație și a refuzat bonul. Actualizați HikaShop.",
 	'pos.error.verifier_unavailable': "Magazinul nu poate verifica semnăturile caselor: serverul său nu are OpenSSL cu chei EC.",
+	'pos.keyConflict.repair': "Asociază din nou casa",
+	'pos.keyConflict.text': "Magazinul are deja o cheie de semnare pentru această casă de marcat, și nu este cea din acest browser: casa a fost configurată în alt browser sau pe alt dispozitiv, ori datele acestui browser au fost șterse. Magazinul nu înlocuiește niciodată cheia unei case de marcat, așa că aici nu se pot semna bonuri. Asociați din nou această casă cu un cod nou din administrarea magazinului. Bonurile deja trimise rămân valabile.",
 	'pos.leave': "Părăsiți casa de marcat",
 	'pos.loading': "Se pornește casa de marcat…",
 	'pos.menu.cash': "Intrări și ieșiri de numerar",

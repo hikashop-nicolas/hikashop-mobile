@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "De rekening van een tafel kan niet in trainingsmodus worden betaald.",
 	'pos.error.unsupported_field': "De winkel is ouder dan deze app en heeft de bon geweigerd. Werk HikaShop bij.",
 	'pos.error.verifier_unavailable': "De winkel kan kassahandtekeningen niet controleren: de server heeft geen OpenSSL met EC-sleutels.",
+	'pos.keyConflict.repair': "Kassa opnieuw koppelen",
+	'pos.keyConflict.text': "De winkel heeft al een ondertekeningssleutel voor deze kassa, en dat is niet die van deze browser: de kassa is ingesteld in een andere browser of op een ander apparaat, of de gegevens van deze browser zijn gewist. De winkel vervangt de sleutel van een kassa nooit, dus hier kunnen geen bonnen worden ondertekend. Koppel deze kassa opnieuw met een nieuwe code uit het beheer van de winkel. Bonnen die al verzonden zijn, blijven geldig.",
 	'pos.leave': "Kassa verlaten",
 	'pos.loading': "Kassa wordt gestart…",
 	'pos.menu.cash': "Geld in en uit",

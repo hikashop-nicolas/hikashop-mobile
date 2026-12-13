@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Llogaria e një tavoline nuk mund të paguhet në modalitetin e trajnimit.",
 	'pos.error.unsupported_field': "Dyqani është më i vjetër se ky aplikacion dhe e refuzoi kuponin. Përditësoni HikaShop.",
 	'pos.error.verifier_unavailable': "Dyqani nuk mund të verifikojë nënshkrimet e arkës: serveri i tij nuk ka OpenSSL me çelësa EC.",
+	'pos.keyConflict.repair': "Çifto përsëri arkën",
+	'pos.keyConflict.text': "Dyqani ka tashmë një çelës nënshkrimi për këtë arkë, dhe nuk është ai i këtij shfletuesi: arka u konfigurua në një shfletues tjetër ose në një pajisje tjetër, ose të dhënat e këtij shfletuesi u fshinë. Dyqani nuk e zëvendëson kurrë çelësin e një arke, ndaj këtu nuk mund të nënshkruhen kuponë. Çiftojeni përsëri këtë arkë me një kod të ri nga administrimi i dyqanit. Kuponët e dërguar tashmë mbeten të vlefshëm.",
 	'pos.leave': "Dil nga arka",
 	'pos.loading': "Po niset arka…",
 	'pos.menu.cash': "Hyrje dhe dalje parash",

@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "En bords nota kan inte betalas i utbildningsläge.",
 	'pos.error.unsupported_field': "Butiken är äldre än appen och avvisade kvittot. Uppdatera HikaShop.",
 	'pos.error.verifier_unavailable': "Butiken kan inte kontrollera kassans signaturer: dess server saknar OpenSSL med EC-nycklar.",
+	'pos.keyConflict.repair': "Koppla kassan på nytt",
+	'pos.keyConflict.text': "Butiken har redan en signeringsnyckel för den här kassan, och det är inte den i den här webbläsaren: kassan konfigurerades i en annan webbläsare eller på en annan enhet, eller så har webbläsarens data rensats. Butiken ersätter aldrig en kassas nyckel, så kvitton kan inte signeras här. Koppla kassan på nytt med en ny kod från butikens administration. Kvitton som redan har skickats förblir giltiga.",
 	'pos.leave': "Lämna kassan",
 	'pos.loading': "Startar kassan…",
 	'pos.menu.cash': "In- och utbetalningar",

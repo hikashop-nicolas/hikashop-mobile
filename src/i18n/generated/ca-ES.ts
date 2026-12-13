@@ -570,6 +570,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "El compte d'una taula no es pot cobrar en mode formació.",
 	'pos.error.unsupported_field': "La botiga és més antiga que aquesta aplicació i ha rebutjat el tiquet. Actualitzeu HikaShop.",
 	'pos.error.verifier_unavailable': "La botiga no pot verificar les signatures de caixa: el seu servidor no té OpenSSL amb claus EC.",
+	'pos.keyConflict.repair': "Torna a vincular aquesta caixa",
+	'pos.keyConflict.text': "La botiga ja té una clau de signatura per a aquesta caixa, i no és la d'aquest navegador: la caixa es va configurar en un altre navegador o en un altre dispositiu, o les dades d'aquest navegador s'han esborrat. La botiga no substitueix mai la clau d'una caixa, així que aquí no es poden signar tiquets. Torneu a vincular aquesta caixa amb un codi nou de l'administració de la botiga. Els tiquets ja enviats continuen sent vàlids.",
 	'pos.leave': "Surt de la caixa",
 	'pos.loading': "S'està iniciant la caixa…",
 	'pos.menu.cash': "Entrades i sortides d'efectiu",

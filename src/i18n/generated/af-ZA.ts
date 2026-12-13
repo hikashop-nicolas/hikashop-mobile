@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "’n Tafel se rekening kan nie in opleidingsmodus betaal word nie.",
 	'pos.error.unsupported_field': "Die winkel is ouer as hierdie toepassing en het die kwitansie geweier. Dateer HikaShop op.",
 	'pos.error.verifier_unavailable': "Die winkel kan nie kas-handtekeninge nagaan nie: sy bediener het nie OpenSSL met EC-sleutels nie.",
+	'pos.keyConflict.repair': "Koppel hierdie kas weer",
+	'pos.keyConflict.text': "Die winkel het reeds 'n tekensleutel vir hierdie kas, en dit is nie die een in hierdie blaaier nie: die kas is in 'n ander blaaier of op 'n ander toestel opgestel, of hierdie blaaier se data is uitgevee. Die winkel vervang nooit 'n kas se sleutel nie, dus kan kwitansies nie hier geteken word nie. Koppel hierdie kas weer met 'n nuwe kode uit die winkel se agterkantoor. Kwitansies wat reeds gestuur is, bly geldig.",
 	'pos.leave': "Verlaat die kas",
 	'pos.loading': "Begin tans die kas…",
 	'pos.menu.cash': "Kontant in en uit",

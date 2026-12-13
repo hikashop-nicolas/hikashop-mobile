@@ -946,5 +946,7 @@
 	"pos.error.card_phone_restart": "Trgovina je prešla između testnog i stvarnog načina rada: ponovno pokrenite aplikaciju kako biste primali kartice na ovom telefonu.",
 	"nav.collapse": "Sažmi izbornik",
 	"nav.expand": "Proširi izbornik",
-	"pos.menu.more": "Više radnji"
+	"pos.menu.more": "Više radnji",
+	"pos.keyConflict.text": "Trgovina već ima potpisni ključ za ovu blagajnu, i to nije ključ iz ovog preglednika: blagajna je postavljena u drugom pregledniku ili na drugom uređaju, ili su podaci ovog preglednika obrisani. Trgovina nikad ne zamjenjuje ključ blagajne, pa se računi ovdje ne mogu potpisivati. Ponovno uparite ovu blagajnu novim kodom iz administracije trgovine. Već poslani računi ostaju valjani.",
+	"pos.keyConflict.repair": "Ponovno upari blagajnu"
 }

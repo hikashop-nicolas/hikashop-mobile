@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Bir masanın hesabı eğitim modunda ödenemez.",
 	'pos.error.unsupported_field': "Mağaza bu uygulamadan daha eski ve fişi reddetti. HikaShop'u güncelleyin.",
 	'pos.error.verifier_unavailable': "Mağaza kasa imzalarını doğrulayamıyor: sunucusunda EC anahtarlı OpenSSL yok.",
+	'pos.keyConflict.repair': "Kasayı yeniden eşleştir",
+	'pos.keyConflict.text': "Mağazada bu kasa için zaten bir imza anahtarı var ve bu, bu tarayıcıdaki anahtar değil: kasa başka bir tarayıcıda veya başka bir cihazda kuruldu ya da bu tarayıcının verileri silindi. Mağaza bir kasanın anahtarını asla değiştirmez, bu yüzden burada fiş imzalanamaz. Bu kasayı mağaza yönetiminden alacağınız yeni bir kodla yeniden eşleştirin. Gönderilmiş fişler geçerli kalır.",
 	'pos.leave': "Kasadan çık",
 	'pos.loading': "Kasa başlatılıyor…",
 	'pos.menu.cash': "Nakit giriş ve çıkış",

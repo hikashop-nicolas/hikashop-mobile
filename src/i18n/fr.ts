@@ -1094,4 +1094,6 @@ export const fr: Messages = {
 	'nav.collapse': "Réduire le menu",
 	'nav.expand': "Développer le menu",
 	'pos.menu.more': "Plus d'actions",
+	'pos.keyConflict.text': "La boutique a déjà une clé de signature pour cette caisse, et ce n'est pas celle de ce navigateur : la caisse a été installée dans un autre navigateur ou sur un autre appareil, ou les données de ce navigateur ont été effacées. La boutique ne remplace jamais la clé d'une caisse, les tickets ne peuvent donc pas être signés ici. Associez à nouveau cette caisse avec un nouveau code pris dans l'administration de la boutique. Les tickets déjà envoyés restent valables.",
+	'pos.keyConflict.repair': "Associer à nouveau cette caisse",
 };

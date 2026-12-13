@@ -583,6 +583,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Računa mize ni mogoče plačati v načinu usposabljanja.",
 	'pos.error.unsupported_field': "Trgovina je starejša od te aplikacije in je zavrnila račun. Posodobite HikaShop.",
 	'pos.error.verifier_unavailable': "Trgovina ne more preverjati podpisov blagajn: njen strežnik nima OpenSSL s ključi EC.",
+	'pos.keyConflict.repair': "Znova poveži blagajno",
+	'pos.keyConflict.text': "Trgovina že ima podpisni ključ za to blagajno in to ni ključ iz tega brskalnika: blagajna je bila nastavljena v drugem brskalniku ali na drugi napravi, ali pa so bili podatki tega brskalnika izbrisani. Trgovina ključa blagajne nikoli ne zamenja, zato tukaj ni mogoče podpisovati računov. Znova povežite to blagajno z novo kodo iz skrbništva trgovine. Že poslani računi ostanejo veljavni.",
 	'pos.leave': "Zapusti blagajno",
 	'pos.loading': "Zagon blagajne…",
 	'pos.menu.cash': "Polog in dvig gotovine",

@@ -945,5 +945,7 @@
 	"pos.error.card_phone_restart": "Magazinul a trecut între modul test și modul real: reporniți aplicația pentru a accepta carduri pe acest telefon.",
 	"nav.collapse": "Restrânge meniul",
 	"nav.expand": "Extinde meniul",
-	"pos.menu.more": "Mai multe acțiuni"
+	"pos.menu.more": "Mai multe acțiuni",
+	"pos.keyConflict.text": "Magazinul are deja o cheie de semnare pentru această casă de marcat, și nu este cea din acest browser: casa a fost configurată în alt browser sau pe alt dispozitiv, ori datele acestui browser au fost șterse. Magazinul nu înlocuiește niciodată cheia unei case de marcat, așa că aici nu se pot semna bonuri. Asociați din nou această casă cu un cod nou din administrarea magazinului. Bonurile deja trimise rămân valabile.",
+	"pos.keyConflict.repair": "Asociază din nou casa"
 }

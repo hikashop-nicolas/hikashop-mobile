@@ -15,6 +15,7 @@
 .hk-pos-offline-note { font-size: .85rem; color: var(--hk-warn); background: var(--hk-warn-soft); border-radius: var(--hk-r-sm, 6px); padding: var(--hk-s2) var(--hk-s3); margin: 0; }
 .hk-pos-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--hk-s3); padding: var(--hk-s5); text-align: center; }
 .hk-pos-blocked .hk-error-note { max-width: 520px; font-size: .95rem; }
+.hk-pos-blocked .hk-unsent { max-width: 640px; text-align: start; }
 .hk-pos-actions { display: flex; gap: var(--hk-s3); justify-content: flex-end; flex-wrap: wrap; }
 .hk-pos-big { min-height: 60px; font-size: 1.1rem; }
 .hk-pos-label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--hk-muted); margin: 0; padding: 0; }

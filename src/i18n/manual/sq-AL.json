@@ -1076,5 +1076,7 @@
 	"unsaved.body": "Ky formular ka ndryshime që nuk janë ruajtur. Nëse e lini, do t'i humbni.",
 	"unsaved.discard": "Hidh poshtë ndryshimet",
 	"unsaved.stay": "Vazhdo redaktimin",
-	"unsaved.title": "Ndryshime të paruajtura"
+	"unsaved.title": "Ndryshime të paruajtura",
+	"pos.keyConflict.text": "Dyqani ka tashmë një çelës nënshkrimi për këtë arkë, dhe nuk është ai i këtij shfletuesi: arka u konfigurua në një shfletues tjetër ose në një pajisje tjetër, ose të dhënat e këtij shfletuesi u fshinë. Dyqani nuk e zëvendëson kurrë çelësin e një arke, ndaj këtu nuk mund të nënshkruhen kuponë. Çiftojeni përsëri këtë arkë me një kod të ri nga administrimi i dyqanit. Kuponët e dërguar tashmë mbeten të vlefshëm.",
+	"pos.keyConflict.repair": "Çifto përsëri arkën"
 }

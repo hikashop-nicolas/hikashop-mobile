@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Asztal számlája oktatási módban nem fizethető ki.",
 	'pos.error.unsupported_field': "Az áruház régebbi, mint ez az alkalmazás, és elutasította a blokkot. Frissítse a HikaShopot.",
 	'pos.error.verifier_unavailable': "Az áruház nem tudja ellenőrizni a pénztár aláírásait: a szerverén nincs EC-kulcsokat támogató OpenSSL.",
+	'pos.keyConflict.repair': "Pénztár újrapárosítása",
+	'pos.keyConflict.text': "Az áruháznak már van aláírókulcsa ehhez a pénztárhoz, és az nem az ebben a böngészőben lévő: a pénztárat egy másik böngészőben vagy eszközön állították be, vagy törölték ennek a böngészőnek az adatait. Az áruház soha nem cseréli le egy pénztár kulcsát, ezért itt nem lehet blokkokat aláírni. Párosítsa újra ezt a pénztárat az áruház adminisztrációjából kapott új kóddal. A már elküldött blokkok érvényesek maradnak.",
 	'pos.leave': "Kilépés a pénztárból",
 	'pos.loading': "Pénztár indítása…",
 	'pos.menu.cash': "Pénzbetét és pénzkivét",

@@ -912,5 +912,7 @@
 	"pos.error.card_phone_restart": "Kedai bertukar antara mod ujian dan mod langsung: mulakan semula aplikasi untuk menerima kad pada telefon ini.",
 	"nav.collapse": "Kuncupkan menu",
 	"nav.expand": "Kembangkan menu",
-	"pos.menu.more": "Lagi tindakan"
+	"pos.menu.more": "Lagi tindakan",
+	"pos.keyConflict.text": "Kedai sudah mempunyai kunci tandatangan untuk daftar tunai ini, dan ia bukan kunci dalam pelayar ini: daftar tunai disediakan dalam pelayar lain atau pada peranti lain, atau data pelayar ini telah dipadam. Kedai tidak pernah menggantikan kunci daftar tunai, jadi tiket tidak boleh ditandatangani di sini. Gandingkan semula daftar tunai ini dengan kod baharu daripada pentadbiran kedai. Tiket yang sudah dihantar kekal sah.",
+	"pos.keyConflict.repair": "Gandingkan semula daftar tunai"
 }

@@ -959,5 +959,7 @@
 	"pos.error.card_phone_restart": "Obchod sa prepol medzi testovacím a ostrým režimom: reštartujte aplikáciu, aby ste mohli na tomto telefóne prijímať karty.",
 	"nav.collapse": "Zbaliť ponuku",
 	"nav.expand": "Rozbaliť ponuku",
-	"pos.menu.more": "Ďalšie akcie"
+	"pos.menu.more": "Ďalšie akcie",
+	"pos.keyConflict.text": "Obchod už má pre túto pokladňu podpisový kľúč a nie je to ten v tomto prehliadači: pokladňa bola nastavená v inom prehliadači alebo na inom zariadení, alebo boli údaje tohto prehliadača vymazané. Obchod kľúč pokladne nikdy nenahrádza, preto tu nemožno podpisovať doklady. Spárujte túto pokladňu znova s novým kódom z administrácie obchodu. Už odoslané doklady zostávajú platné.",
+	"pos.keyConflict.repair": "Znova spárovať pokladňu"
 }

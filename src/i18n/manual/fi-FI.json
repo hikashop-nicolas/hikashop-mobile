@@ -923,5 +923,7 @@
 	"pos.error.card_phone_restart": "Kauppa vaihtui testitilan ja tuotantotilan välillä: käynnistä sovellus uudelleen, jotta voit ottaa korttimaksuja tällä puhelimella.",
 	"nav.collapse": "Pienennä valikko",
 	"nav.expand": "Laajenna valikko",
-	"pos.menu.more": "Lisää toimintoja"
+	"pos.menu.more": "Lisää toimintoja",
+	"pos.keyConflict.text": "Kaupalla on jo allekirjoitusavain tälle kassalle, eikä se ole tämän selaimen avain: kassa otettiin käyttöön toisessa selaimessa tai toisella laitteella, tai tämän selaimen tiedot on poistettu. Kauppa ei koskaan vaihda kassan avainta, joten kuitteja ei voi allekirjoittaa täällä. Liitä tämä kassa uudelleen uudella koodilla kaupan hallinnasta. Jo lähetetyt kuitit pysyvät voimassa.",
+	"pos.keyConflict.repair": "Liitä kassa uudelleen"
 }

@@ -563,6 +563,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "교육 모드에서는 테이블 계산서를 결제할 수 없습니다.",
 	'pos.error.unsupported_field': "상점이 이 앱보다 오래되어 영수증을 거부했습니다. HikaShop을 업데이트하세요.",
 	'pos.error.verifier_unavailable': "상점에서 계산대 서명을 확인할 수 없습니다. 서버에 EC 키를 지원하는 OpenSSL이 없습니다.",
+	'pos.keyConflict.repair': "이 계산대 다시 연결",
+	'pos.keyConflict.text': "상점에 이미 이 계산대의 서명 키가 있으며, 이 브라우저의 키가 아닙니다. 계산대가 다른 브라우저나 다른 기기에서 설정되었거나 이 브라우저의 데이터가 삭제되었습니다. 상점은 계산대의 키를 절대 교체하지 않으므로 여기서는 영수증에 서명할 수 없습니다. 상점 관리자 화면에서 새 코드를 받아 이 계산대를 다시 연결하세요. 이미 전송된 영수증은 계속 유효합니다.",
 	'pos.leave': "계산대 나가기",
 	'pos.loading': "계산대를 시작하는 중…",
 	'pos.menu.cash': "현금 입출금",

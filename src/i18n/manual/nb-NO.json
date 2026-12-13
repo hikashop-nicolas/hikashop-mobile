@@ -922,5 +922,7 @@
 	"pos.error.card_phone_restart": "Butikken har byttet mellom test- og live-modus: start appen på nytt for å ta imot kort på denne telefonen.",
 	"nav.collapse": "Skjul menyen",
 	"nav.expand": "Utvid menyen",
-	"pos.menu.more": "Flere handlinger"
+	"pos.menu.more": "Flere handlinger",
+	"pos.keyConflict.text": "Butikken har allerede en signeringsnøkkel for denne kassen, og det er ikke den i denne nettleseren: kassen ble satt opp i en annen nettleser eller på en annen enhet, eller dataene i denne nettleseren ble slettet. Butikken erstatter aldri en kasses nøkkel, så kvitteringer kan ikke signeres her. Koble til denne kassen på nytt med en ny kode fra butikkens administrasjon. Kvitteringer som allerede er sendt, forblir gyldige.",
+	"pos.keyConflict.repair": "Koble til kassen på nytt"
 }

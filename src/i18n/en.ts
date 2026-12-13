@@ -1100,4 +1100,6 @@ export const en: Messages = {
 	'nav.collapse': "Collapse the menu",
 	'nav.expand': "Expand the menu",
 	'pos.menu.more': "More actions",
+	'pos.keyConflict.text': "The shop already has a signing key for this till, and it is not the one in this browser: the till was set up in another browser or on another device, or this browser's data was cleared. The shop never replaces a till's key, so tickets cannot be signed here. Pair this till again with a new code from the shop's back office. Tickets already sent stay valid.",
+	'pos.keyConflict.repair': "Pair this till again",
 };

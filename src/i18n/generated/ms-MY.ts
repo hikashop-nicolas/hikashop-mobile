@@ -563,6 +563,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Bil meja tidak boleh dibayar dalam mod latihan.",
 	'pos.error.unsupported_field': "Kedai lebih lama daripada aplikasi ini dan menolak tiket. Kemas kini HikaShop.",
 	'pos.error.verifier_unavailable': "Kedai tidak dapat menyemak tandatangan daftar tunai: pelayannya tiada OpenSSL dengan kunci EC.",
+	'pos.keyConflict.repair': "Gandingkan semula daftar tunai",
+	'pos.keyConflict.text': "Kedai sudah mempunyai kunci tandatangan untuk daftar tunai ini, dan ia bukan kunci dalam pelayar ini: daftar tunai disediakan dalam pelayar lain atau pada peranti lain, atau data pelayar ini telah dipadam. Kedai tidak pernah menggantikan kunci daftar tunai, jadi tiket tidak boleh ditandatangani di sini. Gandingkan semula daftar tunai ini dengan kod baharu daripada pentadbiran kedai. Tiket yang sudah dihantar kekal sah.",
 	'pos.leave': "Keluar dari daftar tunai",
 	'pos.loading': "Memulakan daftar tunai…",
 	'pos.menu.cash': "Tunai masuk dan keluar",

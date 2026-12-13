@@ -930,5 +930,7 @@
 	"pos.error.card_phone_restart": "A loja mudou entre o modo de teste e o modo real: reinicie a aplicação para aceitar cartões neste telemóvel.",
 	"nav.collapse": "Recolher o menu",
 	"nav.expand": "Expandir o menu",
-	"pos.menu.more": "Mais ações"
+	"pos.menu.more": "Mais ações",
+	"pos.keyConflict.text": "A loja já tem uma chave de assinatura para esta caixa, e não é a deste navegador: a caixa foi configurada noutro navegador ou noutro dispositivo, ou os dados deste navegador foram apagados. A loja nunca substitui a chave de uma caixa, por isso não é possível assinar talões aqui. Associe esta caixa novamente com um novo código da administração da loja. Os talões já enviados continuam válidos.",
+	"pos.keyConflict.repair": "Associar esta caixa novamente"
 }

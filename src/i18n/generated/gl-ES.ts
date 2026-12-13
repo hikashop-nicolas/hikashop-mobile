@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "A conta dunha mesa non se pode cobrar en modo formación.",
 	'pos.error.unsupported_field': "A tenda é máis antiga que esta aplicación e rexeitou o tique. Actualice HikaShop.",
 	'pos.error.verifier_unavailable': "A tenda non pode comprobar as sinaturas da caixa: o seu servidor non ten OpenSSL con chaves EC.",
+	'pos.keyConflict.repair': "Volver vincular esta caixa",
+	'pos.keyConflict.text': "A tenda xa ten unha chave de sinatura para esta caixa, e non é a deste navegador: a caixa configurouse noutro navegador ou noutro dispositivo, ou borráronse os datos deste navegador. A tenda nunca substitúe a chave dunha caixa, así que aquí non se poden asinar tiques. Volva vincular esta caixa cun código novo da administración da tenda. Os tiques xa enviados seguen sendo válidos.",
 	'pos.leave': "Saír da caixa",
 	'pos.loading': "Iniciando a caixa…",
 	'pos.menu.cash': "Entradas e saídas de efectivo",

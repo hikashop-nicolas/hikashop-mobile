@@ -583,6 +583,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Rachunku stolika nie można opłacić w trybie szkoleniowym.",
 	'pos.error.unsupported_field': "Sklep jest starszy niż ta aplikacja i odrzucił paragon. Zaktualizuj HikaShop.",
 	'pos.error.verifier_unavailable': "Sklep nie może sprawdzać podpisów kas: jego serwer nie ma OpenSSL z kluczami EC.",
+	'pos.keyConflict.repair': "Sparuj kasę ponownie",
+	'pos.keyConflict.text': "Sklep ma już klucz podpisu dla tej kasy i nie jest to klucz z tej przeglądarki: kasę skonfigurowano w innej przeglądarce lub na innym urządzeniu albo dane tej przeglądarki zostały usunięte. Sklep nigdy nie zastępuje klucza kasy, więc tutaj nie można podpisywać paragonów. Sparuj tę kasę ponownie nowym kodem z panelu administracyjnego sklepu. Już wysłane paragony pozostają ważne.",
 	'pos.leave': "Wyjdź z kasy",
 	'pos.loading': "Uruchamianie kasy…",
 	'pos.menu.cash': "Wpłaty i wypłaty",

@@ -564,6 +564,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "訓練模式下不能結帳桌位帳單。",
 	'pos.error.unsupported_field': "商店版本比這個應用程式舊，並拒絕了收據。請更新 HikaShop。",
 	'pos.error.verifier_unavailable': "商店無法驗證收銀機簽章：其伺服器沒有支援 EC 金鑰的 OpenSSL。",
+	'pos.keyConflict.repair': "重新配對這台收銀機",
+	'pos.keyConflict.text': "商店已為這台收銀機儲存簽章金鑰，但不是這個瀏覽器中的金鑰：收銀機是在另一個瀏覽器或另一台裝置上設定的，或是這個瀏覽器的資料已被清除。商店從不更換收銀機的金鑰，因此無法在這裡為收據簽章。請在商店後台取得新代碼，重新配對這台收銀機。已送出的收據仍然有效。",
 	'pos.leave': "離開收銀機",
 	'pos.loading': "正在啟動收銀機…",
 	'pos.menu.cash': "現金存取",

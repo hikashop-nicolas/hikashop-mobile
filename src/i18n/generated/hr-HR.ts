@@ -575,6 +575,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Račun stola ne može se platiti u načinu obuke.",
 	'pos.error.unsupported_field': "Trgovina je starija od ove aplikacije i odbila je račun. Ažurirajte HikaShop.",
 	'pos.error.verifier_unavailable': "Trgovina ne može provjeriti potpise blagajne: njezin poslužitelj nema OpenSSL s EC ključevima.",
+	'pos.keyConflict.repair': "Ponovno upari blagajnu",
+	'pos.keyConflict.text': "Trgovina već ima potpisni ključ za ovu blagajnu, i to nije ključ iz ovog preglednika: blagajna je postavljena u drugom pregledniku ili na drugom uređaju, ili su podaci ovog preglednika obrisani. Trgovina nikad ne zamjenjuje ključ blagajne, pa se računi ovdje ne mogu potpisivati. Ponovno uparite ovu blagajnu novim kodom iz administracije trgovine. Već poslani računi ostaju valjani.",
 	'pos.leave': "Napusti blagajnu",
 	'pos.loading': "Pokretanje blagajne…",
 	'pos.menu.cash': "Uplate i isplate gotovine",

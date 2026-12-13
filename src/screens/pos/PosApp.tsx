@@ -4,10 +4,13 @@ import { sealTicket } from 'hikashop-pos-signing';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
-import { EMPTY_BASKET, paymentsToSign, settle, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, tabTables, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt } from '../../core';
+import { EMPTY_BASKET, tryUnpair, paymentsToSign, settle, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, tabTables, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt } from '../../core';
 import type { Basket, FloorTable, PosCardSetup, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft, TrainingTicket } from '../../core';
-import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
+import { canSell, tillOnly, UnsentTicketsError, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
+import { unpairDeps } from '../../app/pos-unpair';
+import { UnsentGuard } from '../UnsentGuard';
+import type { UnsentState } from '../UnsentGuard';
 import type { DeviceKeyRecord } from '../../app/pos-keys';
 import { PosOpen } from './PosOpen';
 import { Catalogue, Cart, useLiveQuote } from './PosSell';
@@ -49,7 +52,7 @@ const PROBE_EVERY = 20_000;
 // interface). Opening, closing, refunds and cash movements need the shop; cash sales go on without
 // it, priced from the till's catalogue and queued until the shop answers again.
 export default function PosApp() {
-	const { client, active, notifySettings } = useStores();
+	const { client, active, notifySettings, registry, remove } = useStores();
 	const t = useT();
 	const clock = useClockTime();
 	const nav = useNavigate();
@@ -59,6 +62,9 @@ export default function PosApp() {
 	const online = network && reachable;
 	const [phase, setPhase] = useState<Phase>('loading');
 	const [blocked, setBlocked] = useState('');
+	// The shop holds another signing key for this pairing (P8): only a new pairing gets the till selling.
+	const [keyConflict, setKeyConflict] = useState(false);
+	const [guard, setGuard] = useState<UnsentState | null>(null);
 	const [session, setSession] = useState<PosSession | null>(null);
 	const [closed, setClosed] = useState<PosSession | null>(null);
 	const [printing, setPrinting] = useState<PosReceipt | null>(null);
@@ -125,6 +131,7 @@ export default function PosApp() {
 	const start = useCallback(async () => {
 		if (!client || !active) return;
 		setPhase('loading');
+		setKeyConflict(false);
 		if (!canSell(active)) { setBlocked(t('pos.notAvailable')); setPhase('blocked'); return; }
 		setBasketState(await loadBasket(active.id));
 		await readQueue();
@@ -152,7 +159,9 @@ export default function PosApp() {
 				setPhase('sell');
 				return;
 			}
-			setBlocked(posError(t, codeOf(e)));
+			const code = codeOf(e);
+			setKeyConflict(code === 'key_exists' || code === 'key_taken');
+			setBlocked(code === 'key_exists' ? t('pos.keyConflict.text') : posError(t, code));
 			setPhase('blocked');
 		}
 	}, [client, active, t, readQueue, enterSession]);
@@ -467,6 +476,22 @@ export default function PosApp() {
 		nav(tillOnly(active) ? '/stores' : '/dashboard');
 	}
 
+	// Pairing again: this pairing is forgotten here, its unsent tickets sent or given up on purpose
+	// first, as when a shop is removed, then the pairing form opens on the shop's address.
+	const repairAt = useCallback(() => nav('/connect', { state: { url: active?.baseUrl ?? '' } }), [nav, active]);
+	async function pairAgain() {
+		if (!active) return;
+		try {
+			await remove(active.id);
+		} catch (e) {
+			if (!(e instanceof UnsentTicketsError)) throw e;
+			const r = await tryUnpair(await unpairDeps(active, registry));
+			if (!r.ok) { setGuard({ store: active, unsent: r.unsent, stopped: r.stopped }); return; }
+			await remove(active.id);
+		}
+		repairAt();
+	}
+
 	// Paid from a guest's phone: the first till that sees it signs its ticket (a share paid online), once.
 	const signing = useRef(false);
 	const tried = useRef(new Set<number>());
@@ -550,9 +575,17 @@ export default function PosApp() {
 			{phase === 'blocked' && (
 				<div className="hk-pos-center hk-pos-blocked">
 					<div className="hk-error-note" role="alert">{blocked}</div>
+					{guard && (
+						<UnsentGuard state={guard} registry={registry}
+							onRetry={(next) => { setGuard(next); if (!next) void remove(guard.store.id).then(repairAt); }}
+							onForget={async () => { await remove(guard.store.id, { abandoned: true }); setGuard(null); repairAt(); }}
+							onCancel={() => setGuard(null)} />
+					)}
 					<div className="hk-pos-actions">
 						<Button onClick={leave}>{t('pos.leave')}</Button>
-						<Button variant="pri" onClick={() => void start()}>{t('pos.retry')}</Button>
+						{keyConflict
+							? <Button variant="pri" disabled={!!guard} onClick={() => void pairAgain()}>{t('pos.keyConflict.repair')}</Button>
+							: <Button variant="pri" onClick={() => void start()}>{t('pos.retry')}</Button>}
 					</div>
 				</div>
 			)}

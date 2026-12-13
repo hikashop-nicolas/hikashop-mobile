@@ -922,5 +922,7 @@
 	"pos.error.card_phone_restart": "La tienda ha cambiado entre el modo de prueba y el modo real: reinicie la aplicación para cobrar tarjetas en este teléfono.",
 	"nav.collapse": "Contraer el menú",
 	"nav.expand": "Expandir el menú",
-	"pos.menu.more": "Más acciones"
+	"pos.menu.more": "Más acciones",
+	"pos.keyConflict.text": "La tienda ya tiene una clave de firma para esta caja, y no es la de este navegador: la caja se configuró en otro navegador o en otro dispositivo, o se borraron los datos de este navegador. La tienda nunca sustituye la clave de una caja, así que aquí no se pueden firmar tickets. Vuelva a vincular esta caja con un código nuevo de la administración de la tienda. Los tickets ya enviados siguen siendo válidos.",
+	"pos.keyConflict.repair": "Volver a vincular esta caja"
 }

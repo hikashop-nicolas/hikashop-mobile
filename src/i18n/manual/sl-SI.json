@@ -966,5 +966,7 @@
 	"pos.error.card_phone_restart": "Trgovina je preklopila med testnim in pravim načinom: znova zaženite aplikacijo, da boste lahko sprejemali kartice na tem telefonu.",
 	"nav.collapse": "Strni meni",
 	"nav.expand": "Razširi meni",
-	"pos.menu.more": "Več dejanj"
+	"pos.menu.more": "Več dejanj",
+	"pos.keyConflict.text": "Trgovina že ima podpisni ključ za to blagajno in to ni ključ iz tega brskalnika: blagajna je bila nastavljena v drugem brskalniku ali na drugi napravi, ali pa so bili podatki tega brskalnika izbrisani. Trgovina ključa blagajne nikoli ne zamenja, zato tukaj ni mogoče podpisovati računov. Znova povežite to blagajno z novo kodo iz skrbništva trgovine. Že poslani računi ostanejo veljavni.",
+	"pos.keyConflict.repair": "Znova poveži blagajno"
 }

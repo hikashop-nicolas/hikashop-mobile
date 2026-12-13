@@ -570,6 +570,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Il conto di un tavolo non può essere pagato in modalità formazione.",
 	'pos.error.unsupported_field': "Il negozio è più vecchio di questa app e ha rifiutato lo scontrino. Aggiorni HikaShop.",
 	'pos.error.verifier_unavailable': "Il negozio non può verificare le firme della cassa: il suo server non ha OpenSSL con chiavi EC.",
+	'pos.keyConflict.repair': "Associa di nuovo la cassa",
+	'pos.keyConflict.text': "Il negozio ha già una chiave di firma per questa cassa, e non è quella di questo browser: la cassa è stata configurata in un altro browser o su un altro dispositivo, oppure i dati di questo browser sono stati cancellati. Il negozio non sostituisce mai la chiave di una cassa, quindi qui non si possono firmare scontrini. Associ di nuovo questa cassa con un nuovo codice preso dall'amministrazione del negozio. Gli scontrini già inviati restano validi.",
 	'pos.leave': "Esci dalla cassa",
 	'pos.loading': "Avvio della cassa…",
 	'pos.menu.cash': "Entrate e uscite di contanti",

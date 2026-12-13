@@ -564,6 +564,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "培训模式下不能结算餐桌账单。",
 	'pos.error.unsupported_field': "店铺版本低于此应用，并拒绝了小票。请更新 HikaShop。",
 	'pos.error.verifier_unavailable': "店铺无法验证收银台签名：其服务器没有支持 EC 密钥的 OpenSSL。",
+	'pos.keyConflict.repair': "重新配对此收银台",
+	'pos.keyConflict.text': "店铺已为此收银台保存了签名密钥，但不是这个浏览器中的密钥：收银台是在另一个浏览器或另一台设备上设置的，或者此浏览器的数据已被清除。店铺从不替换收银台的密钥，因此无法在这里为小票签名。请在店铺后台获取新代码，重新配对此收银台。已发送的小票仍然有效。",
 	'pos.leave': "离开收银台",
 	'pos.loading': "正在启动收银台…",
 	'pos.menu.cash': "现金存取",

@@ -570,6 +570,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "La cuenta de una mesa no se puede cobrar en modo formación.",
 	'pos.error.unsupported_field': "La tienda es más antigua que esta aplicación y ha rechazado el ticket. Actualice HikaShop.",
 	'pos.error.verifier_unavailable': "La tienda no puede verificar las firmas de caja: su servidor no tiene OpenSSL con claves EC.",
+	'pos.keyConflict.repair': "Volver a vincular esta caja",
+	'pos.keyConflict.text': "La tienda ya tiene una clave de firma para esta caja, y no es la de este navegador: la caja se configuró en otro navegador o en otro dispositivo, o se borraron los datos de este navegador. La tienda nunca sustituye la clave de una caja, así que aquí no se pueden firmar tickets. Vuelva a vincular esta caja con un código nuevo de la administración de la tienda. Los tickets ya enviados siguen siendo válidos.",
 	'pos.leave': "Salir de la caja",
 	'pos.loading': "Iniciando la caja…",
 	'pos.menu.cash': "Entradas y salidas de efectivo",

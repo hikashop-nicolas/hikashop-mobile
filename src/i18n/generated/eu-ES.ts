@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Mahai baten kontua ezin da prestakuntza moduan ordaindu.",
 	'pos.error.unsupported_field': "Denda aplikazio hau baino zaharragoa da eta tiketa baztertu du. Eguneratu HikaShop.",
 	'pos.error.verifier_unavailable': "Dendak ezin ditu kutxako sinadurak egiaztatu: bere zerbitzariak ez du EC gakoak dituen OpenSSL-rik.",
+	'pos.keyConflict.repair': "Parekatu berriro kutxa hau",
+	'pos.keyConflict.text': "Dendak badu dagoeneko sinadura-gako bat kutxa honetarako, eta ez da nabigatzaile honetakoa: kutxa beste nabigatzaile batean edo beste gailu batean konfiguratu zen, edo nabigatzaile honen datuak ezabatu dira. Dendak ez du inoiz kutxa baten gakoa ordezten, beraz, hemen ezin da tiketik sinatu. Parekatu berriro kutxa hau dendaren administrazioko kode berri batekin. Dagoeneko bidalitako tiketek baliozkoak izaten jarraitzen dute.",
 	'pos.leave': "Irten kutxatik",
 	'pos.loading': "Kutxa abiarazten…",
 	'pos.menu.cash': "Eskudiru-sarrerak eta -irteerak",

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ApiClient } from '../core';
 import { useStores } from '../app/store-context';
 import { useT, tError } from '../i18n';
@@ -13,7 +13,9 @@ export function Connect() {
 	const { registry, refresh, stores, active } = useStores();
 	const nav = useNavigate();
 	const t = useT();
-	const [url, setUrl] = useState('');
+	// A till paired again arrives with its shop's address filled in.
+	const from = useLocation().state as { url?: string } | null;
+	const [url, setUrl] = useState(typeof from?.url === 'string' ? from.url : '');
 	const [code, setCode] = useState('');
 	const [busy, setBusy] = useState(false);
 	const [err, setErr] = useState('');

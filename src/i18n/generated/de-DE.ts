@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Eine Tischrechnung kann im Schulungsmodus nicht bezahlt werden.",
 	'pos.error.unsupported_field': "Der Shop ist älter als diese App und hat den Beleg abgelehnt. Aktualisieren Sie HikaShop.",
 	'pos.error.verifier_unavailable': "Der Shop kann Kassensignaturen nicht prüfen: Seinem Server fehlt OpenSSL mit EC-Schlüsseln.",
+	'pos.keyConflict.repair': "Kasse erneut verbinden",
+	'pos.keyConflict.text': "Der Shop hat für diese Kasse bereits einen Signaturschlüssel, und es ist nicht der dieses Browsers: Die Kasse wurde in einem anderen Browser oder auf einem anderen Gerät eingerichtet, oder die Daten dieses Browsers wurden gelöscht. Der Shop ersetzt den Schlüssel einer Kasse nie, daher können hier keine Belege signiert werden. Verbinden Sie diese Kasse mit einem neuen Code aus der Shop-Verwaltung erneut. Bereits gesendete Belege bleiben gültig.",
 	'pos.leave': "Kasse verlassen",
 	'pos.loading': "Kasse wird gestartet…",
 	'pos.menu.cash': "Bareinlage und -entnahme",

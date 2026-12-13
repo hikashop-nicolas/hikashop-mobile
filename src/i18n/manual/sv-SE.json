@@ -922,5 +922,7 @@
 	"pos.error.card_phone_restart": "Butiken har växlat mellan test- och liveläge: starta om appen för att ta emot kort på den här telefonen.",
 	"nav.collapse": "Fäll ihop menyn",
 	"nav.expand": "Fäll ut menyn",
-	"pos.menu.more": "Fler åtgärder"
+	"pos.menu.more": "Fler åtgärder",
+	"pos.keyConflict.text": "Butiken har redan en signeringsnyckel för den här kassan, och det är inte den i den här webbläsaren: kassan konfigurerades i en annan webbläsare eller på en annan enhet, eller så har webbläsarens data rensats. Butiken ersätter aldrig en kassas nyckel, så kvitton kan inte signeras här. Koppla kassan på nytt med en ny kod från butikens administration. Kvitton som redan har skickats förblir giltiga.",
+	"pos.keyConflict.repair": "Koppla kassan på nytt"
 }

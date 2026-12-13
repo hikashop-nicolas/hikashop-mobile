@@ -564,6 +564,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "トレーニングモードではテーブルの会計はできません。",
 	'pos.error.unsupported_field': "ショップがこのアプリより古いため、伝票が受け付けられませんでした。HikaShop を更新してください。",
 	'pos.error.verifier_unavailable': "ショップはレジの署名を検証できません。サーバーに EC キー対応の OpenSSL がありません。",
+	'pos.keyConflict.repair': "このレジをもう一度連携",
+	'pos.keyConflict.text': "ショップにはこのレジの署名キーがすでに登録されていて、それはこのブラウザーのキーではありません。レジが別のブラウザーや別の端末で設定されたか、このブラウザーのデータが消去された可能性があります。ショップはレジのキーを置き換えないため、ここでは伝票に署名できません。ショップの管理画面で新しいコードを発行して、このレジをもう一度連携してください。送信済みの伝票はそのまま有効です。",
 	'pos.leave': "レジを出る",
 	'pos.loading': "レジを起動しています…",
 	'pos.menu.cash': "現金の入出金",

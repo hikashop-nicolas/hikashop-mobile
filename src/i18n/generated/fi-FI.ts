@@ -567,6 +567,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Pöydän laskua ei voi maksaa koulutustilassa.",
 	'pos.error.unsupported_field': "Kauppa on tätä sovellusta vanhempi ja hylkäsi kuitin. Päivitä HikaShop.",
 	'pos.error.verifier_unavailable': "Kauppa ei voi tarkistaa kassan allekirjoituksia: sen palvelimella ei ole OpenSSL:ää EC-avaimilla.",
+	'pos.keyConflict.repair': "Liitä kassa uudelleen",
+	'pos.keyConflict.text': "Kaupalla on jo allekirjoitusavain tälle kassalle, eikä se ole tämän selaimen avain: kassa otettiin käyttöön toisessa selaimessa tai toisella laitteella, tai tämän selaimen tiedot on poistettu. Kauppa ei koskaan vaihda kassan avainta, joten kuitteja ei voi allekirjoittaa täällä. Liitä tämä kassa uudelleen uudella koodilla kaupan hallinnasta. Jo lähetetyt kuitit pysyvät voimassa.",
 	'pos.leave': "Poistu kassalta",
 	'pos.loading': "Kassaa käynnistetään…",
 	'pos.menu.cash': "Kassaan panot ja otot",

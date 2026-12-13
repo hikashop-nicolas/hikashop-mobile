@@ -911,5 +911,7 @@
 	"tabs.products": "Produkte",
 	"products.title": "Produkte",
 	"discount.products": "Produkte",
-	"shortcut.goProducts": "Produkte"
+	"shortcut.goProducts": "Produkte",
+	"pos.keyConflict.text": "Der Shop hat für diese Kasse bereits einen Signaturschlüssel, und es ist nicht der dieses Browsers: Die Kasse wurde in einem anderen Browser oder auf einem anderen Gerät eingerichtet, oder die Daten dieses Browsers wurden gelöscht. Der Shop ersetzt den Schlüssel einer Kasse nie, daher können hier keine Belege signiert werden. Verbinden Sie diese Kasse mit einem neuen Code aus der Shop-Verwaltung erneut. Bereits gesendete Belege bleiben gültig.",
+	"pos.keyConflict.repair": "Kasse erneut verbinden"
 }

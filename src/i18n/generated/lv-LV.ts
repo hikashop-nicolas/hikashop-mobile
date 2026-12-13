@@ -575,6 +575,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Galda rēķinu nevar apmaksāt apmācības režīmā.",
 	'pos.error.unsupported_field': "Veikals ir vecāks par šo lietotni un noraidīja čeku. Atjauniniet HikaShop.",
 	'pos.error.verifier_unavailable': "Veikals nevar pārbaudīt kases parakstus: tā serverī nav OpenSSL ar EC atslēgām.",
+	'pos.keyConflict.repair': "Savienot kasi vēlreiz",
+	'pos.keyConflict.text': "Veikalam jau ir šīs kases parakstīšanas atslēga, un tā nav šīs pārlūkprogrammas atslēga: kase tika iestatīta citā pārlūkprogrammā vai citā ierīcē, vai arī šīs pārlūkprogrammas dati tika izdzēsti. Veikals nekad neaizstāj kases atslēgu, tāpēc šeit nevar parakstīt čekus. Savienojiet šo kasi vēlreiz ar jaunu kodu no veikala administrācijas. Jau nosūtītie čeki paliek derīgi.",
 	'pos.leave': "Atstāt kasi",
 	'pos.loading': "Startē kasi…",
 	'pos.menu.cash': "Naudas iemaksa un izmaksa",

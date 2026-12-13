@@ -923,5 +923,7 @@
 	"pos.error.card_phone_restart": "Az áruház teszt és éles mód között váltott: indítsa újra az alkalmazást, hogy ezen a telefonon kártyát fogadhasson el.",
 	"nav.collapse": "Menü összecsukása",
 	"nav.expand": "Menü kibontása",
-	"pos.menu.more": "További műveletek"
+	"pos.menu.more": "További műveletek",
+	"pos.keyConflict.text": "Az áruháznak már van aláírókulcsa ehhez a pénztárhoz, és az nem az ebben a böngészőben lévő: a pénztárat egy másik böngészőben vagy eszközön állították be, vagy törölték ennek a böngészőnek az adatait. Az áruház soha nem cseréli le egy pénztár kulcsát, ezért itt nem lehet blokkokat aláírni. Párosítsa újra ezt a pénztárat az áruház adminisztrációjából kapott új kóddal. A már elküldött blokkok érvényesek maradnak.",
+	"pos.keyConflict.repair": "Pénztár újrapárosítása"
 }

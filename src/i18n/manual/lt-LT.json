@@ -958,5 +958,7 @@
 	"pos.error.card_phone_restart": "Parduotuvė persijungė tarp bandomojo ir tikrojo režimo: paleiskite programėlę iš naujo, kad galėtumėte priimti korteles šiuo telefonu.",
 	"nav.collapse": "Suskleisti meniu",
 	"nav.expand": "Išskleisti meniu",
-	"pos.menu.more": "Daugiau veiksmų"
+	"pos.menu.more": "Daugiau veiksmų",
+	"pos.keyConflict.text": "Parduotuvė jau turi šios kasos pasirašymo raktą, ir tai ne šios naršyklės raktas: kasa buvo nustatyta kitoje naršyklėje ar kitame įrenginyje, arba šios naršyklės duomenys buvo ištrinti. Parduotuvė niekada nepakeičia kasos rakto, todėl čia čekių pasirašyti negalima. Iš naujo susiekite šią kasą nauju kodu iš parduotuvės administravimo. Jau išsiųsti čekiai lieka galioti.",
+	"pos.keyConflict.repair": "Iš naujo susieti kasą"
 }

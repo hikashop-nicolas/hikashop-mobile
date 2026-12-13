@@ -986,5 +986,7 @@
 	"pos.error.card_phone_restart": "Prodavnica je prešla između test i stvarnog režima: ponovo pokrenite aplikaciju da biste primali kartice na ovom telefonu.",
 	"nav.collapse": "Skupi meni",
 	"nav.expand": "Proširi meni",
-	"pos.menu.more": "Više radnji"
+	"pos.menu.more": "Više radnji",
+	"pos.keyConflict.text": "Prodavnica već ima ključ za potpisivanje za ovu kasu, i to nije ključ iz ovog pregledača: kasa je podešena u drugom pregledaču ili na drugom uređaju, ili su podaci ovog pregledača obrisani. Prodavnica nikada ne zamenjuje ključ kase, pa se računi ovde ne mogu potpisivati. Ponovo uparite ovu kasu novim kodom iz administracije prodavnice. Već poslati računi ostaju važeći.",
+	"pos.keyConflict.repair": "Ponovo upari kasu"
 }

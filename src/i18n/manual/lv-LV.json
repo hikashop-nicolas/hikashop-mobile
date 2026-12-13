@@ -946,5 +946,7 @@
 	"pos.error.card_phone_restart": "Veikals pārslēdzās starp testa un reālo režīmu: restartējiet lietotni, lai šajā tālrunī pieņemtu kartes.",
 	"nav.collapse": "Sakļaut izvēlni",
 	"nav.expand": "Izvērst izvēlni",
-	"pos.menu.more": "Citas darbības"
+	"pos.menu.more": "Citas darbības",
+	"pos.keyConflict.text": "Veikalam jau ir šīs kases parakstīšanas atslēga, un tā nav šīs pārlūkprogrammas atslēga: kase tika iestatīta citā pārlūkprogrammā vai citā ierīcē, vai arī šīs pārlūkprogrammas dati tika izdzēsti. Veikals nekad neaizstāj kases atslēgu, tāpēc šeit nevar parakstīt čekus. Savienojiet šo kasi vēlreiz ar jaunu kodu no veikala administrācijas. Jau nosūtītie čeki paliek derīgi.",
+	"pos.keyConflict.repair": "Savienot kasi vēlreiz"
 }

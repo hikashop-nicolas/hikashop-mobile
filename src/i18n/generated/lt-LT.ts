@@ -578,6 +578,8 @@ export const messages: Partial<Messages> = {
 	'pos.error.training_tab': "Stalo sąskaitos negalima apmokėti mokymo režimu.",
 	'pos.error.unsupported_field': "Parduotuvė senesnė už šią programėlę ir atmetė čekį. Atnaujinkite HikaShop.",
 	'pos.error.verifier_unavailable': "Parduotuvė negali patikrinti kasos parašų: jos serveryje nėra OpenSSL su EC raktais.",
+	'pos.keyConflict.repair': "Iš naujo susieti kasą",
+	'pos.keyConflict.text': "Parduotuvė jau turi šios kasos pasirašymo raktą, ir tai ne šios naršyklės raktas: kasa buvo nustatyta kitoje naršyklėje ar kitame įrenginyje, arba šios naršyklės duomenys buvo ištrinti. Parduotuvė niekada nepakeičia kasos rakto, todėl čia čekių pasirašyti negalima. Iš naujo susiekite šią kasą nauju kodu iš parduotuvės administravimo. Jau išsiųsti čekiai lieka galioti.",
 	'pos.leave': "Palikti kasą",
 	'pos.loading': "Paleidžiama kasa…",
 	'pos.menu.cash': "Grynųjų įnešimas ir išėmimas",
