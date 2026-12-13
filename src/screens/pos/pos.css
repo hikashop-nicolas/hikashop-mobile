@@ -65,8 +65,9 @@
 .hk-pos-tile:focus-visible { outline: 2px solid var(--hk-accent); outline-offset: 1px; }
 .hk-pos-tile img, .hk-pos-tile-ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hk-r1); background: var(--hk-surface-2); }
 .hk-pos-tile-ph { display: flex; align-items: center; justify-content: center; color: var(--hk-faint); }
-.hk-pos-tile-name { font-weight: 600; font-size: .92rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.hk-pos-tile-sub { font-size: .8rem; color: var(--hk-muted); }
+.hk-pos-tile-name { font-weight: 600; font-size: .92rem; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* a code with no break in it (Ferrari_Superleggera_Auction) wraps rather than widening the grid */
+.hk-pos-tile-sub { font-size: .8rem; color: var(--hk-muted); overflow-wrap: anywhere; }
 .hk-pos-tile-price { font-weight: 700; font-size: .95rem; }
 .hk-pos-out { color: var(--hk-crit); font-weight: 600; }
 
