@@ -146,6 +146,7 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 /* Tables: the floor as the Restaurant plugin draws it, the rounds, the panel of a table */
 .hk-pos-tables-btn { display: inline-flex; align-items: center; gap: var(--hk-s1); position: relative; }
 .hk-pos-tables-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--hk-r-pill); background: var(--hk-crit); color: #fff; font-size: .75rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.hk-pos-tables-n.is-ready { background: var(--hk-ok); color: var(--hk-surface); }
 .hk-tables { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--hk-s3); padding: var(--hk-s3) var(--hk-s4); overflow-y: auto; }
 .hk-tables-head { flex-wrap: wrap; }
 .hk-tables-rooms { margin-inline-start: auto; }
@@ -169,6 +170,15 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 .hk-tables-dot.is-free { background: #e3f1e6; border-color: #2f7d4f; }
 .hk-tables-dot.is-open { background: #d6e4f5; border-color: #1f5fa8; }
 .hk-tables-dot.is-alert { background: #fbe3c4; border-color: #b42318; }
+.hk-tables-dot.is-ready { background: #1f8a4c; border-color: #136236; }
+.hk-tables-table.is-ready .hk-tables-top { stroke: #1f8a4c; stroke-width: 5; }
+.hk-tables-readymark { pointer-events: none; }
+.hk-tables-readymark circle { fill: #1f8a4c; stroke: #fff; stroke-width: 2.5; }
+.hk-tables-readymark text { font: 700 17px/1 system-ui, sans-serif; fill: #fff; }
+.hk-tables-prep { font-size: .8rem; font-weight: 700; border-radius: var(--hk-r-pill); padding: 2px var(--hk-s3); }
+.hk-tables-prep.is-ready { background: var(--hk-ok); color: var(--hk-surface); }
+.hk-tables-prep.is-started { background: var(--hk-accent-soft); color: var(--hk-accent); }
+.hk-tables-round.is-ready { border-color: var(--hk-ok); box-shadow: inset 4px 0 0 var(--hk-ok); }
 .hk-tables-side { display: flex; flex-direction: column; gap: var(--hk-s4); min-width: 0; }
 .hk-tables-feed { display: flex; flex-direction: column; gap: var(--hk-s2); }
 .hk-tables-feed p { margin: 0; }
@@ -281,3 +291,15 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 .hk-tables-phones li.is-removed .hk-tables-phone-name { opacity: .6; text-decoration: line-through; }
 .hk-tables-phone-name { display: flex; flex-direction: column; min-width: 0; }
 .hk-tables-phone-name small { color: var(--hk-muted, #666); }
+
+/* Tips and split bills (PHASE_R_PLAN.md round 3) */
+.hk-pos-tipline { font-weight: 600; }
+.hk-pos-tips { display: flex; flex-direction: column; gap: var(--hk-s2); }
+.hk-pos-tipinput { max-width: 12rem; }
+.hk-tables-split { display: flex; flex-direction: column; gap: var(--hk-s2); padding: var(--hk-s3); border: 1px solid var(--hk-line); border-radius: var(--hk-r2); }
+.hk-tables-splitlines { list-style: none; margin: 0; padding: 0; }
+.hk-tables-splitlines li { display: flex; align-items: center; justify-content: space-between; gap: var(--hk-s2); padding: 4px 0; }
+.hk-tables-splitlines output { min-width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.hk-tables-parts { list-style: none; margin: 0; padding: 0; }
+.hk-tables-parts li { display: flex; justify-content: space-between; gap: var(--hk-s2); padding: 2px 0; font-variant-numeric: tabular-nums; }
+.hk-tables-paying { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hk-s2); padding: var(--hk-s2) var(--hk-s3); border-radius: var(--hk-r2); background: var(--hk-warn-soft); }

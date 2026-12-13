@@ -14,13 +14,15 @@ export type TenderPhase =
 
 // The only dialog in a sale: what is due, how it is paid, the change, then the ticket.
 // cashOnly: priced offline, where the plan takes cash alone.
-export function PosTender({ quote, decimals, phase, cashOnly, training, onConfirm, onClose, onNext, onPrint }: {
+export function PosTender({ quote, decimals, phase, cashOnly, training, tipPresets, onConfirm, onClose, onNext, onPrint }: {
 	quote: PosQuote;
 	decimals: number;
 	phase: TenderPhase;
 	cashOnly?: boolean;
 	// Training mode: the ticket is practice, said on every step.
 	training?: boolean;
+	// Tips at the till (Connector setting): the percentages offered, null when off.
+	tipPresets?: number[] | null;
 	onConfirm: (s: Settlement) => void;
 	onClose: () => void;
 	onNext: () => void;
@@ -35,12 +37,23 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, onConfir
 	const [type, setType] = useState<TenderType>('cash');
 	const [amount, setAmount] = useState('');
 	const [reference, setReference] = useState('');
+	const [tip, setTip] = useState(0);
+	const [tipPick, setTipPick] = useState<number | 'other' | null>(null);
+	const [tipText, setTipText] = useState('');
+	const step = 10 ** (5 - decimals);
+	const tipOf = (pct: number) => Math.round((total * pct) / 100 / step) * step;
+	function pickTip(p: number | 'other' | null) {
+		setTipPick(p);
+		if (p === null) setTip(0);
+		else if (p !== 'other') setTip(tipOf(p));
+		else setTip(parseAmount(tipText, decimals) ?? 0);
+	}
 
-	const s = settle(total, inc, payments);
+	const s = settle(total, inc, payments, tip);
 	const nonCash = payments.filter((p) => p.type !== 'cash').reduce((a, p) => a + p.units, 0);
 	const cashGiven = payments.filter((p) => p.type === 'cash').reduce((a, p) => a + p.units, 0);
 	// What the next payment should cover, in its own terms: cash is rounded to the coin.
-	const left = type === 'cash' ? Math.max(0, cashDue(total, nonCash, inc) - cashGiven) : Math.max(0, total - nonCash - (cashGiven > 0 ? cashGiven : 0));
+	const left = type === 'cash' ? Math.max(0, cashDue(total + tip, nonCash, inc) - cashGiven) : Math.max(0, total + tip - nonCash - (cashGiven > 0 ? cashGiven : 0));
 	const typed = parseAmount(amount, decimals);
 
 	function pay(units: number) {
@@ -95,7 +108,25 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, onConfir
 					<span className="hk-pos-label">{t('pos.tender.due')}</span>
 					<span className="hk-pos-due-amount">{money(total)}</span>
 					{inc > 0 && cashDue(total, 0, inc) !== total && <span className="hk-muted">{t('pos.tender.dueCash')}: {money(cashDue(total, 0, inc))}</span>}
+					{tip > 0 && <span className="hk-pos-tipline">{t('pos.tender.tipLine', { tip: money(tip), amount: money(total + tip) })}</span>}
 				</div>
+
+				{tipPresets && !sending && (
+					<div className="hk-pos-tips">
+						<span className="hk-pos-label" id="hk-pos-tip-l">{t('pos.tender.tip')}</span>
+						<div className="hk-pos-chips" role="group" aria-labelledby="hk-pos-tip-l">
+							<button type="button" aria-pressed={tipPick === null} className={`hk-chip${tipPick === null ? ' hk-on' : ''}`} onClick={() => pickTip(null)}>{t('pos.tender.noTip')}</button>
+							{tipPresets.map((p) => (
+								<button key={p} type="button" aria-pressed={tipPick === p} className={`hk-chip${tipPick === p ? ' hk-on' : ''}`} onClick={() => pickTip(p)}>{t('pos.tender.tipPct', { pct: p })} · {money(tipOf(p))}</button>
+							))}
+							<button type="button" aria-pressed={tipPick === 'other'} className={`hk-chip${tipPick === 'other' ? ' hk-on' : ''}`} onClick={() => pickTip('other')}>{t('pos.tender.tipOther')}</button>
+						</div>
+						{tipPick === 'other' && (
+							<input className="hk-input hk-pos-tipinput" inputMode="decimal" autoComplete="off" aria-label={t('pos.tender.tipAmount')} placeholder={t('pos.tender.tipAmount')} value={tipText}
+								onChange={(e) => { setTipText(e.target.value); setTip(parseAmount(e.target.value, decimals) ?? 0); }} />
+						)}
+					</div>
+				)}
 
 				{payments.length > 0 && (
 					<ul className="hk-pos-payments">
@@ -107,6 +138,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, onConfir
 							</li>
 						))}
 						{s.rounding !== 0 && <li className="hk-muted"><span>{t('pos.tender.rounding')}</span><b>{money(s.rounding)}</b></li>}
+						{(s.tips ?? []).map((x) => <li key={x.type} className="hk-muted"><span>{t('pos.tender.tipOn', { method: t(`pos.tender.${x.type}`) })}</span><b>{money(x.amount)}</b></li>)}
 					</ul>
 				)}
 

@@ -57,6 +57,7 @@ try {
 	const staffCtx = await browser.newContext(onPhone ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true } : { viewport: { width: 1180, height: 820 } });
 	const staff = await staffCtx.newPage();
 	staff.on('pageerror', (e) => errors.push(`staff: ${e.message}`));
+	pages.push(['staff', staff]);
 	const store = { id: 'e2e-tables', name: 'E2E tables', baseUrl: pos.posStoreUrl, role: 'admin', createdAt: 0, capabilities: { pos: true, push: false, multivendor: false }, scopes: ['read', 'pos'] };
 	await staffCtx.addInitScript(([s, token]) => {
 		if (sessionStorage.getItem('seeded')) return;
@@ -239,6 +240,158 @@ try {
 	await shot(staff, 'staff-6-seated');
 	await staff.locator('.hk-tables-panel').getByRole('button', { name: 'Close the table' }).click();
 	await staff.locator('.hk-tables-state.is-free').waitFor();
+
+	// ==== round 3: the kitchen display, split bills, tips, paying at the table ====
+	const toTables = async () => {
+		if (await staff.locator('.hk-tables').count() === 0) await staff.locator('.hk-pos-tables-btn').click();
+		await staff.locator('[data-table="PR1"]').click();
+	};
+	// a sale made from the cart at the till: cash exact, or card exact with a tip
+	const tillSale = async (shotName, { card = false, tip = '' } = {}) => {
+		const payBtn = staff.locator(onPhone ? '.hk-pos-phonebar .hk-btn--pri:not([disabled])' : 'button.hk-pos-pay:not([disabled])');
+		await payBtn.waitFor({ timeout: 20000 });
+		await payBtn.click();
+		const m = staff.locator('.hk-modal');
+		if (tip) await m.locator('.hk-pos-tips button', { hasText: tip }).click();
+		if (card) await m.getByRole('tab', { name: 'Card' }).click();
+		const ex = m.locator('.hk-pos-quickbtn--exact');
+		await (await ex.count() ? ex : m.locator('.hk-pos-quickbtn').first()).click();
+		if (shotName) await shot(staff, shotName);
+		await m.getByRole('button', { name: 'Record the sale' }).click();
+		const no = m.locator('.hk-pos-ticketno');
+		await no.waitFor({ timeout: 30000 });
+		const n = ((await no.textContent()) ?? '').match(/[A-Z0-9]+-\d+/)?.[0] ?? '';
+		await m.getByRole('button', { name: /New sale|Next sale|Done/ }).first().click().catch(() => {});
+		return n;
+	};
+	await toTables();
+	await staff.getByRole('button', { name: 'Open the table' }).click();
+	await staff.locator('.hk-tables-state.is-open').waitFor();
+	const d = await phone('phone D');
+	const e = await phone('phone E');
+	await sendRound(d, [0, 1]);
+	await sendRound(e, [0, 1]);
+	await staff.waitForFunction(() => document.querySelectorAll('.hk-tables-panel .hk-tables-round').length >= 2, null, { timeout: 15000 });
+
+	// the kitchen: started, then ready, and the till hears it
+	const kctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+	const kitchen = await kctx.newPage();
+	kitchen.on('pageerror', (x) => errors.push(`kitchen: ${x.message}`));
+	pages.push(['kitchen', kitchen]);
+	await kitchen.goto(fixture.kitchen, { waitUntil: 'networkidle' });
+	// the newest card: this sitting's last round (rounds of earlier sittings not served stay on the screen)
+	await kitchen.locator('.rst-kds-card').first().waitFor({ timeout: 15000 });
+	const roundId = await kitchen.locator('.rst-kds-card').last().getAttribute('data-round');
+	const card = kitchen.locator(`.rst-kds-card[data-round="${roundId}"]`);
+	ok('the kitchen screen shows the rounds sent', (await kitchen.locator('.rst-kds-card').count()) >= 2);
+	await card.locator('.rst-kds-btn--start').click();
+	await kitchen.locator(`.rst-kds-card--started[data-round="${roundId}"]`).waitFor({ timeout: 10000 });
+	await shot(kitchen, 'kitchen-1-started');
+	await staff.locator('.hk-tables-prep.is-started').first().waitFor({ timeout: 15000 });
+	ok('the till sees a round started in the kitchen', true);
+	await card.locator('.rst-kds-btn--ready').click();
+	await staff.locator('.hk-pos-tables-n.is-ready').waitFor({ timeout: 15000 });
+	ok('ready in the kitchen: the till shows it ready', (await staff.locator('.hk-tables-readyfeed .hk-tables-round').count()) >= 1);
+	await shot(kitchen, 'kitchen-2-ready');
+	await shot(staff, 'staff-7-ready');
+
+	// split by dishes: one of the first dish, paid in cash
+	await staff.locator('.hk-tables-panel').getByRole('button', { name: 'Split the bill' }).click();
+	await staff.locator('.hk-tables-split').waitFor();
+	await staff.locator('.hk-tables-splitlines li').first().getByRole('button', { name: 'More' }).click();
+	await shot(staff, 'staff-8-split-items');
+	await staff.getByRole('button', { name: 'Pay these dishes' }).click();
+	await staff.locator('.hk-pos-chip--table', { hasText: 'dishes' }).waitFor();
+	const p1 = await tillSale('staff-9-items-tender');
+	let st = check(t1.id);
+	ok(`a part by dishes is its own ticket ${p1}, the table stays open`, p1 !== '' && st.parts.length === 1 && st.parts[0].part_kind === 'items' && st.tab.tab_status === 'open', JSON.stringify(st.parts));
+
+	// an equal share, by card with a 10 % tip
+	await toTables();
+	await staff.locator('.hk-tables-panel').getByRole('button', { name: 'Split the bill' }).click();
+	await staff.getByRole('tab', { name: 'Equal shares' }).click();
+	await shot(staff, 'staff-10-split-equal');
+	await staff.getByRole('button', { name: 'Pay one share' }).click();
+	await staff.locator('.hk-pos-chip--table', { hasText: 'share' }).waitFor();
+	await staff.locator('.hk-pos-totals', { hasText: 'Left after this share' }).waitFor({ timeout: 20000 });
+	await shot(staff, 'staff-11-share-cart');
+	const p2 = await tillSale('staff-12-tip', { card: true, tip: '10 %' });
+	st = check(t1.id);
+	const t2k = st.tickets.find((x) => x.ticket_number === p2);
+	ok(`an equal share is ticket ${p2}, signed as a share with a card tip`, !!t2k?.share && t2k.tips.length === 1 && t2k.tips[0].type === 'card_external', JSON.stringify(t2k));
+	const tipRow = st.tenders.find((x) => x.ticket_number === p2 && Number(x.tender_tip) > 0);
+	ok('the tip is on the card tender, outside the ticket total', !!tipRow && Math.abs(Number(tipRow.tender_amount) - Number(t2k.ticket_total) - Number(tipRow.tender_tip)) < 0.00001, JSON.stringify(st.tenders));
+
+	// refund of one part: the share, without restocking
+	await staff.locator('.hk-tables-head .hk-iconbtn').click().catch(() => {});
+	await staff.getByRole('button', { name: 'Menu' }).click();
+	await staff.getByRole('menuitem', { name: 'Refund a sale' }).click();
+	await staff.getByLabel('Ticket number').fill(p2);
+	await staff.getByRole('button', { name: 'Find' }).click();
+	await staff.getByRole('button', { name: 'Everything' }).click();
+	ok('a share is refunded without restocking', !(await staff.locator('.hk-pos-check input').isChecked()) && await staff.locator('.hk-pos-check input').isDisabled());
+	const refundBtn = staff.locator('button.hk-pos-big:not([disabled])', { hasText: /Refund\s/ });
+	await refundBtn.waitFor({ timeout: 20000 });
+	await shot(staff, 'staff-13-refund-share');
+	await refundBtn.click();
+	await staff.getByText(/Refund .+ recorded/).waitFor({ timeout: 30000 });
+	ok('the refund of one part is recorded', true);
+	await staff.getByRole('button', { name: 'Back to selling' }).click();
+	await staff.locator('.hk-pos-tables-btn').waitFor({ timeout: 30000 });
+
+	// two phones paying the rest at once: one holds it, the other is told to wait
+	const codeD = await codeOf(d, t1.token), codeE = await codeOf(e, t1.token);
+	const payPost = (p, c, k) => p.evaluate(async ([tk, base, cc, kk, m]) => {
+		const r = await fetch(`${base}index.php/hikashop-api/v1/table/${tk}/pay`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Table-Guest': cc }, body: JSON.stringify({ key: kk, all: true, method: m }) });
+		return { status: r.status, body: await r.json().catch(() => null) };
+	}, [t1.token, apiBase, c, k, fixture.payment]);
+	const [r1, r2] = await Promise.all([payPost(d, codeD, 'race-payer-0001'), payPost(e, codeE, 'race-payer-0002')]);
+	const won = [r1, r2].filter((r) => r.status === 200), lost = [r1, r2].filter((r) => r.status === 409 && r.body?.error?.code === 'payment_pending');
+	ok('two phones paying at once: one payment, the other waits', won.length === 1 && lost.length === 1, JSON.stringify([r1, r2]));
+	await toTables();
+	const paying = staff.locator('.hk-tables-paying');
+	await paying.waitFor({ timeout: 15000 });
+	ok('the till sees the table being paid online and holds its own sale', await staff.locator('.hk-tables-panel-acts .hk-btn--pri').isDisabled());
+	await shot(staff, 'staff-14-paying-online');
+	await paying.getByRole('button', { name: 'Cancel that payment' }).click();
+	await paying.waitFor({ state: 'detached', timeout: 15000 });
+	ok('staff cancel a payment a phone left', true);
+
+	// phone D pays the rest from its page with a tip, through the shop's check method
+	await d.reload({ waitUntil: 'networkidle' });
+	await d.locator('#rst-pay-btn:not([hidden])').click();
+	await d.locator('#rst-pay-go:not([disabled])').waitFor({ timeout: 15000 });
+	await d.locator('.rst-pay__tips button[data-pct="5"]').click();
+	await shot(d, 'guest-5-pay');
+	await d.click('#rst-pay-go');
+	await d.waitForURL(/payment[=-]\d+/, { timeout: 45000 });
+	await d.waitForLoadState('networkidle');
+	await shot(d, 'guest-6-paid');
+	ok('back from paying, the phone is on its table\'s page', /task=table/.test(d.url()) || /\/table/.test(d.url()));
+	await d.locator('#rst-notice', { hasText: /Payment received|confirmed/ }).waitFor({ timeout: 30000 }).catch(() => {});
+	ok('the phone is told the payment arrived', /Payment received/.test(await d.locator('#rst-notice').textContent() ?? ''), await d.locator('#rst-notice').textContent());
+	// the till signs its ticket by itself
+	await staff.locator('.hk-pos-tables-btn').waitFor();
+	await staff.waitForFunction(() => /paid online at a table/.test(document.body.textContent ?? ''), null, { timeout: 30000 }).catch(() => {});
+	let waited = 0;
+	while (check(t1.id).tab?.tab_status !== 'paid' && waited++ < 20) await staff.waitForTimeout(1000);
+	st = check(t1.id);
+	const online = st.tickets.find((x) => x.tenders.some((y) => y.type === 'online'));
+	ok('the online payment is a signed share ticket with an online tender and its tip', !!online?.share && online.tips[0]?.type === 'online', JSON.stringify(st.tickets));
+	ok('the table closes when the rest is paid', st.tab?.tab_status === 'paid' && st.parts.length === 3, JSON.stringify([st.tab, st.parts]));
+	ok('one payment paid with its ticket, the other cancelled', st.payments.filter((x) => x.payment_status === 'paid' && x.payment_ticket).length === 1 && st.payments.filter((x) => x.payment_status === 'cancelled').length === 1, JSON.stringify(st.payments));
+	ok('the chain and the integrity check stay clean', st.integrity.ok, JSON.stringify(st.integrity));
+	await shot(staff, 'staff-15-closed');
+
+	// the X report keeps tips apart
+	await staff.locator('.hk-tables-head .hk-iconbtn').click().catch(() => {});
+	await staff.getByRole('button', { name: 'Menu' }).click();
+	await staff.getByRole('menuitem', { name: 'X report' }).click();
+	await staff.getByText(/Tip \(\d+\)/).first().waitFor({ timeout: 20000 });
+	ok('the X report lists tips apart from the tenders', (await staff.getByText(/Tip \(\d+\)/).count()) >= 1);
+	await shot(staff, 'staff-16-xreport');
+	await staff.getByRole('button', { name: /Back/ }).first().click();
+	await staff.locator('.hk-pos-tables-btn').click();
 
 	// close the till level, as the fixture opened it
 	await staff.locator('.hk-tables-head .hk-iconbtn').click();

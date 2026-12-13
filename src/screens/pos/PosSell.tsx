@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Modal, Spinner, QrScanner, BARCODE_FORMATS, isQrScanSupported } from '../../ui';
-import { setQuantity, quoteRequest, quoteMatches, ApiError, offlinePrice, searchCatalog, findByCode, tilePrice, variantsOf as catalogVariants, variantLabel } from '../../core';
+import { setQuantity, quoteBody, quoteMatches, ApiError, offlinePrice, searchCatalog, findByCode, tilePrice, variantsOf as catalogVariants, variantLabel } from '../../core';
 import type { Basket, CatalogItem, OfflineRefusal, PosQuote, ProductSummary, ProductVariant } from '../../core';
 import type { TillCatalog } from './useTillCatalog';
 import { SearchPicker } from '../SearchPicker';
@@ -27,7 +27,7 @@ export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce: numb
 	const { client } = useStores();
 	const t = useT();
 	const [state, setState] = useState<QuoteState>(NO_QUOTE);
-	const key = JSON.stringify(quoteRequest(basket));
+	const key = JSON.stringify(quoteBody(basket));
 	const reach = useRef(onReach);
 	reach.current = onReach;
 	const local = useCallback((): QuoteState => {
@@ -39,6 +39,8 @@ export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce: numb
 	}, [catalog.items, catalog.meta, catalog.coupons, key, t]);
 	useEffect(() => {
 		if (!client || !basket.lines.length) { setState(NO_QUOTE); return; }
+		// a share of a table's bill is priced by the shop alone
+		if (offline && basket.tab?.part === 'share') { setState({ ...NO_QUOTE, offline: true, error: posError(t, 'share_offline') }); return; }
 		if (offline) { setState(local()); return; }
 		// A quote the shop just sent with a refusal is the one to show.
 		if (fresh && quoteMatches(fresh, basket)) { setState({ quote: fresh, pricing: false, error: '', lineNotes: {}, offline: false }); return; }
@@ -317,17 +319,19 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 	}, [empty]);
 	const q = quote.quote && quoteMatches(quote.quote, basket) ? quote.quote : null;
 	const count = basket.lines.reduce((s, l) => s + l.quantity, 0);
+	// a share of a table's bill: the shop's lines, each a part of a dish, nothing to change here
+	const share = basket.tab?.part === 'share';
 
 	return (
 		<section className="hk-pos-cart" aria-label={t('pos.cart.title')}>
 			<header className="hk-pos-cart-head">
 				{basket.tab && (
 					<span className="hk-pos-chip hk-on hk-pos-chip--table">
-						<Icon name="table" size={16} /> {t('pos.tables.table', { name: basket.tab.name })}
+						<Icon name="table" size={16} /> {t('pos.tables.table', { name: basket.tab.name })}{basket.tab.part ? ` · ${t(basket.tab.part === 'share' ? 'pos.split.shareChip' : 'pos.split.itemsChip')}` : ''}
 						<button type="button" className="hk-pos-chip-x" aria-label={t('pos.tables.detach', { name: basket.tab.name })} onClick={() => onChange({ ...basket, tab: null })}><Icon name="close" size={14} /></button>
 					</span>
 				)}
-				{basket.customer ? (
+				{share ? null : basket.customer ? (
 					<span className="hk-pos-chip hk-on">
 						<Icon name="customers" size={16} /> {basket.customer.name}
 						<button type="button" className="hk-pos-chip-x" aria-label={t('pos.cart.detach')} onClick={() => onChange({ ...basket, customer: null })}><Icon name="close" size={14} /></button>
@@ -335,7 +339,7 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 				) : (
 					<button type="button" className="hk-pos-chip" disabled={offline} onClick={() => setPicking(true)}><Icon name="customers" size={16} /> {t('pos.cart.walkIn')}</button>
 				)}
-				{basket.coupon ? (
+				{share ? null : basket.coupon ? (
 					<span className="hk-pos-chip hk-on">
 						<Icon name="discount" size={16} /> {basket.coupon}
 						<button type="button" className="hk-pos-chip-x" aria-label={t('pos.cart.couponRemove')} onClick={() => { setCoupon(''); onChange({ ...basket, coupon: '' }); }}><Icon name="close" size={14} /></button>
@@ -353,7 +357,21 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 				</form>
 			)}
 
-			<ul className="hk-pos-lines">
+			{share ? (
+				<ul className="hk-pos-lines">
+					{!q && <li className="hk-pos-empty hk-muted">{quote.pricing ? t('pos.cart.pricing') : ''}</li>}
+					{q?.lines.map((l, i) => (
+						<li key={i} className="hk-pos-line">
+							<div className="hk-pos-line-main">
+								<span className="hk-pos-line-name">{l.name}</span>
+								{l.detail && <span className="hk-pos-line-sub">{l.detail}</span>}
+								{l.of !== undefined && <span className="hk-pos-line-sub">{t('pos.split.shareOf', { amount: money(l.of) })}</span>}
+							</div>
+							<span className="hk-pos-line-total">{money(l.total)}</span>
+						</li>
+					))}
+				</ul>
+			) : <ul className="hk-pos-lines">
 				{basket.lines.length === 0 && <li className="hk-pos-empty hk-muted">{t('pos.cart.empty')}</li>}
 				{basket.lines.map((l, i) => {
 					const ql = q?.lines[i];
@@ -378,9 +396,14 @@ export function Cart({ basket, onChange, quote, currency, onPay, onClear, payDis
 						</li>
 					);
 				})}
-			</ul>
+			</ul>}
 
 			<footer className="hk-pos-totals" aria-live="polite">
+				{q?.share && (<>
+					<div className="hk-pos-trow hk-muted"><span>{t('pos.split.bill')}</span><span>{money(q.share.bill)}</span></div>
+					{Number(q.share.before) > 0 && <div className="hk-pos-trow hk-muted"><span>{t('pos.split.before')}</span><span>{money(q.share.before)}</span></div>}
+					{q.share_left !== undefined && <div className="hk-pos-trow hk-muted"><span>{t('pos.split.after')}</span><span>{money(q.share_left)}</span></div>}
+				</>)}
 				{quote.error && <div className="hk-error-note" role="alert">{quote.error}</div>}
 				{q && quote.offline && <div className="hk-pos-offline-note" role="status">{t('pos.offline.priced')}</div>}
 				{q && Number(q.discount) > 0 && <div className="hk-pos-trow"><span>{t('pos.cart.discount')}</span><span>-{money(q.discount)}</span></div>}

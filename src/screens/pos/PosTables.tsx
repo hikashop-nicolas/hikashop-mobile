@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner } from '../../ui';
-import { CHAIR_D, chairs, roundFeed, tabTables, tableState } from '../../core';
-import type { FloorRoom, FloorTable, RoundStatus, TableRound, TableRoundLine, TableTab, TablesFloor } from '../../core';
+import { BADGE_PX, CHAIR_D, badgeFit, chairs, fromUnits, isReady, labelWidth, parseAmount, pendingPayment, readyRounds, roundFeed, tabLeft, tabTables, tableReady, tableState, toUnits } from '../../core';
+import type { BasketLine, FloorRoom, FloorTable, RoundStatus, ShareWant, TableRound, TableRoundLine, TableTab, TablesFloor } from '../../core';
 import { clockTime, codeOf, posError } from './shared';
 
 export interface TablesActions {
@@ -13,6 +13,71 @@ export interface TablesActions {
 	unjoin: (table: number) => Promise<void>;
 	removePhone: (phone: number) => Promise<void>;
 	pay: (table: FloorTable, tab: TableTab) => void;
+	payPart: (table: FloorTable, tab: TableTab, part: TablePartPick) => void;
+	cancelPayment: (payment: number) => Promise<void>;
+}
+
+// A part of a bill to pay at the till: dishes picked, or a share of what is left.
+export type TablePartPick = { kind: 'items'; lines: BasketLine[] } | { kind: 'share'; share: ShareWant };
+
+// Splitting a bill: by dishes (until a share is paid), in equal shares, or an amount.
+function SplitPanel({ table, tab, actions, money, decimals }: { table: FloorTable; tab: TableTab; actions: TablesActions; money: (v: string) => string; decimals: number }) {
+	const t = useT();
+	const [mode, setMode] = useState<'items' | 'equal' | 'amount'>(tab.shared ? 'equal' : 'items');
+	const [picked, setPicked] = useState<Record<number, number>>({});
+	const [people, setPeople] = useState(Math.max(2, tab.guests || 2));
+	const [amount, setAmount] = useState('');
+	const lines = tab.left_lines ?? tab.lines;
+	const left = tabLeft(tab);
+	const typed = parseAmount(amount, decimals);
+	const pickedLines: BasketLine[] = lines.map((l, i) => ({ l, q: picked[i] ?? 0 })).filter((x) => x.q > 0).map(({ l, q }) => ({ product: l.product, quantity: q, label: l.name, ...(l.fields && Object.keys(l.fields).length ? { fields: l.fields, ...(l.detail ? { detail: l.detail } : {}) } : {}) }));
+	const modes: ('items' | 'equal' | 'amount')[] = tab.shared ? ['equal', 'amount'] : ['items', 'equal', 'amount'];
+	return (
+		<section className="hk-tables-split" aria-labelledby="hk-tables-split-h">
+			<h3 id="hk-tables-split-h" className="hk-pos-label">{t('pos.split.title')}</h3>
+			<div className="hk-pos-chips" role="tablist" aria-label={t('pos.split.title')}>
+				{modes.map((m) => <button key={m} type="button" role="tab" aria-selected={mode === m} className={`hk-chip${mode === m ? ' hk-on' : ''}`} onClick={() => setMode(m)}>{t(`pos.split.${m}`)}</button>)}
+			</div>
+			{tab.shared && <p className="hk-muted hk-pos-hint">{t('pos.split.sharedHint')}</p>}
+			{mode === 'items' && (
+				<>
+					<ul className="hk-tables-splitlines">
+						{lines.map((l, i) => (
+							<li key={i}>
+								<span className="hk-tables-dish">{l.name}{l.detail && <small>{l.detail}</small>}</span>
+								<div className="hk-pos-qty" role="group" aria-label={t('pos.split.pickOf', { name: l.name })}>
+									<button type="button" className="hk-iconbtn" aria-label={t('pos.cart.less')} disabled={!picked[i]} onClick={() => setPicked({ ...picked, [i]: (picked[i] ?? 0) - 1 })}>−</button>
+									<output aria-live="polite">{t('pos.split.nOf', { n: picked[i] ?? 0, of: l.quantity })}</output>
+									<button type="button" className="hk-iconbtn" aria-label={t('pos.cart.more')} disabled={(picked[i] ?? 0) >= l.quantity} onClick={() => setPicked({ ...picked, [i]: (picked[i] ?? 0) + 1 })}>+</button>
+								</div>
+							</li>
+						))}
+					</ul>
+					<Button variant="pri" disabled={!pickedLines.length} onClick={() => actions.payPart(table, tab, { kind: 'items', lines: pickedLines })}>{t('pos.split.payItems')}</Button>
+				</>
+			)}
+			{mode === 'equal' && (
+				<div className="hk-pos-step">
+					<span className="hk-pos-label" id="hk-split-people-l">{t('pos.split.people')}</span>
+					<div className="hk-pos-qty" role="group" aria-labelledby="hk-split-people-l">
+						<button type="button" className="hk-iconbtn" aria-label={t('pos.tables.guestsLess')} disabled={people <= 2} onClick={() => setPeople(people - 1)}>−</button>
+						<output className="hk-tables-guests" aria-live="polite">{people}</output>
+						<button type="button" className="hk-iconbtn" aria-label={t('pos.tables.guestsMore')} disabled={people >= 50} onClick={() => setPeople(people + 1)}>+</button>
+					</div>
+					<p className="hk-muted">{t('pos.split.each', { amount: money(fromUnits(Math.round(left / people))) })}</p>
+					<Button variant="pri" onClick={() => actions.payPart(table, tab, { kind: 'share', share: { parts: people } })}>{t('pos.split.payShare')}</Button>
+				</div>
+			)}
+			{mode === 'amount' && (
+				<form className="hk-pos-step" onSubmit={(e) => { e.preventDefault(); if (typed && typed <= left) actions.payPart(table, tab, { kind: 'share', share: { amount: fromUnits(typed) } }); }}>
+					<label className="hk-pos-label" htmlFor="hk-split-amount">{t('pos.split.amountLabel', { amount: money(fromUnits(left)) })}</label>
+					<input id="hk-split-amount" className="hk-input" inputMode="decimal" autoComplete="off" value={amount} onChange={(e) => setAmount(e.target.value)} />
+					{typed !== null && typed > left && <p className="hk-error-note" role="alert">{t('pos.split.tooHigh')}</p>}
+					<Button type="submit" variant="pri" disabled={!typed || typed > left}>{t('pos.split.payAmount')}</Button>
+				</form>
+			)}
+		</section>
+	);
 }
 
 // The floor as the Restaurant plugin draws it (media/js/floor.js), each table coloured by its sitting.
@@ -27,9 +92,12 @@ function FloorPlan({ room, selected, onPick, label, money }: { room: FloorRoom; 
 				const stool = t.shape === 'stool';
 				const st = tableState(t);
 				const unseen = t.tab?.unseen ?? 0;
+				const ready = tableReady(t);
+				const badge = t.tab && !stool ? badgeFit(labelWidth(t), unseen, money(t.tab.total)) : null;
+				const corner = t.shape === 'round' ? Math.min(t.w, t.h) * 0.35 : 0;
 				return (
 					<g key={t.id}>
-						<g className={`hk-tables-table is-${st}${selected === t.id ? ' is-sel' : ''}`} transform={`translate(${t.x} ${t.y}) rotate(${t.rotation || 0})`}
+						<g className={`hk-tables-table is-${st}${ready ? ' is-ready' : ''}${selected === t.id ? ' is-sel' : ''}`} transform={`translate(${t.x} ${t.y}) rotate(${t.rotation || 0})`}
 							tabIndex={0} role="button" aria-pressed={selected === t.id} aria-label={label(t)} data-table={t.name}
 							onClick={() => onPick(t.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(t.id); } }}>
 							{chairs(t).map((c, i) => {
@@ -46,7 +114,13 @@ function FloorPlan({ room, selected, onPick, label, money }: { room: FloorRoom; 
 								: <rect x={-t.w / 2} y={-t.h / 2} width={t.w} height={t.h} rx={6} className="hk-tables-top" />}
 						</g>
 						<text x={t.x} y={t.y + (stool ? 6 : t.tab ? -2 : 8)} className="hk-tables-name" textAnchor="middle" aria-hidden="true">{t.name}</text>
-						{t.tab && !stool && <text x={t.x} y={t.y + 20} className="hk-tables-badge" textAnchor="middle" aria-hidden="true">{unseen ? `● ${unseen} · ` : ''}{money(t.tab.total)}</text>}
+						{badge && <text x={t.x} y={t.y + 20} className="hk-tables-badge" textAnchor="middle" aria-hidden="true" style={badge.size !== BADGE_PX ? { fontSize: `${badge.size}px` } : undefined}>{badge.text}</text>}
+						{ready > 0 && (
+							<g className="hk-tables-readymark" transform={`translate(${t.x + (corner || t.w / 2 - 4)} ${t.y - (corner || t.h / 2 - 4)})`} aria-hidden="true">
+								<circle r={14} />
+								<text y={6} textAnchor="middle">✓</text>
+							</g>
+						)}
 					</g>
 				);
 			})}
@@ -60,13 +134,15 @@ function lineExtras(l: TableRoundLine): string {
 }
 
 // In the feed (table given) a round is seen or served; in the table's panel it can also be cancelled.
-function RoundCard({ round, money, onMark, busy, table }: { round: TableRound; money: (v: string) => string; onMark: (s: RoundStatus) => void; busy: boolean; table?: string }) {
+function RoundCard({ round, money, onMark, busy, table, locked }: { round: TableRound; money: (v: string) => string; onMark: (s: RoundStatus) => void; busy: boolean; table?: string; locked?: boolean }) {
 	const t = useT();
 	return (
-		<li className={`hk-tables-round is-${round.status}`}>
+		<li className={`hk-tables-round is-${round.status}${isReady(round) ? ' is-ready' : ''}`}>
 			<div className="hk-tables-round-head">
 				<b id={`hk-round-${round.id}${table ? 'f' : 'p'}`}>{table ? t('pos.tables.roundOf', { table, number: round.number }) : t('pos.tables.round', { number: round.number })}</b>
 				<span className="hk-muted">{clockTime(round.created)}</span>
+				{isReady(round) ? <span className="hk-tables-prep is-ready">{t('pos.tables.ready')}</span>
+					: round.prep === 'started' && (round.status === 'sent' || round.status === 'seen') ? <span className="hk-tables-prep is-started">{t('pos.tables.preparing')}</span> : null}
 				<span className={`hk-tables-status is-${round.status}`}>{t(`pos.tables.status.${round.status}`)}</span>
 			</div>
 			<ul className="hk-tables-lines">
@@ -85,7 +161,7 @@ function RoundCard({ round, money, onMark, busy, table }: { round: TableRound; m
 				<div className="hk-tables-round-acts">
 					{round.status === 'sent' && <Button size="sm" variant="pri" disabled={busy} onClick={() => onMark('seen')}>{t('pos.tables.markSeen')}</Button>}
 					<Button size="sm" disabled={busy} onClick={() => onMark('served')}>{t('pos.tables.markServed')}</Button>
-					{!table && <Button size="sm" variant="danger" disabled={busy} className="hk-tables-cancel" aria-describedby={`hk-round-${round.id}p`} onClick={() => onMark('cancelled')}>{t('common.cancel')}</Button>}
+					{!table && !locked && <Button size="sm" variant="danger" disabled={busy} className="hk-tables-cancel" aria-describedby={`hk-round-${round.id}p`} onClick={() => onMark('cancelled')}>{t('common.cancel')}</Button>}
 				</div>
 			)}
 		</li>
@@ -93,7 +169,7 @@ function RoundCard({ round, money, onMark, busy, table }: { round: TableRound; m
 }
 
 // The panel of the table picked: open it, follow its rounds, pay or close it.
-function TablePanel({ table, actions, money, free }: { table: FloorTable; actions: TablesActions; money: (v: string) => string; free: FloorTable[] }) {
+function TablePanel({ table, actions, money, free, decimals }: { table: FloorTable; actions: TablesActions; money: (v: string) => string; free: FloorTable[]; decimals: number }) {
 	const t = useT();
 	const [joining, setJoining] = useState(0);
 	const [guests, setGuests] = useState(Math.max(1, table.min || 2));
@@ -101,8 +177,9 @@ function TablePanel({ table, actions, money, free }: { table: FloorTable; action
 	const [err, setErr] = useState('');
 	const [closing, setClosing] = useState(false);
 	const [reason, setReason] = useState('');
+	const [splitting, setSplitting] = useState(false);
 	const tab = table.tab;
-	useEffect(() => { setGuests(Math.max(1, table.min || 2)); setClosing(false); setReason(''); setErr(''); setJoining(0); }, [table.id, table.min]);
+	useEffect(() => { setGuests(Math.max(1, table.min || 2)); setClosing(false); setReason(''); setErr(''); setJoining(0); setSplitting(false); }, [table.id, table.min]);
 
 	async function run(f: () => Promise<void>) {
 		setBusy(true);
@@ -110,12 +187,16 @@ function TablePanel({ table, actions, money, free }: { table: FloorTable; action
 		try { await f(); } catch (e) { setErr(posError(t, codeOf(e))); } finally { setBusy(false); }
 	}
 	const live = tab ? tab.rounds.filter((r) => r.status !== 'cancelled') : [];
+	const parts = tab?.parts ?? [];
+	const paying = tab ? pendingPayment(tab) : null;
+	const left = tab ? (parts.length ? fromUnits(tabLeft(tab)) : tab.total) : '0';
 
 	return (
 		<section className="hk-tables-panel" aria-labelledby="hk-tables-panel-h">
 			<div className="hk-tables-panel-head">
 				<h2 id="hk-tables-panel-h" className="hk-pos-h1">{t('pos.tables.table', { name: tabTables(table) })}</h2>
 				<span className={`hk-tables-state is-${tableState(table)}`}>{t(`pos.tables.state.${tableState(table)}`)}</span>
+				{tableReady(table) > 0 && <span className="hk-tables-prep is-ready">{t('pos.tables.ready')}</span>}
 			</div>
 			{err && <div className="hk-error-note" role="alert">{err}</div>}
 			{!tab && (
@@ -136,7 +217,25 @@ function TablePanel({ table, actions, money, free }: { table: FloorTable; action
 						<div><dt>{t('pos.tables.opened')}</dt><dd>{clockTime(tab.opened)}{tab.opened_by_name ? ` · ${tab.opened_by_name}` : ''}</dd></div>
 						<div><dt>{t('pos.tables.guests')}</dt><dd>{tab.guests || '-'}{tab.phones ? ` · ${t('pos.tables.phones', { count: tab.phones })}` : ''}</dd></div>
 						<div><dt>{t('pos.tables.total')}</dt><dd><b>{money(tab.total)}</b></dd></div>
+						{parts.length > 0 && <div><dt>{t('pos.split.paid')}</dt><dd>{money(tab.paid ?? '0')}</dd></div>}
+						{parts.length > 0 && <div><dt>{t('pos.split.left')}</dt><dd><b>{money(left)}</b></dd></div>}
 					</dl>
+					{parts.length > 0 && (
+						<ul className="hk-tables-parts" aria-label={t('pos.split.parts')}>
+							{parts.map((p) => (
+								<li key={p.id}>
+									<span>{p.ticket}{p.online ? ` · ${t('pos.tender.online')}` : ''}{toUnits(p.tip) > 0 ? ` · ${t('pos.split.tip', { amount: money(p.tip) })}` : ''}</span>
+									<b>{money(p.total)}</b>
+								</li>
+							))}
+						</ul>
+					)}
+					{paying && (
+						<div className="hk-tables-paying" role="status">
+							<span>{paying.status === 'pending' ? t('pos.split.payingOnline', { amount: money(paying.amount) }) : t('pos.split.paidOnlineWait', { amount: money(paying.amount) })}</span>
+							{paying.status === 'pending' && <Button size="sm" variant="danger" disabled={busy} onClick={() => void run(() => actions.cancelPayment(paying.id))}>{t('pos.split.cancelOnline')}</Button>}
+						</div>
+					)}
 					<div className="hk-tables-join">
 						{(tab.tables ?? []).length > 1 && (tab.tables ?? []).map((x) => (
 							<Button key={x.id} size="sm" disabled={busy} onClick={() => void run(() => actions.unjoin(x.id))}>{t('pos.tables.unjoin', { name: x.name })}</Button>
@@ -172,13 +271,15 @@ function TablePanel({ table, actions, money, free }: { table: FloorTable; action
 					)}
 					{tab.rounds.length === 0 ? <p className="hk-muted">{t('pos.tables.noRounds')}</p> : (
 						<ol className="hk-tables-rounds" aria-label={t('pos.tables.rounds')}>
-							{tab.rounds.slice().reverse().map((r) => <RoundCard key={r.id} round={r} money={money} busy={busy} onMark={(s) => void run(() => actions.mark(r.id, s))} />)}
+							{tab.rounds.slice().reverse().map((r) => <RoundCard key={r.id} round={r} money={money} busy={busy} locked={parts.length > 0} onMark={(s) => void run(() => actions.mark(r.id, s))} />)}
 						</ol>
 					)}
 					<div className="hk-tables-panel-acts">
-						<Button variant="pri" className="hk-pos-big" disabled={busy || live.length === 0} onClick={() => actions.pay(table, tab)}>{t('pos.tables.pay', { amount: money(tab.total) })}</Button>
-						{!closing && <Button disabled={busy} onClick={() => (live.length ? setClosing(true) : void run(() => actions.close(table.id, '')))}>{live.length ? t('pos.tables.closeUnpaid') : t('pos.tables.close')}</Button>}
+						<Button variant="pri" className="hk-pos-big" disabled={busy || live.length === 0 || !!paying} onClick={() => actions.pay(table, tab)}>{parts.length ? t('pos.split.payRest', { amount: money(left) }) : t('pos.tables.pay', { amount: money(tab.total) })}</Button>
+						{live.length > 0 && <Button disabled={busy || !!paying} aria-expanded={splitting} onClick={() => setSplitting(!splitting)}>{t('pos.split.open')}</Button>}
+						{!closing && !parts.length && <Button disabled={busy} onClick={() => (live.length ? setClosing(true) : void run(() => actions.close(table.id, '')))}>{live.length ? t('pos.tables.closeUnpaid') : t('pos.tables.close')}</Button>}
 					</div>
+					{splitting && !paying && <SplitPanel table={table} tab={tab} actions={actions} money={money} decimals={decimals} />}
 					{closing && (
 						<form className="hk-pos-step" onSubmit={(e) => { e.preventDefault(); if (reason.trim()) void run(() => actions.close(table.id, reason.trim())); }}>
 							<label className="hk-pos-label" htmlFor="hk-tables-reason">{t('pos.tables.reason')}</label>
@@ -197,8 +298,9 @@ function TablePanel({ table, actions, money, free }: { table: FloorTable; action
 }
 
 // Tables: the floor with each sitting, the rounds the guests sent, the bills to pay (PHASE_R_PLAN.md, App).
-export function PosTables({ floor, error, actions, money, onBack }: {
+export function PosTables({ floor, error, actions, money, onBack, decimals = 2 }: {
 	floor: TablesFloor | null;
+	decimals?: number;
 	error: string;
 	actions: TablesActions;
 	money: (v: string) => string;
@@ -212,13 +314,16 @@ export function PosTables({ floor, error, actions, money, onBack }: {
 	const rooms = useMemo(() => (floor?.rooms ?? []).filter((r) => r.tables.length > 0), [floor]);
 	const room = rooms.find((r) => r.id === roomId) ?? rooms[0];
 	const table = rooms.flatMap((r) => r.tables).find((x) => x.id === selected) ?? null;
-	const feed = roundFeed(floor);
+	// a round the kitchen made is listed under Ready to serve only
+	const feed = roundFeed(floor).filter((x) => !isReady(x.round));
+	const ready = readyRounds(floor);
 
 	const label = (x: FloorTable) => {
 		const st = tableState(x);
 		const parts = [t('pos.tables.table', { name: x.name }), t(`pos.tables.state.${st}`)];
 		if (x.tab && (x.tab.tables ?? []).length > 1) parts.push(t('pos.tables.joinedWith', { names: tabTables(x) }));
 		if (x.tab?.unseen) parts.push(t('pos.tables.unseen', { count: x.tab.unseen }));
+		if (tableReady(x)) parts.push(t('pos.tables.readyN', { count: tableReady(x) }));
 		if (x.tab) parts.push(t('pos.tables.totalIs', { amount: money(x.tab.total) }));
 		return parts.join(', ');
 	};
@@ -256,9 +361,21 @@ export function PosTables({ floor, error, actions, money, onBack }: {
 							<li><span className="hk-tables-dot is-free" />{t('pos.tables.state.free')}</li>
 							<li><span className="hk-tables-dot is-open" />{t('pos.tables.state.open')}</li>
 							<li><span className="hk-tables-dot is-alert" />{t('pos.tables.state.alert')}</li>
+							<li><span className="hk-tables-dot is-ready" />{t('pos.tables.readyFeed')}</li>
 						</ul>
 					</div>
 					<div className="hk-tables-side" ref={panelRef}>
+						{ready.length > 0 && (
+							<section className="hk-tables-feed hk-tables-readyfeed" aria-labelledby="hk-tables-ready-h">
+								<h2 id="hk-tables-ready-h" className="hk-pos-label">{t('pos.tables.readyFeed')}</h2>
+								<ol className="hk-tables-rounds" aria-live="polite">
+									{ready.map(({ table: x, round }) => (
+										<RoundCard key={round.id} round={round} money={money} table={x.name} busy={marking === round.id}
+											onMark={(s) => { setMarking(round.id); void actions.mark(round.id, s).finally(() => setMarking(0)); }} />
+									))}
+								</ol>
+							</section>
+						)}
 						<section className="hk-tables-feed" aria-labelledby="hk-tables-feed-h">
 							<h2 id="hk-tables-feed-h" className="hk-pos-label">{t('pos.tables.feed')}</h2>
 							{feed.length === 0 ? <p className="hk-muted">{t('pos.tables.feedEmpty')}</p> : (
@@ -270,7 +387,7 @@ export function PosTables({ floor, error, actions, money, onBack }: {
 								</ol>
 							)}
 						</section>
-						{table ? <TablePanel table={table} actions={actions} money={money} free={rooms.flatMap((r) => r.tables).filter((x) => !x.tab)} /> : <p className="hk-muted hk-tables-pickhint">{t('pos.tables.pick')}</p>}
+						{table ? <TablePanel table={table} actions={actions} money={money} decimals={decimals} free={rooms.flatMap((r) => r.tables).filter((x) => !x.tab)} /> : <p className="hk-muted hk-tables-pickhint">{t('pos.tables.pick')}</p>}
 					</div>
 				</div>
 			)}

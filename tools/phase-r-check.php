@@ -49,7 +49,22 @@ if(!empty($opts['table'])) {
 	$out['tab'] = $tab ? $tab[0] : null;
 	$id = $tab ? (int)$tab[0]->tab_id : 0;
 	$number = $tab ? (string)$tab[0]->tab_ticket : '';
-	$out['tickets'] = $number === '' ? array() : $all('SELECT ticket_id, ticket_number, ticket_sequence, ticket_order_id FROM '.hikashop_table('pos_ticket').' WHERE ticket_number = '.$db->quote($number));
+	// the parts of the bill and the phones' payments (round 3): every ticket that paid some of it
+	$db->setQuery("SHOW TABLES LIKE '".$db->getPrefix()."hikashop_restaurant_part'");
+	$round3 = (bool)$db->loadResult();
+	$out['parts'] = $round3 && $id ? $all('SELECT part_kind, part_ticket, part_total, part_tip, part_payment_id, part_lines FROM '.hikashop_table('restaurant_part').' WHERE part_tab_id = '.$id.' ORDER BY part_id') : array();
+	$out['payments'] = $round3 && $id ? $all('SELECT payment_id, payment_status, payment_amount, payment_tip, payment_order_id, payment_ticket, payment_overpaid FROM '.hikashop_table('restaurant_payment').' WHERE payment_tab_id = '.$id.' ORDER BY payment_id') : array();
+	$numbers = array_values(array_unique(array_filter(array_merge(array($number), array_map(function($x) { return (string)$x->part_ticket; }, $out['parts'])))));
+	$out['tickets'] = !$numbers ? array() : $all('SELECT ticket_id, ticket_number, ticket_sequence, ticket_order_id, ticket_total, ticket_payload FROM '.hikashop_table('pos_ticket').' WHERE ticket_number IN ('.implode(',', array_map(array($db, 'quote'), $numbers)).') ORDER BY ticket_id');
+	foreach($out['tickets'] as $tk) {
+		$pl = json_decode((string)$tk->ticket_payload, true);
+		$tk->tips = isset($pl['tips']) ? $pl['tips'] : array();
+		$tk->share = isset($pl['share']) ? $pl['share'] : null;
+		$tk->tenders = isset($pl['tenders']) ? $pl['tenders'] : array();
+		$tk->type = isset($pl['type']) ? $pl['type'] : '';
+		unset($tk->ticket_payload);
+	}
+	$out['tenders'] = !$numbers ? array() : $all('SELECT t.ticket_number, d.tender_type, d.tender_amount, d.tender_tip FROM '.hikashop_table('pos_tender').' d JOIN '.hikashop_table('pos_ticket').' t ON t.ticket_id = d.tender_ticket_id WHERE t.ticket_number IN ('.implode(',', array_map(array($db, 'quote'), $numbers)).')');
 	$events = $all('SELECT event_type, event_payload FROM '.hikashop_table('pos_event').' WHERE event_type LIKE '.$db->quote('tab\_%').' ORDER BY event_id ASC');
 	$out['events'] = array();
 	foreach($events as $e) {

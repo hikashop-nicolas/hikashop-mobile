@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { basketOfTab, chairs, mergeRounds, newRoundIds, payableRounds, roundFeed, tabTables, tableState } from './pos-tables';
+import { badgeFit, basketOfTab, chairs, labelWidth, mergeRounds, newReadyIds, newRoundIds, payableRounds, readyRounds, roundFeed, tabTables, tableReady, tableState } from './pos-tables';
 import { quoteRequest, sameLine, setQuantity } from './pos';
 import type { FloorTable, TableRound, TableTab, TablesFloor } from './pos-tables';
 
@@ -82,5 +82,30 @@ describe('tables at the till', () => {
 		const long = chairs({ shape: 'long', max: 8, w: 240, h: 80 });
 		expect(long).toHaveLength(8);
 		expect(long.filter((c) => c[1] < 0)).toHaveLength(4);
+	});
+
+	it('lists the rounds the kitchen made and nobody served, and rings once a round', () => {
+		const r = (id: number, status: TableRound['status'], created: number, prep: TableRound['prep']) => ({ ...round(id, status, created), prep });
+		const f = floor([
+			table(1, tab([r(1, 'seen', 10, 'ready'), r(2, 'served', 5, 'ready'), r(3, 'sent', 20, 'started')])),
+			table(2, tab([r(4, 'sent', 8, 'ready'), r(5, 'cancelled', 1, 'ready')])),
+		]);
+		expect(readyRounds(f).map((x) => [x.table.name, x.round.id])).toEqual([['T2', 4], ['T1', 1]]);
+		expect(tableReady(f.rooms[0].tables[0])).toBe(1);
+		expect(tableReady(table(3, null))).toBe(0);
+		expect(newReadyIds(null, f)).toEqual([]);
+		expect(newReadyIds(new Set([4]), f)).toEqual([1]);
+		expect(newReadyIds(new Set([1, 4]), f)).toEqual([]);
+	});
+
+	it('fits the label under a table\'s name: count and total, else the total shrunk', () => {
+		expect(badgeFit(200, 2, '€123.50')).toEqual({ text: '● 2 · €123.50', size: 15 });
+		const small = badgeFit(60, 2, '€123.50');
+		expect(small.text).toBe('€123.50');
+		expect(small.size).toBeLessThan(15);
+		expect(small.text.length * 0.6 * small.size).toBeLessThanOrEqual(52);
+		expect(badgeFit(10, 0, '€1,234,567.00').size).toBe(8);
+		expect(labelWidth({ w: 120, h: 60, rotation: 90, shape: 'long' })).toBe(60);
+		expect(labelWidth({ w: 120, h: 60, rotation: 180, shape: 'long' })).toBe(120);
 	});
 });

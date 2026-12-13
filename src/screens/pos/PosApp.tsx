@@ -4,7 +4,7 @@ import { sealTicket } from 'hikashop-pos-signing';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
-import { EMPTY_BASKET, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, tabTables, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt } from '../../core';
+import { EMPTY_BASKET, paymentsToSign, settle, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, tabTables, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt } from '../../core';
 import type { Basket, FloorTable, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft, TrainingTicket } from '../../core';
 import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
@@ -22,7 +22,7 @@ import { PosTickets } from './PosTickets';
 import { codeOf, posError, clockTime, usePosMoney } from './shared';
 import { useTillCatalog } from './useTillCatalog';
 import { PosTables } from './PosTables';
-import type { TablesActions } from './PosTables';
+import type { TablePartPick, TablesActions } from './PosTables';
 import { useTables } from './useTables';
 import './pos.css';
 
@@ -72,6 +72,8 @@ export default function PosApp() {
 	const [view, setView] = useState<'catalogue' | 'cart'>('catalogue');
 	// ordering at the table: the shop has the Restaurant plugin's tables switched on
 	const [tablesOn, setTablesOn] = useState(false);
+	// tips at the till: the percentages offered (Connector setting), null when off
+	const [tipPresets, setTipPresets] = useState<number[] | null>(null);
 	// training mode: the last training ticket, printed by the till itself
 	const [trainingTicket, setTrainingTicket] = useState<TrainingTicket | null>(null);
 	const [switching, setSwitching] = useState(false);
@@ -123,6 +125,7 @@ export default function PosApp() {
 			const site = await client.getSite();
 			setMainCurrency(site.currency?.default);
 			setTablesOn(!!site.capabilities?.tables);
+			setTipPresets(Array.isArray(site.capabilities?.pos_tips) ? site.capabilities.pos_tips : null);
 			if (!site.capabilities?.pos) { setBlocked(t('pos.notAvailable')); setPhase('blocked'); return; }
 			setKey(await ensureDeviceKey(deviceKeys, active.id, (k) => client.registerPosKey(k)));
 			const s = await client.getPosSession();
@@ -287,7 +290,8 @@ export default function PosApp() {
 	async function send(q: PosQuote, s: Settlement, offline: boolean): Promise<void> {
 		if (training) return sendTraining(q, s);
 		setTender({ quote: q, phase: { kind: 'sending' }, offline });
-		const tab = basket.tab ? { id: basket.tab.id, rounds: basket.tab.rounds } : undefined;
+		const bt = basket.tab;
+		const tab = bt ? { id: bt.id, rounds: bt.rounds, ...(bt.part ? { part: bt.part } : {}), ...(bt.payment ? { payment: bt.payment } : {}) } : undefined;
 		if (offline) {
 			// Priced by the till: sealed and queued at once, sent when the shop answers again.
 			const d = deps();
@@ -329,7 +333,7 @@ export default function PosApp() {
 			setNotice({ text: t('pos.tables.changed', { count: more.length }) });
 			return;
 		}
-		if (basket.tab && (out.code === 'tab_closed' || out.code === 'tab_unknown')) {
+		if (basket.tab && (out.code === 'tab_closed' || out.code === 'tab_unknown' || out.code === 'payment_ticketed' || out.code === 'payment_claimed')) {
 			setBasket({ ...basket, tab: null });
 			setNotice({ text: posError(t, out.code) });
 			void tables.refresh();
@@ -414,15 +418,57 @@ export default function PosApp() {
 		pay: (table: FloorTable, tab: TableTab) => {
 			if (training) { setNotice({ text: posError(t, 'training_tab') }); setPhase('sell'); return; }
 			if (basket.lines.length && basket.tab?.id !== tab.id) setNotice({ text: t('pos.cart.cleared'), undo: basket });
-			setBasket({ ...basketOfTab(tab), tab: { id: tab.id, rounds: payableRounds(tab), name: tabTables(table) } });
+			// once a share is paid, the rest is a share too
+			const rest = tab.shared ? { part: 'share' as const, share: { all: true as const } } : tab.parts?.length ? { part: 'items' as const } : {};
+			setBasket({ ...basketOfTab(tab), tab: { id: tab.id, rounds: payableRounds(tab), name: tabTables(table), ...rest } });
 			setView('cart');
 			setPhase('sell');
 		},
+		// a part of the bill: dishes picked, or a share (equal parts or an amount) of what is left
+		payPart: (table: FloorTable, tab: TableTab, part: TablePartPick) => {
+			if (training) { setNotice({ text: posError(t, 'training_tab') }); setPhase('sell'); return; }
+			if (basket.lines.length && basket.tab?.id !== tab.id) setNotice({ text: t('pos.cart.cleared'), undo: basket });
+			const ref = { id: tab.id, rounds: payableRounds(tab), name: tabTables(table) };
+			if (part.kind === 'items') setBasket({ lines: part.lines, coupon: '', customer: null, tab: { ...ref, part: 'items' } });
+			else setBasket({ ...basketOfTab(tab), tab: { ...ref, part: 'share', share: part.share } });
+			setView('cart');
+			setPhase('sell');
+		},
+		cancelPayment: async (payment) => { if (client) { await client.cancelTablePayment(payment); await tables.refresh(); } },
 	};
 
 	function leave() {
 		nav(tillOnly(active) ? '/stores' : '/dashboard');
 	}
+
+	// Paid from a guest's phone: the first till that sees it signs its ticket (a share paid online), once.
+	const signing = useRef(false);
+	const tried = useRef(new Set<number>());
+	const due = paymentsToSign(tables.floor, tried.current);
+	useEffect(() => {
+		if (!due.length || signing.current || !client || !session || !online || training || tender || phase === 'loading') return;
+		const p = due[0];
+		tried.current.add(p.id);
+		signing.current = true;
+		void (async () => {
+			try {
+				const c = await client.claimTablePayment(p.id);
+				const ref = { id: c.tab, rounds: c.rounds, part: 'share' as const, payment: c.id };
+				const q = await client.posQuote({ tab: ref, share: { amount: c.amount } });
+				const s = settle(toUnits(q.total), 0, [{ type: 'online', units: toUnits(c.amount) + toUnits(c.tip), reference: c.order_number }], toUnits(c.tip));
+				const out = await submit({ kind: 'sale', quote: q, settlement: s, tab: ref });
+				if (out.kind === 'done') setNotice({ text: t('pos.tables.paidOnline', { amount: money(c.amount), number: out.result.number }) });
+				else if (out.kind === 'refused' && out.code !== 'payment_claimed' && out.code !== 'payment_ticketed') { tried.current.delete(p.id); setNotice({ text: posError(t, out.code) }); }
+				void tables.refresh();
+			} catch (e) {
+				const code = codeOf(e);
+				// another till took it, or it has its ticket: nothing to do here
+				if (code !== 'payment_claimed' && code !== 'payment_ticketed') tried.current.delete(p.id);
+			} finally {
+				signing.current = false;
+			}
+		})();
+	});
 
 	const count = basket.lines.reduce((a, l) => a + l.quantity, 0);
 	const q = quote.quote;
@@ -450,10 +496,11 @@ export default function PosApp() {
 				{stuck > 0 && <span className="hk-pos-net hk-pos-net--off" role="status">{t('pos.queue.stuck', { count: stuck })}</span>}
 				{tablesOn && session && !training && (phase === 'sell' || phase === 'tables') && (
 					<button type="button" className={`hk-btn hk-btn--sm hk-pos-tables-btn${phase === 'tables' ? ' hk-btn--pri' : ''}`} aria-pressed={phase === 'tables'}
-						aria-label={tables.unseen ? `${t('pos.tables.title')}, ${t('pos.tables.unseen', { count: tables.unseen })}` : t('pos.tables.title')}
+						aria-label={[t('pos.tables.title'), tables.unseen ? t('pos.tables.unseen', { count: tables.unseen }) : '', tables.ready ? t('pos.tables.readyN', { count: tables.ready }) : ''].filter(Boolean).join(', ')}
 						onClick={() => setPhase(phase === 'tables' ? 'sell' : 'tables')}>
 						<Icon name="table" size={18} /> <span className="hk-pos-tables-label">{t('pos.tables.title')}</span>
 						{tables.unseen > 0 && <span className="hk-pos-tables-n" aria-hidden="true">{tables.unseen}</span>}
+						{tables.ready > 0 && <span className="hk-pos-tables-n is-ready" aria-hidden="true">{tables.ready}</span>}
 					</button>
 				)}
 				{phase === 'sell' && (
@@ -516,7 +563,7 @@ export default function PosApp() {
 			)}
 
 			{phase === 'tables' && session && (
-				<PosTables floor={tables.floor} error={tables.error ? posError(t, tables.error) : ''} actions={tableActions} money={money} onBack={() => setPhase('sell')} />
+				<PosTables floor={tables.floor} error={tables.error ? posError(t, tables.error) : ''} actions={tableActions} money={money} decimals={decimals} onBack={() => setPhase('sell')} />
 			)}
 
 			{phase === 'tickets' && session && (
@@ -561,7 +608,7 @@ export default function PosApp() {
 			)}
 
 			{tender && (
-				<PosTender quote={tender.quote} decimals={decimals} phase={tender.phase} cashOnly={!!tender.offline}
+				<PosTender quote={tender.quote} decimals={decimals} phase={tender.phase} cashOnly={!!tender.offline} tipPresets={tender.offline ? null : tipPresets}
 					onConfirm={(s) => void send(tender.quote, s, !!tender.offline)}
 					onClose={() => setTender(null)}
 					onNext={nextSale}

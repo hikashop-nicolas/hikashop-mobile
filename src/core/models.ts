@@ -25,7 +25,7 @@ export interface SiteInfo {
 	operator: { id: number; name: string; role: string };
 	scopes: Scope[];
 	// tables: ordering at the table (the Restaurant plugin), whose bills the till pays
-	capabilities: { pos: boolean; push: boolean; multivendor: boolean; tables?: boolean };
+	capabilities: { pos: boolean; push: boolean; multivendor: boolean; tables?: boolean; pos_tips?: number[] | false };
 	// What HikaShop's access levels allow this operator, by kind of record ('product', 'order',
 	// 'category', 'discount', 'user', 'dashboard', ...). Absent on an older connector, which is
 	// read as "allowed": the shop is the one that enforces this, the app only avoids offering

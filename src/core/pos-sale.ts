@@ -11,7 +11,7 @@ import type { PosChainHead, PosQuote, PosRefundQuote, PosRefundResult, PosSaleRe
 
 // What a ticket is made from, before it has a number. offline: priced from the till's catalogue.
 // tab: the table's bill this sale pays, sent beside the signed ticket (never inside it).
-export type TabRef = { id: number; rounds: number[] };
+export type TabRef = { id: number; rounds: number[]; part?: 'items' | 'share'; payment?: number };
 export type TicketDraft =
 	| { kind: 'sale'; quote: PosQuote; settlement: Settlement; offline?: boolean; tab?: TabRef }
 	| { kind: 'refund'; quote: PosRefundQuote; settlement: Settlement; restock: boolean; reason: string };

@@ -2,12 +2,13 @@
 // Prepares a LOCAL TEST copy of a shop for the table ordering exit test (tools/phase-r-exit.mjs): the Restaurant
 // plugin's table ordering switched on, a room "Phase R" with three tables and their QR tokens, no sitting left open,
 // a dish "PR Steak" with an option "PR Fries" and a required choice (item field prcooking), and a booking of PR2 and
-// PR3 to seat. Never point it at a real shop. Run tools/pos-fixture.php first (the till, its operator and device).
+// PR3 to seat, a kitchen screen, tips at the till and paying at the table with a local check method that confirms at once
+// (round 3). Never point it at a real shop. Run tools/pos-fixture.php first (the till, its operator and device).
 //
 //   php tools/phase-r-fixture.php --site=/usr/local/var/www/pos_j6 --url=http://localhost:8080/pos_j6
 //   php tools/phase-r-fixture.php --site=... --url=... --down      (takes all of it out again)
 //
-// Prints {tables: [{id, name, token, url}], steak, fries, line}. Database credentials are read from the site and never printed.
+// Prints {tables: [{id, name, token, url}], steak, fries, line, kitchen, payment}. Database credentials are read from the site and never printed.
 
 $opts = getopt('', array('site:', 'url:', 'down'));
 if(empty($opts['site']) || empty($opts['url'])) {
@@ -60,6 +61,29 @@ if($tableIds) {
 	$q("DELETE r FROM {$p}hikashop_restaurant_round r JOIN {$p}hikashop_restaurant_tab t ON t.tab_id = r.round_tab_id WHERE t.tab_table_id IN ($list)");
 	$q("DELETE ph FROM {$p}hikashop_restaurant_phone ph JOIN {$p}hikashop_restaurant_tab t ON t.tab_id = ph.phone_tab_id WHERE t.tab_table_id IN ($list)");
 	$q("DELETE FROM {$p}hikashop_restaurant_tab_table WHERE link_table_id IN ($list)");
+	// round 3: the kitchen's progress, the parts of the bills and the phones' payments with their orders
+	$tabIds = array();
+	$r = $q("SELECT tab_id FROM {$p}hikashop_restaurant_tab WHERE tab_table_id IN ($list)");
+	while($row = $r->fetch_row()) $tabIds[] = (int)$row[0];
+	if($tabIds) {
+		$tl = implode(',', $tabIds);
+		foreach(array('prep', 'part', 'payment') as $tbl)
+			if(!$q("SHOW TABLES LIKE '{$p}hikashop_restaurant_$tbl'")->fetch_row()) $tabIds = array();
+	}
+	if($tabIds) {
+		$q("DELETE k FROM {$p}hikashop_restaurant_prep k JOIN {$p}hikashop_restaurant_round r ON r.round_id = k.prep_round_id WHERE r.round_tab_id IN ($tl)");
+		$orders = array();
+		$r = $q("SELECT payment_order_id FROM {$p}hikashop_restaurant_payment WHERE payment_tab_id IN ($tl) AND payment_order_id > 0");
+		while($row = $r->fetch_row()) $orders[] = (int)$row[0];
+		if($orders) {
+			$ol = implode(',', $orders);
+			$q("DELETE FROM {$p}hikashop_order_product WHERE order_id IN ($ol)");
+			$q("DELETE FROM {$p}hikashop_history WHERE history_order_id IN ($ol)");
+			$q("DELETE FROM {$p}hikashop_order WHERE order_id IN ($ol)");
+		}
+		$q("DELETE FROM {$p}hikashop_restaurant_payment WHERE payment_tab_id IN ($tl)");
+		$q("DELETE FROM {$p}hikashop_restaurant_part WHERE part_tab_id IN ($tl)");
+	}
 	$q("DELETE FROM {$p}hikashop_restaurant_tab WHERE tab_table_id IN ($list)");
 }
 $q("DELETE FROM {$p}hikashop_restaurant_throttle");
@@ -80,6 +104,18 @@ $q("DELETE FROM {$p}hikashop_field WHERE field_namekey = 'prcooking'");
 
 $params = json_decode((string)$rst[1], true);
 if(!is_array($params)) $params = array();
+// round 3: the kitchen screen, the check method and the Connector's tips setting
+if($q("SHOW TABLES LIKE '{$p}hikashop_restaurant_screen'")->fetch_row())
+	$q("DELETE FROM {$p}hikashop_restaurant_screen WHERE screen_name = 'PR Kitchen'");
+$q("DELETE FROM {$p}hikashop_payment WHERE payment_name = 'PR check'");
+$con = $q("SELECT extension_id, params FROM {$p}extensions WHERE type = 'plugin' AND folder = 'system' AND element = 'hikashop_connector'")->fetch_row();
+$conParams = $con ? (json_decode((string)$con[1], true) ?: array()) : array();
+$setCon = function($on) use ($q, $db, $p, $con, &$conParams) {
+	if(!$con) return;
+	$conParams['pos_tips'] = $on ? '1' : '0';
+	$conParams['pos_tip_presets'] = '5,10,15';
+	$q("UPDATE {$p}extensions SET params = '".$db->real_escape_string(json_encode($conParams))."' WHERE extension_id = ".(int)$con[0]);
+};
 if(isset($opts['down'])) {
 	if($roomId) {
 		$q("DELETE FROM {$p}hikashop_restaurant_table WHERE table_room_id = $roomId");
@@ -90,6 +126,15 @@ if(isset($opts['down'])) {
 			$q("ALTER TABLE {$p}hikashop_$tbl DROP COLUMN prcooking");
 	}
 	$params['table_ordering'] = '0';
+	$params['table_payment'] = '0';
+	$params['table_payment_methods'] = array();
+	$setCon(false);
+	// "Payment of orders not paid immediately" as it was before the fixture
+	$was = $q("SELECT config_value FROM {$p}hikashop_config WHERE config_namekey = 'prfix_allow_payment_button'")->fetch_row();
+	if($was) {
+		$q("UPDATE {$p}hikashop_config SET config_value = '".$db->real_escape_string($was[0])."' WHERE config_namekey = 'allow_payment_button'");
+		$q("DELETE FROM {$p}hikashop_config WHERE config_namekey = 'prfix_allow_payment_button'");
+	}
 	unset($params['table_pin']);
 	$q("UPDATE {$p}extensions SET params = '".$db->real_escape_string(json_encode($params))."' WHERE extension_id = ".(int)$rst[0]);
 	echo json_encode(array('down' => true))."\n";
@@ -98,6 +143,16 @@ if(isset($opts['down'])) {
 
 $params['table_ordering'] = '1';
 unset($params['table_pin']);
+$q("INSERT INTO {$p}hikashop_payment (payment_name, payment_type, payment_published, payment_access, payment_ordering, payment_params, payment_description)"
+	." VALUES ('PR check', 'check', 1, 'all', 99, '".$db->real_escape_string(serialize((object)array('order_status' => 'confirmed', 'information' => '', 'status_notif_email' => 0)))."', '')");
+$paymentId = (int)$db->insert_id;
+$params['table_payment'] = '1';
+$params['table_payment_methods'] = array((string)$paymentId);
+$setCon(true);
+// the guest pays through order&task=pay, which needs "Payment of orders not paid immediately"
+$cur = $q("SELECT config_value FROM {$p}hikashop_config WHERE config_namekey = 'allow_payment_button'")->fetch_row();
+$q("INSERT IGNORE INTO {$p}hikashop_config (config_namekey, config_value, config_default) VALUES ('prfix_allow_payment_button', '".$db->real_escape_string($cur ? $cur[0] : '1')."', '1')");
+$q("INSERT INTO {$p}hikashop_config (config_namekey, config_value, config_default) VALUES ('allow_payment_button', '1', '1') ON DUPLICATE KEY UPDATE config_value = '1'");
 $q("UPDATE {$p}extensions SET enabled = 1, params = '".$db->real_escape_string(json_encode($params))."' WHERE extension_id = ".(int)$rst[0]);
 $q("INSERT INTO {$p}hikashop_config (config_namekey, config_value, config_default) VALUES ('connector_pos', '1', '1') ON DUPLICATE KEY UPDATE config_value = '1'");
 
@@ -157,4 +212,7 @@ foreach(array('cart_product', 'order_product') as $tbl) {
 	if(!$q("SHOW COLUMNS FROM {$p}hikashop_$tbl LIKE 'prcooking'")->fetch_row())
 		$q("ALTER TABLE {$p}hikashop_$tbl ADD prcooking TEXT NULL");
 }
-echo json_encode(array('tables' => $out, 'steak' => $steak, 'fries' => $fries, 'line' => $line), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n";
+$kitchenToken = rtrim(strtr(base64_encode(random_bytes(16)), '+/', '-_'), '=');
+$q("INSERT INTO {$p}hikashop_restaurant_screen (screen_name, screen_token, screen_categories, screen_created) VALUES ('PR Kitchen', '$kitchenToken', '', $now)");
+$kitchen = $wp ? "$url/?option=com_hikashop&ctrl=restaurant&task=kitchen&k=$kitchenToken" : "$url/index.php?option=com_hikashop&ctrl=restaurant&task=kitchen&k=$kitchenToken";
+echo json_encode(array('tables' => $out, 'steak' => $steak, 'fries' => $fries, 'line' => $line, 'kitchen' => $kitchen, 'payment' => $paymentId), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n";

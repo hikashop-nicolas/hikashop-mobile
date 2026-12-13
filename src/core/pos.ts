@@ -1,7 +1,8 @@
 // The till's logic, with no React: amounts, cash rounding, tenders, the ticket payload and what to
 // do with each refusal of the shop (MOBILE_POS_PLAN.md, step 5). Online only.
 
-export type TenderType = 'cash' | 'card_external' | 'meal_voucher' | 'cheque';
+// online: paid by a guest from the table's page (a HikaShop order), never picked at the till
+export type TenderType = 'cash' | 'card_external' | 'meal_voucher' | 'cheque' | 'online';
 export const TENDER_TYPES: TenderType[] = ['cash', 'card_external', 'meal_voucher', 'cheque'];
 
 export interface PosChainHead {
@@ -92,6 +93,8 @@ export interface PosQuoteLine {
 	// A dish's choices (HikaShop item custom fields), and the same in words, as the receipt shows them.
 	fields?: Record<string, string>;
 	detail?: string;
+	// A share of a table's bill: what is left of the dish this line is a part of.
+	of?: string;
 }
 
 // A line as it is signed: its taxes only when the shop sent them, its choices only when it has some.
@@ -102,6 +105,7 @@ export function signedLine(l: PosQuoteLine): Record<string, unknown> {
 		out.fields = sortedFields(l.fields);
 		out.detail = l.detail ?? '';
 	}
+	if (l.of !== undefined) out.of = l.of;
 	return out;
 }
 
@@ -115,7 +119,14 @@ export interface PosQuote {
 	tax: string;
 	total: string;
 	cash_increment: string;
+	// A share of a table's bill (signed): the bill's total and what was paid of it before.
+	share?: { bill: string; before: string };
+	share_left?: string;
+	share_complete?: boolean;
 }
+
+// A tip on a ticket: kept out of the total and its VAT, paid with the tenders of its type.
+export interface PosTip { type: TenderType; amount: string }
 
 export interface PosTender {
 	type: TenderType;
@@ -176,6 +187,9 @@ export interface PosTicketDetail extends PosTicketSummary {
 	refunds: { number: string; total: string; received: number }[];
 	refunded_total: string;
 	refundable: boolean;
+	// a share of a table's bill (no restock), and the tips it carried (never refunded)
+	share?: boolean;
+	tips?: PosTip[];
 }
 
 export interface PosRefundQuote {
@@ -333,7 +347,19 @@ export interface Basket {
 	coupon: string;
 	customer: { id: number; name: string } | null;
 	// a table's bill this basket pays (ordering at the table): sent with the sale, outside the ticket
-	tab?: { id: number; rounds: number[]; name: string } | null;
+	tab?: BasketTab | null;
+}
+
+// What of a table's bill a sale pays: all of it, dishes picked (items), or an amount of the rest (share).
+export type ShareWant = { all: true } | { parts: number } | { amount: string };
+export interface BasketTab {
+	id: number;
+	rounds: number[];
+	name: string;
+	part?: 'items' | 'share';
+	share?: ShareWant;
+	// the online payment this ticket is made for
+	payment?: number;
 }
 
 export const EMPTY_BASKET: Basket = { lines: [], coupon: '', customer: null };
@@ -382,8 +408,18 @@ export function quoteRequest(b: Basket): { lines: QuoteLineIn[]; customer?: numb
 	return req;
 }
 
+// What the quote of a basket sends: a share is priced from what is left of the bill, not from the basket.
+export function quoteBody(b: Basket): ReturnType<typeof quoteRequest> | { tab: { id: number; rounds: number[]; part: 'share'; payment?: number }; share: ShareWant } {
+	if (b.tab?.part === 'share' && b.tab.share) {
+		return { tab: { id: b.tab.id, rounds: b.tab.rounds, part: 'share', ...(b.tab.payment ? { payment: b.tab.payment } : {}) }, share: b.tab.share };
+	}
+	return quoteRequest(b);
+}
+
 // Whether a quote prices exactly this basket (a slow answer for an older basket is ignored).
 export function quoteMatches(q: PosQuote, b: Basket): boolean {
+	if (b.tab?.part === 'share') return !!q.share && (!('amount' in (b.tab.share ?? {})) || q.total === (b.tab.share as { amount: string }).amount);
+	if (q.share) return false;
 	if (q.lines.length !== b.lines.length) return false;
 	if ((b.customer?.id ?? 0) !== q.customer) return false;
 	if (b.coupon.trim().toLowerCase() !== q.coupon.toLowerCase()) return false;
@@ -409,6 +445,8 @@ export interface Settlement {
 	// Non-cash payments over the total: refused, there is no change on a card.
 	overpaid: boolean;
 	tenders: PosTender[];
+	// The tip, paid on top of the total: on a tender of its type.
+	tips?: PosTip[];
 }
 
 // What cash should be asked for when `nonCash` is already paid.
@@ -419,7 +457,10 @@ export function cashDue(total: number, nonCash: number, increment: number): numb
 
 // The payments of a sale as the shop checks them: tenders add up to total + rounding, the cash
 // rounded to the coin, and change only ever on cash.
-export function settle(total: number, increment: number, payments: Payment[]): Settlement {
+export function settle(bill: number, increment: number, payments: Payment[], tip = 0): Settlement {
+	// a tip is paid with the bill: due is total + tip, the tip goes on the tender that can hold it
+	const total = bill + Math.max(0, tip);
+	const tips = (type: TenderType): PosTip[] => (tip > 0 ? [{ type, amount: fromUnits(tip) }] : []);
 	const nonCashList = payments.filter((p) => p.type !== 'cash' && p.units > 0);
 	const cashGiven = payments.filter((p) => p.type === 'cash').reduce((s, p) => s + p.units, 0);
 	const nonCash = nonCashList.reduce((s, p) => s + p.units, 0);
@@ -428,21 +469,24 @@ export function settle(total: number, increment: number, payments: Payment[]): S
 		if (p.reference?.trim()) t.reference = p.reference.trim().slice(0, 64);
 		return t;
 	});
+	const byType = new Map<TenderType, number>();
+	for (const p of nonCashList) byType.set(p.type, (byType.get(p.type) ?? 0) + p.units);
+	const tipType = (cash: number): TenderType => [...byType].find(([, u]) => u >= tip)?.[0] ?? (cash >= tip ? 'cash' : nonCashList[0]?.type ?? 'cash');
 	if (nonCash > total) {
-		return { rounding: 0, remaining: 0, change: 0, complete: false, overpaid: true, tenders };
+		return { rounding: 0, remaining: 0, change: 0, complete: false, overpaid: true, tenders, tips: tips(tipType(0)) };
 	}
 	const due = total - nonCash;
 	if (cashGiven <= 0 || due === 0) {
-		return { rounding: 0, remaining: due, change: 0, complete: due === 0 && nonCashList.length > 0, overpaid: false, tenders };
+		return { rounding: 0, remaining: due, change: 0, complete: due === 0 && nonCashList.length > 0, overpaid: false, tenders, tips: tips(tipType(0)) };
 	}
 	const askCash = cashDue(total, nonCash, increment);
 	const rounding = askCash - due;
 	if (cashGiven < askCash) {
-		return { rounding, remaining: askCash - cashGiven, change: 0, complete: false, overpaid: false, tenders };
+		return { rounding, remaining: askCash - cashGiven, change: 0, complete: false, overpaid: false, tenders, tips: tips(tipType(askCash)) };
 	}
 	// One cash tender however many times cash was handed over.
 	tenders.unshift({ type: 'cash', amount: fromUnits(askCash), given: fromUnits(cashGiven) });
-	return { rounding, remaining: 0, change: cashGiven - askCash, complete: askCash > 0, overpaid: false, tenders };
+	return { rounding, remaining: 0, change: cashGiven - askCash, complete: askCash > 0, overpaid: false, tenders, tips: tips(tipType(askCash)) };
 }
 
 // Notes to offer for a cash amount due: exact, then the next round sums above it.
@@ -491,6 +535,8 @@ export function ticketPayload(ctx: TicketContext, quote: PosQuote, s: Settlement
 		tenders: s.tenders,
 		rounding: fromUnits(s.rounding),
 	};
+	if (s.tips?.length) out.tips = s.tips.map((x) => ({ type: x.type, amount: x.amount }));
+	if (quote.share) out.share = { bill: quote.share.bill, before: quote.share.before };
 	if (offline) out.offline = true;
 	return out;
 }
@@ -524,6 +570,9 @@ export function recoveryOf(code: string, status = 0): Recovery {
 		case 'customer_not_found': case 'duplicate_line': case 'empty_basket': case 'too_many_lines': case 'invalid_line':
 		case 'tenders_mismatch': case 'invalid_tenders':
 		case 'tab_changed': case 'tab_closed': case 'tab_unknown': case 'invalid_tab':
+		case 'tab_parts': case 'tab_shared': case 'tab_has_parts': case 'part_exceeds': case 'part_empty': case 'share_too_high': case 'tab_nothing_left':
+		case 'invalid_share': case 'share_offline': case 'invalid_tips': case 'share_no_restock':
+		case 'payment_pending': case 'payment_claimed': case 'payment_ticketed': case 'payment_not_paid': case 'payment_unknown': case 'payment_mismatch': case 'online_needs_payment':
 		case 'refund_exceeds': case 'not_a_sale': case 'ticket_not_found': case 'empty_refund': case 'currency_mismatch':
 			return 'basket';
 		case 'no_session': case 'session_closed': return 'session';

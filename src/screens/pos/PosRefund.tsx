@@ -62,9 +62,10 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 			setQuote(null);
 			setNotice('');
 			setReason('');
-			setRestock(true);
+			// a share of a table's bill moves no stock; money paid online goes back at the till in its own tender
+			setRestock(!ticket.share);
 			setReference('');
-			setType(ticket.tenders[0]?.type ?? 'cash');
+			setType(ticket.tenders[0]?.type && ticket.tenders[0].type !== 'online' ? ticket.tenders[0].type : 'cash');
 			setStep({ kind: 'pick', ticket });
 		} catch (e) {
 			setErr(posError(t, codeOf(e)));
@@ -223,7 +224,7 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 				</ul>
 
 				<label className="hk-pos-check">
-					<input type="checkbox" checked={restock} disabled={sending} onChange={(e) => setRestock(e.target.checked)} />
+					<input type="checkbox" checked={restock} disabled={sending || (step.kind === 'pick' && !!step.ticket.share)} onChange={(e) => setRestock(e.target.checked)} />
 					<span>{t('pos.refund.restock')}</span>
 				</label>
 				<div className="hk-pos-step">

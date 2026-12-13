@@ -18,7 +18,7 @@ import type { PosRegister, PosOperator, PosSession, PosQuote, PosSaleResult, Pos
 import type { CatalogFingerprint, CatalogPricing, CatalogItem } from './pos-catalog';
 import type { CatalogCoupon } from './pos-coupon';
 import type { AbandonBody, PosReceipt, PosReport } from './pos-receipt';
-import type { TablesFloor, TableTab, TableRound, RoundStatus } from './pos-tables';
+import type { TablesFloor, TableTab, TableRound, RoundStatus, TablePaymentClaim } from './pos-tables';
 import type { PosTrainingResult } from './pos-training';
 import type { PosTrainingState } from './pos';
 
@@ -156,7 +156,7 @@ export class ApiClient {
 	}
 
 	// Pricing changes nothing, so it may be sent again.
-	async posQuote(body: { lines: { product: number; quantity: number }[]; customer?: number; coupon?: string }): Promise<PosQuote> {
+	async posQuote(body: { lines: { product: number; quantity: number }[]; customer?: number; coupon?: string } | { tab: { id: number; rounds: number[]; part: 'share'; payment?: number }; share: unknown }): Promise<PosQuote> {
 		return (await this.request<PosQuote>('POST', 'pos/quote', { body, again: true })).data;
 	}
 
@@ -174,7 +174,7 @@ export class ApiClient {
 	}
 
 	// queued: a ticket kept by the till and sent again, accepted at its signed price.
-	async posSale(body: { payload: string; signature: string; queued?: boolean; printed?: boolean; tab?: { id: number; rounds: number[] } }): Promise<PosSaleResult> {
+	async posSale(body: { payload: string; signature: string; queued?: boolean; printed?: boolean; tab?: { id: number; rounds: number[]; part?: 'items' | 'share'; payment?: number } }): Promise<PosSaleResult> {
 		return (await this.request<PosSaleResult>('POST', 'pos/sales', { body })).data;
 	}
 
@@ -213,6 +213,15 @@ export class ApiClient {
 	// Take a phone off its table: its code stops working.
 	async removeTablePhone(id: number): Promise<TableTab> {
 		return (await this.request<TableTab>('POST', `pos/tables/phones/${id}/remove`, { body: {} })).data;
+	}
+
+	// A guest's online payment of a bill: a till takes it to sign its ticket, or the staff give it up.
+	async claimTablePayment(id: number): Promise<TablePaymentClaim> {
+		return (await this.request<TablePaymentClaim>('POST', `pos/tables/payments/${id}/claim`, { body: {} })).data;
+	}
+
+	async cancelTablePayment(id: number): Promise<TableTab> {
+		return (await this.request<TableTab>('POST', `pos/tables/payments/${id}/cancel`, { body: {} })).data;
 	}
 
 	async getTableTab(id: number): Promise<TableTab> {

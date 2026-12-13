@@ -20,60 +20,60 @@ else; run the generator and the app picks them up.
 
 | Locale | Strings | Coverage | Then reads | Source |
 | --- | --- | --- | --- | --- |
-| af-ZA | 938 / 938 | 100% | — | Written here |
-| ar-AA | 938 / 938 (+84 plural) | 100% | — | Written here |
-| bg-BG | 938 / 938 | 100% | — | Written here |
-| bs-BA | 938 / 938 (+21 plural) | 100% | — | Written here |
-| ca-ES | 938 / 938 (+12 plural) | 100% | — | Written here |
-| cs-CZ | 938 / 938 (+33 plural) | 100% | — | Written here |
-| da-DK | 938 / 938 | 100% | — | Written here |
-| de-DE | 938 / 938 | 100% | — | Written here |
-| el-GR | 938 / 938 | 100% | — | Written here |
-| es-ES | 938 / 938 (+12 plural) | 100% | — | Written here |
-| eu-ES | 938 / 938 | 100% | — | Written here |
-| fa-IR | 938 / 938 | 100% | — | Written here |
-| fi-FI | 938 / 938 | 100% | — | Written here |
-| gl-ES | 938 / 938 | 100% | — | Written here |
-| he-IL | 938 / 938 (+21 plural) | 100% | — | Written here |
-| hi-IN | 938 / 938 | 100% | — | Written here |
-| hr-HR | 938 / 938 (+21 plural) | 100% | — | Written here |
-| hu-HU | 938 / 938 | 100% | — | Written here |
-| hy-AM | 938 / 938 | 100% | — | Written here, **not checked by a native speaker** |
-| it-IT | 938 / 938 (+12 plural) | 100% | — | Written here |
-| kz-KZ | 938 / 938 | 100% | — | Written here, **not checked by a native speaker** |
-| lt-LT | 938 / 938 (+28 plural) | 100% | — | Written here |
-| lv-LV | 938 / 938 (+21 plural) | 100% | — | Written here |
-| mk-MK | 938 / 938 | 100% | — | Written here |
-| nb-NO | 938 / 938 | 100% | — | Written here |
-| nl-NL | 938 / 938 | 100% | — | Written here |
-| pl-PL | 938 / 938 (+42 plural) | 100% | — | Written here |
-| pt-BR | 938 / 938 (+7 plural) | 100% | — | Written here |
-| pt-PT | 938 / 938 (+7 plural) | 100% | — | Written here |
-| ro-RO | 938 / 938 (+21 plural) | 100% | — | Written here |
-| ru-RU | 938 / 938 (+42 plural) | 100% | — | Written here |
-| sk-SK | 938 / 938 (+36 plural) | 100% | — | Written here |
-| sl-SI | 938 / 938 (+42 plural) | 100% | — | Written here |
-| sr-RS | 938 / 938 (+21 plural) | 100% | — | Written here |
-| sr-YU | 938 / 938 (+21 plural) | 100% | — | Written here |
-| srp-ME | 938 / 938 (+21 plural) | 100% | — | Written here |
-| sv-SE | 938 / 938 | 100% | — | Written here |
-| tr-TR | 938 / 938 | 100% | — | Written here |
-| uk-UA | 935 / 938 (+42 plural) | 100% | — | Written here |
-| id-ID | 924 / 938 | 99% | — | Written here |
-| ja-JP | 924 / 938 | 99% | — | Written here |
-| th-TH | 924 / 938 | 99% | — | Written here |
-| vi-VN | 924 / 938 | 99% | — | Written here |
-| zh-CN | 924 / 938 | 99% | — | Written here |
-| zh-TW | 924 / 938 | 99% | — | Written here |
-| ko-KR | 923 / 938 | 98% | — | Written here |
-| ms-MY | 923 / 938 | 98% | — | Written here |
-| ar-AR | 216 / 938 | 23% | ar-AA | From HikaShop only |
-| es-CL | 209 / 938 | 22% | es-ES | From HikaShop only |
-| de-AT | 206 / 938 | 22% | de-DE | From HikaShop only |
-| de-CH | 206 / 938 | 22% | de-DE | From HikaShop only |
-| nl-BE | 197 / 938 | 21% | nl-NL | From HikaShop only |
-| fr-FR | 191 / 938 | 20% | fr | From HikaShop only |
-| fr-CA | 190 / 938 | 20% | fr-FR | From HikaShop only |
-| ar-DZ | 168 / 938 | 18% | ar-AA | From HikaShop only |
-| nl-NL-flemish | 146 / 938 | 16% | nl-NL | From HikaShop only |
-| sq-AL | 25 / 938 | 3% | — | From HikaShop only |
+| af-ZA | 994 / 994 | 100% | — | Written here |
+| ar-AA | 994 / 994 (+84 plural) | 100% | — | Written here |
+| bg-BG | 994 / 994 | 100% | — | Written here |
+| bs-BA | 994 / 994 (+21 plural) | 100% | — | Written here |
+| ca-ES | 994 / 994 (+12 plural) | 100% | — | Written here |
+| cs-CZ | 994 / 994 (+33 plural) | 100% | — | Written here |
+| da-DK | 994 / 994 | 100% | — | Written here |
+| de-DE | 994 / 994 | 100% | — | Written here |
+| el-GR | 994 / 994 | 100% | — | Written here |
+| es-ES | 994 / 994 (+12 plural) | 100% | — | Written here |
+| eu-ES | 994 / 994 | 100% | — | Written here |
+| fa-IR | 994 / 994 | 100% | — | Written here |
+| fi-FI | 994 / 994 | 100% | — | Written here |
+| gl-ES | 994 / 994 | 100% | — | Written here |
+| he-IL | 994 / 994 (+21 plural) | 100% | — | Written here |
+| hi-IN | 994 / 994 | 100% | — | Written here |
+| hr-HR | 994 / 994 (+21 plural) | 100% | — | Written here |
+| hu-HU | 994 / 994 | 100% | — | Written here |
+| hy-AM | 994 / 994 | 100% | — | Written here, **not checked by a native speaker** |
+| it-IT | 994 / 994 (+12 plural) | 100% | — | Written here |
+| kz-KZ | 994 / 994 | 100% | — | Written here, **not checked by a native speaker** |
+| lt-LT | 994 / 994 (+28 plural) | 100% | — | Written here |
+| lv-LV | 994 / 994 (+21 plural) | 100% | — | Written here |
+| mk-MK | 994 / 994 | 100% | — | Written here |
+| nb-NO | 994 / 994 | 100% | — | Written here |
+| nl-NL | 994 / 994 | 100% | — | Written here |
+| pl-PL | 994 / 994 (+42 plural) | 100% | — | Written here |
+| pt-BR | 994 / 994 (+7 plural) | 100% | — | Written here |
+| pt-PT | 994 / 994 (+7 plural) | 100% | — | Written here |
+| ro-RO | 994 / 994 (+21 plural) | 100% | — | Written here |
+| ru-RU | 994 / 994 (+42 plural) | 100% | — | Written here |
+| sk-SK | 994 / 994 (+36 plural) | 100% | — | Written here |
+| sl-SI | 994 / 994 (+42 plural) | 100% | — | Written here |
+| sr-RS | 994 / 994 (+21 plural) | 100% | — | Written here |
+| sr-YU | 994 / 994 (+21 plural) | 100% | — | Written here |
+| srp-ME | 994 / 994 (+21 plural) | 100% | — | Written here |
+| sv-SE | 994 / 994 | 100% | — | Written here |
+| tr-TR | 994 / 994 | 100% | — | Written here |
+| uk-UA | 991 / 994 (+42 plural) | 100% | — | Written here |
+| id-ID | 980 / 994 | 99% | — | Written here |
+| ja-JP | 980 / 994 | 99% | — | Written here |
+| th-TH | 980 / 994 | 99% | — | Written here |
+| vi-VN | 980 / 994 | 99% | — | Written here |
+| zh-CN | 980 / 994 | 99% | — | Written here |
+| zh-TW | 980 / 994 | 99% | — | Written here |
+| ko-KR | 979 / 994 | 98% | — | Written here |
+| ms-MY | 979 / 994 | 98% | — | Written here |
+| ar-AR | 219 / 994 | 22% | ar-AA | From HikaShop only |
+| es-CL | 212 / 994 | 21% | es-ES | From HikaShop only |
+| de-AT | 209 / 994 | 21% | de-DE | From HikaShop only |
+| de-CH | 209 / 994 | 21% | de-DE | From HikaShop only |
+| nl-BE | 200 / 994 | 20% | nl-NL | From HikaShop only |
+| fr-FR | 194 / 994 | 20% | fr | From HikaShop only |
+| fr-CA | 193 / 994 | 19% | fr-FR | From HikaShop only |
+| ar-DZ | 170 / 994 | 17% | ar-AA | From HikaShop only |
+| nl-NL-flemish | 148 / 994 | 15% | nl-NL | From HikaShop only |
+| sq-AL | 25 / 994 | 3% | — | From HikaShop only |

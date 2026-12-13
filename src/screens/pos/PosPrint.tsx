@@ -59,13 +59,18 @@ export function ReceiptPaper({ receipt }: { receipt: PosReceipt }) {
 			<hr />
 			{b.lines.map((l, i) => (
 				<div key={i} className="hk-paper-line">
-					<div>{l.name}{l.detail && <><br /><small>{l.detail}</small></>}</div>
+					<div>{l.name}{l.detail && <><br /><small>{l.detail}</small></>}{l.of && <><br /><small>{t('pos.split.shareOf', { amount: money(l.of) })}</small></>}</div>
 					<Row label={`${l.quantity} x ${money(l.unit_price)}`} value={money(l.total)} />
 				</div>
 			))}
 			<hr />
 			{b.coupon && <Row label={t('pos.print.coupon', { code: b.coupon })} value={`-${money(b.discount)}`} />}
 			<Row label={t('pos.print.total')} value={money(b.total)} strong />
+			{b.share && (<>
+				<Row label={t('pos.split.bill')} value={money(b.share.bill)} />
+				{toUnits(b.share.before) > 0 && <Row label={t('pos.split.before')} value={money(b.share.before)} />}
+				<Row label={t('pos.split.after')} value={money(fromUnits(Math.max(0, toUnits(b.share.bill) - toUnits(b.share.before) - toUnits(b.total))))} />
+			</>)}
 			<table className="hk-paper-taxes">
 				<thead><tr><th>{t('pos.print.rate')}</th><th>{t('pos.print.base')}</th><th>{t('pos.print.tax')}</th><th>{t('pos.print.gross')}</th></tr></thead>
 				<tbody>
@@ -86,6 +91,7 @@ export function ReceiptPaper({ receipt }: { receipt: PosReceipt }) {
 				</div>
 			))}
 			{toUnits(b.rounding) !== 0 && <Row label={t('pos.tender.rounding')} value={money(b.rounding)} />}
+			{b.tips.map((x, i) => <Row key={`tip${i}`} label={t('pos.tender.tipOn', { method: tenderLabel(t, x.type) })} value={money(x.amount)} />)}
 			<hr />
 			<p className="hk-paper-small">
 				{t('pos.print.signature')}: {receipt.signature.slice(0, 8)}...{receipt.signature.slice(-8)}<br />
@@ -185,6 +191,10 @@ export function ReportPaper({ report }: { report: PosReport }) {
 			</table>
 			<h3>{t('pos.report.tenders')}</h3>
 			{tt.tenders.map((p) => <Row key={p.type} label={`${tenderLabel(t, p.type)} (${p.count})`} value={money(p.amount)} />)}
+			{tt.tips && tt.tips.count > 0 && (<>
+				<h3>{t('pos.tender.tip')} ({tt.tips.count})</h3>
+				{tt.tips.tenders.map((p) => <Row key={`tip${p.type}`} label={t('pos.tender.tipOn', { method: tenderLabel(t, p.type) })} value={money(p.amount)} />)}
+			</>)}
 			<h3>{t('pos.report.drawer')}</h3>
 			<Row label={t('pos.close.float')} value={money(r.cash.float)} />
 			<Row label={t('pos.report.cashTaken')} value={money(r.cash.taken)} />

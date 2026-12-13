@@ -31,7 +31,7 @@ export interface PosReceipt {
 	local?: boolean;
 }
 
-export interface ReceiptLine { name: string; quantity: number; unit_price: string; total: string; detail?: string }
+export interface ReceiptLine { name: string; quantity: number; unit_price: string; total: string; detail?: string; of?: string }
 export interface ReceiptTax { name: string; rate: string; base: string; amount: string }
 
 // What a receipt says, read from its signed text.
@@ -47,6 +47,9 @@ export interface ReceiptBody {
 	currency: string;
 	original: string;
 	offline: boolean;
+	// a tip (outside the total) and a share of a table's bill, when the ticket has them
+	tips: { type: string; amount: string }[];
+	share: { bill: string; before: string } | null;
 }
 
 export function receiptBody(r: PosReceipt): ReceiptBody {
@@ -56,7 +59,7 @@ export function receiptBody(r: PosReceipt): ReceiptBody {
 	const arr = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 	return {
 		created: typeof p.created_at === 'number' ? p.created_at : r.received * 1000,
-		lines: arr<Record<string, unknown>>(p.lines).map((l) => ({ name: str(l.name), quantity: Number(l.quantity) || 0, unit_price: str(l.unit_price, '0'), total: str(l.total, '0'), ...(str(l.detail) ? { detail: str(l.detail) } : {}) })),
+		lines: arr<Record<string, unknown>>(p.lines).map((l) => ({ name: str(l.name), quantity: Number(l.quantity) || 0, unit_price: str(l.unit_price, '0'), total: str(l.total, '0'), ...(str(l.detail) ? { detail: str(l.detail) } : {}), ...(str(l.of) ? { of: str(l.of) } : {}) })),
 		taxes: arr<Record<string, unknown>>(p.taxes).map((t) => ({ name: str(t.name), rate: str(t.rate, '0'), base: str(t.base, '0'), amount: str(t.amount, '0') })),
 		tenders: arr<PosTender>(p.tenders),
 		total: str(p.total, '0'),
@@ -66,6 +69,8 @@ export function receiptBody(r: PosReceipt): ReceiptBody {
 		currency: str(p.currency),
 		original: str(p.original),
 		offline: p.offline === true,
+		tips: arr<Record<string, unknown>>(p.tips).map((x) => ({ type: str(x.type), amount: str(x.amount, '0') })),
+		share: p.share && typeof p.share === 'object' ? { bill: str((p.share as Record<string, unknown>).bill, '0'), before: str((p.share as Record<string, unknown>).before, '0') } : null,
 	};
 }
 
@@ -130,6 +135,8 @@ export interface PosReportTotals {
 	flags: { offline: number; queued: number; price_difference: number; no_order: number };
 	movements: { count: number; in: string; out: string; drop: string };
 	cancellations: { count: number; total: string };
+	// tips: paid with the tenders above, not sales (shops from round 3 on)
+	tips?: { count: number; total: string; tenders: { type: string; amount: string }[] };
 }
 
 export interface PosSessionReport {

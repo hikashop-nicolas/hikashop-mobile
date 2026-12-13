@@ -111,6 +111,8 @@ export const messages: Partial<Messages> = {
 	'pos.report.discount': "التخفيضات",
 	'pos.report.tenders': "المدفوعات",
 	'pos.retry': "حاول مرة أخرى",
+	'pos.split.paid': "ثم الدفع",
+	'pos.split.shareChip': "انشر",
 	'pos.tables.state.free': "مجاني",
 	'pos.tables.status.cancelled': "الغاء",
 	'pos.tables.status.sent': "جديد",
