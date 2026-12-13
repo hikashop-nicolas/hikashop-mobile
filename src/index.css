@@ -4,6 +4,8 @@
 * { box-sizing: border-box; }
 
 html, body, #root { height: 100%; }
+/* Landscape puts the navigation bar and the camera cutout at the sides: keep every screen clear of them. */
+#root { padding-left: env(safe-area-inset-left, 0); padding-right: env(safe-area-inset-right, 0); }
 
 body {
 	margin: 0;
