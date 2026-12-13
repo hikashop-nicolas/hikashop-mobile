@@ -35,6 +35,13 @@ describe('refused basket', () => {
 		expect(notes[9]).toBeUndefined();
 		expect(Object.values(notes).join(' ')).not.toMatch(/enough stock/);
 	});
+	it('reads the stock left from the catalogue when the shop dropped the whole line', () => {
+		const stock: Record<number, number> = { 7: 2, 8: 0, 9: -1 };
+		const notes = refusedLines(basket, { messages: [], lines: [] }, t, (id) => stock[id]);
+		expect(notes[7]).toBe(translate('de-DE', 'product.inStock', { count: 2 }));
+		expect(notes[8]).toBe(translate('de-DE', 'pos.sell.outOfStock'));
+		expect(notes[9]).toBe(translate('de-DE', 'pos.sell.outOfStock'));
+	});
 	it('flags only the named lines when an older shop sends no quantities', () => {
 		const notes = refusedLines(basket, { messages: [{ message: 'x', product: 8 }] }, t);
 		expect(Object.keys(notes)).toEqual(['8']);

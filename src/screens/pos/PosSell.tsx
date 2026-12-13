@@ -54,7 +54,7 @@ export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce: numb
 			}).catch((e) => {
 				if (!alive) return;
 				if (codeOf(e) === 'network') { reach.current(false); setState(local()); return; }
-				const notes = e instanceof ApiError && e.code === 'basket_refused' ? refusedLines(basket, e.details, t) : {};
+				const notes = e instanceof ApiError && e.code === 'basket_refused' ? refusedLines(basket, e.details, t, (id) => catalog.items.get(id)?.quantity) : {};
 				setState({ quote: null, pricing: false, error: posError(t, codeOf(e)), lineNotes: notes, offline: false });
 			});
 		}, 250);
@@ -67,7 +67,9 @@ export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce: numb
 
 // What the shop could fill of each refused line, in the app's words. The shop's own sentences are
 // in its language, not the merchant's, so they stay out: its `lines` (product -> quantity) say enough.
-export function refusedLines(basket: Basket, details: unknown, t: TFunc): Record<number, string> {
+// HikaShop drops a line it cannot fill in full rather than lowering it, so a 0 there can still
+// mean "some left": the catalogue's stock, when it knows, says how many.
+export function refusedLines(basket: Basket, details: unknown, t: TFunc, stockOf?: (product: number) => number | undefined): Record<number, string> {
 	const d = details as { messages?: { product?: number }[]; lines?: Record<string, number> | unknown[] } | undefined;
 	// an empty PHP array arrives as [], which is "nothing can be sold"; no lines at all says nothing
 	const known = d?.lines !== undefined;
@@ -79,7 +81,9 @@ export function refusedLines(basket: Basket, details: unknown, t: TFunc): Record
 	for (const [id, want] of Object.entries(asked)) {
 		const product = Number(id);
 		if (!known) { if (named.has(product)) out[product] = t('pos.error.basket_refused'); continue; }
-		const left = Number(can[id] ?? 0);
+		let left = Number(can[id] ?? 0);
+		const stock = stockOf?.(product);
+		if (left <= 0 && stock !== undefined && stock > 0 && stock < want) left = stock;
 		if (left >= want && !named.has(product)) continue;
 		out[product] = left > 0 && left < want ? t('product.inStock', { count: left }) : left <= 0 ? t('pos.sell.outOfStock') : t('pos.error.basket_refused');
 	}
