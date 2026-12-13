@@ -1,16 +1,8 @@
 import { useState } from 'react';
 import { useT } from '../../i18n';
 import { Field } from '../../ui';
-import { fromUnits, parseAmount, toUnits } from '../../core';
+import { countDrawer, denominationsFor, parseAmount } from '../../core';
 import type { PosDenomination } from '../../core';
-
-// Notes and coins, largest first; those finer than the currency's smallest coin are left out.
-const VALUES = [500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01];
-
-export function denominationsFor(decimals: number, increment: number): number[] {
-	const smallest = Math.max(10 ** -decimals, increment || 0);
-	return VALUES.filter((v) => v >= smallest - 1e-9);
-}
 
 export interface CashCount {
 	units: number;
@@ -20,9 +12,10 @@ export interface CashCount {
 }
 
 // Counting a drawer by note and coin, which is what the operator is physically doing, or typing
-// the amount when that is quicker.
-export function CashCounter({ value, onChange, decimals = 2, increment = 0, format, label }: {
+// the amount when that is quicker. A currency with no known notes and coins is typed only.
+export function CashCounter({ value, onChange, currency, decimals = 2, increment = 0, format, label }: {
 	value: CashCount;
+	currency?: string;
 	onChange: (c: CashCount) => void;
 	decimals?: number;
 	increment?: number;
@@ -30,36 +23,28 @@ export function CashCounter({ value, onChange, decimals = 2, increment = 0, form
 	label: string;
 }) {
 	const t = useT();
-	const [byCoin, setByCoin] = useState(true);
+	const values = denominationsFor(currency, decimals, increment);
+	const [pickedByCoin, setByCoin] = useState(true);
+	const byCoin = pickedByCoin && values.length > 0;
 	const [counts, setCounts] = useState<Record<string, string>>({});
 	const [typed, setTyped] = useState('');
-	const values = denominationsFor(decimals, increment);
 
 	function fromCounts(next: Record<string, string>) {
 		setCounts(next);
-		let units = 0;
-		const denominations: PosDenomination[] = [];
-		for (const v of values) {
-			const n = parseInt(next[v] ?? '', 10);
-			if (!(n > 0)) continue;
-			const value = fromUnits(toUnits(v.toFixed(5)));
-			units += toUnits(value) * n;
-			denominations.push({ value, count: n });
-		}
-		onChange({ units, denominations, entered: values.some((v) => (next[v] ?? '') !== '') });
+		onChange(countDrawer(values, next));
 	}
 
 	return (
 		<fieldset className="hk-pos-cash">
 			<legend className="hk-pos-label">{label}</legend>
-			<div className="hk-pos-chips" role="group">
+			{values.length > 0 && <div className="hk-pos-chips" role="group">
 				<button type="button" className={`hk-chip${byCoin ? ' hk-on' : ''}`} aria-pressed={byCoin} onClick={() => { setByCoin(true); fromCounts(counts); }}>{t('pos.cash.byCoin')}</button>
 				<button type="button" className={`hk-chip${!byCoin ? ' hk-on' : ''}`} aria-pressed={!byCoin} onClick={() => { setByCoin(false); onChange({ units: parseAmount(typed, decimals) ?? 0, entered: typed.trim() !== '' }); }}>{t('pos.cash.byAmount')}</button>
-			</div>
+			</div>}
 			{byCoin ? (
 				<div className="hk-pos-coins">
 					{values.map((v) => {
-						const shown = format(toUnits(v.toFixed(5)));
+						const shown = format(v);
 						return (
 							<label key={v} className="hk-pos-coin">
 								<span>{shown}</span>

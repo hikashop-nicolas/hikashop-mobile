@@ -120,7 +120,7 @@ export function PosOpen({ currency, decimals, increment, onOpened, onKeyMissing 
 			</section>
 
 			<section className="hk-pos-step">
-				<CashCounter label={t('pos.open.float')} value={float} onChange={setFloat} decimals={decimals} increment={increment} format={money} />
+				<CashCounter label={t('pos.open.float')} value={float} onChange={setFloat} currency={currency} decimals={decimals} increment={increment} format={money} />
 				<p className="hk-muted hk-pos-hint">{t('pos.open.floatHint')}</p>
 			</section>
 
