@@ -234,7 +234,7 @@ describe('Point of sale', () => {
 		cy.get('.hk-modal').within(() => {
 			cy.contains('TRAINING: not a sale').should('be.visible');
 			cy.get('.hk-pos-quickbtn').first().click();
-			cy.contains('button', 'Record the sale').click();
+			cy.contains('button', 'Record the training ticket').click();
 			cy.contains(new RegExp(`Ticket ${env('posRegister')}-F\\d+`), { timeout: 20000 }).should('be.visible');
 			cy.contains('TRAINING: not a sale').should('be.visible');
 		});
