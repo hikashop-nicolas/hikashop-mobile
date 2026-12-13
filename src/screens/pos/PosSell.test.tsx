@@ -6,6 +6,8 @@ import { I18nProvider } from '../../i18n';
 import { StoreContext } from '../../app/store-context';
 import { Cart, type QuoteState } from './PosSell';
 import { EMPTY_BASKET, type Basket } from '../../core/pos';
+import { CurrencyProvider } from '../../ui';
+import type { Currency } from '../../core';
 
 const quote = { quote: null, pricing: false, error: '', lineNotes: {} } as unknown as QuoteState;
 
@@ -40,5 +42,28 @@ describe('Cart coupon box', () => {
 		expect(box()).toBeNull();
 		fireEvent.click(screen.getByRole('button', { name: /coupon/i }));
 		expect(box()!.value).toBe('');
+	});
+});
+
+const EUR: Currency = { id: 1, code: 'EUR', symbol: '€', name: 'Euro', decimals: 2, decimal_sep: ',', thousands_sep: ' ', symbol_before: false, space: true, rounding_increment: 0 };
+const USD: Currency = { id: 2, code: 'USD', symbol: '$', name: 'US dollar', decimals: 2, decimal_sep: '.', thousands_sep: ',', symbol_before: true, space: false, rounding_increment: 0 };
+
+describe('Cart total of a refused basket', () => {
+	const value = { client: null, active: { id: 's1' }, ready: true } as unknown as NonNullable<React.ContextType<typeof StoreContext>>;
+	const refused = { quote: null, pricing: false, error: 'refused', lineNotes: { 1: 'Out of stock' }, offline: false } as QuoteState;
+	const basket: Basket = { ...EMPTY_BASKET, lines: [{ product: 1, quantity: 3, label: 'Book' }] };
+	const total = (currencies: Currency[]) => {
+		const { container } = render(<I18nProvider><StoreContext.Provider value={value}><CurrencyProvider currencies={currencies}>
+			<Cart basket={basket} onChange={() => {}} quote={refused} currency="EUR" onPay={() => {}} onClear={() => {}} />
+		</CurrencyProvider></StoreContext.Provider></I18nProvider>);
+		return container.querySelector('.hk-pos-total span:last-child')?.textContent;
+	};
+
+	it('says zero in the session currency, not in another one the shop has', () => {
+		expect(total([USD, EUR])).toBe('0,00 €');
+	});
+
+	it('never borrows a dollar sign before the currencies are loaded', () => {
+		expect(total([])).not.toContain('$');
 	});
 });
