@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { RefObject } from 'react';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner } from '../../ui';
@@ -19,7 +20,7 @@ type Run =
 
 // A card payment on a reader: pick the reader, present the card, wait, then the payment goes on
 // the ticket. The same key is sent again after a lost answer, so the card is never charged twice.
-export function PosCardPay({ setup, units, tip, money, training, saleKey, onTaken, onBack }: {
+export function PosCardPay({ setup, units, tip, money, training, saleKey, onTaken, onBack, leaveRef }: {
 	setup: PosCardSetup;
 	// what goes on the reader, the tip included, and the part of it that is a tip
 	units: number;
@@ -29,6 +30,8 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 	saleKey: string;
 	onTaken: (p: Payment) => void;
 	onBack: () => void;
+	// Set to what "other payment" does, for the window's close: false while a card is being read.
+	leaveRef?: RefObject<(() => Promise<boolean>) | null>;
 }) {
 	const { client } = useStores();
 	const t = useT();
@@ -125,10 +128,19 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 	}
 
 	// A declined payment is cancelled on the reader before another way to pay, so the reader is free again.
-	async function giveUp(p: PosCardPayment) {
+	async function giveUp(p: PosCardPayment): Promise<boolean> {
 		setBusy(true);
-		try { if (reader?.reader.phone) await cancelOnPhone(); await client!.posCardCancel(p.id); onBack(); } catch (e) { setRun({ kind: 'error', message: posError(t, codeOf(e)) }); } finally { setBusy(false); }
+		try { if (reader?.reader.phone) await cancelOnPhone(); await client!.posCardCancel(p.id); return true; } catch (e) { setRun({ kind: 'error', message: posError(t, codeOf(e)) }); return false; } finally { setBusy(false); }
 	}
+
+	useEffect(() => {
+		if (!leaveRef) return;
+		leaveRef.current = async () => {
+			if (busy || run.kind === 'waiting' || run.kind === 'starting') return false;
+			if (run.kind === 'stopped' && run.payment.state === 'declined') return giveUp(run.payment);
+			return true;
+		};
+	});
 
 	if (training) {
 		return (
@@ -174,7 +186,7 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 				{p.state === 'declined' && <Button variant="pri" block disabled={busy} onClick={() => void (reader?.reader.phone ? onPhone({ ...p, state: 'waiting' }) : act(() => client!.posCardRetry(p.id)))}>{t('pos.card.retry')}</Button>}
 				{p.state === 'declined' && <Button block disabled={busy} onClick={() => void act(() => client!.posCardCancel(p.id))}>{t('pos.card.cancel')}</Button>}
 				{p.state !== 'declined' && <Button variant="pri" block onClick={() => setRun({ kind: 'pick' })}>{t('pos.card.again')}</Button>}
-				<Button block disabled={busy} onClick={() => (p.state === 'declined' ? void giveUp(p) : onBack())}>{t('pos.card.back')}</Button>
+				<Button block disabled={busy} onClick={() => (p.state === 'declined' ? void giveUp(p).then((ok) => { if (ok) onBack(); }) : onBack())}>{t('pos.card.back')}</Button>
 			</div>
 		);
 	}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Modal } from '../../ui';
@@ -108,6 +108,13 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 		if (cardRun || voiding) return;
 		if (await giveBack(payments)) onClose();
 	}
+	// Closing during a card attempt first lets go of it, as "other payment" does.
+	const leaveCard = useRef<(() => Promise<boolean>) | null>(null);
+	async function closeFromCard() {
+		if (voiding || !(await (leaveCard.current?.() ?? Promise.resolve(true)))) return;
+		setCardRun(null);
+		if (await giveBack(payments)) onClose();
+	}
 
 	if (phase.kind === 'done') {
 		const r = phase.result;
@@ -148,7 +155,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 
 	const sending = phase.kind === 'sending';
 	return (
-		<Modal title={t('pos.tender.title')} onClose={sending || cardRun ? () => undefined : () => void close()} size="wide">
+		<Modal title={t('pos.tender.title')} onClose={sending ? () => undefined : cardRun ? () => void closeFromCard() : () => void close()} size="wide">
 			<div className="hk-pos-tender">
 				<div className="hk-pos-due">
 					<span className="hk-pos-label">{t('pos.tender.due')}</span>
@@ -197,7 +204,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 				{cardRun && cards ? (
 					<PosCardPay setup={cards} units={cardRun.units} tip={cardRun.tip} money={money} training={training} saleKey={saleKey}
 						onTaken={(p) => { setPayments((list) => [...list, p]); setCardRun(null); }}
-						onBack={() => setCardRun(null)} />
+						onBack={() => setCardRun(null)} leaveRef={leaveCard} />
 				) : s.complete ? (
 					<div className="hk-pos-receipt">
 						{s.change > 0 ? (<>
