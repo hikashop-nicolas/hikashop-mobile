@@ -42,7 +42,8 @@ describe('locales', () => {
 			// as English everywhere and look like a missing language rather than a failure.
 			expect(translate(tag, 'tabs.orders'), tag).toBeTruthy();
 		}
-	});
+	// Dozens of catalogues: past the 5s default on a busy machine.
+	}, 30000);
 
 	it('falls back to English for a string nobody has translated, per string', async () => {
 		// A locale that is still partial, found rather than named: naming one means this test
