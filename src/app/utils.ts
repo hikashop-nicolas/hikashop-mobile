@@ -1,3 +1,5 @@
+import { dateLocale } from '../i18n';
+
 export function normalizeUrl(input: string): string {
 	let s = input.trim();
 	if (!s) return s;
@@ -28,5 +30,5 @@ export function deviceName(): string {
 
 export function fmtDate(ts: number, locale?: string): string {
 	if (!ts) return '-';
-	return new Date(ts * 1000).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' });
+	return new Date(ts * 1000).toLocaleString(locale ? dateLocale(locale) : undefined, { dateStyle: 'medium', timeStyle: 'short' });
 }

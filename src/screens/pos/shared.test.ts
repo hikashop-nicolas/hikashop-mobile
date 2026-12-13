@@ -13,6 +13,12 @@ describe('till clock', () => {
 		expect(fr).not.toMatch(/AM|PM/);
 		expect(dateTime(at * 1000, 'de-DE')).not.toMatch(/AM|PM/);
 	});
+	it('writes English dates the British way, day first and in 24 hours', () => {
+		const d = dateTime(Date.UTC(2026, 11, 13, 12, 0), 'en');
+		expect(d).toMatch(/^13\/12\/2026/);
+		expect(d).not.toMatch(/AM|PM/);
+		expect(clockTime(at, 'en')).not.toMatch(/AM|PM/);
+	});
 });
 
 describe('refused basket', () => {

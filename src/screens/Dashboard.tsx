@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStores } from '../app/store-context';
 import { useCached } from '../app/use-cached';
-import { useT, tError, useI18n } from '../i18n';
+import { useT, tError, useI18n, dateLocale } from '../i18n';
 import type { DashboardStats } from '../core';
 import { Screen, StatCard, Spinner, Money, AreaChart, BarList, StoreLogo } from '../ui';
 import { formatMoney, useCurrency, useRoundCalculations } from '../ui/currency';
@@ -9,7 +9,7 @@ import { formatMoney, useCurrency, useRoundCalculations } from '../ui/currency';
 // A point is labelled by what it covers: an hour of today, a day, or the week it starts. The
 // axis only has room for the short form of any of them.
 function pointLabel(value: string, granularity: 'hour' | 'day' | 'week', locale: string): string {
-	const tag = locale === 'fr' ? 'fr-FR' : 'en-GB';
+	const tag = dateLocale(locale);
 	// 'YYYY-MM-DD HH:00' for an hour, 'YYYY-MM-DD' otherwise. Both parse with a T separator.
 	const d = new Date(value.includes(' ') ? value.replace(' ', 'T') : `${value}T00:00:00`);
 	if (Number.isNaN(d.getTime())) return value;

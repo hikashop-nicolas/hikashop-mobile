@@ -76,6 +76,12 @@ function interpolate(s: string, params?: TParams): string {
 	return s.replace(/\{(\w+)\}/g, (_, k: string) => (k in params ? String(params[k]) : `{${k}}`));
 }
 
+// The tag dates and times are written with. The app's English is British English, so it reads
+// 13/12/2026, 19:58 rather than the US 12/13/2026, 07:58 PM; the other catalogues name their region.
+export function dateLocale(locale: string): string {
+	return locale === 'en' ? 'en-GB' : locale;
+}
+
 // Resolve a key for a locale: plural-aware (via a `count` param and `.one`/`.other` keys),
 // falling back to the plain key, then to English, then to the key string itself.
 export function translate(locale: string, key: string, params?: TParams): string {
