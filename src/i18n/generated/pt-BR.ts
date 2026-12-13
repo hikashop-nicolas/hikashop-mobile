@@ -578,7 +578,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Assinatura fiscal: assinada",
 	'pos.fiscal.waiting': "Aguardando a assinatura fiscal",
 	'pos.keyConflict.repair': "Associar este caixa novamente",
-	'pos.keyConflict.text': "A loja já tem uma chave de assinatura para este caixa, e não é a deste navegador: o caixa foi configurado em outro navegador ou em outro dispositivo, ou os dados deste navegador foram apagados. A loja nunca substitui a chave de um caixa, então os tíquetes não podem ser assinados aqui. Associe este caixa novamente com um novo código da administração da loja. Os tíquetes já enviados continuam válidos.",
+	'pos.keyConflict.text': "A loja já tem uma chave de assinatura para este caixa, e não é a que está salva aqui: o caixa foi configurado em outro dispositivo ou em outro navegador, ou os dados salvos aqui foram apagados. A loja nunca substitui a chave de um caixa, então os tíquetes não podem ser assinados aqui. Associe este caixa novamente com um novo código da administração da loja. Os tíquetes já enviados continuam válidos.",
 	'pos.leave': "Sair do caixa",
 	'pos.loading': "Iniciando o caixa…",
 	'pos.menu.cash': "Entradas e saídas de dinheiro",

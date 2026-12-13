@@ -583,7 +583,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Fiskalni potpis: potpisano",
 	'pos.fiscal.waiting': "Čeka se fiskalni potpis",
 	'pos.keyConflict.repair': "Ponovo upari kasu",
-	'pos.keyConflict.text': "Prodavnica već ima ključ za potpisivanje za ovu kasu, i to nije ključ iz ovog pregledača: kasa je podešena u drugom pregledaču ili na drugom uređaju, ili su podaci ovog pregledača obrisani. Prodavnica nikada ne zamjenjuje ključ kase, pa se računi ovdje ne mogu potpisivati. Ponovo uparite ovu kasu novim kodom iz administracije prodavnice. Već poslati računi ostaju važeći.",
+	'pos.keyConflict.text': "Prodavnica već ima ključ za potpisivanje za ovu kasu, i to nije ključ sačuvan ovdje: kasa je podešena na drugom uređaju ili u drugom pregledaču, ili su podaci sačuvani ovdje obrisani. Prodavnica nikada ne zamjenjuje ključ kase, pa se računi ovdje ne mogu potpisivati. Ponovo uparite ovu kasu novim kodom iz administracije prodavnice. Već poslati računi ostaju važeći.",
 	'pos.leave': "Napusti kasu",
 	'pos.loading': "Pokretanje kase…",
 	'pos.menu.cash': "Uplate i isplate gotovine",

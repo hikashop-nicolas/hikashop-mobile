@@ -575,7 +575,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Sinatura fiscal: asinada",
 	'pos.fiscal.waiting': "Á espera da sinatura fiscal",
 	'pos.keyConflict.repair': "Volver vincular esta caixa",
-	'pos.keyConflict.text': "A tenda xa ten unha chave de sinatura para esta caixa, e non é a deste navegador: a caixa configurouse noutro navegador ou noutro dispositivo, ou borráronse os datos deste navegador. A tenda nunca substitúe a chave dunha caixa, así que aquí non se poden asinar tiques. Volva vincular esta caixa cun código novo da administración da tenda. Os tiques xa enviados seguen sendo válidos.",
+	'pos.keyConflict.text': "A tenda xa ten unha chave de sinatura para esta caixa, e non é a gardada aquí: a caixa configurouse noutro dispositivo ou noutro navegador, ou borráronse os datos gardados aquí. A tenda nunca substitúe a chave dunha caixa, así que aquí non se poden asinar tiques. Volva vincular esta caixa cun código novo da administración da tenda. Os tiques xa enviados seguen sendo válidos.",
 	'pos.leave': "Saír da caixa",
 	'pos.loading': "Iniciando a caixa…",
 	'pos.menu.cash': "Entradas e saídas de efectivo",

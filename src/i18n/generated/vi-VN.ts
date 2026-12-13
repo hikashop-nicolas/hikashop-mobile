@@ -572,7 +572,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Chữ ký tài chính: đã ký",
 	'pos.fiscal.waiting': "Đang chờ chữ ký tài chính",
 	'pos.keyConflict.repair': "Ghép nối lại quầy này",
-	'pos.keyConflict.text': "Cửa hàng đã có một khóa ký cho quầy thu ngân này, và đó không phải khóa trong trình duyệt này: quầy đã được thiết lập trong một trình duyệt khác hoặc trên một thiết bị khác, hoặc dữ liệu của trình duyệt này đã bị xóa. Cửa hàng không bao giờ thay khóa của một quầy, nên không thể ký hóa đơn ở đây. Hãy ghép nối lại quầy này bằng một mã mới từ trang quản trị cửa hàng. Các hóa đơn đã gửi vẫn còn hiệu lực.",
+	'pos.keyConflict.text': "Cửa hàng đã có một khóa ký cho quầy thu ngân này, và đó không phải khóa được lưu ở đây: quầy đã được thiết lập trên một thiết bị khác hoặc trong một trình duyệt khác, hoặc dữ liệu được lưu ở đây đã bị xóa. Cửa hàng không bao giờ thay khóa của một quầy, nên không thể ký hóa đơn ở đây. Hãy ghép nối lại quầy này bằng một mã mới từ trang quản trị cửa hàng. Các hóa đơn đã gửi vẫn còn hiệu lực.",
 	'pos.leave': "Rời quầy thu ngân",
 	'pos.loading': "Đang khởi động quầy thu ngân…",
 	'pos.menu.cash': "Nộp và rút tiền mặt",

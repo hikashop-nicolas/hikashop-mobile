@@ -572,7 +572,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Tanda tangan fiskal: ditandatangani",
 	'pos.fiscal.waiting': "Menunggu tanda tangan fiskal",
 	'pos.keyConflict.repair': "Pasangkan lagi kasir ini",
-	'pos.keyConflict.text': "Toko sudah memiliki kunci tanda tangan untuk kasir ini, dan itu bukan kunci di browser ini: kasir disiapkan di browser lain atau di perangkat lain, atau data browser ini telah dihapus. Toko tidak pernah mengganti kunci kasir, jadi struk tidak dapat ditandatangani di sini. Pasangkan lagi kasir ini dengan kode baru dari halaman admin toko. Struk yang sudah dikirim tetap berlaku.",
+	'pos.keyConflict.text': "Toko sudah memiliki kunci tanda tangan untuk kasir ini, dan itu bukan kunci yang tersimpan di sini: kasir disiapkan di perangkat lain atau di browser lain, atau data yang tersimpan di sini telah dihapus. Toko tidak pernah mengganti kunci kasir, jadi struk tidak dapat ditandatangani di sini. Pasangkan lagi kasir ini dengan kode baru dari halaman admin toko. Struk yang sudah dikirim tetap berlaku.",
 	'pos.leave': "Keluar dari kasir",
 	'pos.loading': "Memulai kasir…",
 	'pos.menu.cash': "Kas masuk dan keluar",

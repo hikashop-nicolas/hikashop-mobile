@@ -571,7 +571,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Tandatangan fiskal: ditandatangani",
 	'pos.fiscal.waiting': "Menunggu tandatangan fiskal",
 	'pos.keyConflict.repair': "Gandingkan semula daftar tunai",
-	'pos.keyConflict.text': "Kedai sudah mempunyai kunci tandatangan untuk daftar tunai ini, dan ia bukan kunci dalam pelayar ini: daftar tunai disediakan dalam pelayar lain atau pada peranti lain, atau data pelayar ini telah dipadam. Kedai tidak pernah menggantikan kunci daftar tunai, jadi tiket tidak boleh ditandatangani di sini. Gandingkan semula daftar tunai ini dengan kod baharu daripada pentadbiran kedai. Tiket yang sudah dihantar kekal sah.",
+	'pos.keyConflict.text': "Kedai sudah mempunyai kunci tandatangan untuk daftar tunai ini, dan ia bukan kunci yang disimpan di sini: daftar tunai disediakan pada peranti lain atau dalam pelayar lain, atau data yang disimpan di sini telah dipadam. Kedai tidak pernah menggantikan kunci daftar tunai, jadi tiket tidak boleh ditandatangani di sini. Gandingkan semula daftar tunai ini dengan kod baharu daripada pentadbiran kedai. Tiket yang sudah dihantar kekal sah.",
 	'pos.leave': "Keluar dari daftar tunai",
 	'pos.loading': "Memulakan daftar tunai…",
 	'pos.menu.cash': "Tunai masuk dan keluar",

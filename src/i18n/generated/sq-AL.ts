@@ -575,7 +575,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Nënshkrimi fiskal: i nënshkruar",
 	'pos.fiscal.waiting': "Në pritje të nënshkrimit fiskal",
 	'pos.keyConflict.repair': "Çifto përsëri arkën",
-	'pos.keyConflict.text': "Dyqani ka tashmë një çelës nënshkrimi për këtë arkë, dhe nuk është ai i këtij shfletuesi: arka u konfigurua në një shfletues tjetër ose në një pajisje tjetër, ose të dhënat e këtij shfletuesi u fshinë. Dyqani nuk e zëvendëson kurrë çelësin e një arke, ndaj këtu nuk mund të nënshkruhen kuponë. Çiftojeni përsëri këtë arkë me një kod të ri nga administrimi i dyqanit. Kuponët e dërguar tashmë mbeten të vlefshëm.",
+	'pos.keyConflict.text': "Dyqani ka tashmë një çelës nënshkrimi për këtë arkë, dhe nuk është ai i ruajtur këtu: arka u konfigurua në një pajisje tjetër ose në një shfletues tjetër, ose të dhënat e ruajtura këtu u fshinë. Dyqani nuk e zëvendëson kurrë çelësin e një arke, ndaj këtu nuk mund të nënshkruhen kuponë. Çiftojeni përsëri këtë arkë me një kod të ri nga administrimi i dyqanit. Kuponët e dërguar tashmë mbeten të vlefshëm.",
 	'pos.leave': "Dil nga arka",
 	'pos.loading': "Po niset arka…",
 	'pos.menu.cash': "Hyrje dhe dalje parash",

@@ -578,7 +578,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Firma fiscale: firmato",
 	'pos.fiscal.waiting': "In attesa della firma fiscale",
 	'pos.keyConflict.repair': "Associa di nuovo la cassa",
-	'pos.keyConflict.text': "Il negozio ha già una chiave di firma per questa cassa, e non è quella di questo browser: la cassa è stata configurata in un altro browser o su un altro dispositivo, oppure i dati di questo browser sono stati cancellati. Il negozio non sostituisce mai la chiave di una cassa, quindi qui non si possono firmare scontrini. Associ di nuovo questa cassa con un nuovo codice preso dall'amministrazione del negozio. Gli scontrini già inviati restano validi.",
+	'pos.keyConflict.text': "Il negozio ha già una chiave di firma per questa cassa, e non è quella salvata qui: la cassa è stata configurata su un altro dispositivo o in un altro browser, oppure i dati salvati qui sono stati cancellati. Il negozio non sostituisce mai la chiave di una cassa, quindi qui non si possono firmare scontrini. Associ di nuovo questa cassa con un nuovo codice preso dall'amministrazione del negozio. Gli scontrini già inviati restano validi.",
 	'pos.leave': "Esci dalla cassa",
 	'pos.loading': "Avvio della cassa…",
 	'pos.menu.cash': "Entrate e uscite di contanti",

@@ -575,7 +575,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Verotuksellinen allekirjoitus: allekirjoitettu",
 	'pos.fiscal.waiting': "Odotetaan verotuksellista allekirjoitusta",
 	'pos.keyConflict.repair': "Liitä kassa uudelleen",
-	'pos.keyConflict.text': "Kaupalla on jo allekirjoitusavain tälle kassalle, eikä se ole tämän selaimen avain: kassa otettiin käyttöön toisessa selaimessa tai toisella laitteella, tai tämän selaimen tiedot on poistettu. Kauppa ei koskaan vaihda kassan avainta, joten kuitteja ei voi allekirjoittaa täällä. Liitä tämä kassa uudelleen uudella koodilla kaupan hallinnasta. Jo lähetetyt kuitit pysyvät voimassa.",
+	'pos.keyConflict.text': "Kaupalla on jo allekirjoitusavain tälle kassalle, eikä se ole tänne tallennettu avain: kassa otettiin käyttöön toisella laitteella tai toisessa selaimessa, tai tänne tallennetut tiedot on poistettu. Kauppa ei koskaan vaihda kassan avainta, joten kuitteja ei voi allekirjoittaa täällä. Liitä tämä kassa uudelleen uudella koodilla kaupan hallinnasta. Jo lähetetyt kuitit pysyvät voimassa.",
 	'pos.leave': "Poistu kassalta",
 	'pos.loading': "Kassaa käynnistetään…",
 	'pos.menu.cash': "Kassaan panot ja otot",

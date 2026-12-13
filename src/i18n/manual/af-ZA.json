@@ -1068,7 +1068,7 @@
 	"nav.collapse": "Vou die kieslys in",
 	"nav.expand": "Vou die kieslys oop",
 	"pos.menu.more": "Meer aksies",
-	"pos.keyConflict.text": "Die winkel het reeds 'n tekensleutel vir hierdie kas, en dit is nie die een in hierdie blaaier nie: die kas is in 'n ander blaaier of op 'n ander toestel opgestel, of hierdie blaaier se data is uitgevee. Die winkel vervang nooit 'n kas se sleutel nie, dus kan kwitansies nie hier geteken word nie. Koppel hierdie kas weer met 'n nuwe kode uit die winkel se agterkantoor. Kwitansies wat reeds gestuur is, bly geldig.",
+	"pos.keyConflict.text": "Die winkel het reeds 'n tekensleutel vir hierdie kas, en dit is nie die een wat hier gestoor is nie: die kas is op 'n ander toestel of in 'n ander blaaier opgestel, of die data wat hier gestoor is, is uitgevee. Die winkel vervang nooit 'n kas se sleutel nie, dus kan kwitansies nie hier geteken word nie. Koppel hierdie kas weer met 'n nuwe kode uit die winkel se agterkantoor. Kwitansies wat reeds gestuur is, bly geldig.",
 	"pos.keyConflict.repair": "Koppel hierdie kas weer",
 	"pos.fiscal.late": "Laat onderteken",
 	"pos.fiscal.qr": "QR-kode van die fiskale handtekening",

@@ -575,7 +575,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Sinadura fiskala: sinatua",
 	'pos.fiscal.waiting': "Sinadura fiskalaren zain",
 	'pos.keyConflict.repair': "Parekatu berriro kutxa hau",
-	'pos.keyConflict.text': "Dendak badu dagoeneko sinadura-gako bat kutxa honetarako, eta ez da nabigatzaile honetakoa: kutxa beste nabigatzaile batean edo beste gailu batean konfiguratu zen, edo nabigatzaile honen datuak ezabatu dira. Dendak ez du inoiz kutxa baten gakoa ordezten, beraz, hemen ezin da tiketik sinatu. Parekatu berriro kutxa hau dendaren administrazioko kode berri batekin. Dagoeneko bidalitako tiketek baliozkoak izaten jarraitzen dute.",
+	'pos.keyConflict.text': "Dendak badu dagoeneko sinadura-gako bat kutxa honetarako, eta ez da hemen gordetakoa: kutxa beste gailu batean edo beste nabigatzaile batean konfiguratu zen, edo hemen gordetako datuak ezabatu dira. Dendak ez du inoiz kutxa baten gakoa ordezten, beraz, hemen ezin da tiketik sinatu. Parekatu berriro kutxa hau dendaren administrazioko kode berri batekin. Dagoeneko bidalitako tiketek baliozkoak izaten jarraitzen dute.",
 	'pos.leave': "Irten kutxatik",
 	'pos.loading': "Kutxa abiarazten…",
 	'pos.menu.cash': "Eskudiru-sarrerak eta -irteerak",

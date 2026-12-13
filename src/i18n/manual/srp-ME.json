@@ -991,7 +991,7 @@
 	"nav.collapse": "Skupi meni",
 	"nav.expand": "Proširi meni",
 	"pos.menu.more": "Više radnji",
-	"pos.keyConflict.text": "Prodavnica već ima ključ za potpisivanje za ovu kasu, i to nije ključ iz ovog pregledača: kasa je podešena u drugom pregledaču ili na drugom uređaju, ili su podaci ovog pregledača obrisani. Prodavnica nikada ne zamjenjuje ključ kase, pa se računi ovdje ne mogu potpisivati. Ponovo uparite ovu kasu novim kodom iz administracije prodavnice. Već poslati računi ostaju važeći.",
+	"pos.keyConflict.text": "Prodavnica već ima ključ za potpisivanje za ovu kasu, i to nije ključ sačuvan ovdje: kasa je podešena na drugom uređaju ili u drugom pregledaču, ili su podaci sačuvani ovdje obrisani. Prodavnica nikada ne zamjenjuje ključ kase, pa se računi ovdje ne mogu potpisivati. Ponovo uparite ovu kasu novim kodom iz administracije prodavnice. Već poslati računi ostaju važeći.",
 	"pos.keyConflict.repair": "Ponovo upari kasu",
 	"pos.fiscal.late": "Naknadno potpisano",
 	"pos.fiscal.qr": "QR kod fiskalnog potpisa",

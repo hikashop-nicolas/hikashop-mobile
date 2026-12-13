@@ -947,7 +947,7 @@
 	"nav.collapse": "Sakļaut izvēlni",
 	"nav.expand": "Izvērst izvēlni",
 	"pos.menu.more": "Citas darbības",
-	"pos.keyConflict.text": "Veikalam jau ir šīs kases parakstīšanas atslēga, un tā nav šīs pārlūkprogrammas atslēga: kase tika iestatīta citā pārlūkprogrammā vai citā ierīcē, vai arī šīs pārlūkprogrammas dati tika izdzēsti. Veikals nekad neaizstāj kases atslēgu, tāpēc šeit nevar parakstīt čekus. Savienojiet šo kasi vēlreiz ar jaunu kodu no veikala administrācijas. Jau nosūtītie čeki paliek derīgi.",
+	"pos.keyConflict.text": "Veikalam jau ir šīs kases parakstīšanas atslēga, un tā nav šeit saglabātā atslēga: kase tika iestatīta citā ierīcē vai citā pārlūkprogrammā, vai arī šeit saglabātie dati tika izdzēsti. Veikals nekad neaizstāj kases atslēgu, tāpēc šeit nevar parakstīt čekus. Savienojiet šo kasi vēlreiz ar jaunu kodu no veikala administrācijas. Jau nosūtītie čeki paliek derīgi.",
 	"pos.keyConflict.repair": "Savienot kasi vēlreiz",
 	"pos.fiscal.late": "Parakstīts novēloti",
 	"pos.fiscal.qr": "Fiskālā paraksta QR kods",

@@ -583,7 +583,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Semnătură fiscală: semnat",
 	'pos.fiscal.waiting': "Se așteaptă semnătura fiscală",
 	'pos.keyConflict.repair': "Asociază din nou casa",
-	'pos.keyConflict.text': "Magazinul are deja o cheie de semnare pentru această casă de marcat, și nu este cea din acest browser: casa a fost configurată în alt browser sau pe alt dispozitiv, ori datele acestui browser au fost șterse. Magazinul nu înlocuiește niciodată cheia unei case de marcat, așa că aici nu se pot semna bonuri. Asociați din nou această casă cu un cod nou din administrarea magazinului. Bonurile deja trimise rămân valabile.",
+	'pos.keyConflict.text': "Magazinul are deja o cheie de semnare pentru această casă de marcat, și nu este cea salvată aici: casa a fost configurată pe alt dispozitiv sau în alt browser, ori datele salvate aici au fost șterse. Magazinul nu înlocuiește niciodată cheia unei case de marcat, așa că aici nu se pot semna bonuri. Asociați din nou această casă cu un cod nou din administrarea magazinului. Bonurile deja trimise rămân valabile.",
 	'pos.leave': "Părăsiți casa de marcat",
 	'pos.loading': "Se pornește casa de marcat…",
 	'pos.menu.cash': "Intrări și ieșiri de numerar",

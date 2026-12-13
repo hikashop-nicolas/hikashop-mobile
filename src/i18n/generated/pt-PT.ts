@@ -578,7 +578,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Assinatura fiscal: assinada",
 	'pos.fiscal.waiting': "A aguardar a assinatura fiscal",
 	'pos.keyConflict.repair': "Associar esta caixa novamente",
-	'pos.keyConflict.text': "A loja já tem uma chave de assinatura para esta caixa, e não é a deste navegador: a caixa foi configurada noutro navegador ou noutro dispositivo, ou os dados deste navegador foram apagados. A loja nunca substitui a chave de uma caixa, por isso não é possível assinar talões aqui. Associe esta caixa novamente com um novo código da administração da loja. Os talões já enviados continuam válidos.",
+	'pos.keyConflict.text': "A loja já tem uma chave de assinatura para esta caixa, e não é a que está guardada aqui: a caixa foi configurada noutro dispositivo ou noutro navegador, ou os dados guardados aqui foram apagados. A loja nunca substitui a chave de uma caixa, por isso não é possível assinar talões aqui. Associe esta caixa novamente com um novo código da administração da loja. Os talões já enviados continuam válidos.",
 	'pos.leave': "Sair da caixa",
 	'pos.loading': "A iniciar a caixa…",
 	'pos.menu.cash': "Entradas e saídas de numerário",

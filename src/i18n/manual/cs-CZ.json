@@ -958,7 +958,7 @@
 	"nav.collapse": "Sbalit nabídku",
 	"nav.expand": "Rozbalit nabídku",
 	"pos.menu.more": "Další akce",
-	"pos.keyConflict.text": "Obchod už má pro tuto pokladnu podpisový klíč a není to ten v tomto prohlížeči: pokladna byla nastavena v jiném prohlížeči nebo na jiném zařízení, nebo byla data tohoto prohlížeče smazána. Obchod klíč pokladny nikdy nenahrazuje, proto zde nelze podepisovat účtenky. Spárujte tuto pokladnu znovu s novým kódem z administrace obchodu. Již odeslané účtenky zůstávají platné.",
+	"pos.keyConflict.text": "Obchod už má pro tuto pokladnu podpisový klíč a není to ten uložený zde: pokladna byla nastavena na jiném zařízení nebo v jiném prohlížeči, nebo byla zde uložená data smazána. Obchod klíč pokladny nikdy nenahrazuje, proto zde nelze podepisovat účtenky. Spárujte tuto pokladnu znovu s novým kódem z administrace obchodu. Již odeslané účtenky zůstávají platné.",
 	"pos.keyConflict.repair": "Znovu spárovat pokladnu",
 	"pos.fiscal.late": "Podepsáno dodatečně",
 	"pos.fiscal.qr": "QR kód fiskálního podpisu",

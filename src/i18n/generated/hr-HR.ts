@@ -583,7 +583,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Fiskalni potpis: potpisano",
 	'pos.fiscal.waiting': "Čeka se fiskalni potpis",
 	'pos.keyConflict.repair': "Ponovno upari blagajnu",
-	'pos.keyConflict.text': "Trgovina već ima potpisni ključ za ovu blagajnu, i to nije ključ iz ovog preglednika: blagajna je postavljena u drugom pregledniku ili na drugom uređaju, ili su podaci ovog preglednika obrisani. Trgovina nikad ne zamjenjuje ključ blagajne, pa se računi ovdje ne mogu potpisivati. Ponovno uparite ovu blagajnu novim kodom iz administracije trgovine. Već poslani računi ostaju valjani.",
+	'pos.keyConflict.text': "Trgovina već ima potpisni ključ za ovu blagajnu, i to nije ključ spremljen ovdje: blagajna je postavljena na drugom uređaju ili u drugom pregledniku, ili su podaci spremljeni ovdje obrisani. Trgovina nikad ne zamjenjuje ključ blagajne, pa se računi ovdje ne mogu potpisivati. Ponovno uparite ovu blagajnu novim kodom iz administracije trgovine. Već poslani računi ostaju valjani.",
 	'pos.leave': "Napusti blagajnu",
 	'pos.loading': "Pokretanje blagajne…",
 	'pos.menu.cash': "Uplate i isplate gotovine",

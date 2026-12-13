@@ -575,7 +575,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Fiskal signatur: signeret",
 	'pos.fiscal.waiting': "Venter på den fiskale signatur",
 	'pos.keyConflict.repair': "Tilknyt kassen igen",
-	'pos.keyConflict.text': "Butikken har allerede en signeringsnøgle for denne kasse, og det er ikke den i denne browser: kassen blev sat op i en anden browser eller på en anden enhed, eller denne browsers data er blevet slettet. Butikken udskifter aldrig en kasses nøgle, så kvitteringer kan ikke signeres her. Tilknyt denne kasse igen med en ny kode fra butikkens administration. Kvitteringer, der allerede er sendt, forbliver gyldige.",
+	'pos.keyConflict.text': "Butikken har allerede en signeringsnøgle for denne kasse, og det er ikke den, der er gemt her: kassen blev sat op på en anden enhed eller i en anden browser, eller de data, der var gemt her, er blevet slettet. Butikken udskifter aldrig en kasses nøgle, så kvitteringer kan ikke signeres her. Tilknyt denne kasse igen med en ny kode fra butikkens administration. Kvitteringer, der allerede er sendt, forbliver gyldige.",
 	'pos.leave': "Forlad kassen",
 	'pos.loading': "Starter kassen…",
 	'pos.menu.cash': "Indbetaling og udbetaling",

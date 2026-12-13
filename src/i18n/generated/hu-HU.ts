@@ -575,7 +575,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Pénzügyi aláírás: aláírva",
 	'pos.fiscal.waiting': "Várakozás a pénzügyi aláírásra",
 	'pos.keyConflict.repair': "Pénztár újrapárosítása",
-	'pos.keyConflict.text': "Az áruháznak már van aláírókulcsa ehhez a pénztárhoz, és az nem az ebben a böngészőben lévő: a pénztárat egy másik böngészőben vagy eszközön állították be, vagy törölték ennek a böngészőnek az adatait. Az áruház soha nem cseréli le egy pénztár kulcsát, ezért itt nem lehet blokkokat aláírni. Párosítsa újra ezt a pénztárat az áruház adminisztrációjából kapott új kóddal. A már elküldött blokkok érvényesek maradnak.",
+	'pos.keyConflict.text': "Az áruháznak már van aláírókulcsa ehhez a pénztárhoz, és az nem az itt tárolt kulcs: a pénztárat egy másik eszközön vagy böngészőben állították be, vagy törölték az itt tárolt adatokat. Az áruház soha nem cseréli le egy pénztár kulcsát, ezért itt nem lehet blokkokat aláírni. Párosítsa újra ezt a pénztárat az áruház adminisztrációjából kapott új kóddal. A már elküldött blokkok érvényesek maradnak.",
 	'pos.leave': "Kilépés a pénztárból",
 	'pos.loading': "Pénztár indítása…",
 	'pos.menu.cash': "Pénzbetét és pénzkivét",

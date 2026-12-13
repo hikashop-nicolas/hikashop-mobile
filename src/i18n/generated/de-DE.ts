@@ -575,7 +575,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Fiskalische Signatur: signiert",
 	'pos.fiscal.waiting': "Warten auf die fiskalische Signatur",
 	'pos.keyConflict.repair': "Kasse erneut verbinden",
-	'pos.keyConflict.text': "Der Shop hat für diese Kasse bereits einen Signaturschlüssel, und es ist nicht der dieses Browsers: Die Kasse wurde in einem anderen Browser oder auf einem anderen Gerät eingerichtet, oder die Daten dieses Browsers wurden gelöscht. Der Shop ersetzt den Schlüssel einer Kasse nie, daher können hier keine Belege signiert werden. Verbinden Sie diese Kasse mit einem neuen Code aus der Shop-Verwaltung erneut. Bereits gesendete Belege bleiben gültig.",
+	'pos.keyConflict.text': "Der Shop hat für diese Kasse bereits einen Signaturschlüssel, und es ist nicht der hier gespeicherte: Die Kasse wurde auf einem anderen Gerät oder in einem anderen Browser eingerichtet, oder die hier gespeicherten Daten wurden gelöscht. Der Shop ersetzt den Schlüssel einer Kasse nie, daher können hier keine Belege signiert werden. Verbinden Sie diese Kasse mit einem neuen Code aus der Shop-Verwaltung erneut. Bereits gesendete Belege bleiben gültig.",
 	'pos.leave': "Kasse verlassen",
 	'pos.loading': "Kasse wird gestartet…",
 	'pos.menu.cash': "Bareinlage und -entnahme",

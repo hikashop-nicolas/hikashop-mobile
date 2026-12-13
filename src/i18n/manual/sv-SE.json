@@ -923,7 +923,7 @@
 	"nav.collapse": "Fäll ihop menyn",
 	"nav.expand": "Fäll ut menyn",
 	"pos.menu.more": "Fler åtgärder",
-	"pos.keyConflict.text": "Butiken har redan en signeringsnyckel för den här kassan, och det är inte den i den här webbläsaren: kassan konfigurerades i en annan webbläsare eller på en annan enhet, eller så har webbläsarens data rensats. Butiken ersätter aldrig en kassas nyckel, så kvitton kan inte signeras här. Koppla kassan på nytt med en ny kod från butikens administration. Kvitton som redan har skickats förblir giltiga.",
+	"pos.keyConflict.text": "Butiken har redan en signeringsnyckel för den här kassan, och det är inte den som är sparad här: kassan konfigurerades på en annan enhet eller i en annan webbläsare, eller så har data som var sparade här rensats. Butiken ersätter aldrig en kassas nyckel, så kvitton kan inte signeras här. Koppla kassan på nytt med en ny kod från butikens administration. Kvitton som redan har skickats förblir giltiga.",
 	"pos.keyConflict.repair": "Koppla kassan på nytt",
 	"pos.fiscal.late": "Signerat i efterhand",
 	"pos.fiscal.qr": "QR-kod för den fiskala signaturen",

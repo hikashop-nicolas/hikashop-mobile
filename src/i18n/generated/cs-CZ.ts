@@ -586,7 +586,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Fiskální podpis: podepsáno",
 	'pos.fiscal.waiting': "Čeká se na fiskální podpis",
 	'pos.keyConflict.repair': "Znovu spárovat pokladnu",
-	'pos.keyConflict.text': "Obchod už má pro tuto pokladnu podpisový klíč a není to ten v tomto prohlížeči: pokladna byla nastavena v jiném prohlížeči nebo na jiném zařízení, nebo byla data tohoto prohlížeče smazána. Obchod klíč pokladny nikdy nenahrazuje, proto zde nelze podepisovat účtenky. Spárujte tuto pokladnu znovu s novým kódem z administrace obchodu. Již odeslané účtenky zůstávají platné.",
+	'pos.keyConflict.text': "Obchod už má pro tuto pokladnu podpisový klíč a není to ten uložený zde: pokladna byla nastavena na jiném zařízení nebo v jiném prohlížeči, nebo byla zde uložená data smazána. Obchod klíč pokladny nikdy nenahrazuje, proto zde nelze podepisovat účtenky. Spárujte tuto pokladnu znovu s novým kódem z administrace obchodu. Již odeslané účtenky zůstávají platné.",
 	'pos.leave': "Opustit pokladnu",
 	'pos.loading': "Spouštění pokladny…",
 	'pos.menu.cash': "Vklady a výběry hotovosti",

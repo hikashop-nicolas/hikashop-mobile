@@ -586,7 +586,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Fiskalinis parašas: pasirašyta",
 	'pos.fiscal.waiting': "Laukiama fiskalinio parašo",
 	'pos.keyConflict.repair': "Iš naujo susieti kasą",
-	'pos.keyConflict.text': "Parduotuvė jau turi šios kasos pasirašymo raktą, ir tai ne šios naršyklės raktas: kasa buvo nustatyta kitoje naršyklėje ar kitame įrenginyje, arba šios naršyklės duomenys buvo ištrinti. Parduotuvė niekada nepakeičia kasos rakto, todėl čia čekių pasirašyti negalima. Iš naujo susiekite šią kasą nauju kodu iš parduotuvės administravimo. Jau išsiųsti čekiai lieka galioti.",
+	'pos.keyConflict.text': "Parduotuvė jau turi šios kasos pasirašymo raktą, ir tai ne čia išsaugotas raktas: kasa buvo nustatyta kitame įrenginyje ar kitoje naršyklėje, arba čia išsaugoti duomenys buvo ištrinti. Parduotuvė niekada nepakeičia kasos rakto, todėl čia čekių pasirašyti negalima. Iš naujo susiekite šią kasą nauju kodu iš parduotuvės administravimo. Jau išsiųsti čekiai lieka galioti.",
 	'pos.leave': "Palikti kasą",
 	'pos.loading': "Paleidžiama kasa…",
 	'pos.menu.cash': "Grynųjų įnešimas ir išėmimas",

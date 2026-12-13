@@ -591,7 +591,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Podpis fiskalny: podpisano",
 	'pos.fiscal.waiting': "Oczekiwanie na podpis fiskalny",
 	'pos.keyConflict.repair': "Sparuj kasę ponownie",
-	'pos.keyConflict.text': "Sklep ma już klucz podpisu dla tej kasy i nie jest to klucz z tej przeglądarki: kasę skonfigurowano w innej przeglądarce lub na innym urządzeniu albo dane tej przeglądarki zostały usunięte. Sklep nigdy nie zastępuje klucza kasy, więc tutaj nie można podpisywać paragonów. Sparuj tę kasę ponownie nowym kodem z panelu administracyjnego sklepu. Już wysłane paragony pozostają ważne.",
+	'pos.keyConflict.text': "Sklep ma już klucz podpisu dla tej kasy i nie jest to klucz zapisany tutaj: kasę skonfigurowano na innym urządzeniu lub w innej przeglądarce albo dane zapisane tutaj zostały usunięte. Sklep nigdy nie zastępuje klucza kasy, więc tutaj nie można podpisywać paragonów. Sparuj tę kasę ponownie nowym kodem z panelu administracyjnego sklepu. Już wysłane paragony pozostają ważne.",
 	'pos.leave': "Wyjdź z kasy",
 	'pos.loading': "Uruchamianie kasy…",
 	'pos.menu.cash': "Wpłaty i wypłaty",

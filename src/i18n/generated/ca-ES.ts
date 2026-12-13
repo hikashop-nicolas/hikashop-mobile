@@ -578,7 +578,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Signatura fiscal: signada",
 	'pos.fiscal.waiting': "S'està esperant la signatura fiscal",
 	'pos.keyConflict.repair': "Torna a vincular aquesta caixa",
-	'pos.keyConflict.text': "La botiga ja té una clau de signatura per a aquesta caixa, i no és la d'aquest navegador: la caixa es va configurar en un altre navegador o en un altre dispositiu, o les dades d'aquest navegador s'han esborrat. La botiga no substitueix mai la clau d'una caixa, així que aquí no es poden signar tiquets. Torneu a vincular aquesta caixa amb un codi nou de l'administració de la botiga. Els tiquets ja enviats continuen sent vàlids.",
+	'pos.keyConflict.text': "La botiga ja té una clau de signatura per a aquesta caixa, i no és la que hi ha desada aquí: la caixa es va configurar en un altre dispositiu o en un altre navegador, o les dades desades aquí s'han esborrat. La botiga no substitueix mai la clau d'una caixa, així que aquí no es poden signar tiquets. Torneu a vincular aquesta caixa amb un codi nou de l'administració de la botiga. Els tiquets ja enviats continuen sent vàlids.",
 	'pos.leave': "Surt de la caixa",
 	'pos.loading': "S'està iniciant la caixa…",
 	'pos.menu.cash': "Entrades i sortides d'efectiu",

@@ -575,7 +575,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Mali imza: imzalandı",
 	'pos.fiscal.waiting': "Mali imza bekleniyor",
 	'pos.keyConflict.repair': "Kasayı yeniden eşleştir",
-	'pos.keyConflict.text': "Mağazada bu kasa için zaten bir imza anahtarı var ve bu, bu tarayıcıdaki anahtar değil: kasa başka bir tarayıcıda veya başka bir cihazda kuruldu ya da bu tarayıcının verileri silindi. Mağaza bir kasanın anahtarını asla değiştirmez, bu yüzden burada fiş imzalanamaz. Bu kasayı mağaza yönetiminden alacağınız yeni bir kodla yeniden eşleştirin. Gönderilmiş fişler geçerli kalır.",
+	'pos.keyConflict.text': "Mağazada bu kasa için zaten bir imza anahtarı var ve bu, burada kayıtlı anahtar değil: kasa başka bir cihazda veya başka bir tarayıcıda kuruldu ya da burada kayıtlı veriler silindi. Mağaza bir kasanın anahtarını asla değiştirmez, bu yüzden burada fiş imzalanamaz. Bu kasayı mağaza yönetiminden alacağınız yeni bir kodla yeniden eşleştirin. Gönderilmiş fişler geçerli kalır.",
 	'pos.leave': "Kasadan çık",
 	'pos.loading': "Kasa başlatılıyor…",
 	'pos.menu.cash': "Nakit giriş ve çıkış",

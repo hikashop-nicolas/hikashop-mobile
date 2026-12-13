@@ -583,7 +583,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Fiskālais paraksts: parakstīts",
 	'pos.fiscal.waiting': "Gaida fiskālo parakstu",
 	'pos.keyConflict.repair': "Savienot kasi vēlreiz",
-	'pos.keyConflict.text': "Veikalam jau ir šīs kases parakstīšanas atslēga, un tā nav šīs pārlūkprogrammas atslēga: kase tika iestatīta citā pārlūkprogrammā vai citā ierīcē, vai arī šīs pārlūkprogrammas dati tika izdzēsti. Veikals nekad neaizstāj kases atslēgu, tāpēc šeit nevar parakstīt čekus. Savienojiet šo kasi vēlreiz ar jaunu kodu no veikala administrācijas. Jau nosūtītie čeki paliek derīgi.",
+	'pos.keyConflict.text': "Veikalam jau ir šīs kases parakstīšanas atslēga, un tā nav šeit saglabātā atslēga: kase tika iestatīta citā ierīcē vai citā pārlūkprogrammā, vai arī šeit saglabātie dati tika izdzēsti. Veikals nekad neaizstāj kases atslēgu, tāpēc šeit nevar parakstīt čekus. Savienojiet šo kasi vēlreiz ar jaunu kodu no veikala administrācijas. Jau nosūtītie čeki paliek derīgi.",
 	'pos.leave': "Atstāt kasi",
 	'pos.loading': "Startē kasi…",
 	'pos.menu.cash': "Naudas iemaksa un izmaksa",

@@ -924,7 +924,7 @@
 	"nav.collapse": "Pienennä valikko",
 	"nav.expand": "Laajenna valikko",
 	"pos.menu.more": "Lisää toimintoja",
-	"pos.keyConflict.text": "Kaupalla on jo allekirjoitusavain tälle kassalle, eikä se ole tämän selaimen avain: kassa otettiin käyttöön toisessa selaimessa tai toisella laitteella, tai tämän selaimen tiedot on poistettu. Kauppa ei koskaan vaihda kassan avainta, joten kuitteja ei voi allekirjoittaa täällä. Liitä tämä kassa uudelleen uudella koodilla kaupan hallinnasta. Jo lähetetyt kuitit pysyvät voimassa.",
+	"pos.keyConflict.text": "Kaupalla on jo allekirjoitusavain tälle kassalle, eikä se ole tänne tallennettu avain: kassa otettiin käyttöön toisella laitteella tai toisessa selaimessa, tai tänne tallennetut tiedot on poistettu. Kauppa ei koskaan vaihda kassan avainta, joten kuitteja ei voi allekirjoittaa täällä. Liitä tämä kassa uudelleen uudella koodilla kaupan hallinnasta. Jo lähetetyt kuitit pysyvät voimassa.",
 	"pos.keyConflict.repair": "Liitä kassa uudelleen",
 	"pos.fiscal.late": "Allekirjoitettu myöhässä",
 	"pos.fiscal.qr": "Verotuksellisen allekirjoituksen QR-koodi",

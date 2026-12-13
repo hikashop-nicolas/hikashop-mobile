@@ -578,7 +578,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Firma fiscal: firmada",
 	'pos.fiscal.waiting': "Esperando la firma fiscal",
 	'pos.keyConflict.repair': "Volver a vincular esta caja",
-	'pos.keyConflict.text': "La tienda ya tiene una clave de firma para esta caja, y no es la de este navegador: la caja se configuró en otro navegador o en otro dispositivo, o se borraron los datos de este navegador. La tienda nunca sustituye la clave de una caja, así que aquí no se pueden firmar tickets. Vuelva a vincular esta caja con un código nuevo de la administración de la tienda. Los tickets ya enviados siguen siendo válidos.",
+	'pos.keyConflict.text': "La tienda ya tiene una clave de firma para esta caja, y no es la guardada aquí: la caja se configuró en otro dispositivo o en otro navegador, o se borraron los datos guardados aquí. La tienda nunca sustituye la clave de una caja, así que aquí no se pueden firmar tickets. Vuelva a vincular esta caja con un código nuevo de la administración de la tienda. Los tickets ya enviados siguen siendo válidos.",
 	'pos.leave': "Salir de la caja",
 	'pos.loading': "Iniciando la caja…",
 	'pos.menu.cash': "Entradas y salidas de efectivo",

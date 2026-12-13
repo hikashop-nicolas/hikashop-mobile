@@ -575,7 +575,7 @@ export const messages: Partial<Messages> = {
 	'pos.fiscal.status.signed': "Fiscale handtekening: ondertekend",
 	'pos.fiscal.waiting': "Wachten op de fiscale handtekening",
 	'pos.keyConflict.repair': "Kassa opnieuw koppelen",
-	'pos.keyConflict.text': "De winkel heeft al een ondertekeningssleutel voor deze kassa, en dat is niet die van deze browser: de kassa is ingesteld in een andere browser of op een ander apparaat, of de gegevens van deze browser zijn gewist. De winkel vervangt de sleutel van een kassa nooit, dus hier kunnen geen bonnen worden ondertekend. Koppel deze kassa opnieuw met een nieuwe code uit het beheer van de winkel. Bonnen die al verzonden zijn, blijven geldig.",
+	'pos.keyConflict.text': "De winkel heeft al een ondertekeningssleutel voor deze kassa, en dat is niet de sleutel die hier is opgeslagen: de kassa is ingesteld op een ander apparaat of in een andere browser, of de gegevens die hier waren opgeslagen zijn gewist. De winkel vervangt de sleutel van een kassa nooit, dus hier kunnen geen bonnen worden ondertekend. Koppel deze kassa opnieuw met een nieuwe code uit het beheer van de winkel. Bonnen die al verzonden zijn, blijven geldig.",
 	'pos.leave': "Kassa verlaten",
 	'pos.loading': "Kassa wordt gestart…",
 	'pos.menu.cash': "Geld in en uit",
