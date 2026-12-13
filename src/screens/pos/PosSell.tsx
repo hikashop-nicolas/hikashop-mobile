@@ -257,7 +257,7 @@ export function Catalogue({ onAdd, catalog, offline, currency }: { onAdd: (p: Pi
 				onPick={(v, label) => { setVariantsOf(null); add({ product: v.id, label, code: v.code }); }} />}
 			{scanning && (
 				<Modal title={t('pos.sell.scan')} onClose={() => setScanning(false)}>
-					<QrScanner formats={BARCODE_FORMATS} onResult={(text) => { setScanning(false); void byBarcode(text); }} onClose={() => setScanning(false)} />
+					<QrScanner formats={BARCODE_FORMATS} title={t('scan.productHint')} onResult={(text) => { setScanning(false); void byBarcode(text); }} onClose={() => setScanning(false)} />
 				</Modal>
 			)}
 		</div>
