@@ -365,8 +365,8 @@ export default function PosApp() {
 			void tables.refresh();
 			return;
 		}
-		const details = (out.details as { messages?: { message: string }[] } | undefined)?.messages?.map((m) => m.message).join(' ') ?? '';
-		setNotice({ text: `${posError(t, out.code)}${details ? ` ${details}` : ''}` });
+		// The shop's own sentences are in its language, not the merchant's: the code says it.
+		setNotice({ text: posError(t, out.code) });
 		// The shop's answer may have moved: price the basket again.
 		setNonce((n) => n + 1);
 	}

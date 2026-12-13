@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
+import { translate } from '../../i18n';
+import { EMPTY_BASKET, type Basket } from '../../core/pos';
 import { clockTime, dateTime } from './shared';
+import { refusedLines } from './PosSell';
 
 describe('till clock', () => {
 	// 17:51 UTC on 13 December 2026
@@ -9,5 +12,25 @@ describe('till clock', () => {
 		expect(fr).toBe(new Date(at * 1000).toLocaleTimeString('fr', { hour: '2-digit', minute: '2-digit' }));
 		expect(fr).not.toMatch(/AM|PM/);
 		expect(dateTime(at * 1000, 'de-DE')).not.toMatch(/AM|PM/);
+	});
+});
+
+describe('refused basket', () => {
+	const t = (k: string, p?: Record<string, string | number>) => translate('de-DE', k, p);
+	const basket: Basket = { ...EMPTY_BASKET, lines: [
+		{ product: 7, quantity: 3, label: 'Camera' },
+		{ product: 8, quantity: 1, label: 'Film' },
+		{ product: 9, quantity: 1, label: 'Lens' },
+	] };
+	it('says what the shop could fill in the app language, never the shop sentence', () => {
+		const notes = refusedLines(basket, { messages: [{ message: 'There is not enough stock for the product Camera', product: 7 }], lines: { 7: 1, 9: 1 } }, t);
+		expect(notes[7]).toBe(translate('de-DE', 'product.inStock', { count: 1 }));
+		expect(notes[8]).toBe(translate('de-DE', 'pos.sell.outOfStock'));
+		expect(notes[9]).toBeUndefined();
+		expect(Object.values(notes).join(' ')).not.toMatch(/enough stock/);
+	});
+	it('flags only the named lines when an older shop sends no quantities', () => {
+		const notes = refusedLines(basket, { messages: [{ message: 'x', product: 8 }] }, t);
+		expect(Object.keys(notes)).toEqual(['8']);
 	});
 });

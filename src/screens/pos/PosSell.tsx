@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
+import type { TFunc } from '../../i18n';
 import { Button, Icon, Modal, Spinner, QrScanner, BARCODE_FORMATS, isQrScanSupported } from '../../ui';
 import { setQuantity, quoteBody, quoteMatches, ApiError, offlinePrice, searchCatalog, findByCode, tilePrice, variantsOf as catalogVariants, variantLabel } from '../../core';
 import type { Basket, CatalogItem, OfflineRefusal, PosQuote, ProductSummary, ProductVariant } from '../../core';
@@ -53,17 +54,8 @@ export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce: numb
 			}).catch((e) => {
 				if (!alive) return;
 				if (codeOf(e) === 'network') { reach.current(false); setState(local()); return; }
-				const notes: Record<number, string> = {};
-				const loose: string[] = [];
-				if (e instanceof ApiError && e.code === 'basket_refused') {
-					// The shop's own sentence, on the line it names, or under the sale when it names none.
-					const d = e.details as { messages?: { message: string; product: number }[] } | undefined;
-					for (const m of d?.messages ?? []) {
-						if (m.product) notes[m.product] = m.message;
-						else loose.push(m.message);
-					}
-				}
-				setState({ quote: null, pricing: false, error: [posError(t, codeOf(e)), ...loose].join(' '), lineNotes: notes, offline: false });
+				const notes = e instanceof ApiError && e.code === 'basket_refused' ? refusedLines(basket, e.details, t) : {};
+				setState({ quote: null, pricing: false, error: posError(t, codeOf(e)), lineNotes: notes, offline: false });
 			});
 		}, 250);
 		return () => { alive = false; clearTimeout(id); };
@@ -71,6 +63,27 @@ export function useLiveQuote(basket: Basket, fresh: PosQuote | null, nonce: numb
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [client, key, fresh, nonce, t, offline, local]);
 	return state;
+}
+
+// What the shop could fill of each refused line, in the app's words. The shop's own sentences are
+// in its language, not the merchant's, so they stay out: its `lines` (product -> quantity) say enough.
+export function refusedLines(basket: Basket, details: unknown, t: TFunc): Record<number, string> {
+	const d = details as { messages?: { product?: number }[]; lines?: Record<string, number> | unknown[] } | undefined;
+	// an empty PHP array arrives as [], which is "nothing can be sold"; no lines at all says nothing
+	const known = d?.lines !== undefined;
+	const can = d?.lines && !Array.isArray(d.lines) ? d.lines : {};
+	const asked: Record<number, number> = {};
+	for (const l of basket.lines) asked[l.product] = (asked[l.product] ?? 0) + l.quantity;
+	const named = new Set((d?.messages ?? []).map((m) => m.product).filter(Boolean) as number[]);
+	const out: Record<number, string> = {};
+	for (const [id, want] of Object.entries(asked)) {
+		const product = Number(id);
+		if (!known) { if (named.has(product)) out[product] = t('pos.error.basket_refused'); continue; }
+		const left = Number(can[id] ?? 0);
+		if (left >= want && !named.has(product)) continue;
+		out[product] = left > 0 && left < want ? t('product.inStock', { count: left }) : left <= 0 ? t('pos.sell.outOfStock') : t('pos.error.basket_refused');
+	}
+	return out;
 }
 
 // Why the till cannot price a basket on its own, in words.
