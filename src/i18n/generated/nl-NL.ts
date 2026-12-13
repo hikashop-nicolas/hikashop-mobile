@@ -606,7 +606,7 @@ export const messages: Partial<Messages> = {
 	'pos.print.emailPlaceholder': "klant@voorbeeld.nl",
 	'pos.print.given': "Gegeven",
 	'pos.print.gross': "Incl. btw",
-	'pos.print.hash': "Hash",
+	'pos.print.hash': "Hashwaarde",
 	'pos.print.invoice': "Factuur {number}",
 	'pos.print.invoicing': "De winkel vragen…",
 	'pos.print.local': "Door de kassa afgedrukt voordat de winkel het registreerde.",

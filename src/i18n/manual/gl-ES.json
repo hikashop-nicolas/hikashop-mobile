@@ -689,7 +689,7 @@
 	"pos.print.untaxed": "Sen imposto",
 	"pos.print.given": "Entregado",
 	"pos.print.signature": "Sinatura",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Pegada",
 	"pos.print.previous": "Anterior",
 	"pos.print.signing": "Asinado polo módulo {version}",
 	"pos.print.offline": "Vendido mentres a caixa estaba sen conexión.",

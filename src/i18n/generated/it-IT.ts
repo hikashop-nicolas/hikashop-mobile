@@ -609,7 +609,7 @@ export const messages: Partial<Messages> = {
 	'pos.print.emailPlaceholder': "cliente@example.com",
 	'pos.print.given': "Consegnato",
 	'pos.print.gross': "IVA inclusa",
-	'pos.print.hash': "Hash",
+	'pos.print.hash': "Impronta",
 	'pos.print.invoice': "Fattura {number}",
 	'pos.print.invoicing': "Richiesta al negozio…",
 	'pos.print.local': "Stampato dalla cassa prima della registrazione da parte del negozio.",

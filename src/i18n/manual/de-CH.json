@@ -1,0 +1,10 @@
+{
+	"_comment": [
+		"Hand-written Swiss German overrides. HikaShop's own de-CH file says \"Produkt\" (singular) for PRODUCTS,",
+		"so the plural labels are written here; everything else still comes from HikaShop and de-DE."
+	],
+	"tabs.products": "Produkte",
+	"products.title": "Produkte",
+	"discount.products": "Produkte",
+	"shortcut.goProducts": "Produkte"
+}

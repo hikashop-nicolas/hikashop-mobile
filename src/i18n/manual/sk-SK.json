@@ -689,7 +689,7 @@
 	"pos.print.untaxed": "Nezdanené",
 	"pos.print.given": "Prijaté",
 	"pos.print.signature": "Podpis",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Odtlačok",
 	"pos.print.previous": "Predchádzajúci",
 	"pos.print.signing": "Podpísal modul {version}",
 	"pos.print.offline": "Predané, keď bola pokladňa offline.",

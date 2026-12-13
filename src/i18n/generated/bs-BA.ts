@@ -614,7 +614,7 @@ export const messages: Partial<Messages> = {
 	'pos.print.emailPlaceholder': "kupac@primjer.ba",
 	'pos.print.given': "Dato",
 	'pos.print.gross': "Sa PDV-om",
-	'pos.print.hash': "Hash",
+	'pos.print.hash': "Heš",
 	'pos.print.invoice': "Faktura {number}",
 	'pos.print.invoicing': "Upit prodavnici…",
 	'pos.print.local': "Ispisano na kasi prije nego što ga je prodavnica evidentirala.",

@@ -907,5 +907,9 @@
 	"pos.error.card_phone_restart": "Der Shop wurde zwischen Test- und Live-Modus umgeschaltet: Starten Sie die App neu, um auf diesem Telefon Karten anzunehmen.",
 	"nav.collapse": "Menü einklappen",
 	"nav.expand": "Menü ausklappen",
-	"pos.menu.more": "Weitere Aktionen"
+	"pos.menu.more": "Weitere Aktionen",
+	"tabs.products": "Produkte",
+	"products.title": "Produkte",
+	"discount.products": "Produkte",
+	"shortcut.goProducts": "Produkte"
 }

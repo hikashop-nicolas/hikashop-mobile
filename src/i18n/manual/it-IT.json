@@ -654,7 +654,7 @@
 	"pos.print.untaxed": "Senza imposta",
 	"pos.print.given": "Consegnato",
 	"pos.print.signature": "Firma",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Impronta",
 	"pos.print.previous": "Precedente",
 	"pos.print.signing": "Firmato dal modulo {version}",
 	"pos.print.offline": "Venduto mentre la cassa era offline.",

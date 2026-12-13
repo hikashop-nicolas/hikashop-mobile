@@ -658,7 +658,7 @@
 	"pos.print.untaxed": "Uden afgift",
 	"pos.print.given": "Givet",
 	"pos.print.signature": "Signatur",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Hashværdi",
 	"pos.print.previous": "Forrige",
 	"pos.print.signing": "Signeret af modul {version}",
 	"pos.print.offline": "Solgt mens kassen var offline.",

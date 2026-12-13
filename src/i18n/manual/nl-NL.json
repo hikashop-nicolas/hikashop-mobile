@@ -653,7 +653,7 @@
 	"pos.print.untaxed": "Zonder btw",
 	"pos.print.given": "Gegeven",
 	"pos.print.signature": "Handtekening",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Hashwaarde",
 	"pos.print.previous": "Vorige",
 	"pos.print.signing": "Ondertekend door module {version}",
 	"pos.print.offline": "Verkocht terwijl de kassa offline was.",

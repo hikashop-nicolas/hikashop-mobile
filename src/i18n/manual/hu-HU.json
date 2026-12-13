@@ -659,7 +659,7 @@
 	"pos.print.untaxed": "Adó nélkül",
 	"pos.print.given": "Fizetett",
 	"pos.print.signature": "Aláírás",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Lenyomat",
 	"pos.print.previous": "Előző",
 	"pos.print.signing": "Aláírta a(z) {version} modul",
 	"pos.print.offline": "Eladva, amikor a pénztár offline volt.",

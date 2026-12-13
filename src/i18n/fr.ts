@@ -959,7 +959,7 @@ export const fr: Messages = {
 	'pos.tables.totalIs': "addition {amount}",
 	'pos.tables.phonesTitle': "Téléphones de la table",
 	'pos.tables.phoneN': "Téléphone {n}",
-	'pos.tables.phoneRounds': "Tournées : {count}",
+	'pos.tables.phoneRounds': "Envois : {count}",
 	'pos.tables.phoneRemoved': "Retiré",
 	'pos.tables.removePhone': "Retirer",
 	'pos.tables.removePhoneX': "Retirer le téléphone {name}",

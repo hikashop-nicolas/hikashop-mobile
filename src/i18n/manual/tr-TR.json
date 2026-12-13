@@ -660,7 +660,7 @@
 	"pos.print.untaxed": "Vergisiz",
 	"pos.print.given": "Alınan",
 	"pos.print.signature": "İmza",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Özet",
 	"pos.print.previous": "Önceki",
 	"pos.print.signing": "{version} modülü tarafından imzalandı",
 	"pos.print.offline": "Kasa çevrimdışıyken satıldı.",

@@ -658,7 +658,7 @@
 	"pos.print.untaxed": "Utan moms",
 	"pos.print.given": "Erhållet",
 	"pos.print.signature": "Signatur",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Hashvärde",
 	"pos.print.previous": "Föregående",
 	"pos.print.signing": "Signerat av modul {version}",
 	"pos.print.offline": "Såld medan kassan var offline.",

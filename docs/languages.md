@@ -58,7 +58,7 @@ else; run the generator and the app picks them up.
 | srp-ME | 1068 / 1068 (+21 plural) | 100% | — | Written here |
 | sv-SE | 1068 / 1068 | 100% | — | Written here |
 | tr-TR | 1068 / 1068 | 100% | — | Written here |
-| uk-UA | 1065 / 1068 (+42 plural) | 100% | — | Written here |
+| uk-UA | 1068 / 1068 (+42 plural) | 100% | — | Written here |
 | id-ID | 1054 / 1068 | 99% | — | Written here |
 | ja-JP | 1054 / 1068 | 99% | — | Written here |
 | th-TH | 1054 / 1068 | 99% | — | Written here |
@@ -67,13 +67,13 @@ else; run the generator and the app picks them up.
 | zh-TW | 1054 / 1068 | 99% | — | Written here |
 | ko-KR | 1053 / 1068 | 99% | — | Written here |
 | ms-MY | 1053 / 1068 | 99% | — | Written here |
-| ar-AR | 218 / 1068 | 20% | ar-AA | From HikaShop only |
-| es-CL | 211 / 1068 | 20% | es-ES | From HikaShop only |
-| de-AT | 208 / 1068 | 19% | de-DE | From HikaShop only |
-| de-CH | 208 / 1068 | 19% | de-DE | From HikaShop only |
-| nl-BE | 199 / 1068 | 19% | nl-NL | From HikaShop only |
-| fr-FR | 193 / 1068 | 18% | fr | From HikaShop only |
-| fr-CA | 192 / 1068 | 18% | fr-FR | From HikaShop only |
-| ar-DZ | 169 / 1068 | 16% | ar-AA | From HikaShop only |
-| nl-NL-flemish | 146 / 1068 | 14% | nl-NL | From HikaShop only |
-| sq-AL | 26 / 1068 | 2% | — | From HikaShop only |
+| ar-AR | 207 / 1068 | 19% | ar-AA | From HikaShop only |
+| es-CL | 200 / 1068 | 19% | es-ES | From HikaShop only |
+| de-AT | 197 / 1068 | 18% | de-DE | Written here |
+| de-CH | 197 / 1068 | 18% | de-DE | Written here |
+| nl-BE | 188 / 1068 | 18% | nl-NL | From HikaShop only |
+| fr-FR | 182 / 1068 | 17% | fr | From HikaShop only |
+| fr-CA | 181 / 1068 | 17% | fr-FR | From HikaShop only |
+| ar-DZ | 160 / 1068 | 15% | ar-AA | From HikaShop only |
+| nl-NL-flemish | 137 / 1068 | 13% | nl-NL | From HikaShop only |
+| sq-AL | 24 / 1068 | 2% | — | From HikaShop only |

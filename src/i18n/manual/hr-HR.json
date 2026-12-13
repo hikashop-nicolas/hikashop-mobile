@@ -679,7 +679,7 @@
 	"pos.print.untaxed": "Neoporezivo",
 	"pos.print.given": "Dano",
 	"pos.print.signature": "Potpis",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Sažetak",
 	"pos.print.previous": "Prethodni",
 	"pos.print.signing": "Potpisano modulom {version}",
 	"pos.print.offline": "Prodano dok je blagajna bila izvan mreže.",

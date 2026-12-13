@@ -695,7 +695,7 @@
 	"pos.print.untaxed": "Zergarik gabe",
 	"pos.print.given": "Emandakoa",
 	"pos.print.signature": "Sinadura",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Laburpena",
 	"pos.print.previous": "Aurrekoa",
 	"pos.print.signing": "{version} moduluak sinatua",
 	"pos.print.offline": "Kutxa deskonektatuta zegoela saldutakoa.",

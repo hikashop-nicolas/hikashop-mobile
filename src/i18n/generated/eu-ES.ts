@@ -606,7 +606,7 @@ export const messages: Partial<Messages> = {
 	'pos.print.emailPlaceholder': "bezeroa@adibidea.eus",
 	'pos.print.given': "Emandakoa",
 	'pos.print.gross': "BEZarekin",
-	'pos.print.hash': "Hash",
+	'pos.print.hash': "Laburpena",
 	'pos.print.invoice': "{number} faktura",
 	'pos.print.invoicing': "Dendari galdetzen…",
 	'pos.print.local': "Dendak erregistratu aurretik kutxak inprimatua.",

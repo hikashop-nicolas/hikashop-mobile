@@ -723,7 +723,7 @@
 	"pos.print.untaxed": "Bez poreza",
 	"pos.print.given": "Dato",
 	"pos.print.signature": "Potpis",
-	"pos.print.hash": "Hash",
+	"pos.print.hash": "Heš",
 	"pos.print.previous": "Prethodni",
 	"pos.print.signing": "Potpisano modulom {version}",
 	"pos.print.offline": "Prodano dok je kasa bila van mreže.",
