@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ApiClient } from '../core';
 import { useStores } from '../app/store-context';
@@ -16,6 +16,9 @@ export function Connect() {
 	// A till paired again arrives with its shop's address filled in.
 	const from = useLocation().state as { url?: string } | null;
 	const [url, setUrl] = useState(typeof from?.url === 'string' ? from.url : '');
+	// Unpairing the last shop lands here before the address does, so take it when it arrives.
+	const fromUrl = typeof from?.url === 'string' ? from.url : '';
+	useEffect(() => { if (fromUrl) setUrl(fromUrl); }, [fromUrl]);
 	const [code, setCode] = useState('');
 	const [busy, setBusy] = useState(false);
 	const [err, setErr] = useState('');
