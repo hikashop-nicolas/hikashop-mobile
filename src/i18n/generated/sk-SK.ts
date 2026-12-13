@@ -248,6 +248,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Použiť súbor",
 	'media.useImage': "Použiť obrázok",
 	'media.viewImage': "Zobraziť obrázok",
+	'nav.collapse': "Zbaliť ponuku",
+	'nav.expand': "Rozbaliť ponuku",
 	'notifications.alertMe': "Upozorňovať na",
 	'notifications.background': "Upozornenia chodia aj vtedy, keď je aplikácia zatvorená.",
 	'notifications.enable': "Upozornenia na tomto zariadení",

@@ -907,5 +907,7 @@
 	"pos.card.phoneFailed": "这部手机未能读取卡片：{message}",
 	"pos.error.card_no_location": "店铺没有 Stripe Terminal 位置：请在支付方式设置中填写地址。",
 	"pos.error.card_phone_unsupported": "这部手机无法通过 Tap to Pay 收款（NFC、Android 版本或安全设置）。",
-	"pos.error.card_phone_restart": "店铺已在测试模式和正式模式之间切换：请重启应用，以便在这部手机上收款。"
+	"pos.error.card_phone_restart": "店铺已在测试模式和正式模式之间切换：请重启应用，以便在这部手机上收款。",
+	"nav.collapse": "收起菜单",
+	"nav.expand": "展开菜单"
 }

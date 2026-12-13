@@ -248,6 +248,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Upotrebi datoteku",
 	'media.useImage': "Upotrebi sliku",
 	'media.viewImage': "Pogledaj sliku",
+	'nav.collapse': "Skupi meni",
+	'nav.expand': "Proširi meni",
 	'notifications.alertMe': "Obavesti me o",
 	'notifications.background': "Obaveštenja stižu i dok je aplikacija zatvorena.",
 	'notifications.enable': "Obaveštenja na ovom uređaju",

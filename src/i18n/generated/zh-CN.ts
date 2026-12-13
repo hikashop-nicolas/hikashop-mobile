@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "使用该文件",
 	'media.useImage': "使用该图片",
 	'media.viewImage': "查看图片",
+	'nav.collapse': "收起菜单",
+	'nav.expand': "展开菜单",
 	'notifications.alertMe': "通知内容",
 	'notifications.background': "应用关闭时也会收到通知。",
 	'notifications.enable': "此设备上的通知",

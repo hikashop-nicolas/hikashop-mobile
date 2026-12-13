@@ -1064,5 +1064,7 @@
 	"pos.card.phoneFailed": "Hierdie foon kon nie die kaart lees nie: {message}",
 	"pos.error.card_no_location": "Die winkel het geen Stripe Terminal-ligging nie: stel die adres in die betaalmetode-instellings in.",
 	"pos.error.card_phone_unsupported": "Hierdie foon kan nie kaarte met Tap to Pay neem nie (NFC, Android-weergawe of sekuriteitsinstellings).",
-	"pos.error.card_phone_restart": "Die winkel het tussen toets- en lewendige modus oorgeskakel: herbegin die app om kaarte op hierdie foon te neem."
+	"pos.error.card_phone_restart": "Die winkel het tussen toets- en lewendige modus oorgeskakel: herbegin die app om kaarte op hierdie foon te neem.",
+	"nav.collapse": "Vou die kieslys in",
+	"nav.expand": "Vou die kieslys oop"
 }

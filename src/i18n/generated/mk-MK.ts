@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Употреби ја датотеката",
 	'media.useImage': "Употреби ја сликата",
 	'media.viewImage': "Погледни ја сликата",
+	'nav.collapse': "Собери го менито",
+	'nav.expand': "Прошири го менито",
 	'notifications.alertMe': "Извести ме за",
 	'notifications.background': "Известувањата пристигнуваат и кога апликацијата е затворена.",
 	'notifications.enable': "Известувања на овој уред",

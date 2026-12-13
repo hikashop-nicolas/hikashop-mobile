@@ -1007,5 +1007,7 @@
 	"pos.card.phoneFailed": "تعذّر على هذا الهاتف قراءة البطاقة: {message}",
 	"pos.error.card_no_location": "ليس للمتجر موقع Stripe Terminal: أدخل العنوان في إعدادات طريقة الدفع.",
 	"pos.error.card_phone_unsupported": "لا يمكن لهذا الهاتف قبول البطاقات عبر Tap to Pay (NFC أو إصدار Android أو إعدادات الأمان).",
-	"pos.error.card_phone_restart": "انتقل المتجر بين وضع الاختبار والوضع الفعلي: أعد تشغيل التطبيق لقبول البطاقات على هذا الهاتف."
+	"pos.error.card_phone_restart": "انتقل المتجر بين وضع الاختبار والوضع الفعلي: أعد تشغيل التطبيق لقبول البطاقات على هذا الهاتف.",
+	"nav.collapse": "طي القائمة",
+	"nav.expand": "توسيع القائمة"
 }

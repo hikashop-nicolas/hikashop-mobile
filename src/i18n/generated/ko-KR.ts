@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "이 파일 사용",
 	'media.useImage': "이 이미지 사용",
 	'media.viewImage': "이미지 보기",
+	'nav.collapse': "메뉴 접기",
+	'nav.expand': "메뉴 펼치기",
 	'notifications.alertMe': "알릴 내용",
 	'notifications.background': "앱이 닫혀 있어도 알림이 옵니다.",
 	'notifications.enable': "이 기기의 알림",

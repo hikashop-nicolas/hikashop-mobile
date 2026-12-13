@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Dosyayı kullan",
 	'media.useImage': "Görseli kullan",
 	'media.viewImage': "Görseli görüntüle",
+	'nav.collapse': "Menüyü daralt",
+	'nav.expand': "Menüyü genişlet",
 	'notifications.alertMe': "Şunlar için bildir",
 	'notifications.background': "Bildirimler uygulama kapalıyken de gelir.",
 	'notifications.enable': "Bu cihazdaki bildirimler",

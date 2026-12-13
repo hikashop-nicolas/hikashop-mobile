@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "यह फ़ाइल इस्तेमाल करें",
 	'media.useImage': "यह चित्र इस्तेमाल करें",
 	'media.viewImage': "चित्र देखें",
+	'nav.collapse': "मेनू छोटा करें",
+	'nav.expand': "मेनू बड़ा करें",
 	'notifications.alertMe': "किस बारे में सूचित करें",
 	'notifications.background': "ऐप बंद होने पर भी सूचनाएँ आती हैं।",
 	'notifications.enable': "इस उपकरण पर सूचनाएँ",

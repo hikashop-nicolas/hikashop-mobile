@@ -906,5 +906,7 @@
 	"pos.card.phoneFailed": "このスマートフォンでカードを読み取れませんでした: {message}",
 	"pos.error.card_no_location": "ショップに Stripe Terminal のロケーションがありません。支払い方法の設定で住所を入力してください。",
 	"pos.error.card_phone_unsupported": "このスマートフォンでは Tap to Pay でカード決済を受け付けられません（NFC、Android のバージョン、またはセキュリティ設定）。",
-	"pos.error.card_phone_restart": "ショップがテストモードと本番モードの間で切り替わりました。このスマートフォンでカード決済を受け付けるには、アプリを再起動してください。"
+	"pos.error.card_phone_restart": "ショップがテストモードと本番モードの間で切り替わりました。このスマートフォンでカード決済を受け付けるには、アプリを再起動してください。",
+	"nav.collapse": "メニューを折りたたむ",
+	"nav.expand": "メニューを展開"
 }

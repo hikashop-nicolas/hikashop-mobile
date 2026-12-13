@@ -920,5 +920,7 @@
 	"pos.card.phoneFailed": "Tämä puhelin ei voinut lukea korttia: {message}",
 	"pos.error.card_no_location": "Kaupalla ei ole Stripe Terminal -sijaintia: anna osoite maksutavan asetuksissa.",
 	"pos.error.card_phone_unsupported": "Tällä puhelimella ei voi ottaa korttimaksuja Tap to Pay -toiminnolla (NFC, Android-versio tai suojausasetukset).",
-	"pos.error.card_phone_restart": "Kauppa vaihtui testitilan ja tuotantotilan välillä: käynnistä sovellus uudelleen, jotta voit ottaa korttimaksuja tällä puhelimella."
+	"pos.error.card_phone_restart": "Kauppa vaihtui testitilan ja tuotantotilan välillä: käynnistä sovellus uudelleen, jotta voit ottaa korttimaksuja tällä puhelimella.",
+	"nav.collapse": "Pienennä valikko",
+	"nav.expand": "Laajenna valikko"
 }

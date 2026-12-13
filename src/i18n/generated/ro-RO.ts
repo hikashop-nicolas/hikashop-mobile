@@ -248,6 +248,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Folosește fișierul",
 	'media.useImage': "Folosește imaginea",
 	'media.viewImage': "Vezi imaginea",
+	'nav.collapse': "Restrânge meniul",
+	'nav.expand': "Extinde meniul",
 	'notifications.alertMe': "Anunță-mă despre",
 	'notifications.background': "Notificările sosesc și când aplicația este închisă.",
 	'notifications.enable': "Notificări pe acest dispozitiv",

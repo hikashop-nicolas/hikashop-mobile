@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 // A small, consistent line-icon set. All icons are drawn on a 24x24 grid, stroked with
 // currentColor so they inherit text colour, and share one stroke weight and round joins.
 
-export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report' | 'table';
+export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report' | 'table' | 'collapse' | 'expand';
 
 const PATHS: Record<IconName, ReactNode> = {
 	print: (
@@ -228,12 +228,24 @@ const PATHS: Record<IconName, ReactNode> = {
 			<path d="M18 6L6 18" />
 		</>
 	),
+	collapse: (
+		<>
+			<path d="M11 7l-5 5 5 5" />
+			<path d="M18 7l-5 5 5 5" />
+		</>
+	),
+	expand: (
+		<>
+			<path d="M6 7l5 5-5 5" />
+			<path d="M13 7l5 5-5 5" />
+		</>
+	),
 };
 
 // Icons that point somewhere. In a right-to-left language "back" is to the right and a
 // disclosure chevron opens the other way, so these are mirrored rather than left pointing at
 // the wrong side of the screen.
-const DIRECTIONAL = new Set<IconName>(['back', 'chevron']);
+const DIRECTIONAL = new Set<IconName>(['back', 'chevron', 'collapse', 'expand']);
 
 export function Icon({ name, size = 22, className }: { name: IconName; size?: number; className?: string }) {
 	const cls = [className, DIRECTIONAL.has(name) ? 'hk-ic-dir' : ''].filter(Boolean).join(' ') || undefined;

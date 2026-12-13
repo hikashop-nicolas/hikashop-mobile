@@ -943,5 +943,7 @@
 	"pos.card.phoneFailed": "Šis tālrunis nevarēja nolasīt karti: {message}",
 	"pos.error.card_no_location": "Veikalam nav Stripe Terminal atrašanās vietas: norādiet adresi maksājuma veida iestatījumos.",
 	"pos.error.card_phone_unsupported": "Šis tālrunis nevar pieņemt kartes ar Tap to Pay (NFC, Android versija vai drošības iestatījumi).",
-	"pos.error.card_phone_restart": "Veikals pārslēdzās starp testa un reālo režīmu: restartējiet lietotni, lai šajā tālrunī pieņemtu kartes."
+	"pos.error.card_phone_restart": "Veikals pārslēdzās starp testa un reālo režīmu: restartējiet lietotni, lai šajā tālrunī pieņemtu kartes.",
+	"nav.collapse": "Sakļaut izvēlni",
+	"nav.expand": "Izvērst izvēlni"
 }

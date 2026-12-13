@@ -920,5 +920,7 @@
 	"pos.card.phoneFailed": "Ez a telefon nem tudta beolvasni a kártyát: {message}",
 	"pos.error.card_no_location": "Az áruháznak nincs Stripe Terminal helyszíne: adja meg a címet a fizetési mód beállításaiban.",
 	"pos.error.card_phone_unsupported": "Ez a telefon nem tud kártyát elfogadni Tap to Pay segítségével (NFC, Android-verzió vagy biztonsági beállítások).",
-	"pos.error.card_phone_restart": "Az áruház teszt és éles mód között váltott: indítsa újra az alkalmazást, hogy ezen a telefonon kártyát fogadhasson el."
+	"pos.error.card_phone_restart": "Az áruház teszt és éles mód között váltott: indítsa újra az alkalmazást, hogy ezen a telefonon kártyát fogadhasson el.",
+	"nav.collapse": "Menü összecsukása",
+	"nav.expand": "Menü kibontása"
 }

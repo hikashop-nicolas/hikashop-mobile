@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Usa il file",
 	'media.useImage': "Usa l'immagine",
 	'media.viewImage': "Visualizza immagine",
+	'nav.collapse': "Comprimi il menu",
+	'nav.expand': "Espandi il menu",
 	'notifications.alertMe': "Avvisami di",
 	'notifications.background': "Gli avvisi arrivano anche quando l'app è chiusa.",
 	'notifications.enable': "Notifiche del dispositivo",

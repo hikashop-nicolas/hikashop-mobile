@@ -927,5 +927,7 @@
 	"pos.card.phoneFailed": "Este telemóvel não conseguiu ler o cartão: {message}",
 	"pos.error.card_no_location": "A loja não tem nenhuma localização do Stripe Terminal: indique a morada nas definições do método de pagamento.",
 	"pos.error.card_phone_unsupported": "Este telemóvel não pode aceitar cartões com Tap to Pay (NFC, versão do Android ou definições de segurança).",
-	"pos.error.card_phone_restart": "A loja mudou entre o modo de teste e o modo real: reinicie a aplicação para aceitar cartões neste telemóvel."
+	"pos.error.card_phone_restart": "A loja mudou entre o modo de teste e o modo real: reinicie a aplicação para aceitar cartões neste telemóvel.",
+	"nav.collapse": "Recolher o menu",
+	"nav.expand": "Expandir o menu"
 }

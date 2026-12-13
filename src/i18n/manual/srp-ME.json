@@ -987,5 +987,7 @@
 	"pos.card.phoneFailed": "Ovaj telefon nije mogao da pročita karticu: {message}",
 	"pos.error.card_no_location": "Prodavnica nema Stripe Terminal lokaciju: unesite adresu u podešavanjima načina plaćanja.",
 	"pos.error.card_phone_unsupported": "Ovaj telefon ne može da prima kartice preko Tap to Pay (NFC, verzija Android-a ili bezbednosna podešavanja).",
-	"pos.error.card_phone_restart": "Prodavnica je prešla između test i stvarnog režima: ponovo pokrenite aplikaciju da biste primali kartice na ovom telefonu."
+	"pos.error.card_phone_restart": "Prodavnica je prešla između test i stvarnog režima: ponovo pokrenite aplikaciju da biste primali kartice na ovom telefonu.",
+	"nav.collapse": "Skupi meni",
+	"nav.expand": "Proširi meni"
 }

@@ -248,6 +248,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Naudoti failą",
 	'media.useImage': "Naudoti vaizdą",
 	'media.viewImage': "Peržiūrėti vaizdą",
+	'nav.collapse': "Suskleisti meniu",
+	'nav.expand': "Išskleisti meniu",
 	'notifications.alertMe': "Pranešti apie",
 	'notifications.background': "Pranešimai gaunami ir tada, kai programa uždaryta.",
 	'notifications.enable': "Pranešimai šiame įrenginyje",

@@ -950,5 +950,7 @@
 	"pos.card.phoneFailed": "Este teléfono non puido ler a tarxeta: {message}",
 	"pos.error.card_no_location": "A tenda non ten ningunha localización de Stripe Terminal: indique o enderezo nos axustes do método de pagamento.",
 	"pos.error.card_phone_unsupported": "Este teléfono non pode cobrar tarxetas con Tap to Pay (NFC, versión de Android ou axustes de seguranza).",
-	"pos.error.card_phone_restart": "A tenda cambiou entre o modo de proba e o modo real: reinicie a aplicación para cobrar tarxetas neste teléfono."
+	"pos.error.card_phone_restart": "A tenda cambiou entre o modo de proba e o modo real: reinicie a aplicación para cobrar tarxetas neste teléfono.",
+	"nav.collapse": "Contraer o menú",
+	"nav.expand": "Expandir o menú"
 }

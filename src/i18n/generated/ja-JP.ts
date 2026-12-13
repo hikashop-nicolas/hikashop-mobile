@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "このファイルを使う",
 	'media.useImage': "この画像を使う",
 	'media.viewImage': "画像を表示",
+	'nav.collapse': "メニューを折りたたむ",
+	'nav.expand': "メニューを展開",
 	'notifications.alertMe': "通知する内容",
 	'notifications.background': "アプリを閉じている間も通知が届きます。",
 	'notifications.enable': "この端末での通知",

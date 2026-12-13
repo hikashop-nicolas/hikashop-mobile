@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Käytä tiedostoa",
 	'media.useImage': "Käytä kuvaa",
 	'media.viewImage': "Katso kuva",
+	'nav.collapse': "Pienennä valikko",
+	'nav.expand': "Laajenna valikko",
 	'notifications.alertMe': "Ilmoita minulle",
 	'notifications.background': "Ilmoitukset tulevat myös, kun sovellus on suljettu.",
 	'notifications.enable': "Ilmoitukset tällä laitteella",

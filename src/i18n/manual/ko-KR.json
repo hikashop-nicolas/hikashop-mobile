@@ -1020,5 +1020,7 @@
 	"pos.card.phoneFailed": "이 휴대폰에서 카드를 읽지 못했습니다: {message}",
 	"pos.error.card_no_location": "상점에 Stripe Terminal 위치가 없습니다: 결제 수단 설정에서 주소를 입력하십시오.",
 	"pos.error.card_phone_unsupported": "이 휴대폰에서는 Tap to Pay로 카드 결제를 받을 수 없습니다(NFC, Android 버전 또는 보안 설정).",
-	"pos.error.card_phone_restart": "상점이 테스트 모드와 실제 모드 사이에서 전환되었습니다: 이 휴대폰에서 카드 결제를 받으려면 앱을 다시 시작하십시오."
+	"pos.error.card_phone_restart": "상점이 테스트 모드와 실제 모드 사이에서 전환되었습니다: 이 휴대폰에서 카드 결제를 받으려면 앱을 다시 시작하십시오.",
+	"nav.collapse": "메뉴 접기",
+	"nav.expand": "메뉴 펼치기"
 }

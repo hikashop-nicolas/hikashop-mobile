@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Օգտագործել ֆայլը",
 	'media.useImage': "Օգտագործել նկարը",
 	'media.viewImage': "Դիտել նկարը",
+	'nav.collapse': "Ծալել ընտրացանկը",
+	'nav.expand': "Բացել ընտրացանկը",
 	'notifications.alertMe': "Տեղեկացնել այս մասին",
 	'notifications.background': "Ծանուցումները գալիս են նաև այն ժամանակ, երբ հավելվածը փակ է։",
 	'notifications.enable': "Ծանուցումներ այս սարքում",

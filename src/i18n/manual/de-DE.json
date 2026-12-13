@@ -904,5 +904,7 @@
 	"pos.card.phoneFailed": "Dieses Telefon konnte die Karte nicht lesen: {message}",
 	"pos.error.card_no_location": "Der Shop hat keinen Standort für Stripe Terminal: Geben Sie die Adresse in den Einstellungen der Zahlungsart ein.",
 	"pos.error.card_phone_unsupported": "Dieses Telefon kann keine Karten mit Tap to Pay annehmen (NFC, Android-Version oder Sicherheitseinstellungen).",
-	"pos.error.card_phone_restart": "Der Shop wurde zwischen Test- und Live-Modus umgeschaltet: Starten Sie die App neu, um auf diesem Telefon Karten anzunehmen."
+	"pos.error.card_phone_restart": "Der Shop wurde zwischen Test- und Live-Modus umgeschaltet: Starten Sie die App neu, um auf diesem Telefon Karten anzunehmen.",
+	"nav.collapse": "Menü einklappen",
+	"nav.expand": "Menü ausklappen"
 }

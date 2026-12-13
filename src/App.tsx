@@ -41,6 +41,7 @@ import { DataChangedProvider } from './app/data-changed';
 import { UnsavedPrompt } from './ui/unsaved-prompt';
 import { canSell, tillOnly } from './app/pos-local';
 import { TAB_DEFS, visibleTabs } from './app/tabs';
+import { useSideNavMini } from './app/sidenav-mini';
 import type { TabDefinition } from './app/tabs';
 
 // The till is a mode of its own, loaded only by a shop that sells in person (MOBILE_POS_PLAN.md P10).
@@ -134,8 +135,12 @@ function SideNav() {
 	const visible = useVisibleTabs();
 	const tab = activeKey(loc.pathname);
 	const leave = useConfirmLeave();
+	const [mini, toggleMini] = useSideNavMini();
 	return (
-		<nav className="hk-sidenav">
+		<nav className={`hk-sidenav${mini ? ' hk-sidenav--mini' : ''}`}>
+			<button type="button" className="hk-navitem hk-sidenav-toggle" onClick={toggleMini}>
+				<Icon name={mini ? 'expand' : 'collapse'} size={20} /><span>{t(mini ? 'nav.expand' : 'nav.collapse')}</span>
+			</button>
 			{/* The active store, tappable to switch: everything you view and create targets it.
 			    The chevron only appears when there is more than one store to switch between. */}
 			<button className="hk-store-switch" onClick={() => leave(() => nav('/stores'))} title={t('stores.title')}>

@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Χρήση αρχείου",
 	'media.useImage': "Χρήση εικόνας",
 	'media.viewImage': "Προβολή εικόνας",
+	'nav.collapse': "Σύμπτυξη μενού",
+	'nav.expand': "Ανάπτυξη μενού",
 	'notifications.alertMe': "Να ειδοποιούμαι για",
 	'notifications.background': "Οι ειδοποιήσεις φτάνουν και όταν η εφαρμογή είναι κλειστή.",
 	'notifications.enable': "Ειδοποιήσεις σε αυτή τη συσκευή",

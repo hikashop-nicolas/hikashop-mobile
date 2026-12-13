@@ -956,5 +956,7 @@
 	"pos.card.phoneFailed": "Tento telefón nemohol prečítať kartu: {message}",
 	"pos.error.card_no_location": "Obchod nemá žiadne umiestnenie Stripe Terminal: zadajte adresu v nastaveniach spôsobu platby.",
 	"pos.error.card_phone_unsupported": "Tento telefón nemôže prijímať karty cez Tap to Pay (NFC, verzia Androidu alebo nastavenia zabezpečenia).",
-	"pos.error.card_phone_restart": "Obchod sa prepol medzi testovacím a ostrým režimom: reštartujte aplikáciu, aby ste mohli na tomto telefóne prijímať karty."
+	"pos.error.card_phone_restart": "Obchod sa prepol medzi testovacím a ostrým režimom: reštartujte aplikáciu, aby ste mohli na tomto telefóne prijímať karty.",
+	"nav.collapse": "Zbaliť ponuku",
+	"nav.expand": "Rozbaliť ponuku"
 }

@@ -955,5 +955,7 @@
 	"pos.card.phoneFailed": "Šis telefonas negalėjo nuskaityti kortelės: {message}",
 	"pos.error.card_no_location": "Parduotuvė neturi Stripe Terminal vietos: nurodykite adresą mokėjimo būdo nustatymuose.",
 	"pos.error.card_phone_unsupported": "Šis telefonas negali priimti kortelių per Tap to Pay (NFC, Android versija arba saugos nustatymai).",
-	"pos.error.card_phone_restart": "Parduotuvė persijungė tarp bandomojo ir tikrojo režimo: paleiskite programėlę iš naujo, kad galėtumėte priimti korteles šiuo telefonu."
+	"pos.error.card_phone_restart": "Parduotuvė persijungė tarp bandomojo ir tikrojo režimo: paleiskite programėlę iš naujo, kad galėtumėte priimti korteles šiuo telefonu.",
+	"nav.collapse": "Suskleisti meniu",
+	"nav.expand": "Išskleisti meniu"
 }

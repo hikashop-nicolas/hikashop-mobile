@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Erabili fitxategia",
 	'media.useImage': "Erabili irudia",
 	'media.viewImage': "Ikusi irudia",
+	'nav.collapse': "Tolestu menua",
+	'nav.expand': "Zabaldu menua",
 	'notifications.alertMe': "Jakinarazi honi buruz",
 	'notifications.background': "Jakinarazpenak aplikazioa itxita dagoenean ere iristen dira.",
 	'notifications.enable': "Gailu honetako jakinarazpenak",

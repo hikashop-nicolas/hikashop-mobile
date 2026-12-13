@@ -252,6 +252,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Использовать файл",
 	'media.useImage': "Использовать изображение",
 	'media.viewImage': "Посмотреть изображение",
+	'nav.collapse': "Свернуть меню",
+	'nav.expand': "Развернуть меню",
 	'notifications.alertMe': "Уведомлять о",
 	'notifications.background': "Уведомления приходят и тогда, когда приложение закрыто.",
 	'notifications.enable': "Уведомления на устройстве",

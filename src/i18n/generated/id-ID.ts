@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Pakai berkas ini",
 	'media.useImage': "Pakai gambar ini",
 	'media.viewImage': "Lihat gambar",
+	'nav.collapse': "Ciutkan menu",
+	'nav.expand': "Luaskan menu",
 	'notifications.alertMe': "Beri tahu tentang",
 	'notifications.background': "Notifikasi juga datang saat aplikasi tertutup.",
 	'notifications.enable': "Notifikasi di perangkat ini",

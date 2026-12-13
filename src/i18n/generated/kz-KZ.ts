@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Файлды пайдалану",
 	'media.useImage': "Суретті пайдалану",
 	'media.viewImage': "Суретті қарау",
+	'nav.collapse': "Мәзірді жию",
+	'nav.expand': "Мәзірді ашу",
 	'notifications.alertMe': "Не туралы хабарлау",
 	'notifications.background': "Қолданба жабық тұрғанда да хабарландырулар келеді.",
 	'notifications.enable': "Осы құрылғыдағы хабарландырулар",

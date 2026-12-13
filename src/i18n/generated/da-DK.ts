@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Brug fil",
 	'media.useImage': "Brug billede",
 	'media.viewImage': "Se billede",
+	'nav.collapse': "Skjul menuen",
+	'nav.expand': "Udvid menuen",
 	'notifications.alertMe': "Giv besked om",
 	'notifications.background': "Beskeder kommer også, mens appen er lukket.",
 	'notifications.enable': "Beskeder på denne enhed",

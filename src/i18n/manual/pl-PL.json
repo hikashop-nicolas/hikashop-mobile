@@ -962,5 +962,7 @@
 	"pos.card.phoneFailed": "Ten telefon nie mógł odczytać karty: {message}",
 	"pos.error.card_no_location": "Sklep nie ma lokalizacji Stripe Terminal: podaj adres w ustawieniach metody płatności.",
 	"pos.error.card_phone_unsupported": "Ten telefon nie może przyjmować kart przez Tap to Pay (NFC, wersja Androida lub ustawienia zabezpieczeń).",
-	"pos.error.card_phone_restart": "Sklep przełączył się między trybem testowym a produkcyjnym: uruchom ponownie aplikację, aby przyjmować karty na tym telefonie."
+	"pos.error.card_phone_restart": "Sklep przełączył się między trybem testowym a produkcyjnym: uruchom ponownie aplikację, aby przyjmować karty na tym telefonie.",
+	"nav.collapse": "Zwiń menu",
+	"nav.expand": "Rozwiń menu"
 }

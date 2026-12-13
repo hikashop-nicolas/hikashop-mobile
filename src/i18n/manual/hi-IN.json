@@ -931,5 +931,7 @@
 	"pos.card.phoneFailed": "यह फ़ोन कार्ड नहीं पढ़ पाया: {message}",
 	"pos.error.card_no_location": "दुकान की कोई Stripe Terminal लोकेशन नहीं है: भुगतान विधि की सेटिंग में पता भरें।",
 	"pos.error.card_phone_unsupported": "यह फ़ोन Tap to Pay से कार्ड भुगतान नहीं ले सकता (NFC, Android वर्शन या सुरक्षा सेटिंग)।",
-	"pos.error.card_phone_restart": "दुकान टेस्ट मोड और लाइव मोड के बीच बदल गई है: इस फ़ोन पर कार्ड भुगतान लेने के लिए ऐप फिर से शुरू करें।"
+	"pos.error.card_phone_restart": "दुकान टेस्ट मोड और लाइव मोड के बीच बदल गई है: इस फ़ोन पर कार्ड भुगतान लेने के लिए ऐप फिर से शुरू करें।",
+	"nav.collapse": "मेनू छोटा करें",
+	"nav.expand": "मेनू बड़ा करें"
 }

@@ -260,6 +260,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "استخدام الملف",
 	'media.useImage': "استخدام الصورة",
 	'media.viewImage': "عرض الصورة",
+	'nav.collapse': "طي القائمة",
+	'nav.expand': "توسيع القائمة",
 	'notifications.alertMe': "التنبيه إلى",
 	'notifications.background': "تصل التنبيهات أيضًا عندما يكون التطبيق مغلقًا.",
 	'notifications.enable': "الإشعارات على هذا الجهاز",

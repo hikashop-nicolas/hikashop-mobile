@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Gebruik lêer",
 	'media.useImage': "Gebruik prent",
 	'media.viewImage': "Bekyk prent",
+	'nav.collapse': "Vou die kieslys in",
+	'nav.expand': "Vou die kieslys oop",
 	'notifications.alertMe': "Laat weet my van",
 	'notifications.background': "Kennisgewings kom ook deur terwyl die toepassing toe is.",
 	'notifications.enable': "Kennisgewings op hierdie toestel",

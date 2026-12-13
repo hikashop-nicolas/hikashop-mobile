@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "استفاده از پرونده",
 	'media.useImage': "استفاده از تصویر",
 	'media.viewImage': "دیدن تصویر",
+	'nav.collapse': "جمع کردن منو",
+	'nav.expand': "باز کردن منو",
 	'notifications.alertMe': "آگاه شدن دربارهٔ",
 	'notifications.background': "اعلان‌ها حتی وقتی برنامه بسته است هم می‌رسند.",
 	'notifications.enable': "اعلان‌ها روی این دستگاه",

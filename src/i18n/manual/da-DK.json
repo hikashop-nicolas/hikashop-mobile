@@ -919,5 +919,7 @@
 	"pos.card.phoneFailed": "Denne telefon kunne ikke læse kortet: {message}",
 	"pos.error.card_no_location": "Butikken har ingen Stripe Terminal-placering: angiv adressen i indstillingerne for betalingsmetoden.",
 	"pos.error.card_phone_unsupported": "Denne telefon kan ikke tage imod kort med Tap to Pay (NFC, Android-version eller sikkerhedsindstillinger).",
-	"pos.error.card_phone_restart": "Butikken har skiftet mellem test- og live-tilstand: genstart appen for at tage imod kort på denne telefon."
+	"pos.error.card_phone_restart": "Butikken har skiftet mellem test- og live-tilstand: genstart appen for at tage imod kort på denne telefon.",
+	"nav.collapse": "Skjul menuen",
+	"nav.expand": "Udvid menuen"
 }

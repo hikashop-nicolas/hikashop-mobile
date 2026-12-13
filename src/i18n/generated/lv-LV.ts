@@ -248,6 +248,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Izmantot failu",
 	'media.useImage': "Izmantot attēlu",
 	'media.viewImage': "Skatīt attēlu",
+	'nav.collapse': "Sakļaut izvēlni",
+	'nav.expand': "Izvērst izvēlni",
 	'notifications.alertMe': "Paziņot par",
 	'notifications.background': "Paziņojumi pienāk arī tad, kad lietotne ir aizvērta.",
 	'notifications.enable': "Paziņojumi šajā ierīcē",

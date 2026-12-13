@@ -244,6 +244,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "Fájl használata",
 	'media.useImage': "Kép használata",
 	'media.viewImage': "Kép megtekintése",
+	'nav.collapse': "Menü összecsukása",
+	'nav.expand': "Menü kibontása",
 	'notifications.alertMe': "Értesítés erről",
 	'notifications.background': "Az értesítések akkor is megérkeznek, ha az alkalmazás be van zárva.",
 	'notifications.enable': "Értesítések ezen az eszközön",

@@ -1097,4 +1097,6 @@ export const en: Messages = {
 	'pos.error.card_no_location': "The shop has no Stripe Terminal location: set the address in the payment method's settings.",
 	'pos.error.card_phone_unsupported': "This phone cannot take cards with Tap to Pay (NFC, Android version or security settings).",
 	'pos.error.card_phone_restart': "The shop switched between test and live mode: restart the app to take cards on this phone.",
+	'nav.collapse': "Collapse the menu",
+	'nav.expand': "Expand the menu",
 };

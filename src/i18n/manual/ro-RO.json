@@ -942,5 +942,7 @@
 	"pos.card.phoneFailed": "Acest telefon nu a putut citi cardul: {message}",
 	"pos.error.card_no_location": "Magazinul nu are nicio locație Stripe Terminal: introduceți adresa în setările metodei de plată.",
 	"pos.error.card_phone_unsupported": "Acest telefon nu poate accepta carduri cu Tap to Pay (NFC, versiunea Android sau setările de securitate).",
-	"pos.error.card_phone_restart": "Magazinul a trecut între modul test și modul real: reporniți aplicația pentru a accepta carduri pe acest telefon."
+	"pos.error.card_phone_restart": "Magazinul a trecut între modul test și modul real: reporniți aplicația pentru a accepta carduri pe acest telefon.",
+	"nav.collapse": "Restrânge meniul",
+	"nav.expand": "Extinde meniul"
 }

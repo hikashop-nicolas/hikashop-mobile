@@ -248,6 +248,8 @@ export const messages: Partial<Messages> = {
 	'media.useFile': "שימוש בקובץ",
 	'media.useImage': "שימוש בתמונה",
 	'media.viewImage': "הצגת התמונה",
+	'nav.collapse': "כיווץ התפריט",
+	'nav.expand': "הרחבת התפריט",
 	'notifications.alertMe': "התראה על",
 	'notifications.background': "ההתראות מגיעות גם כשהיישום סגור.",
 	'notifications.enable': "התראות במכשיר הזה",

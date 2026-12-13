@@ -912,5 +912,7 @@
 	"pos.card.phoneFailed": "Điện thoại này không đọc được thẻ: {message}",
 	"pos.error.card_no_location": "Cửa hàng chưa có địa điểm Stripe Terminal: hãy nhập địa chỉ trong phần cài đặt phương thức thanh toán.",
 	"pos.error.card_phone_unsupported": "Điện thoại này không thể nhận thẻ bằng Tap to Pay (NFC, phiên bản Android hoặc cài đặt bảo mật).",
-	"pos.error.card_phone_restart": "Cửa hàng đã chuyển giữa chế độ thử nghiệm và chế độ thật: hãy khởi động lại ứng dụng để nhận thẻ trên điện thoại này."
+	"pos.error.card_phone_restart": "Cửa hàng đã chuyển giữa chế độ thử nghiệm và chế độ thật: hãy khởi động lại ứng dụng để nhận thẻ trên điện thoại này.",
+	"nav.collapse": "Thu gọn menu",
+	"nav.expand": "Mở rộng menu"
 }
