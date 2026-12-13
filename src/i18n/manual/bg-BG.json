@@ -208,7 +208,7 @@
 	"notifications.turnOn": "Включване",
 	"notifications.unsupported": "Това устройство не може да показва известия.",
 	"notify.lowStock": "Нисък склад",
-	"notify.lowStockBody": "{name} — остават {count}",
+	"notify.lowStockBody": "{name}: остават {count}",
 	"notify.newOrder": "Нова поръчка {number}",
 	"order.addProduct": "Добавяне на продукт",
 	"order.addTaxRate": "Добавяне на данъчна ставка",

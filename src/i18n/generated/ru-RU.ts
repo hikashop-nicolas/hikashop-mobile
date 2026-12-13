@@ -273,7 +273,7 @@ export const messages: Partial<Messages> = {
 	'notifications.turnOn': "Включить",
 	'notifications.unsupported': "Это устройство не может показывать уведомления.",
 	'notify.lowStock': "Заканчивается на складе",
-	'notify.lowStockBody': "{name} — осталось: {count}",
+	'notify.lowStockBody': "{name}: осталось: {count}",
 	'notify.newOrder': "Новый заказ № {number}",
 	'order.addProduct': "Добавить товар",
 	'order.addTaxRate': "Добавить налоговую ставку",

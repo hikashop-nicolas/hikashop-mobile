@@ -265,7 +265,7 @@ export const messages: Partial<Messages> = {
 	'notifications.turnOn': "Ativar",
 	'notifications.unsupported': "Este dispositivo não consegue exibir notificações.",
 	'notify.lowStock': "Estoque baixo",
-	'notify.lowStockBody': "{name} — restam {count}",
+	'notify.lowStockBody': "{name}: restam {count}",
 	'notify.newOrder': "Novo pedido nº {number}",
 	'order.addProduct': "Adicionar produto",
 	'order.addTaxRate': "Adicionar alíquota",

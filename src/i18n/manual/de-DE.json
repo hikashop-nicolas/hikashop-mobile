@@ -192,7 +192,7 @@
 	"notifications.turnOn": "Einschalten",
 	"notifications.unsupported": "Dieses Gerät kann keine Benachrichtigungen anzeigen.",
 	"notify.lowStock": "Geringer Lagerbestand",
-	"notify.lowStockBody": "{name} — noch {count}",
+	"notify.lowStockBody": "{name}: noch {count}",
 	"notify.newOrder": "Neue Bestellung #{number}",
 	"order.addTaxRate": "Steuersatz hinzufügen",
 	"order.adjustFees": "Gebühren anpassen",

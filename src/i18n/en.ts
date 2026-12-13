@@ -438,7 +438,7 @@ export const en: Messages = {
 	'notifications.background': 'Alerts also arrive while the app is closed.',
 	'notifications.homeScreen': 'On iPhone and iPad, add the app to your Home Screen first (Share, then Add to Home Screen) to get notifications.',
 	'notify.lowStock': 'Low stock',
-	'notify.lowStockBody': '{name} — {count} left',
+	'notify.lowStockBody': '{name}: {count} left',
 	'scan.action': 'Scan',
 	'scan.productTitle': 'Scan a product',
 	'scan.productHint': 'Point the camera at a product barcode',

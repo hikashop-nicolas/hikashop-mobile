@@ -273,7 +273,7 @@ export const messages: Partial<Messages> = {
 	'notifications.turnOn': "Увімкнути",
 	'notifications.unsupported': "Цей пристрій не може показувати сповіщення.",
 	'notify.lowStock': "Мало на складі",
-	'notify.lowStockBody': "{name} — лишилося: {count}",
+	'notify.lowStockBody': "{name}: лишилося: {count}",
 	'notify.newOrder': "Нове замовлення {number}",
 	'order.addProduct': "Додати товар",
 	'order.addTaxRate': "Додати ставку ПДВ",

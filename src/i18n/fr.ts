@@ -436,7 +436,7 @@ export const fr: Messages = {
 	'notifications.background': 'Les alertes arrivent aussi quand l\'application est fermée.',
 	'notifications.homeScreen': 'Sur iPhone et iPad, ajoutez d\'abord l\'application à l\'écran d\'accueil (Partager, puis Sur l\'écran d\'accueil) pour recevoir les notifications.',
 	'notify.lowStock': 'Stock faible',
-	'notify.lowStockBody': '{name} — il en reste {count}',
+	'notify.lowStockBody': '{name} : il en reste {count}',
 	'scan.action': 'Scanner',
 	'scan.productTitle': 'Scanner un produit',
 	'scan.productHint': 'Visez le code-barres d\'un produit',
