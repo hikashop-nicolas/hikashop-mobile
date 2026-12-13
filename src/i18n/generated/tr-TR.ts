@@ -304,7 +304,7 @@ export const messages: Partial<Messages> = {
 	'order.tax': "KDV",
 	'order.taxRates': "KDV oranları",
 	'order.title': "Sipariş {number}",
-	'order.titleFallback': "Sıra",
+	'order.titleFallback': "Sipariş Numarası",
 	'order.total': "Toplam",
 	'order.updating': "Güncelleniyor…",
 	'order.warehouseNo': "Depo {key}",

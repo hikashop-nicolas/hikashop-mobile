@@ -9,6 +9,9 @@
 	],
 
 	"pos.print.registerLabel": null,
+	"pos.tables.state.free": null,
+	"pos.split.shareChip": null,
+	"order.titleFallback": "HIKASHOP_ORDER",
 
 	"product.sku": "HIKA_PRODUCT_CODE",
 	"product.inventory": "HIKA_STOCK",

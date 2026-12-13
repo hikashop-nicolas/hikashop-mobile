@@ -304,7 +304,7 @@ export const messages: Partial<Messages> = {
 	'order.tax': "稅",
 	'order.taxRates': "稅率",
 	'order.title': "訂單 {number}",
-	'order.titleFallback': "次序",
+	'order.titleFallback': "訂單",
 	'order.total': "合計",
 	'order.updating': "更新中…",
 	'order.warehouseNo': "倉庫 {key}",

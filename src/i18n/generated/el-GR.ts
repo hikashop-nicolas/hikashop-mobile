@@ -304,7 +304,7 @@ export const messages: Partial<Messages> = {
 	'order.tax': "ΦΠΑ",
 	'order.taxRates': "Συντελεστές ΦΠΑ",
 	'order.title': "Παραγγελία {number}",
-	'order.titleFallback': "Σειρά",
+	'order.titleFallback': "Παραγγελία",
 	'order.total': "Σύνολο",
 	'order.updating': "Ενημέρωση…",
 	'order.warehouseNo': "Αποθήκη {key}",

@@ -304,7 +304,7 @@ export const messages: Partial<Messages> = {
 	'order.tax': "Adó",
 	'order.taxRates': "Adókulcsok",
 	'order.title': "{number} rendelés",
-	'order.titleFallback': "Sorrend",
+	'order.titleFallback': "Megrendelés",
 	'order.total': "Összesen",
 	'order.updating': "Frissítés…",
 	'order.warehouseNo': "{key} raktár",

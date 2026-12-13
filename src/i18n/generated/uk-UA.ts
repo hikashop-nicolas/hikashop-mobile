@@ -312,7 +312,7 @@ export const messages: Partial<Messages> = {
 	'order.tax': "ПДВ",
 	'order.taxRates': "Ставки ПДВ",
 	'order.title': "Замовлення {number}",
-	'order.titleFallback': "Порядок",
+	'order.titleFallback': "Замовлення",
 	'order.total': "Разом",
 	'order.updating': "Оновлення…",
 	'order.warehouseNo': "Склад {key}",

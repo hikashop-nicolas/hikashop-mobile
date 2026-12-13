@@ -304,7 +304,7 @@ export const messages: Partial<Messages> = {
 	'order.tax': "IVE",
 	'order.taxRates': "Tipos de IVE",
 	'order.title': "Pedido {number}",
-	'order.titleFallback': "Orde",
+	'order.titleFallback': "Pedido",
 	'order.total': "Total",
 	'order.updating': "Actualizando…",
 	'order.warehouseNo': "Almacén {key}",

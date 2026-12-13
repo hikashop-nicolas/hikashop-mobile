@@ -320,7 +320,7 @@ export const messages: Partial<Messages> = {
 	'order.tax': "الضريبة",
 	'order.taxRates': "نسب الضريبة",
 	'order.title': "الطلب {number}",
-	'order.titleFallback': "أمر",
+	'order.titleFallback': "طلب تجاري",
 	'order.total': "الإجمالي",
 	'order.updating': "جارٍ التحديث…",
 	'order.warehouseNo': "المستودع {key}",
