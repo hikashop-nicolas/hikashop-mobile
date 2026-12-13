@@ -914,5 +914,11 @@
 	"pos.error.card_key_used": "Ezt a fizetési kísérletet már egy másik összegre használták: kezdje újra.",
 	"pos.error.card_void_failed": "A kártyás fizetést nem sikerült visszaadni.",
 	"pos.error.card_cancel_failed": "A fizetést nem sikerült megszakítani az olvasón.",
-	"pos.error.card_foreign": "Ez a kártyás fizetés egy másik áruházé."
+	"pos.error.card_foreign": "Ez a kártyás fizetés egy másik áruházé.",
+	"pos.card.thisPhone": "Ez a telefon (Tap to Pay)",
+	"pos.card.presentPhone": "Érintse a kártyát a telefon hátuljához",
+	"pos.card.phoneFailed": "Ez a telefon nem tudta beolvasni a kártyát: {message}",
+	"pos.error.card_no_location": "Az áruháznak nincs Stripe Terminal helyszíne: adja meg a címet a fizetési mód beállításaiban.",
+	"pos.error.card_phone_unsupported": "Ez a telefon nem tud kártyát elfogadni Tap to Pay segítségével (NFC, Android-verzió vagy biztonsági beállítások).",
+	"pos.error.card_phone_restart": "Az áruház teszt és éles mód között váltott: indítsa újra az alkalmazást, hogy ezen a telefonon kártyát fogadhasson el."
 }

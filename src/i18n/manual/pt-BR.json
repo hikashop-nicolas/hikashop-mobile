@@ -921,5 +921,11 @@
 	"pos.error.card_key_used": "Esta tentativa de pagamento foi usada para outro valor: recomece.",
 	"pos.error.card_void_failed": "Não foi possível devolver o pagamento com cartão.",
 	"pos.error.card_cancel_failed": "Não foi possível cancelar o pagamento no leitor.",
-	"pos.error.card_foreign": "Este pagamento com cartão pertence a outra loja."
+	"pos.error.card_foreign": "Este pagamento com cartão pertence a outra loja.",
+	"pos.card.thisPhone": "Este celular (Tap to Pay)",
+	"pos.card.presentPhone": "Aproxime o cartão da parte de trás deste celular",
+	"pos.card.phoneFailed": "Este celular não conseguiu ler o cartão: {message}",
+	"pos.error.card_no_location": "A loja não tem local do Stripe Terminal: informe o endereço nas configurações da forma de pagamento.",
+	"pos.error.card_phone_unsupported": "Este celular não pode receber cartões com Tap to Pay (NFC, versão do Android ou configurações de segurança).",
+	"pos.error.card_phone_restart": "A loja alternou entre o modo de teste e o modo real: reinicie o aplicativo para receber cartões neste celular."
 }

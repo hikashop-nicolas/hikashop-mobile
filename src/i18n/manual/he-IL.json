@@ -945,5 +945,11 @@
 	"pos.error.card_key_used": "ניסיון התשלום הזה שימש לסכום אחר: התחילו מחדש.",
 	"pos.error.card_void_failed": "לא ניתן היה להחזיר את התשלום בכרטיס.",
 	"pos.error.card_cancel_failed": "לא ניתן היה לבטל את התשלום בקורא.",
-	"pos.error.card_foreign": "התשלום בכרטיס הזה שייך לחנות אחרת."
+	"pos.error.card_foreign": "התשלום בכרטיס הזה שייך לחנות אחרת.",
+	"pos.card.thisPhone": "הטלפון הזה (Tap to Pay)",
+	"pos.card.presentPhone": "הצמידו את הכרטיס לגב הטלפון הזה",
+	"pos.card.phoneFailed": "הטלפון הזה לא הצליח לקרוא את הכרטיס: {message}",
+	"pos.error.card_no_location": "לחנות אין מיקום Stripe Terminal: הזינו את הכתובת בהגדרות אמצעי התשלום.",
+	"pos.error.card_phone_unsupported": "הטלפון הזה לא יכול לקבל כרטיסים עם Tap to Pay (NFC, גרסת Android או הגדרות אבטחה).",
+	"pos.error.card_phone_restart": "החנות עברה בין מצב בדיקה למצב אמיתי: הפעילו מחדש את האפליקציה כדי לקבל כרטיסים בטלפון הזה."
 }

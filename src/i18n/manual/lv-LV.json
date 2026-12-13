@@ -937,5 +937,11 @@
 	"pos.error.card_key_used": "Šis maksājuma mēģinājums izmantots citai summai: sāciet no jauna.",
 	"pos.error.card_void_failed": "Maksājumu ar karti neizdevās atdot.",
 	"pos.error.card_cancel_failed": "Maksājumu neizdevās atcelt lasītājā.",
-	"pos.error.card_foreign": "Šis maksājums ar karti pieder citam veikalam."
+	"pos.error.card_foreign": "Šis maksājums ar karti pieder citam veikalam.",
+	"pos.card.thisPhone": "Šis tālrunis (Tap to Pay)",
+	"pos.card.presentPhone": "Pieturiet karti pie šī tālruņa aizmugures",
+	"pos.card.phoneFailed": "Šis tālrunis nevarēja nolasīt karti: {message}",
+	"pos.error.card_no_location": "Veikalam nav Stripe Terminal atrašanās vietas: norādiet adresi maksājuma veida iestatījumos.",
+	"pos.error.card_phone_unsupported": "Šis tālrunis nevar pieņemt kartes ar Tap to Pay (NFC, Android versija vai drošības iestatījumi).",
+	"pos.error.card_phone_restart": "Veikals pārslēdzās starp testa un reālo režīmu: restartējiet lietotni, lai šajā tālrunī pieņemtu kartes."
 }

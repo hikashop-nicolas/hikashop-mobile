@@ -898,5 +898,11 @@
 	"pos.error.card_key_used": "Dieser Zahlungsversuch wurde für einen anderen Betrag verwendet: Beginnen Sie neu.",
 	"pos.error.card_void_failed": "Die Kartenzahlung konnte nicht zurückgebucht werden.",
 	"pos.error.card_cancel_failed": "Die Zahlung konnte am Terminal nicht abgebrochen werden.",
-	"pos.error.card_foreign": "Diese Kartenzahlung gehört zu einem anderen Shop."
+	"pos.error.card_foreign": "Diese Kartenzahlung gehört zu einem anderen Shop.",
+	"pos.card.thisPhone": "Dieses Telefon (Tap to Pay)",
+	"pos.card.presentPhone": "Halten Sie die Karte an die Rückseite dieses Telefons",
+	"pos.card.phoneFailed": "Dieses Telefon konnte die Karte nicht lesen: {message}",
+	"pos.error.card_no_location": "Der Shop hat keinen Standort für Stripe Terminal: Geben Sie die Adresse in den Einstellungen der Zahlungsart ein.",
+	"pos.error.card_phone_unsupported": "Dieses Telefon kann keine Karten mit Tap to Pay annehmen (NFC, Android-Version oder Sicherheitseinstellungen).",
+	"pos.error.card_phone_restart": "Der Shop wurde zwischen Test- und Live-Modus umgeschaltet: Starten Sie die App neu, um auf diesem Telefon Karten anzunehmen."
 }

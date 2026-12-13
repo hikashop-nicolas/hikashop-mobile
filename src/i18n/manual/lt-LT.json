@@ -949,5 +949,11 @@
 	"pos.error.card_key_used": "Šis mokėjimo bandymas panaudotas kitai sumai: pradėkite iš naujo.",
 	"pos.error.card_void_failed": "Mokėjimo kortele nepavyko grąžinti.",
 	"pos.error.card_cancel_failed": "Mokėjimo nepavyko atšaukti skaitytuve.",
-	"pos.error.card_foreign": "Šis mokėjimas kortele priklauso kitai parduotuvei."
+	"pos.error.card_foreign": "Šis mokėjimas kortele priklauso kitai parduotuvei.",
+	"pos.card.thisPhone": "Šis telefonas (Tap to Pay)",
+	"pos.card.presentPhone": "Priglauskite kortelę prie šio telefono nugarėlės",
+	"pos.card.phoneFailed": "Šis telefonas negalėjo nuskaityti kortelės: {message}",
+	"pos.error.card_no_location": "Parduotuvė neturi Stripe Terminal vietos: nurodykite adresą mokėjimo būdo nustatymuose.",
+	"pos.error.card_phone_unsupported": "Šis telefonas negali priimti kortelių per Tap to Pay (NFC, Android versija arba saugos nustatymai).",
+	"pos.error.card_phone_restart": "Parduotuvė persijungė tarp bandomojo ir tikrojo režimo: paleiskite programėlę iš naujo, kad galėtumėte priimti korteles šiuo telefonu."
 }

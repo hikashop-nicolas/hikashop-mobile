@@ -915,5 +915,11 @@
 	"pos.error.card_key_used": "Bu ödeme denemesi başka bir tutar için kullanıldı: baştan başlayın.",
 	"pos.error.card_void_failed": "Kartlı ödeme geri verilemedi.",
 	"pos.error.card_cancel_failed": "Ödeme okuyucuda iptal edilemedi.",
-	"pos.error.card_foreign": "Bu kartlı ödeme başka bir mağazaya ait."
+	"pos.error.card_foreign": "Bu kartlı ödeme başka bir mağazaya ait.",
+	"pos.card.thisPhone": "Bu telefon (Tap to Pay)",
+	"pos.card.presentPhone": "Kartı bu telefonun arkasına yaklaştırın",
+	"pos.card.phoneFailed": "Bu telefon kartı okuyamadı: {message}",
+	"pos.error.card_no_location": "Mağazanın Stripe Terminal konumu yok: adresi ödeme yöntemi ayarlarından girin.",
+	"pos.error.card_phone_unsupported": "Bu telefon Tap to Pay ile kart kabul edemiyor (NFC, Android sürümü veya güvenlik ayarları).",
+	"pos.error.card_phone_restart": "Mağaza test ve canlı mod arasında geçiş yaptı: bu telefonda kart kabul etmek için uygulamayı yeniden başlatın."
 }

@@ -5,6 +5,7 @@ import { Button, Icon, Spinner } from '../../ui';
 import { TEST_CARDS, cardKey, cardProblem, cardTaken, fromUnits, serverReaders, trainingCard } from '../../core';
 import type { Payment, PosCardPayment, PosCardSetup } from '../../core';
 import { codeOf, posError } from './shared';
+import { cancelOnPhone, collectOnPhone, tapToPayAvailable } from '../../app/tap-to-pay';
 
 const POLL_EVERY = 1500;
 const READER_KEY = 'hk-pos-card-reader';
@@ -31,7 +32,8 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 }) {
 	const { client } = useStores();
 	const t = useT();
-	const readers = serverReaders(setup);
+	const readers = serverReaders(setup, tapToPayAvailable());
+	const nameOf = (x: { reader: { id: string; label: string; phone?: boolean } } | null) => (x?.reader.phone ? t('pos.card.thisPhone') : x?.reader.label || x?.reader.id || '');
 	const [reader, setReader] = useState(() => {
 		const kept = localStorage.getItem(READER_KEY);
 		return readers.find((r) => `${r.provider.name}:${r.reader.id}` === kept) ?? readers[0] ?? null;
@@ -40,6 +42,8 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 	const [busy, setBusy] = useState(false);
 	// one attempt, one key: kept until the attempt has an answer
 	const key = useRef('');
+	// Tap to Pay: what the phone needs to read the card again after a decline
+	const secret = useRef('');
 	const alive = useRef(true);
 	useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
 
@@ -53,7 +57,7 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 	}, [onTaken, units]);
 
 	// Follow the payment while the card is awaited; a lost answer is asked again on the next turn.
-	const waitingId = run.kind === 'waiting' ? run.payment.id : 0;
+	const waitingId = run.kind === 'waiting' && !reader?.reader.phone ? run.payment.id : 0;
 	useEffect(() => {
 		if (!client || !waitingId) return;
 		const timer = setInterval(() => {
@@ -70,6 +74,11 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 		try {
 			const p = await client.posCardStart({ provider: reader.provider.name, reader: reader.reader.id, amount: fromUnits(units), tip: fromUnits(tip), key: key.current, sale_key: saleKey });
 			key.current = '';
+			if (reader.reader.phone && p.state === 'waiting') {
+				secret.current = p.client_secret ?? '';
+				await onPhone(p);
+				return;
+			}
 			follow(p);
 		} catch (e) {
 			// the key is kept: trying again answers the payment the shop may have started
@@ -77,6 +86,34 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 			if (code !== 'network') key.current = '';
 			setRun({ kind: 'error', message: posError(t, code) });
 		}
+	}
+
+	// The phone reads the card, then the shop is asked what Stripe recorded.
+	async function onPhone(p: PosCardPayment) {
+		setRun({ kind: 'waiting', payment: p });
+		let failed = '';
+		try {
+			if (!secret.current) throw Object.assign(new Error('secret'), { code: 'card_failed' });
+			await collectOnPhone(client!, p.provider, setup.providers.find((x) => x.name === p.provider)?.test ?? false, secret.current);
+		} catch (e) {
+			failed = codeOf(e) !== 'generic' ? codeOf(e) : (e instanceof Error ? e.message : 'card_failed');
+		}
+		for (let i = 0; i < 6 && alive.current; i++) {
+			const now = await client!.posCardPayment(p.id).catch(() => null);
+			if (now && now.state !== 'waiting' && now.state !== 'creating') { follow(now); return; }
+			if (failed) break;
+			await new Promise((ok) => setTimeout(ok, 1000));
+		}
+		if (!alive.current) return;
+		// nothing was taken: the payment is cancelled on the shop so it cannot be taken later
+		const done = await client!.posCardCancel(p.id).catch(() => null);
+		if (done && cardTaken(done)) { follow(done); return; }
+		setRun({ kind: 'error', message: failed.startsWith('card_') ? posError(t, failed) : t('pos.card.phoneFailed', { message: failed || '?' }) });
+	}
+
+	async function stop(p: PosCardPayment) {
+		if (reader?.reader.phone) await cancelOnPhone();
+		await act(() => client!.posCardCancel(p.id));
 	}
 
 	async function act(fn: () => Promise<PosCardPayment>) {
@@ -87,7 +124,7 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 	// A declined payment is cancelled on the reader before another way to pay, so the reader is free again.
 	async function giveUp(p: PosCardPayment) {
 		setBusy(true);
-		try { await client!.posCardCancel(p.id); onBack(); } catch (e) { setRun({ kind: 'error', message: posError(t, codeOf(e)) }); } finally { setBusy(false); }
+		try { if (reader?.reader.phone) await cancelOnPhone(); await client!.posCardCancel(p.id); onBack(); } catch (e) { setRun({ kind: 'error', message: posError(t, codeOf(e)) }); } finally { setBusy(false); }
 	}
 
 	if (training) {
@@ -106,11 +143,12 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 	if (run.kind === 'waiting' || run.kind === 'starting') {
 		const p = run.kind === 'waiting' ? run.payment : null;
 		const r = reader?.reader;
+		const testCards = !!p && !!reader?.provider.simulate && !!r?.simulated && !r.phone;
 		return (
 			<div className="hk-pos-card" role="group" aria-label={t('pos.card.title')}>
 				<div className="hk-pos-card-amount">{money(units)}</div>
-				<div className="hk-pos-card-wait" aria-live="polite"><Spinner /> <span>{p ? t('pos.card.present', { reader: r?.label || r?.id || '' }) : t('pos.card.starting')}</span></div>
-				{p && reader?.provider.simulate && r?.simulated && (
+				<div className="hk-pos-card-wait" aria-live="polite"><Spinner /> <span>{p ? (r?.phone ? t('pos.card.presentPhone') : t('pos.card.present', { reader: nameOf(reader) })) : t('pos.card.starting')}</span></div>
+				{p && testCards && (
 					<div className="hk-pos-card-test">
 						<span className="hk-pos-label" id="hk-pos-testcards">{t('pos.card.testCards')}</span>
 						<div className="hk-pos-chips" role="group" aria-labelledby="hk-pos-testcards">
@@ -118,7 +156,7 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 						</div>
 					</div>
 				)}
-				{p && <Button block disabled={busy} onClick={() => void act(() => client!.posCardCancel(p.id))}><Icon name="close" size={18} /> {t('pos.card.cancel')}</Button>}
+				{p && <Button block disabled={busy} onClick={() => void stop(p)}><Icon name="close" size={18} /> {t('pos.card.cancel')}</Button>}
 			</div>
 		);
 	}
@@ -130,7 +168,7 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 			<div className="hk-pos-card" role="group" aria-label={t('pos.card.title')}>
 				<div className="hk-pos-card-amount">{money(units)}</div>
 				<div className="hk-error-note" role="alert">{t(`pos.card.problem.${why}`)}{p.message && why === 'failed' ? ` (${p.message})` : ''}</div>
-				{p.state === 'declined' && <Button variant="pri" block disabled={busy} onClick={() => void act(() => client!.posCardRetry(p.id))}>{t('pos.card.retry')}</Button>}
+				{p.state === 'declined' && <Button variant="pri" block disabled={busy} onClick={() => void (reader?.reader.phone ? onPhone({ ...p, state: 'waiting' }) : act(() => client!.posCardRetry(p.id)))}>{t('pos.card.retry')}</Button>}
 				{p.state === 'declined' && <Button block disabled={busy} onClick={() => void act(() => client!.posCardCancel(p.id))}>{t('pos.card.cancel')}</Button>}
 				{p.state !== 'declined' && <Button variant="pri" block onClick={() => setRun({ kind: 'pick' })}>{t('pos.card.again')}</Button>}
 				<Button block disabled={busy} onClick={() => (p.state === 'declined' ? void giveUp(p) : onBack())}>{t('pos.card.back')}</Button>
@@ -146,13 +184,13 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 				<div className="hk-pos-chips" role="radiogroup" aria-label={t('pos.card.reader')}>
 					{readers.map((x) => {
 						const on = reader?.provider.name === x.provider.name && reader.reader.id === x.reader.id;
-						return <button key={`${x.provider.name}:${x.reader.id}`} type="button" role="radio" aria-checked={on} className={`hk-chip${on ? ' hk-on' : ''}`} onClick={() => setReader(x)}>{x.reader.label || x.reader.id}</button>;
+						return <button key={`${x.provider.name}:${x.reader.id}`} type="button" role="radio" aria-checked={on} className={`hk-chip${on ? ' hk-on' : ''}`} onClick={() => setReader(x)}>{nameOf(x)}</button>;
 					})}
 				</div>
 			)}
 			{run.kind === 'error' && <div className="hk-error-note" role="alert">{run.message}</div>}
 			<Button variant="pri" block className="hk-pos-big" disabled={!reader} onClick={() => void start()}>
-				<Icon name="check" size={20} /> {run.kind === 'error' && key.current ? t('pos.card.tryAgain') : t('pos.card.charge', { amount: money(units), reader: reader?.reader.label || reader?.reader.id || '' })}
+				<Icon name="check" size={20} /> {run.kind === 'error' && key.current ? t('pos.card.tryAgain') : t('pos.card.charge', { amount: money(units), reader: nameOf(reader) })}
 			</Button>
 			<Button block onClick={onBack}>{t('pos.card.back')}</Button>
 		</div>

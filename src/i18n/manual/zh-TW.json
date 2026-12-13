@@ -903,5 +903,11 @@
 	"pos.error.card_key_used": "這次付款嘗試已用於另一個金額：請重新開始。",
 	"pos.error.card_void_failed": "無法退回這筆刷卡付款。",
 	"pos.error.card_cancel_failed": "無法在刷卡機上取消這筆付款。",
-	"pos.error.card_foreign": "這筆刷卡付款屬於另一間商店。"
+	"pos.error.card_foreign": "這筆刷卡付款屬於另一間商店。",
+	"pos.card.thisPhone": "這支手機（Tap to Pay）",
+	"pos.card.presentPhone": "請將卡片靠近這支手機的背面",
+	"pos.card.phoneFailed": "這支手機無法讀取卡片：{message}",
+	"pos.error.card_no_location": "商店沒有 Stripe Terminal 位置：請在付款方式設定中填寫地址。",
+	"pos.error.card_phone_unsupported": "這支手機無法透過 Tap to Pay 收款（NFC、Android 版本或安全性設定）。",
+	"pos.error.card_phone_restart": "商店已在測試模式與正式模式之間切換：請重新啟動應用程式，才能在這支手機上收款。"
 }

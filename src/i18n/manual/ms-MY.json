@@ -903,5 +903,11 @@
 	"pos.error.card_key_used": "Percubaan bayaran ini telah digunakan untuk jumlah lain: mula semula.",
 	"pos.error.card_void_failed": "Bayaran kad tidak dapat dipulangkan.",
 	"pos.error.card_cancel_failed": "Bayaran tidak dapat dibatalkan pada pembaca.",
-	"pos.error.card_foreign": "Bayaran kad ini milik kedai lain."
+	"pos.error.card_foreign": "Bayaran kad ini milik kedai lain.",
+	"pos.card.thisPhone": "Telefon ini (Tap to Pay)",
+	"pos.card.presentPhone": "Dekatkan kad pada bahagian belakang telefon ini",
+	"pos.card.phoneFailed": "Telefon ini tidak dapat membaca kad: {message}",
+	"pos.error.card_no_location": "Kedai tiada lokasi Stripe Terminal: tetapkan alamat dalam tetapan kaedah pembayaran.",
+	"pos.error.card_phone_unsupported": "Telefon ini tidak dapat menerima kad dengan Tap to Pay (NFC, versi Android atau tetapan keselamatan).",
+	"pos.error.card_phone_restart": "Kedai bertukar antara mod ujian dan mod langsung: mulakan semula aplikasi untuk menerima kad pada telefon ini."
 }

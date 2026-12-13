@@ -948,5 +948,11 @@
 	"pos.error.card_key_used": "Tento pokus o platbu byl použit pro jinou částku: začněte znovu.",
 	"pos.error.card_void_failed": "Platbu kartou se nepodařilo vrátit.",
 	"pos.error.card_cancel_failed": "Platbu se nepodařilo na čtečce zrušit.",
-	"pos.error.card_foreign": "Tato platba kartou patří jinému obchodu."
+	"pos.error.card_foreign": "Tato platba kartou patří jinému obchodu.",
+	"pos.card.thisPhone": "Tento telefon (Tap to Pay)",
+	"pos.card.presentPhone": "Přiložte kartu k zadní straně tohoto telefonu",
+	"pos.card.phoneFailed": "Tento telefon nemohl přečíst kartu: {message}",
+	"pos.error.card_no_location": "Obchod nemá žádné umístění Stripe Terminal: zadejte adresu v nastavení platební metody.",
+	"pos.error.card_phone_unsupported": "Tento telefon nemůže přijímat karty přes Tap to Pay (NFC, verze Androidu nebo nastavení zabezpečení).",
+	"pos.error.card_phone_restart": "Obchod přepnul mezi testovacím a ostrým režimem: restartujte aplikaci, abyste mohli na tomto telefonu přijímat karty."
 }

@@ -925,5 +925,11 @@
 	"pos.error.card_key_used": "यह भुगतान प्रयास किसी दूसरी रकम के लिए इस्तेमाल हो चुका है: फिर से शुरू करें।",
 	"pos.error.card_void_failed": "कार्ड भुगतान वापस नहीं किया जा सका।",
 	"pos.error.card_cancel_failed": "रीडर पर भुगतान रद्द नहीं किया जा सका।",
-	"pos.error.card_foreign": "यह कार्ड भुगतान किसी दूसरी दुकान का है।"
+	"pos.error.card_foreign": "यह कार्ड भुगतान किसी दूसरी दुकान का है।",
+	"pos.card.thisPhone": "यह फ़ोन (Tap to Pay)",
+	"pos.card.presentPhone": "कार्ड को इस फ़ोन के पीछे लगाएँ",
+	"pos.card.phoneFailed": "यह फ़ोन कार्ड नहीं पढ़ पाया: {message}",
+	"pos.error.card_no_location": "दुकान की कोई Stripe Terminal लोकेशन नहीं है: भुगतान विधि की सेटिंग में पता भरें।",
+	"pos.error.card_phone_unsupported": "यह फ़ोन Tap to Pay से कार्ड भुगतान नहीं ले सकता (NFC, Android वर्शन या सुरक्षा सेटिंग)।",
+	"pos.error.card_phone_restart": "दुकान टेस्ट मोड और लाइव मोड के बीच बदल गई है: इस फ़ोन पर कार्ड भुगतान लेने के लिए ऐप फिर से शुरू करें।"
 }

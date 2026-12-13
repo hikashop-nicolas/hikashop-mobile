@@ -900,5 +900,11 @@
 	"pos.error.card_key_used": "この決済の試行は別の金額で使われました。最初からやり直してください。",
 	"pos.error.card_void_failed": "カード決済を取り消せませんでした。",
 	"pos.error.card_cancel_failed": "リーダーで決済をキャンセルできませんでした。",
-	"pos.error.card_foreign": "このカード決済は別のショップのものです。"
+	"pos.error.card_foreign": "このカード決済は別のショップのものです。",
+	"pos.card.thisPhone": "このスマートフォン（Tap to Pay）",
+	"pos.card.presentPhone": "カードをこのスマートフォンの背面にかざしてください",
+	"pos.card.phoneFailed": "このスマートフォンでカードを読み取れませんでした: {message}",
+	"pos.error.card_no_location": "ショップに Stripe Terminal のロケーションがありません。支払い方法の設定で住所を入力してください。",
+	"pos.error.card_phone_unsupported": "このスマートフォンでは Tap to Pay でカード決済を受け付けられません（NFC、Android のバージョン、またはセキュリティ設定）。",
+	"pos.error.card_phone_restart": "ショップがテストモードと本番モードの間で切り替わりました。このスマートフォンでカード決済を受け付けるには、アプリを再起動してください。"
 }

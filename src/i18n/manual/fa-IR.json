@@ -915,5 +915,11 @@
 	"pos.error.card_key_used": "این تلاش پرداخت برای مبلغ دیگری استفاده شده است: دوباره شروع کنید.",
 	"pos.error.card_void_failed": "پرداخت کارتی بازگردانده نشد.",
 	"pos.error.card_cancel_failed": "پرداخت روی کارت‌خوان لغو نشد.",
-	"pos.error.card_foreign": "این پرداخت کارتی متعلق به فروشگاه دیگری است."
+	"pos.error.card_foreign": "این پرداخت کارتی متعلق به فروشگاه دیگری است.",
+	"pos.card.thisPhone": "این گوشی (Tap to Pay)",
+	"pos.card.presentPhone": "کارت را به پشت این گوشی نزدیک کنید",
+	"pos.card.phoneFailed": "این گوشی نتوانست کارت را بخواند: {message}",
+	"pos.error.card_no_location": "فروشگاه مکان Stripe Terminal ندارد: نشانی را در تنظیمات روش پرداخت وارد کنید.",
+	"pos.error.card_phone_unsupported": "این گوشی نمی‌تواند با Tap to Pay کارت بپذیرد (NFC، نسخه Android یا تنظیمات امنیتی).",
+	"pos.error.card_phone_restart": "فروشگاه بین حالت آزمایشی و واقعی جابه‌جا شده است: برای پذیرش کارت روی این گوشی، برنامه را دوباره راه‌اندازی کنید."
 }

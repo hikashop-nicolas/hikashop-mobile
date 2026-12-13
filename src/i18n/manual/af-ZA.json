@@ -1058,5 +1058,11 @@
 	"pos.error.card_key_used": "Hierdie betaalpoging is vir 'n ander bedrag gebruik: begin weer.",
 	"pos.error.card_void_failed": "Die kaartbetaling kon nie teruggegee word nie.",
 	"pos.error.card_cancel_failed": "Die betaling kon nie op die leser gekanselleer word nie.",
-	"pos.error.card_foreign": "Hierdie kaartbetaling behoort aan 'n ander winkel."
+	"pos.error.card_foreign": "Hierdie kaartbetaling behoort aan 'n ander winkel.",
+	"pos.card.thisPhone": "Hierdie foon (Tap to Pay)",
+	"pos.card.presentPhone": "Hou die kaart teen die agterkant van hierdie foon",
+	"pos.card.phoneFailed": "Hierdie foon kon nie die kaart lees nie: {message}",
+	"pos.error.card_no_location": "Die winkel het geen Stripe Terminal-ligging nie: stel die adres in die betaalmetode-instellings in.",
+	"pos.error.card_phone_unsupported": "Hierdie foon kan nie kaarte met Tap to Pay neem nie (NFC, Android-weergawe of sekuriteitsinstellings).",
+	"pos.error.card_phone_restart": "Die winkel het tussen toets- en lewendige modus oorgeskakel: herbegin die app om kaarte op hierdie foon te neem."
 }

@@ -914,5 +914,11 @@
 	"pos.error.card_key_used": "Tätä maksuyritystä käytettiin toiseen summaan: aloita alusta.",
 	"pos.error.card_void_failed": "Korttimaksua ei voitu palauttaa.",
 	"pos.error.card_cancel_failed": "Maksua ei voitu peruuttaa lukijalla.",
-	"pos.error.card_foreign": "Tämä korttimaksu kuuluu toiselle kaupalle."
+	"pos.error.card_foreign": "Tämä korttimaksu kuuluu toiselle kaupalle.",
+	"pos.card.thisPhone": "Tämä puhelin (Tap to Pay)",
+	"pos.card.presentPhone": "Pidä korttia tämän puhelimen takaosaa vasten",
+	"pos.card.phoneFailed": "Tämä puhelin ei voinut lukea korttia: {message}",
+	"pos.error.card_no_location": "Kaupalla ei ole Stripe Terminal -sijaintia: anna osoite maksutavan asetuksissa.",
+	"pos.error.card_phone_unsupported": "Tällä puhelimella ei voi ottaa korttimaksuja Tap to Pay -toiminnolla (NFC, Android-versio tai suojausasetukset).",
+	"pos.error.card_phone_restart": "Kauppa vaihtui testitilan ja tuotantotilan välillä: käynnistä sovellus uudelleen, jotta voit ottaa korttimaksuja tällä puhelimella."
 }

@@ -1091,4 +1091,10 @@ export const en: Messages = {
 	'pos.error.card_void_failed': "The card payment could not be given back.",
 	'pos.error.card_cancel_failed': "The payment could not be cancelled on the reader.",
 	'pos.error.card_foreign': "This card payment belongs to another shop.",
+	'pos.card.thisPhone': "This phone (Tap to Pay)",
+	'pos.card.presentPhone': "Hold the card against the back of this phone",
+	'pos.card.phoneFailed': "This phone could not read the card: {message}",
+	'pos.error.card_no_location': "The shop has no Stripe Terminal location: set the address in the payment method's settings.",
+	'pos.error.card_phone_unsupported': "This phone cannot take cards with Tap to Pay (NFC, Android version or security settings).",
+	'pos.error.card_phone_restart': "The shop switched between test and live mode: restart the app to take cards on this phone.",
 };

@@ -912,5 +912,11 @@
 	"pos.error.card_key_used": "Questo tentativo di pagamento è servito per un altro importo: ricominci.",
 	"pos.error.card_void_failed": "Non è stato possibile restituire il pagamento con carta.",
 	"pos.error.card_cancel_failed": "Non è stato possibile annullare il pagamento sul lettore.",
-	"pos.error.card_foreign": "Questo pagamento con carta appartiene a un altro negozio."
+	"pos.error.card_foreign": "Questo pagamento con carta appartiene a un altro negozio.",
+	"pos.card.thisPhone": "Questo telefono (Tap to Pay)",
+	"pos.card.presentPhone": "Avvicini la carta al retro di questo telefono",
+	"pos.card.phoneFailed": "Questo telefono non è riuscito a leggere la carta: {message}",
+	"pos.error.card_no_location": "Il negozio non ha una posizione Stripe Terminal: inserisca l'indirizzo nelle impostazioni del metodo di pagamento.",
+	"pos.error.card_phone_unsupported": "Questo telefono non può incassare carte con Tap to Pay (NFC, versione di Android o impostazioni di sicurezza).",
+	"pos.error.card_phone_restart": "Il negozio è passato tra modalità test e modalità live: riavvii l'app per incassare carte su questo telefono."
 }

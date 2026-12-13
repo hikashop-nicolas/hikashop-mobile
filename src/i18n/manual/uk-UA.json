@@ -970,5 +970,11 @@
 	"pos.error.card_key_used": "Цю спробу оплати використано для іншої суми: почніть знову.",
 	"pos.error.card_void_failed": "Не вдалося повернути оплату карткою.",
 	"pos.error.card_cancel_failed": "Не вдалося скасувати оплату на зчитувачі.",
-	"pos.error.card_foreign": "Ця оплата карткою належить іншому магазину."
+	"pos.error.card_foreign": "Ця оплата карткою належить іншому магазину.",
+	"pos.card.thisPhone": "Цей телефон (Tap to Pay)",
+	"pos.card.presentPhone": "Прикладіть картку до задньої панелі цього телефона",
+	"pos.card.phoneFailed": "Цей телефон не зміг зчитати картку: {message}",
+	"pos.error.card_no_location": "Магазин не має локації Stripe Terminal: вкажіть адресу в налаштуваннях способу оплати.",
+	"pos.error.card_phone_unsupported": "Цей телефон не може приймати картки через Tap to Pay (NFC, версія Android або налаштування безпеки).",
+	"pos.error.card_phone_restart": "Магазин перемкнувся між тестовим і робочим режимом: перезапустіть застосунок, щоб приймати картки на цьому телефоні."
 }

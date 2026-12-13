@@ -906,5 +906,11 @@
 	"pos.error.card_key_used": "Lần thử thanh toán này đã được dùng cho một số tiền khác: hãy bắt đầu lại.",
 	"pos.error.card_void_failed": "Không thể trả lại khoản thanh toán bằng thẻ.",
 	"pos.error.card_cancel_failed": "Không thể hủy thanh toán trên máy đọc.",
-	"pos.error.card_foreign": "Khoản thanh toán thẻ này thuộc về một cửa hàng khác."
+	"pos.error.card_foreign": "Khoản thanh toán thẻ này thuộc về một cửa hàng khác.",
+	"pos.card.thisPhone": "Điện thoại này (Tap to Pay)",
+	"pos.card.presentPhone": "Áp thẻ vào mặt sau của điện thoại này",
+	"pos.card.phoneFailed": "Điện thoại này không đọc được thẻ: {message}",
+	"pos.error.card_no_location": "Cửa hàng chưa có địa điểm Stripe Terminal: hãy nhập địa chỉ trong phần cài đặt phương thức thanh toán.",
+	"pos.error.card_phone_unsupported": "Điện thoại này không thể nhận thẻ bằng Tap to Pay (NFC, phiên bản Android hoặc cài đặt bảo mật).",
+	"pos.error.card_phone_restart": "Cửa hàng đã chuyển giữa chế độ thử nghiệm và chế độ thật: hãy khởi động lại ứng dụng để nhận thẻ trên điện thoại này."
 }

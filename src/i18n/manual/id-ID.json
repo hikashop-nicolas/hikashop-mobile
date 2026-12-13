@@ -909,5 +909,11 @@
 	"pos.error.card_key_used": "Upaya pembayaran ini sudah digunakan untuk jumlah lain: mulai lagi.",
 	"pos.error.card_void_failed": "Pembayaran kartu tidak dapat dikembalikan.",
 	"pos.error.card_cancel_failed": "Pembayaran tidak dapat dibatalkan di pembaca.",
-	"pos.error.card_foreign": "Pembayaran kartu ini milik toko lain."
+	"pos.error.card_foreign": "Pembayaran kartu ini milik toko lain.",
+	"pos.card.thisPhone": "Ponsel ini (Tap to Pay)",
+	"pos.card.presentPhone": "Tempelkan kartu ke bagian belakang ponsel ini",
+	"pos.card.phoneFailed": "Ponsel ini tidak dapat membaca kartu: {message}",
+	"pos.error.card_no_location": "Toko tidak memiliki lokasi Stripe Terminal: isi alamat di pengaturan metode pembayaran.",
+	"pos.error.card_phone_unsupported": "Ponsel ini tidak dapat menerima kartu dengan Tap to Pay (NFC, versi Android, atau pengaturan keamanan).",
+	"pos.error.card_phone_restart": "Toko beralih antara mode uji dan mode langsung: mulai ulang aplikasi untuk menerima kartu di ponsel ini."
 }

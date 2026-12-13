@@ -32,6 +32,10 @@ describe('card payments', () => {
 		] };
 		expect(serverReaders(setup).map((r) => r.reader.id)).toEqual(['tmr_1']);
 		expect(serverReaders(null)).toEqual([]);
+		// on the Android app the phone itself comes last, once per provider taking cards that way
+		const all = serverReaders(setup, true);
+		expect(all.map((r) => [r.provider.name, !!r.reader.phone])).toEqual([['stripe', false], ['phone', true]]);
+		expect(all[1].reader.simulated).toBe(true);
 	});
 
 	it('puts the card payment on the tender, its tip included', () => {

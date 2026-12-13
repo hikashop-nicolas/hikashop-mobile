@@ -1001,5 +1001,11 @@
 	"pos.error.card_key_used": "استُخدمت محاولة الدفع هذه لمبلغ آخر: ابدأ من جديد.",
 	"pos.error.card_void_failed": "تعذّر ردّ الدفع بالبطاقة.",
 	"pos.error.card_cancel_failed": "تعذّر إلغاء الدفع على القارئ.",
-	"pos.error.card_foreign": "هذا الدفع بالبطاقة يخص متجرًا آخر."
+	"pos.error.card_foreign": "هذا الدفع بالبطاقة يخص متجرًا آخر.",
+	"pos.card.thisPhone": "هذا الهاتف (Tap to Pay)",
+	"pos.card.presentPhone": "قرّب البطاقة من ظهر هذا الهاتف",
+	"pos.card.phoneFailed": "تعذّر على هذا الهاتف قراءة البطاقة: {message}",
+	"pos.error.card_no_location": "ليس للمتجر موقع Stripe Terminal: أدخل العنوان في إعدادات طريقة الدفع.",
+	"pos.error.card_phone_unsupported": "لا يمكن لهذا الهاتف قبول البطاقات عبر Tap to Pay (NFC أو إصدار Android أو إعدادات الأمان).",
+	"pos.error.card_phone_restart": "انتقل المتجر بين وضع الاختبار والوضع الفعلي: أعد تشغيل التطبيق لقبول البطاقات على هذا الهاتف."
 }

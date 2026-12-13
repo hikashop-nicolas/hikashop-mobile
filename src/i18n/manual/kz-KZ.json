@@ -942,5 +942,11 @@
 	"pos.error.card_key_used": "Бұл төлем әрекеті басқа сомаға пайдаланылды: қайта бастаңыз.",
 	"pos.error.card_void_failed": "Картамен төлемді қайтару мүмкін болмады.",
 	"pos.error.card_cancel_failed": "Оқу құрылғысында төлемді болдырмау мүмкін болмады.",
-	"pos.error.card_foreign": "Бұл карта төлемі басқа дүкенге тиесілі."
+	"pos.error.card_foreign": "Бұл карта төлемі басқа дүкенге тиесілі.",
+	"pos.card.thisPhone": "Бұл телефон (Tap to Pay)",
+	"pos.card.presentPhone": "Картаны осы телефонның артқы жағына жақындатыңыз",
+	"pos.card.phoneFailed": "Бұл телефон картаны оқи алмады: {message}",
+	"pos.error.card_no_location": "Дүкенде Stripe Terminal орны жоқ: мекенжайды төлем әдісі баптауларында көрсетіңіз.",
+	"pos.error.card_phone_unsupported": "Бұл телефон Tap to Pay арқылы карта қабылдай алмайды (NFC, Android нұсқасы немесе қауіпсіздік баптаулары).",
+	"pos.error.card_phone_restart": "Дүкен сынақ және нақты режим арасында ауысты: осы телефонда карта қабылдау үшін қолданбаны қайта іске қосыңыз."
 }

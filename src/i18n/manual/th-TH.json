@@ -901,5 +901,11 @@
 	"pos.error.card_key_used": "ความพยายามชำระเงินนี้ถูกใช้กับยอดเงินอื่นไปแล้ว: เริ่มใหม่",
 	"pos.error.card_void_failed": "คืนการชำระด้วยบัตรไม่ได้",
 	"pos.error.card_cancel_failed": "ยกเลิกการชำระเงินบนเครื่องอ่านไม่ได้",
-	"pos.error.card_foreign": "การชำระด้วยบัตรนี้เป็นของร้านอื่น"
+	"pos.error.card_foreign": "การชำระด้วยบัตรนี้เป็นของร้านอื่น",
+	"pos.card.thisPhone": "โทรศัพท์เครื่องนี้ (Tap to Pay)",
+	"pos.card.presentPhone": "แตะบัตรที่ด้านหลังของโทรศัพท์เครื่องนี้",
+	"pos.card.phoneFailed": "โทรศัพท์เครื่องนี้อ่านบัตรไม่ได้: {message}",
+	"pos.error.card_no_location": "ร้านยังไม่มีสถานที่ตั้งของ Stripe Terminal: ระบุที่อยู่ในการตั้งค่าวิธีชำระเงิน",
+	"pos.error.card_phone_unsupported": "โทรศัพท์เครื่องนี้รับบัตรด้วย Tap to Pay ไม่ได้ (NFC, เวอร์ชัน Android หรือการตั้งค่าความปลอดภัย)",
+	"pos.error.card_phone_restart": "ร้านสลับระหว่างโหมดทดสอบกับโหมดใช้งานจริง: เปิดแอปใหม่เพื่อรับบัตรบนโทรศัพท์เครื่องนี้"
 }

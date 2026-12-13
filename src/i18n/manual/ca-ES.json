@@ -969,5 +969,11 @@
 	"pos.error.card_key_used": "Aquest intent de pagament s'ha fet servir per a un altre import: torneu a començar.",
 	"pos.error.card_void_failed": "No s'ha pogut retornar el pagament amb targeta.",
 	"pos.error.card_cancel_failed": "No s'ha pogut cancel·lar el pagament al lector.",
-	"pos.error.card_foreign": "Aquest pagament amb targeta pertany a una altra botiga."
+	"pos.error.card_foreign": "Aquest pagament amb targeta pertany a una altra botiga.",
+	"pos.card.thisPhone": "Aquest telèfon (Tap to Pay)",
+	"pos.card.presentPhone": "Acosteu la targeta a la part posterior d'aquest telèfon",
+	"pos.card.phoneFailed": "Aquest telèfon no ha pogut llegir la targeta: {message}",
+	"pos.error.card_no_location": "La botiga no té cap ubicació de Stripe Terminal: indiqueu l'adreça a la configuració del mètode de pagament.",
+	"pos.error.card_phone_unsupported": "Aquest telèfon no pot cobrar targetes amb Tap to Pay (NFC, versió d'Android o configuració de seguretat).",
+	"pos.error.card_phone_restart": "La botiga ha canviat entre el mode de prova i el mode real: reinicieu l'aplicació per cobrar targetes en aquest telèfon."
 }

@@ -950,5 +950,11 @@
 	"pos.error.card_key_used": "Ordainketa-saiakera hau beste zenbateko baterako erabili da: hasi berriro.",
 	"pos.error.card_void_failed": "Ezin izan da txartel bidezko ordainketa itzuli.",
 	"pos.error.card_cancel_failed": "Ezin izan da ordainketa irakurgailuan bertan behera utzi.",
-	"pos.error.card_foreign": "Txartel bidezko ordainketa hau beste denda batena da."
+	"pos.error.card_foreign": "Txartel bidezko ordainketa hau beste denda batena da.",
+	"pos.card.thisPhone": "Telefono hau (Tap to Pay)",
+	"pos.card.presentPhone": "Hurbildu txartela telefono honen atzealdera",
+	"pos.card.phoneFailed": "Telefono honek ezin izan du txartela irakurri: {message}",
+	"pos.error.card_no_location": "Dendak ez du Stripe Terminal kokapenik: ezarri helbidea ordainketa-metodoaren ezarpenetan.",
+	"pos.error.card_phone_unsupported": "Telefono honek ezin du txartelik kobratu Tap to Pay bidez (NFC, Android bertsioa edo segurtasun-ezarpenak).",
+	"pos.error.card_phone_restart": "Denda proba modutik benetako modura edo alderantziz aldatu da: berrabiarazi aplikazioa telefono honetan txartelak kobratzeko."
 }

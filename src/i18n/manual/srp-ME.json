@@ -981,5 +981,11 @@
 	"pos.error.card_key_used": "Ovaj pokušaj plaćanja je iskorišćen za drugi iznos: počnite ponovo.",
 	"pos.error.card_void_failed": "Plaćanje karticom nije moglo da se vrati.",
 	"pos.error.card_cancel_failed": "Plaćanje nije moglo da se otkaže na čitaču.",
-	"pos.error.card_foreign": "Ovo plaćanje karticom pripada drugoj prodavnici."
+	"pos.error.card_foreign": "Ovo plaćanje karticom pripada drugoj prodavnici.",
+	"pos.card.thisPhone": "Ovaj telefon (Tap to Pay)",
+	"pos.card.presentPhone": "Prinesite karticu zadnjoj strani ovog telefona",
+	"pos.card.phoneFailed": "Ovaj telefon nije mogao da pročita karticu: {message}",
+	"pos.error.card_no_location": "Prodavnica nema Stripe Terminal lokaciju: unesite adresu u podešavanjima načina plaćanja.",
+	"pos.error.card_phone_unsupported": "Ovaj telefon ne može da prima kartice preko Tap to Pay (NFC, verzija Android-a ili bezbednosna podešavanja).",
+	"pos.error.card_phone_restart": "Prodavnica je prešla između test i stvarnog režima: ponovo pokrenite aplikaciju da biste primali kartice na ovom telefonu."
 }

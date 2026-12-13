@@ -936,5 +936,11 @@
 	"pos.error.card_key_used": "Această încercare de plată a fost folosită pentru altă sumă: începeți din nou.",
 	"pos.error.card_void_failed": "Plata cu cardul nu a putut fi dată înapoi.",
 	"pos.error.card_cancel_failed": "Plata nu a putut fi anulată pe cititor.",
-	"pos.error.card_foreign": "Această plată cu cardul aparține altui magazin."
+	"pos.error.card_foreign": "Această plată cu cardul aparține altui magazin.",
+	"pos.card.thisPhone": "Acest telefon (Tap to Pay)",
+	"pos.card.presentPhone": "Apropiați cardul de spatele acestui telefon",
+	"pos.card.phoneFailed": "Acest telefon nu a putut citi cardul: {message}",
+	"pos.error.card_no_location": "Magazinul nu are nicio locație Stripe Terminal: introduceți adresa în setările metodei de plată.",
+	"pos.error.card_phone_unsupported": "Acest telefon nu poate accepta carduri cu Tap to Pay (NFC, versiunea Android sau setările de securitate).",
+	"pos.error.card_phone_restart": "Magazinul a trecut între modul test și modul real: reporniți aplicația pentru a accepta carduri pe acest telefon."
 }

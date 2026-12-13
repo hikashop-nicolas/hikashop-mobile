@@ -43,4 +43,7 @@
     <!-- QR-scan pairing (WebView getUserMedia); camera is optional so the app installs without one -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Tap to Pay: Stripe needs the location to take a card; NFC is optional so any phone installs -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
 </manifest>

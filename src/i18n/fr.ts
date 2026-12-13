@@ -1085,4 +1085,10 @@ export const fr: Messages = {
 	'pos.error.card_void_failed': "Le paiement par carte n'a pas pu être rendu.",
 	'pos.error.card_cancel_failed': "Le paiement n'a pas pu être annulé sur le lecteur.",
 	'pos.error.card_foreign': "Ce paiement par carte appartient à une autre boutique.",
+	'pos.card.thisPhone': "Ce téléphone (Tap to Pay)",
+	'pos.card.presentPhone': "Approchez la carte du dos de ce téléphone",
+	'pos.card.phoneFailed': "Ce téléphone n'a pas pu lire la carte : {message}",
+	'pos.error.card_no_location': "La boutique n'a pas d'emplacement Stripe Terminal : renseignez l'adresse dans les réglages du moyen de paiement.",
+	'pos.error.card_phone_unsupported': "Ce téléphone ne peut pas encaisser par Tap to Pay (NFC, version d'Android ou réglages de sécurité).",
+	'pos.error.card_phone_restart': "La boutique est passée du mode test au mode réel ou l'inverse : redémarrez l'application pour encaisser sur ce téléphone.",
 };

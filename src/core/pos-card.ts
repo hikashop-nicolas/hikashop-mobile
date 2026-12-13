@@ -1,7 +1,7 @@
 // Card payments on an integrated reader (POS_CARD_TERMINALS_PLAN.md): started on the shop, followed
 // until the card is taken, then named by the ticket's card_terminal tender. No React here.
 
-export interface PosCardReader { id: string; label: string; simulated: boolean }
+export interface PosCardReader { id: string; label: string; simulated: boolean; phone?: boolean }
 
 export interface PosCardProvider {
 	name: string;
@@ -65,13 +65,19 @@ export function cardKey(): string {
 	return `pc_${Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('')}`;
 }
 
-// The readers a till can use: those of its register and those of any register, server-driven only.
-export function serverReaders(setup: PosCardSetup | null): { provider: PosCardProvider; reader: PosCardReader }[] {
+// The readers a till can use: those of its register and those of any register, then the phone
+// itself (Tap to Pay) when the app can read cards and the provider takes them that way.
+export function serverReaders(setup: PosCardSetup | null, phone = false): { provider: PosCardProvider; reader: PosCardReader }[] {
 	if (!setup) return [];
 	const out: { provider: PosCardProvider; reader: PosCardReader }[] = [];
 	for (const p of setup.providers) {
 		if (!p.transports.includes('server')) continue;
 		for (const r of p.readers) out.push({ provider: p, reader: r });
+	}
+	if (phone) {
+		for (const p of setup.providers) {
+			if (p.transports.includes('sdk')) out.push({ provider: p, reader: { id: '', label: '', simulated: p.test, phone: true } });
+		}
 	}
 	return out;
 }

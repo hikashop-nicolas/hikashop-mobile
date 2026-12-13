@@ -956,5 +956,11 @@
 	"pos.error.card_key_used": "Ta próba płatności posłużyła do innej kwoty: zacznij od nowa.",
 	"pos.error.card_void_failed": "Nie udało się oddać płatności kartą.",
 	"pos.error.card_cancel_failed": "Nie udało się anulować płatności na czytniku.",
-	"pos.error.card_foreign": "Ta płatność kartą należy do innego sklepu."
+	"pos.error.card_foreign": "Ta płatność kartą należy do innego sklepu.",
+	"pos.card.thisPhone": "Ten telefon (Tap to Pay)",
+	"pos.card.presentPhone": "Przyłóż kartę do tyłu tego telefonu",
+	"pos.card.phoneFailed": "Ten telefon nie mógł odczytać karty: {message}",
+	"pos.error.card_no_location": "Sklep nie ma lokalizacji Stripe Terminal: podaj adres w ustawieniach metody płatności.",
+	"pos.error.card_phone_unsupported": "Ten telefon nie może przyjmować kart przez Tap to Pay (NFC, wersja Androida lub ustawienia zabezpieczeń).",
+	"pos.error.card_phone_restart": "Sklep przełączył się między trybem testowym a produkcyjnym: uruchom ponownie aplikację, aby przyjmować karty na tym telefonie."
 }

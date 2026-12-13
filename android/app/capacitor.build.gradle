@@ -9,6 +9,7 @@ android {
 
 dependencies {
     implementation project(':aparajita-capacitor-secure-storage')
+    implementation project(':capacitor-community-stripe-terminal')
     implementation project(':capacitor-app')
     implementation project(':capacitor-status-bar')
 

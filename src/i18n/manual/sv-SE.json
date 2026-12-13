@@ -913,5 +913,11 @@
 	"pos.error.card_key_used": "Det här betalningsförsöket användes för ett annat belopp: börja om.",
 	"pos.error.card_void_failed": "Kortbetalningen kunde inte betalas tillbaka.",
 	"pos.error.card_cancel_failed": "Betalningen kunde inte avbrytas på läsaren.",
-	"pos.error.card_foreign": "Den här kortbetalningen tillhör en annan butik."
+	"pos.error.card_foreign": "Den här kortbetalningen tillhör en annan butik.",
+	"pos.card.thisPhone": "Den här telefonen (Tap to Pay)",
+	"pos.card.presentPhone": "Håll kortet mot baksidan av den här telefonen",
+	"pos.card.phoneFailed": "Den här telefonen kunde inte läsa kortet: {message}",
+	"pos.error.card_no_location": "Butiken har ingen Stripe Terminal-plats: ange adressen i inställningarna för betalningssätt.",
+	"pos.error.card_phone_unsupported": "Den här telefonen kan inte ta emot kort med Tap to Pay (NFC, Android-version eller säkerhetsinställningar).",
+	"pos.error.card_phone_restart": "Butiken har växlat mellan test- och liveläge: starta om appen för att ta emot kort på den här telefonen."
 }

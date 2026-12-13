@@ -20,60 +20,60 @@ else; run the generator and the app picks them up.
 
 | Locale | Strings | Coverage | Then reads | Source |
 | --- | --- | --- | --- | --- |
-| af-ZA | 1059 / 1059 | 100% | — | Written here |
-| ar-AA | 1059 / 1059 (+84 plural) | 100% | — | Written here |
-| bg-BG | 1059 / 1059 | 100% | — | Written here |
-| bs-BA | 1059 / 1059 (+21 plural) | 100% | — | Written here |
-| ca-ES | 1059 / 1059 (+12 plural) | 100% | — | Written here |
-| cs-CZ | 1059 / 1059 (+33 plural) | 100% | — | Written here |
-| da-DK | 1059 / 1059 | 100% | — | Written here |
-| de-DE | 1059 / 1059 | 100% | — | Written here |
-| el-GR | 1059 / 1059 | 100% | — | Written here |
-| es-ES | 1059 / 1059 (+12 plural) | 100% | — | Written here |
-| eu-ES | 1059 / 1059 | 100% | — | Written here |
-| fa-IR | 1059 / 1059 | 100% | — | Written here |
-| fi-FI | 1059 / 1059 | 100% | — | Written here |
-| gl-ES | 1059 / 1059 | 100% | — | Written here |
-| he-IL | 1059 / 1059 (+21 plural) | 100% | — | Written here |
-| hi-IN | 1059 / 1059 | 100% | — | Written here |
-| hr-HR | 1059 / 1059 (+21 plural) | 100% | — | Written here |
-| hu-HU | 1059 / 1059 | 100% | — | Written here |
-| hy-AM | 1059 / 1059 | 100% | — | Written here, **not checked by a native speaker** |
-| it-IT | 1059 / 1059 (+12 plural) | 100% | — | Written here |
-| kz-KZ | 1059 / 1059 | 100% | — | Written here, **not checked by a native speaker** |
-| lt-LT | 1059 / 1059 (+28 plural) | 100% | — | Written here |
-| lv-LV | 1059 / 1059 (+21 plural) | 100% | — | Written here |
-| mk-MK | 1059 / 1059 | 100% | — | Written here |
-| nb-NO | 1059 / 1059 | 100% | — | Written here |
-| nl-NL | 1059 / 1059 | 100% | — | Written here |
-| pl-PL | 1059 / 1059 (+42 plural) | 100% | — | Written here |
-| pt-BR | 1059 / 1059 (+7 plural) | 100% | — | Written here |
-| pt-PT | 1059 / 1059 (+7 plural) | 100% | — | Written here |
-| ro-RO | 1059 / 1059 (+21 plural) | 100% | — | Written here |
-| ru-RU | 1059 / 1059 (+42 plural) | 100% | — | Written here |
-| sk-SK | 1059 / 1059 (+36 plural) | 100% | — | Written here |
-| sl-SI | 1059 / 1059 (+42 plural) | 100% | — | Written here |
-| sr-RS | 1059 / 1059 (+21 plural) | 100% | — | Written here |
-| sr-YU | 1059 / 1059 (+21 plural) | 100% | — | Written here |
-| srp-ME | 1059 / 1059 (+21 plural) | 100% | — | Written here |
-| sv-SE | 1059 / 1059 | 100% | — | Written here |
-| tr-TR | 1059 / 1059 | 100% | — | Written here |
-| uk-UA | 1056 / 1059 (+42 plural) | 100% | — | Written here |
-| id-ID | 1045 / 1059 | 99% | — | Written here |
-| ja-JP | 1045 / 1059 | 99% | — | Written here |
-| th-TH | 1045 / 1059 | 99% | — | Written here |
-| vi-VN | 1045 / 1059 | 99% | — | Written here |
-| zh-CN | 1045 / 1059 | 99% | — | Written here |
-| zh-TW | 1045 / 1059 | 99% | — | Written here |
-| ko-KR | 1044 / 1059 | 99% | — | Written here |
-| ms-MY | 1044 / 1059 | 99% | — | Written here |
-| ar-AR | 221 / 1059 | 21% | ar-AA | From HikaShop only |
-| es-CL | 214 / 1059 | 20% | es-ES | From HikaShop only |
-| de-AT | 211 / 1059 | 20% | de-DE | From HikaShop only |
-| de-CH | 211 / 1059 | 20% | de-DE | From HikaShop only |
-| nl-BE | 202 / 1059 | 19% | nl-NL | From HikaShop only |
-| fr-FR | 196 / 1059 | 19% | fr | From HikaShop only |
-| fr-CA | 195 / 1059 | 18% | fr-FR | From HikaShop only |
-| ar-DZ | 172 / 1059 | 16% | ar-AA | From HikaShop only |
-| nl-NL-flemish | 150 / 1059 | 14% | nl-NL | From HikaShop only |
-| sq-AL | 26 / 1059 | 2% | — | From HikaShop only |
+| af-ZA | 1065 / 1065 | 100% | — | Written here |
+| ar-AA | 1065 / 1065 (+84 plural) | 100% | — | Written here |
+| bg-BG | 1065 / 1065 | 100% | — | Written here |
+| bs-BA | 1065 / 1065 (+21 plural) | 100% | — | Written here |
+| ca-ES | 1065 / 1065 (+12 plural) | 100% | — | Written here |
+| cs-CZ | 1065 / 1065 (+33 plural) | 100% | — | Written here |
+| da-DK | 1065 / 1065 | 100% | — | Written here |
+| de-DE | 1065 / 1065 | 100% | — | Written here |
+| el-GR | 1065 / 1065 | 100% | — | Written here |
+| es-ES | 1065 / 1065 (+12 plural) | 100% | — | Written here |
+| eu-ES | 1065 / 1065 | 100% | — | Written here |
+| fa-IR | 1065 / 1065 | 100% | — | Written here |
+| fi-FI | 1065 / 1065 | 100% | — | Written here |
+| gl-ES | 1065 / 1065 | 100% | — | Written here |
+| he-IL | 1065 / 1065 (+21 plural) | 100% | — | Written here |
+| hi-IN | 1065 / 1065 | 100% | — | Written here |
+| hr-HR | 1065 / 1065 (+21 plural) | 100% | — | Written here |
+| hu-HU | 1065 / 1065 | 100% | — | Written here |
+| hy-AM | 1065 / 1065 | 100% | — | Written here, **not checked by a native speaker** |
+| it-IT | 1065 / 1065 (+12 plural) | 100% | — | Written here |
+| kz-KZ | 1065 / 1065 | 100% | — | Written here, **not checked by a native speaker** |
+| lt-LT | 1065 / 1065 (+28 plural) | 100% | — | Written here |
+| lv-LV | 1065 / 1065 (+21 plural) | 100% | — | Written here |
+| mk-MK | 1065 / 1065 | 100% | — | Written here |
+| nb-NO | 1065 / 1065 | 100% | — | Written here |
+| nl-NL | 1065 / 1065 | 100% | — | Written here |
+| pl-PL | 1065 / 1065 (+42 plural) | 100% | — | Written here |
+| pt-BR | 1065 / 1065 (+7 plural) | 100% | — | Written here |
+| pt-PT | 1065 / 1065 (+7 plural) | 100% | — | Written here |
+| ro-RO | 1065 / 1065 (+21 plural) | 100% | — | Written here |
+| ru-RU | 1065 / 1065 (+42 plural) | 100% | — | Written here |
+| sk-SK | 1065 / 1065 (+36 plural) | 100% | — | Written here |
+| sl-SI | 1065 / 1065 (+42 plural) | 100% | — | Written here |
+| sr-RS | 1065 / 1065 (+21 plural) | 100% | — | Written here |
+| sr-YU | 1065 / 1065 (+21 plural) | 100% | — | Written here |
+| srp-ME | 1065 / 1065 (+21 plural) | 100% | — | Written here |
+| sv-SE | 1065 / 1065 | 100% | — | Written here |
+| tr-TR | 1065 / 1065 | 100% | — | Written here |
+| uk-UA | 1062 / 1065 (+42 plural) | 100% | — | Written here |
+| id-ID | 1051 / 1065 | 99% | — | Written here |
+| ja-JP | 1051 / 1065 | 99% | — | Written here |
+| th-TH | 1051 / 1065 | 99% | — | Written here |
+| vi-VN | 1051 / 1065 | 99% | — | Written here |
+| zh-CN | 1051 / 1065 | 99% | — | Written here |
+| zh-TW | 1051 / 1065 | 99% | — | Written here |
+| ko-KR | 1050 / 1065 | 99% | — | Written here |
+| ms-MY | 1050 / 1065 | 99% | — | Written here |
+| ar-AR | 221 / 1065 | 21% | ar-AA | From HikaShop only |
+| es-CL | 214 / 1065 | 20% | es-ES | From HikaShop only |
+| de-AT | 211 / 1065 | 20% | de-DE | From HikaShop only |
+| de-CH | 211 / 1065 | 20% | de-DE | From HikaShop only |
+| nl-BE | 202 / 1065 | 19% | nl-NL | From HikaShop only |
+| fr-FR | 196 / 1065 | 18% | fr | From HikaShop only |
+| fr-CA | 195 / 1065 | 18% | fr-FR | From HikaShop only |
+| ar-DZ | 172 / 1065 | 16% | ar-AA | From HikaShop only |
+| nl-NL-flemish | 150 / 1065 | 14% | nl-NL | From HikaShop only |
+| sq-AL | 26 / 1065 | 2% | — | From HikaShop only |
