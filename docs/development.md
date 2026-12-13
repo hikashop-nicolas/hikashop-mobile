@@ -1,6 +1,6 @@
 # Development
 
-Node 22 or newer.
+Node 24 or newer.
 
 ```sh
 npm ci
