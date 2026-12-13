@@ -41,13 +41,12 @@ describe('Point of sale', () => {
 		cy.contains('button', 'Type the amount').click();
 		// Enter in any field opens the till.
 		cy.get('.hk-pos-cash .hk-pos-amount-input').type('100{enter}');
-		cy.contains('.hk-pos-bar button', 'Menu').should('be.visible');
+		cy.get('.hk-pos-bar [data-act="close"]').should('be.visible');
 	}
 
 	// Close with exactly what the shop expects.
 	function closeLevel() {
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitem"]', 'Close the till').click();
+		cy.get('.hk-pos-bar [data-act="close"]').click();
 		cy.contains('dt', 'Expected in the drawer').next().invoke('text').then((expected) => {
 			cy.contains('button', 'Type the amount').click();
 			cy.get('.hk-pos-cash .hk-pos-amount-input').type(expected.replace(/[^0-9.,-]/g, ''));
@@ -136,11 +135,10 @@ describe('Point of sale', () => {
 		cy.get('[data-testid="pos-receipt"]').then(($p) => { expect($p[0].getBoundingClientRect().width).to.be.lessThan(320); });
 		cy.get('.hk-modal').last().find('button[aria-label="Close"]').click();
 		cy.contains('button', 'Next sale').click();
-		cy.get('.hk-pos-bar').should('contain', '1 sale');
+		cy.get('.hk-pos-bar-id').should('have.attr', 'title').and('contain', '1 sale');
 
 		// A second print is a duplicate, counted by the shop.
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitem"]', 'Print a ticket again').click();
+		cy.get('.hk-pos-bar [data-act="tickets"]').click();
 		cy.contains('h1', 'Tickets of this session').should('be.visible');
 		cy.get('.hk-pos-history li').first().contains('button', 'Print a copy').click();
 		cy.get('[data-testid="pos-receipt"]').should('contain', 'DUPLICATA · copy 2');
@@ -148,15 +146,13 @@ describe('Point of sale', () => {
 		cy.contains('button', 'Back to selling').click();
 
 		// The X report: figures so far, nothing reset.
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitem"]', 'X report').click();
+		cy.get('.hk-pos-bar [data-act="report"]').click();
 		cy.get('[data-testid="pos-report"]', { timeout: 20000 }).should('contain', 'X report').and('contain', 'nothing is reset')
 			.and('contain', '1 sale').and('contain', 'Grand total');
 		cy.contains('button', 'Back to selling').click();
 
 		// Refund one item of that sale in cash, found in the session's list.
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitem"]', 'Refund a sale').click();
+		cy.get('.hk-pos-bar [data-act="refund"]').click();
 		cy.contains('h1', 'Refund a sale').should('be.visible');
 		cy.get('.hk-pos-ticketrow').first().click();
 		cy.contains('h1', new RegExp(`Ticket ${env('posRegister')}-\\d+`)).should('be.visible');
@@ -168,8 +164,7 @@ describe('Point of sale', () => {
 		cy.contains('button', 'Back to selling').click();
 
 		// The same ticket cannot give back more than is left of it.
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitem"]', 'Refund a sale').click();
+		cy.get('.hk-pos-bar [data-act="refund"]').click();
 		cy.get('.hk-pos-ticketrow b').first().invoke('text').then((no) => {
 			// Typed as a scanner would, lower case and all, then Enter.
 			cy.get('#pos-ticket-no').type(`${no.toLowerCase()}{enter}`);
@@ -179,8 +174,7 @@ describe('Point of sale', () => {
 		cy.get('.hk-pos-head button').first().click();
 
 		// Cash in, then cash out: each says why.
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitem"]', 'Cash in and out').click();
+		cy.get('.hk-pos-bar [data-act="cash"]').click();
 		cy.contains('h1', 'Cash in and out').should('be.visible');
 		cy.get('#pos-mv-amount').type('20');
 		cy.get('#pos-mv-reason').type('Change from the bank');
@@ -195,8 +189,7 @@ describe('Point of sale', () => {
 		cy.get('.hk-pos-head button').first().click();
 
 		// Close with exactly what the shop expects; no difference shows before counting.
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitem"]', 'Close the till').click();
+		cy.get('.hk-pos-bar [data-act="close"]').click();
 		cy.contains('dt', 'Cash given back on refunds').should('be.visible');
 		cy.contains('dt', 'Cash put in').should('be.visible');
 		cy.contains('dt', 'Cash taken out').should('be.visible');
@@ -219,15 +212,12 @@ describe('Point of sale', () => {
 	it('trains on its own chain: banner, training receipt, nothing in the sales or the drawer', () => {
 		openTill();
 		cy.get('.hk-pos-tile-price', { timeout: 30000 }).should('have.length.greaterThan', 0);
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitemcheckbox"]', 'Start training').click();
+		cy.get('.hk-pos-bar [data-act="training"]').should('have.attr', 'aria-pressed', 'false').click();
 		cy.get('[data-testid="pos-training-banner"]', { timeout: 20000 }).should('contain', 'Training mode').and('contain', 'Training tickets: 0');
 		cy.get('.hk-pos').should('have.class', 'hk-pos--training');
 		// what would make a real record is not offered meanwhile
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitem"]', 'Refund a sale').should('be.disabled');
-		cy.contains('[role="menuitem"]', 'Cash in and out').should('be.disabled');
-		cy.get('body').type('{esc}');
+		cy.get('.hk-pos-bar [data-act="refund"]').should('be.disabled');
+		cy.get('.hk-pos-bar [data-act="cash"]').should('be.disabled');
 
 		cy.get('.hk-pos-tile').not(':contains("Choose a variant")').not(':contains("Out of stock")').filter(':has(.hk-pos-tile-price)').first().click();
 		cy.contains('button.hk-pos-pay', 'Pay').should('not.be.disabled').click();
@@ -243,21 +233,18 @@ describe('Point of sale', () => {
 		cy.get('.hk-modal').last().find('button[aria-label="Close"]').click();
 		cy.contains('button', 'Next sale').click();
 		cy.get('[data-testid="pos-training-banner"]').should('contain', 'Training tickets: 1');
-		cy.get('.hk-pos-bar').should('not.contain', '1 sale');
+		cy.get('.hk-pos-bar-id').should('have.attr', 'title').and('not.contain', '1 sale');
 
 		// The X report counts it apart, outside the totals.
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitem"]', 'X report').click();
+		cy.get('.hk-pos-bar [data-act="report"]').click();
 		cy.get('[data-testid="pos-report-training"]', { timeout: 20000 }).should('contain', 'Training tickets: 1');
 		cy.get('[data-testid="pos-report"]').should('contain', '0 sales');
 		cy.contains('button', 'Back').click();
 
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitemcheckbox"]', 'Stop training').click();
+		cy.get('.hk-pos-bar [data-act="training"]').should('have.attr', 'aria-pressed', 'true').click();
 		cy.get('[data-testid="pos-training-banner"]').should('not.exist');
 		// the drawer expects the float alone: the training cash never reached it
-		cy.contains('.hk-pos-bar button', 'Menu').click();
-		cy.contains('[role="menuitem"]', 'Close the till').click();
+		cy.get('.hk-pos-bar [data-act="close"]').click();
 		cy.get('[data-testid="pos-close-training"]').should('contain', 'Training tickets: 1');
 		cy.contains('dt', 'Expected in the drawer').next().invoke('text').should('match', /100/);
 		cy.contains('button', 'Back').click();

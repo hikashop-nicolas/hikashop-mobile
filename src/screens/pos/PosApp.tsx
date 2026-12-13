@@ -501,13 +501,12 @@ export default function PosApp() {
 	return (
 		<div className={`hk-pos${training ? ' hk-pos--training' : ''}`} data-view={view}>
 			<header className="hk-pos-bar">
-				<Icon name="till" size={22} />
+				{/* The register and the operator stay one hover or long press away, and on the X report and the close screen. */}
 				{session ? (
-					<div className="hk-pos-bar-who">
-						<b>{session.register.name}</b>
-						<span>{session.operator.name} · {t('pos.bar.since', { time: clockTime(session.opened) })}{session.sales ? ` · ${t('pos.bar.sales', { count: session.sales.count })}` : ''}</span>
-					</div>
-				) : <b className="hk-pos-bar-who">{t('pos.title')}</b>}
+					<span className="hk-pos-bar-id" title={[session.register.name, session.operator.name, t('pos.bar.since', { time: clockTime(session.opened) }), session.sales ? t('pos.bar.sales', { count: session.sales.count }) : ''].filter(Boolean).join(' · ')}>
+						<Icon name="till" size={22} />
+					</span>
+				) : <><Icon name="till" size={22} /><b className="hk-pos-bar-who">{t('pos.title')}</b></>}
 				<div className="hk-grow" />
 				<span className={`hk-pos-net${online ? '' : ' hk-pos-net--off'}`} role="status">{online ? t('pos.bar.online') : t('pos.bar.offline')}</span>
 				{queued.length > 0 && (

@@ -120,8 +120,16 @@
 .hk-pos-receipt .hk-btn { width: 100%; }
 
 /* The till menu */
-.hk-pos-menu { position: relative; }
-.hk-pos-menu-btn { display: inline-flex; align-items: center; gap: var(--hk-s1); }
+.hk-pos-bar-id { display: inline-flex; color: var(--hk-muted); flex-shrink: 0; }
+/* The till's actions sit in the bar as icons; on a phone held upright the rarer ones go behind "more". */
+.hk-pos-acts { position: relative; display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.hk-pos-act:disabled { opacity: .4; cursor: default; }
+.hk-pos-act--training.hk-on { color: var(--hk-warn); background: var(--hk-warn-soft); }
+.hk-pos-act-morebtn { display: none; }
+@media (max-width: 599px) {
+	.hk-pos-act--more { display: none; }
+	.hk-pos-act-morebtn { display: inline-flex; }
+}
 .hk-pos-menu-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 30; min-width: 240px; display: flex; flex-direction: column; padding: var(--hk-s1); background: var(--hk-surface); border: 1px solid var(--hk-line); border-radius: var(--hk-r2); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
 .hk-pos-menu-item { display: flex; align-items: center; gap: var(--hk-s3); min-height: 52px; padding: 0 var(--hk-s3); border: none; border-radius: var(--hk-r1); background: none; color: var(--hk-ink); font: inherit; font-size: 1rem; text-align: start; cursor: pointer; }
 .hk-pos-menu-item:hover, .hk-pos-menu-item:focus-visible { background: var(--hk-accent-soft); outline: none; }
@@ -236,7 +244,6 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 	.hk-pos-change { font-size: 3rem; }
 	.hk-pos-coin .hk-input { width: 3.25rem; }
 	.hk-pos-pick--3 { grid-template-columns: minmax(0, 1fr); }
-	.hk-pos-menu-btn span { display: none; }
 }
 
 /* ---- Receipts and reports: one paper column at receipt width (80 mm rolls) ---- */

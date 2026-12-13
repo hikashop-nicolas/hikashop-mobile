@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 // A small, consistent line-icon set. All icons are drawn on a 24x24 grid, stroked with
 // currentColor so they inherit text colour, and share one stroke weight and round joins.
 
-export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report' | 'table' | 'collapse' | 'expand';
+export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report' | 'table' | 'collapse' | 'expand' | 'training' | 'more';
 
 const PATHS: Record<IconName, ReactNode> = {
 	print: (
@@ -226,6 +226,20 @@ const PATHS: Record<IconName, ReactNode> = {
 		<>
 			<path d="M6 6l12 12" />
 			<path d="M18 6L6 18" />
+		</>
+	),
+	training: (
+		<>
+			<path d="M2 9l10-5 10 5-10 5z" />
+			<path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
+			<path d="M22 9v6" />
+		</>
+	),
+	more: (
+		<>
+			<circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none" />
+			<circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+			<circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none" />
 		</>
 	),
 	collapse: (
