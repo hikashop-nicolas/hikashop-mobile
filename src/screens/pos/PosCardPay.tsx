@@ -72,7 +72,7 @@ export function PosCardPay({ setup, units, tip, money, training, saleKey, onTake
 		if (!key.current) key.current = cardKey();
 		setRun({ kind: 'starting' });
 		try {
-			const p = await client.posCardStart({ provider: reader.provider.name, reader: reader.reader.id, amount: fromUnits(units), tip: fromUnits(tip), key: key.current, sale_key: saleKey });
+			const p = await client.posCardStart({ provider: reader.provider.name, reader: reader.reader.id, amount: fromUnits(units), tip: fromUnits(tip), key: key.current, sale_key: saleKey, transport: reader.reader.phone ? 'sdk' : 'server' });
 			key.current = '';
 			if (reader.reader.phone && p.state === 'waiting') {
 				secret.current = p.client_secret ?? '';

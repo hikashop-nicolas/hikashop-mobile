@@ -5,6 +5,7 @@ import { Button, Icon, Modal } from '../../ui';
 import { TENDER_TYPES, cardKey, cashDue, parseAmount, quickCash, serverReaders, settle, toUnits } from '../../core';
 import type { Payment, PosCardSetup, PosQuote, PosSaleResult, Settlement, TenderType } from '../../core';
 import { PosCardPay } from './PosCardPay';
+import { tapToPayAvailable } from '../../app/tap-to-pay';
 import { codeOf, posError, usePosMoney } from './shared';
 
 export type TenderPhase =
@@ -51,7 +52,7 @@ export function PosTender({ quote, decimals, phase, cashOnly, training, tipPrese
 	const [saleKey] = useState(() => cardKey());
 	const [cardErr, setCardErr] = useState('');
 	const [voiding, setVoiding] = useState(false);
-	const cardOn = !cashOnly && !!cards && (serverReaders(cards).length > 0 || !!training);
+	const cardOn = !cashOnly && !!cards && (serverReaders(cards, tapToPayAvailable()).length > 0 || !!training);
 	const types: TenderType[] = cardOn ? TENDER_TYPES.flatMap((k): TenderType[] => (k === 'card_external' ? [k, 'card_terminal'] : [k])) : TENDER_TYPES;
 	const referenceMissing = type === 'card_external' && !!cards?.reference_required && !reference.trim();
 	const step = 10 ** (5 - decimals);
