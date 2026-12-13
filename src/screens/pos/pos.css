@@ -1,7 +1,7 @@
 /* The till: full screen, big targets, the total always in view (MOBILE_POS_PLAN.md, POS interface). */
 
 .hk-app--pos { max-width: none; margin: 0; flex-direction: column; }
-.hk-pos { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--hk-bg); color: var(--hk-ink); }
+.hk-pos { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--hk-bg); color: var(--hk-ink); padding-bottom: env(safe-area-inset-bottom, 0); }
 .hk-pos-bar { display: flex; align-items: center; gap: var(--hk-s3); padding: calc(var(--hk-s2) + env(safe-area-inset-top, 0)) var(--hk-s4) var(--hk-s2); background: var(--hk-surface); border-bottom: 1px solid var(--hk-line); min-height: 56px; }
 .hk-pos-bar-who { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
 .hk-pos-bar .hk-btn { white-space: nowrap; flex-shrink: 0; }
@@ -224,7 +224,7 @@ button.hk-pos-ticketrow:hover { background: var(--hk-accent-soft); }
 	.hk-pos[data-view="cart"] .hk-pos-cat { display: none; }
 	.hk-pos-cart { border-inline-start: none; }
 	.hk-pos-pay { display: none; }
-	.hk-pos-phonebar { display: flex; gap: var(--hk-s2); padding: var(--hk-s2) var(--hk-s3) calc(var(--hk-s2) + env(safe-area-inset-bottom, 0)); background: var(--hk-surface); border-top: 1px solid var(--hk-line); }
+	.hk-pos-phonebar { display: flex; gap: var(--hk-s2); padding: var(--hk-s2) var(--hk-s3) calc(var(--hk-s2) + env(safe-area-inset-bottom, 0)); background: var(--hk-surface); border-top: 1px solid var(--hk-line); margin-bottom: calc(-1 * env(safe-area-inset-bottom, 0)); }
 	.hk-pos-phonebar .hk-btn { flex: 1; min-height: 56px; font-size: 1.1rem; }
 	.hk-pos-phonebar-toggle { border: 1px solid var(--hk-line); border-radius: var(--hk-r2); background: var(--hk-surface); color: var(--hk-accent); font: inherit; font-weight: 600; padding: 0 var(--hk-s3); cursor: pointer; }
 	.hk-pos-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
