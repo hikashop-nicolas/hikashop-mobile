@@ -46,4 +46,9 @@
     <!-- Tap to Pay: Stripe needs the location to take a card; NFC is optional so any phone installs -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <!-- Stripe's Bluetooth, location and Wi-Fi permissions would otherwise make Play require that
+         hardware: card readers are optional, and Tap to Pay checks location at run time -->
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
 </manifest>

@@ -43,7 +43,10 @@ android {
             applicationIdSuffix = ".dev"
         }
         release {
-            minifyEnabled = false
+            // R8 code shrinking; the AAB carries the mapping Play uses for crash reports.
+            minifyEnabled = true
+            // Stripe Tap to Pay loads layouts the resource shrinker cannot see: keep resources.
+            shrinkResources = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (System.getenv("ANDROID_KEYSTORE_FILE")) {
                 signingConfig signingConfigs.release
