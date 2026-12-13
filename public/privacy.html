@@ -21,18 +21,29 @@
 <body>
 
 <h1>Privacy policy of the HikaShop application</h1>
-<p class="date">Applies to the Android application and to the web application, package <code>com.hikashop.app</code>. Last updated on the 29th of August 2026.</p>
+<p class="date">Applies to the Android application and to the web application, package <code>com.hikashop.app</code>. Last updated on the 13th of December 2026.</p>
 
 <p>
 	The HikaShop application is published by Hikari Software. It is a client for a shop you already
-	run: it talks to your own HikaShop installation, on your own server, and to nothing else.
+	run: it talks to your own HikaShop installation, on your own server. The only other party it
+	ever talks to is Stripe, and only when your shop takes card payments at the till, as explained
+	below.
 </p>
 
 <h2>What we collect</h2>
 <p>
-	Nothing. The application has no account, no analytics, no advertising, no crash reporting and no
-	third party service of any kind. Hikari Software receives no data from it and operates no server
-	it talks to.
+	The application has no account, no analytics, no advertising and no crash reporting of its own,
+	and Hikari Software receives no data from it and operates no server it talks to.
+</p>
+<p>
+	One third party is involved, and only if your shop takes card payments at the till: Stripe. To
+	take a card payment, the Stripe Terminal software built into the application sends Stripe the
+	card read on the phone or on the card reader, the device's location (Stripe requires it to take a
+	payment), and technical details of the device, of the reader and of the payment, including
+	identifiers of the device and diagnostic logs of its own. Stripe processes them for the merchant,
+	as the merchant's payment processor, under
+	<a href="https://stripe.com/privacy">Stripe's privacy policy</a>. Without card payments at the
+	till, nothing goes to Stripe.
 </p>
 
 <h2>What is kept on your device</h2>
@@ -40,7 +51,9 @@
 	The address of each shop you connect, and one key per shop, which is what lets the application
 	speak to that shop. On Android the key is held in the system's encrypted storage. The application
 	also keeps your own preferences, such as the language and the filters you last used, and a copy of
-	what it last read from your shop so it can be displayed again quickly.
+	what it last read from your shop so it can be displayed again quickly. A device used as a till
+	also keeps its own signing key, a copy of the catalogue it sells from, and the tickets it has not
+	sent to the shop yet.
 </p>
 <p>
 	All of it stays on the device. Uninstalling the application removes it. You can also revoke a
@@ -55,6 +68,18 @@
 	They go to your server and to no one else. What your shop then does with that data is governed by
 	your own shop's privacy policy.
 </p>
+<p>
+	At the till, the customer's card is read by Stripe's software and goes to Stripe, never to the
+	application. The application only receives the card brand, its last four digits, the
+	authorisation code and the payment reference, which are printed on the receipt and sent to your
+	shop with the sale.
+</p>
+<p>
+	In the web application, when you turn on notifications that arrive with the application closed,
+	your shop sends them through the push service of your browser (run by the browser's maker, such
+	as Google, Mozilla or Apple). The content is encrypted by your shop for your browser, so the push
+	service cannot read it.
+</p>
 
 <h2>Permissions, and why</h2>
 <ul>
@@ -62,9 +87,27 @@
 	<li><strong>Camera</strong>, optional: to read a barcode when you scan a product, and to take a
 		picture when you add one to a product. Images are handled on the device and are only ever sent
 		to your own shop, when you save. The application works without the camera.</li>
-	<li><strong>Notifications</strong>, optional: to raise a notification when your shop reports a new
-		order or a product running low. These are produced on the device from what your shop answers.
-		There is no push service and no third party involved.</li>
+	<li><strong>Location</strong>, asked at the first card payment: Stripe requires the device's
+		location to take a card payment. It is not used for anything else, and never in the
+		background.</li>
+	<li><strong>NFC, Bluetooth and phone state</strong>: used by Stripe's payment software to read a
+		contactless card on the phone, to talk to a card reader, and to check that the device is
+		genuine before a payment.</li>
+	<li><strong>Notifications</strong>, optional, in the web application only: to raise a notification
+		when your shop reports a new order or a product running low. The Android application does not
+		show notifications.</li>
+</ul>
+
+<h2>Deleting your data</h2>
+<ul>
+	<li>Uninstalling the application, or removing a shop from it, deletes what it keeps on the
+		device.</li>
+	<li>Revoking the device in your shop's backend, under System &gt; App Devices, stops it from
+		reaching your shop.</li>
+	<li>Customer, order and sales data live in your shop, and are deleted in your shop's own
+		backend.</li>
+	<li>Card payment data is held by Stripe for the merchant, and is managed through the merchant's
+		Stripe account.</li>
 </ul>
 
 <h2>Children</h2>
