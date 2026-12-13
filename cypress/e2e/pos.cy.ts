@@ -35,8 +35,9 @@ describe('Point of sale', () => {
 	function openTill(seed?: (win: Window) => void) {
 		visitTill(seed);
 		cy.contains('h1', 'Open the till', { timeout: 30000 }).should('be.visible');
-		cy.contains('.hk-pos-pickbtn', env('posRegister')!).click();
-		cy.contains('.hk-pos-pickbtn', env('posOperator')!).click();
+		// Scoped per step: a register another till has open names its operator too.
+		cy.contains('[aria-labelledby="pos-reg"] .hk-pos-pickbtn', env('posRegister')!).click();
+		cy.contains('[aria-labelledby="pos-op"] .hk-pos-pickbtn', env('posOperator')!).click();
 		cy.get('input[type="password"]').type(env('posPin')!);
 		cy.contains('button', 'Type the amount').click();
 		// Enter in any field opens the till.
