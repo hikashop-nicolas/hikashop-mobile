@@ -1,0 +1,8 @@
+{
+	"_comment": [
+		"Hand-written Albanian for till labels whose HikaShop match means something else (payouts,",
+		"a template card). Everything else still comes from HikaShop's own sq-AL file."
+	],
+	"pos.report.tenders": "Pagesat",
+	"pos.tender.card_external": "Karta"
+}

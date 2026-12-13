@@ -76,4 +76,4 @@ else; run the generator and the app picks them up.
 | fr-CA | 181 / 1068 | 17% | fr-FR | From HikaShop only |
 | ar-DZ | 160 / 1068 | 15% | ar-AA | From HikaShop only |
 | nl-NL-flemish | 137 / 1068 | 13% | nl-NL | From HikaShop only |
-| sq-AL | 24 / 1068 | 2% | — | From HikaShop only |
+| sq-AL | 26 / 1068 | 2% | — | Written here |
