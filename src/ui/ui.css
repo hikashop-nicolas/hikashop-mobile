@@ -490,6 +490,9 @@
 .hk-pickbox { width: 18px; height: 18px; flex: none; cursor: pointer; }
 /* The row's content, now a link beside the tick rather than the row itself. */
 .hk-rowmain { display: flex; align-items: center; gap: var(--hk-s3); flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+/* The link takes the row's padding, so a tap just above or below the text still opens the record. */
+.hk-row:has(> .hk-rowmain) { padding-block: 0; }
+.hk-row > .hk-rowmain { align-self: stretch; padding-block: var(--hk-s3); }
 .hk-row--picked { background: var(--hk-accent-soft); border-radius: var(--hk-r2); }
 
 /* Right to left. The layout follows <html dir>, which the i18n provider sets from the chosen
