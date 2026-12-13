@@ -136,6 +136,11 @@ export class ApiClient {
 		return (await this.request<{ id: number; algorithm: string; fingerprint: string; created: number }>('POST', 'pos/device/key', { body: { algorithm: 'ES256', public_key: publicKey } })).data;
 	}
 
+	// The till lets go of its own pairing on the shop (6.9.0 and later): its token stops working.
+	async unpairPosDevice(): Promise<void> {
+		await this.request<unknown>('POST', 'pos/device/unpair');
+	}
+
 	async getPosRegisters(): Promise<PosRegister[]> {
 		return (await this.request<PosRegister[]>('GET', 'pos/registers')).data || [];
 	}

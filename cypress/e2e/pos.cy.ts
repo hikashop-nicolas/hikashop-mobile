@@ -372,4 +372,19 @@ describe('Point of sale', () => {
 		cy.get('.hk-pos-bar-id', { timeout: 20000 }).should('have.attr', 'title').and('contain', '1 sale');
 		closeLevel();
 	});
+
+	// Last: it revokes this run's device.
+	it('pairs again after a key conflict, and the shop revokes the old device', function () {
+		if (!till) this.skip();
+		// A new key on the same device, as after clearing the app's data: the shop refuses it.
+		visitTill((win) => { win.indexedDB?.deleteDatabase('hikashop-pos'); });
+		cy.contains('[role="alert"]', 'it is not the one stored here', { timeout: 30000 }).should('be.visible');
+		cy.contains('button', 'Pair this till again').click();
+		cy.location('hash', { timeout: 20000 }).should('contain', '/connect');
+		cy.request({
+			url: `${env('posStoreUrl')}/index.php/hikashop-api/v1/pos/registers`,
+			headers: { Authorization: `Bearer ${env('posToken')}` },
+			failOnStatusCode: false,
+		}).its('status').should('eq', 401);
+	});
 });

@@ -24,6 +24,17 @@ export async function unpairDeps(store: Store, registry: StoreRegistry): Promise
 	return { queue, flush, abandon: (body) => client.posAbandon(body) };
 }
 
+// Pairing again: the shop revokes the device this till was, so it does not stay listed as a live
+// device. Best effort: an older shop, a token already revoked or no network leave it as it was.
+export async function revokeTill(store: Store, registry: StoreRegistry): Promise<boolean> {
+	try {
+		await new ApiClient(store.baseUrl, await registry.token(store.id)).unpairPosDevice();
+		return true;
+	} catch {
+		return false;
+	}
+}
+
 // Hands the merchant a file: the copy of what this till never sent.
 export function downloadText(name: string, text: string): void {
 	const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));

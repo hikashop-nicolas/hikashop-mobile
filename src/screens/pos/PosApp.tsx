@@ -5,10 +5,10 @@ import { useStores } from '../../app/store-context';
 import { useT } from '../../i18n';
 import { Button, Icon, Spinner, useCurrency } from '../../ui';
 import { EMPTY_BASKET, tryUnpair, paymentsToSign, settle, addToBasket, basketOfTab, chainHead, enqueue, flushQueue, localReceipt, markPrinted, mergeRounds, payableRounds, tabTables, recoveryOf, reportStuck, submitTicket, submitTraining, ticketQueue, toUnits, fromUnits, trainingReceipt, readFiscal, readRegisterFiscal, awaitFiscal } from '../../core';
-import type { Basket, FloorTable, PosCardSetup, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft, TrainingTicket } from '../../core';
-import { canSell, tillOnly, UnsentTicketsError, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
+import type { Basket, FloorTable, Store, PosCardSetup, PosChainHead, PosQuote, PosReceipt, PosSession, SaleDeps, SaleOutcome, SealedSale, Settlement, TableRound, TableTab, TicketDraft, TrainingTicket } from '../../core';
+import { canSell, tillOnly, loadBasket, saveBasket, markSession, posKv, loadTill, saveTill, loadShopIdentity, saveShopIdentity } from '../../app/pos-local';
 import { deviceKeys, ensureDeviceKey } from '../../app/pos-keys';
-import { unpairDeps } from '../../app/pos-unpair';
+import { revokeTill, unpairDeps } from '../../app/pos-unpair';
 import { UnsentGuard } from '../UnsentGuard';
 import type { UnsentState } from '../UnsentGuard';
 import type { DeviceKeyRecord } from '../../app/pos-keys';
@@ -496,14 +496,16 @@ export default function PosApp() {
 	const repairAt = useCallback(() => nav('/connect', { state: { url: active?.baseUrl ?? '' } }), [nav, active]);
 	async function pairAgain() {
 		if (!active) return;
-		try {
-			await remove(active.id);
-		} catch (e) {
-			if (!(e instanceof UnsentTicketsError)) throw e;
-			const r = await tryUnpair(await unpairDeps(active, registry));
-			if (!r.ok) { setGuard({ store: active, unsent: r.unsent, stopped: r.stopped }); return; }
-			await remove(active.id);
-		}
+		// Tickets go first: once the old device is revoked they could never be sent.
+		const r = await tryUnpair(await unpairDeps(active, registry));
+		if (!r.ok) { setGuard({ store: active, unsent: r.unsent, stopped: r.stopped }); return; }
+		await letGo(active);
+	}
+
+	// Nothing left to send (or given up on purpose): revoke the old device, forget it here, pair again.
+	async function letGo(store: Store, opts?: { abandoned?: boolean }) {
+		await revokeTill(store, registry);
+		await remove(store.id, opts);
 		repairAt();
 	}
 
@@ -592,8 +594,8 @@ export default function PosApp() {
 					<div className="hk-error-note" role="alert">{blocked}</div>
 					{guard && (
 						<UnsentGuard state={guard} registry={registry}
-							onRetry={(next) => { setGuard(next); if (!next) void remove(guard.store.id).then(repairAt); }}
-							onForget={async () => { await remove(guard.store.id, { abandoned: true }); setGuard(null); repairAt(); }}
+							onRetry={(next) => { setGuard(next); if (!next) void letGo(guard.store); }}
+							onForget={async () => { setGuard(null); await letGo(guard.store, { abandoned: true }); }}
 							onCancel={() => setGuard(null)} />
 					)}
 					<div className="hk-pos-actions">

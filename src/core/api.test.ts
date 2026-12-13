@@ -40,6 +40,16 @@ describe('ApiClient', () => {
 		expect(seenAuth).toBe('Bearer ABC');
 	});
 
+	it('unpairPosDevice posts to the till unpair route with its own token', async () => {
+		let seen = '';
+		const fetchFn: FetchLike = async (url, init) => {
+			seen = `${init?.method} ${url} ${(init?.headers as Record<string, string>)?.Authorization}`;
+			return jsonResponse({ data: { id: 7, revoked: true }, meta: null, error: null });
+		};
+		await new ApiClient('http://shop', 'TILL', fetchFn).unpairPosDevice();
+		expect(seen).toBe('POST http://shop/index.php/hikashop-api/v1/pos/device/unpair Bearer TILL');
+	});
+
 	it('getOrders builds a query string from filters', async () => {
 		let seenUrl = '';
 		const fetchFn: FetchLike = async (url) => {
