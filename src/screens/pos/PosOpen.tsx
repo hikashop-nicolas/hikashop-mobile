@@ -6,7 +6,7 @@ import { fromUnits } from '../../core';
 import type { PosOperator, PosRegister, PosSession } from '../../core';
 import { CashCounter } from './CashCounter';
 import type { CashCount } from './CashCounter';
-import { codeOf, posError, clockTime, usePosMoney } from './shared';
+import { codeOf, posError, useClockTime, usePosMoney } from './shared';
 
 // Opening a till: which register, who is selling (their PIN), and the float counted in the drawer.
 export function PosOpen({ currency, decimals, increment, onOpened, onKeyMissing }: {
@@ -18,6 +18,7 @@ export function PosOpen({ currency, decimals, increment, onOpened, onKeyMissing 
 }) {
 	const { client } = useStores();
 	const t = useT();
+	const clock = useClockTime();
 	const money = usePosMoney(currency);
 	const [registers, setRegisters] = useState<PosRegister[] | null>(null);
 	const [operators, setOperators] = useState<PosOperator[]>([]);
@@ -91,7 +92,7 @@ export function PosOpen({ currency, decimals, increment, onOpened, onKeyMissing 
 							<button key={r.id} type="button" className={`hk-pos-pickbtn${register === r.id ? ' hk-on' : ''}`} aria-pressed={register === r.id}
 								disabled={busyElsewhere} onClick={() => setRegister(r.id)}>
 								<b>{r.name}</b>
-								<span className="hk-muted">{busyElsewhere ? t('pos.open.busy', { name: r.open_session!.operator.name, time: clockTime(r.open_session!.opened) }) : r.code}</span>
+								<span className="hk-muted">{busyElsewhere ? t('pos.open.busy', { name: r.open_session!.operator.name, time: clock(r.open_session!.opened) }) : r.code}</span>
 							</button>
 						);
 					})}

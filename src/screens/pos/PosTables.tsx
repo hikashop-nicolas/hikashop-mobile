@@ -3,7 +3,7 @@ import { useT } from '../../i18n';
 import { Button, Icon, Spinner } from '../../ui';
 import { BADGE_PX, CHAIR_D, badgeFit, chairs, fromUnits, isReady, labelWidth, parseAmount, pendingPayment, readyRounds, roundFeed, tabLeft, tabTables, tableReady, tableState, toUnits } from '../../core';
 import type { BasketLine, FloorRoom, FloorTable, RoundStatus, ShareWant, TableRound, TableRoundLine, TableTab, TablesFloor } from '../../core';
-import { clockTime, codeOf, posError } from './shared';
+import { useClockTime, codeOf, posError } from './shared';
 
 export interface TablesActions {
 	open: (table: number, guests: number) => Promise<void>;
@@ -136,11 +136,12 @@ function lineExtras(l: TableRoundLine): string {
 // In the feed (table given) a round is seen or served; in the table's panel it can also be cancelled.
 function RoundCard({ round, money, onMark, busy, table, locked }: { round: TableRound; money: (v: string) => string; onMark: (s: RoundStatus) => void; busy: boolean; table?: string; locked?: boolean }) {
 	const t = useT();
+	const clock = useClockTime();
 	return (
 		<li className={`hk-tables-round is-${round.status}${isReady(round) ? ' is-ready' : ''}`}>
 			<div className="hk-tables-round-head">
 				<b id={`hk-round-${round.id}${table ? 'f' : 'p'}`}>{table ? t('pos.tables.roundOf', { table, number: round.number }) : t('pos.tables.round', { number: round.number })}</b>
-				<span className="hk-muted">{clockTime(round.created)}</span>
+				<span className="hk-muted">{clock(round.created)}</span>
 				{isReady(round) ? <span className="hk-tables-prep is-ready">{t('pos.tables.ready')}</span>
 					: round.prep === 'started' && (round.status === 'sent' || round.status === 'seen') ? <span className="hk-tables-prep is-started">{t('pos.tables.preparing')}</span> : null}
 				<span className={`hk-tables-status is-${round.status}`}>{t(`pos.tables.status.${round.status}`)}</span>
@@ -171,6 +172,7 @@ function RoundCard({ round, money, onMark, busy, table, locked }: { round: Table
 // The panel of the table picked: open it, follow its rounds, pay or close it.
 function TablePanel({ table, actions, money, free, decimals }: { table: FloorTable; actions: TablesActions; money: (v: string) => string; free: FloorTable[]; decimals: number }) {
 	const t = useT();
+	const clock = useClockTime();
 	const [joining, setJoining] = useState(0);
 	const [guests, setGuests] = useState(Math.max(1, table.min || 2));
 	const [busy, setBusy] = useState(false);
@@ -214,7 +216,7 @@ function TablePanel({ table, actions, money, free, decimals }: { table: FloorTab
 			{tab && (
 				<>
 					<dl className="hk-pos-summary">
-						<div><dt>{t('pos.tables.opened')}</dt><dd>{clockTime(tab.opened)}{tab.opened_by_name ? ` · ${tab.opened_by_name}` : ''}</dd></div>
+						<div><dt>{t('pos.tables.opened')}</dt><dd>{clock(tab.opened)}{tab.opened_by_name ? ` · ${tab.opened_by_name}` : ''}</dd></div>
 						<div><dt>{t('pos.tables.guests')}</dt><dd>{tab.guests || '-'}{tab.phones ? ` · ${t('pos.tables.phones', { count: tab.phones })}` : ''}</dd></div>
 						<div><dt>{t('pos.tables.total')}</dt><dd><b>{money(tab.total)}</b></dd></div>
 						{parts.length > 0 && <div><dt>{t('pos.split.paid')}</dt><dd>{money(tab.paid ?? '0')}</dd></div>}
@@ -260,7 +262,7 @@ function TablePanel({ table, actions, money, free, decimals }: { table: FloorTab
 									const at = (tab.tables ?? []).find((x) => x.id === p.table);
 									return (
 										<li key={p.id} className={p.removed ? 'is-removed' : ''}>
-											<span className="hk-tables-phone-name">{name}<small>{[at && (tab.tables ?? []).length > 1 ? at.name : '', clockTime(p.joined), t('pos.tables.phoneRounds', { count: p.rounds })].filter(Boolean).join(' · ')}</small></span>
+											<span className="hk-tables-phone-name">{name}<small>{[at && (tab.tables ?? []).length > 1 ? at.name : '', clock(p.joined), t('pos.tables.phoneRounds', { count: p.rounds })].filter(Boolean).join(' · ')}</small></span>
 											{p.removed ? <span className="hk-muted">{t('pos.tables.phoneRemoved')}</span>
 												: <Button size="sm" variant="danger" disabled={busy} aria-label={t('pos.tables.removePhoneX', { name })} onClick={() => void run(() => actions.removePhone(p.id))}>{t('pos.tables.removePhone')}</Button>}
 										</li>

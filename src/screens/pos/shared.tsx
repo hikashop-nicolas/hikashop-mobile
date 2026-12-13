@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { formatMoney, useCurrencyByCode } from '../../ui';
-import { tError } from '../../i18n';
+import { tError, useI18n } from '../../i18n';
 import type { TFunc } from '../../i18n';
 import { toUnits, unitsToNumber } from '../../core';
 import type { Currency } from '../../core';
@@ -30,6 +30,16 @@ export function useSessionCurrency(code?: string): Currency | undefined {
 	return useCurrencyByCode(code);
 }
 
-export function clockTime(unixSeconds: number): string {
-	return new Date(unixSeconds * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+// In the app's language, not the device's: a French till reads 17:51, not 05:51 PM.
+export function clockTime(unixSeconds: number, locale?: string): string {
+	return new Date(unixSeconds * 1000).toLocaleTimeString(locale || [], { hour: '2-digit', minute: '2-digit' });
+}
+
+export function useClockTime(): (unixSeconds: number) => string {
+	const { locale } = useI18n();
+	return useCallback((s: number) => clockTime(s, locale), [locale]);
+}
+
+export function dateTime(ms: number, locale?: string): string {
+	return new Date(ms).toLocaleString(locale || [], { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
 }

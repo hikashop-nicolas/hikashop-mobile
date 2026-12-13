@@ -19,7 +19,7 @@ import { PosCash } from './PosCash';
 import { TillMenu } from './TillMenu';
 import { ReceiptSheet, ReportScreen } from './PosPrint';
 import { PosTickets } from './PosTickets';
-import { codeOf, posError, clockTime, usePosMoney } from './shared';
+import { codeOf, posError, useClockTime, usePosMoney } from './shared';
 import { useTillCatalog } from './useTillCatalog';
 import { PosTables } from './PosTables';
 import type { TablePartPick, TablesActions } from './PosTables';
@@ -51,6 +51,7 @@ const PROBE_EVERY = 20_000;
 export default function PosApp() {
 	const { client, active, notifySettings } = useStores();
 	const t = useT();
+	const clock = useClockTime();
 	const nav = useNavigate();
 	const network = useOnline();
 	// The shop answered the last call: false from the first call it could not be reached for.
@@ -497,7 +498,7 @@ export default function PosApp() {
 
 	const count = basket.lines.reduce((a, l) => a + l.quantity, 0);
 	// Named for a screen reader too, now that the bar no longer prints it.
-	const who = session ? [session.register.name, session.operator.name, t('pos.bar.since', { time: clockTime(session.opened) }), session.sales ? t('pos.bar.sales', { count: session.sales.count }) : ''].filter(Boolean).join(' · ') : '';
+	const who = session ? [session.register.name, session.operator.name, t('pos.bar.since', { time: clock(session.opened) }), session.sales ? t('pos.bar.sales', { count: session.sales.count }) : ''].filter(Boolean).join(' · ') : '';
 	const q = quote.quote;
 
 	return (

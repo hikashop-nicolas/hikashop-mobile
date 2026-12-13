@@ -4,7 +4,7 @@ import { useT } from '../../i18n';
 import { Button, Icon, Spinner } from '../../ui';
 import { TENDER_TYPES, cardKey, fromUnits, normalizeTicketNumber, refundQuoteMatches, refundRequest, refundSettlement, toUnits } from '../../core';
 import type { PosRefundQuote, PosRefundResult, PosTicketDetail, PosTicketSummary, SaleOutcome, Settlement, TenderType, TicketDraft } from '../../core';
-import { clockTime, codeOf, posError, usePosMoney } from './shared';
+import { useClockTime, codeOf, posError, usePosMoney } from './shared';
 
 type Step =
 	| { kind: 'find' }
@@ -26,6 +26,7 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 }) {
 	const { client } = useStores();
 	const t = useT();
+	const clock = useClockTime();
 	const money = usePosMoney(currency);
 	const [step, setStep] = useState<Step>({ kind: 'find' });
 	const [recent, setRecent] = useState<PosTicketSummary[] | null>(null);
@@ -196,7 +197,7 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 								<li key={r.id}>
 									<button type="button" className="hk-pos-ticketrow" onClick={() => void open(r.number)} disabled={finding}>
 										<b>{r.number}</b>
-										<span className="hk-muted">{clockTime(Math.round(r.created / 1000))} · {t('pos.cart.items', { count: r.items })}</span>
+										<span className="hk-muted">{clock(Math.round(r.created / 1000))} · {t('pos.cart.items', { count: r.items })}</span>
 										<span className="hk-pos-ticketrow-total">{money(r.total)}</span>
 									</button>
 								</li>
@@ -218,7 +219,7 @@ export function PosRefund({ currency, registerCode, waiting, offline, submit, on
 				<button type="button" className="hk-iconbtn" onClick={() => setStep({ kind: 'find' })} disabled={sending} aria-label={t('pos.refund.otherTicket')}><Icon name="back" size={22} /></button>
 				<div className="hk-pos-head-text">
 					<h1 className="hk-pos-h1">{t('pos.refund.ticket', { number: ticket.number })}</h1>
-					<span className="hk-muted">{clockTime(Math.round(ticket.created / 1000))} · {money(ticket.total)}{ticket.order_number ? ` · ${t('pos.receipt.order', { number: ticket.order_number })}` : ''}</span>
+					<span className="hk-muted">{clock(Math.round(ticket.created / 1000))} · {money(ticket.total)}{ticket.order_number ? ` · ${t('pos.receipt.order', { number: ticket.order_number })}` : ''}</span>
 				</div>
 			</div>
 

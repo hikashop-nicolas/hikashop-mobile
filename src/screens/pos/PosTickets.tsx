@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useT } from '../../i18n';
 import { Button, Icon } from '../../ui';
 import type { ApiClient, PosReceipt, PosTicketSummary } from '../../core';
-import { codeOf, posError, clockTime, usePosMoney } from './shared';
+import { codeOf, posError, useClockTime, usePosMoney } from './shared';
 
 // This session's tickets, to print one again: the shop counts the copy and marks it as one.
 export function PosTickets({ client, currency, onPrinted, onBack }: {
@@ -12,6 +12,7 @@ export function PosTickets({ client, currency, onPrinted, onBack }: {
 	onBack: () => void;
 }) {
 	const t = useT();
+	const clock = useClockTime();
 	const money = usePosMoney(currency);
 	const [list, setList] = useState<PosTicketSummary[] | null>(null);
 	const [err, setErr] = useState('');
@@ -40,7 +41,7 @@ export function PosTickets({ client, currency, onPrinted, onBack }: {
 				<ul className="hk-pos-history">
 					{list.map((x) => (
 						<li key={x.number}>
-							<span className="hk-pos-history-no"><b>{x.number}</b> <small>{x.type === 'refund' ? t('pos.print.refund') : t('pos.print.sale')} · {clockTime(Math.floor(x.created / 1000))}</small></span>
+							<span className="hk-pos-history-no"><b>{x.number}</b> <small>{x.type === 'refund' ? t('pos.print.refund') : t('pos.print.sale')} · {clock(Math.floor(x.created / 1000))}</small></span>
 							<span>{money(x.total)}</span>
 							<Button size="sm" disabled={!!busy} onClick={() => void print(x.number)} aria-label={t('pos.tickets.printOne', { number: x.number })}>
 								<Icon name="print" size={16} /> {busy === x.number ? t('pos.print.sending') : t('pos.tickets.print')}

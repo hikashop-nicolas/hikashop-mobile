@@ -4,7 +4,7 @@ import { useT } from '../../i18n';
 import { Button, Icon, Spinner } from '../../ui';
 import { MOVEMENT_TYPES, fromUnits, parseAmount } from '../../core';
 import type { MovementType, PosMovement } from '../../core';
-import { clockTime, codeOf, posError, usePosMoney } from './shared';
+import { useClockTime, codeOf, posError, usePosMoney } from './shared';
 
 function newKey(): string {
 	return typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `mv-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
@@ -21,6 +21,7 @@ export function PosCash({ currency, decimals, expected, onBack, onChanged }: {
 }) {
 	const { client } = useStores();
 	const t = useT();
+	const clock = useClockTime();
 	const money = usePosMoney(currency);
 	const [type, setType] = useState<MovementType>('in');
 	const [amount, setAmount] = useState('');
@@ -106,7 +107,7 @@ export function PosCash({ currency, decimals, expected, onBack, onChanged }: {
 						{list.map((m) => (
 							<li key={m.id} className="hk-pos-ticketrow hk-pos-ticketrow--static">
 								<b>{t(`pos.cash.type.${m.type}`)}</b>
-								<span className="hk-muted">{clockTime(m.created)}{m.reason ? ` · ${m.reason}` : ''}</span>
+								<span className="hk-muted">{clock(m.created)}{m.reason ? ` · ${m.reason}` : ''}</span>
 								<span className="hk-pos-ticketrow-total">{m.type === 'in' ? '+' : '−'}{money(m.amount)}</span>
 							</li>
 						))}

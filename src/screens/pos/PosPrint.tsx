@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { useT } from '../../i18n';
+import { useI18n, useT } from '../../i18n';
 import type { TFunc } from '../../i18n';
 import { Button, Icon, Modal } from '../../ui';
 import { cardOfTender, clockProblems, receiptBody, ratePercent, toUnits, fromUnits } from '../../core';
 import type { ApiClient, PosReceipt, PosReceiptCard, PosReport, PosSessionReport } from '../../core';
-import { codeOf, posError, usePosMoney } from './shared';
+import { codeOf, dateTime, posError, usePosMoney } from './shared';
 
 // Prints only the paper on screen, at receipt width (print.css rules under .hk-printing).
 export function printPaper(): void {
@@ -36,10 +36,6 @@ function CardLines({ card, t }: { card: PosReceiptCard | null; t: TFunc }) {
 	);
 }
 
-function dateTime(ms: number): string {
-	return new Date(ms).toLocaleString([], { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-}
-
 const short = (s: string, n = 16) => (s.length > n ? s.slice(0, n) : s);
 
 function Row({ label, value, strong }: { label: ReactNode; value: ReactNode; strong?: boolean }) {
@@ -49,6 +45,7 @@ function Row({ label, value, strong }: { label: ReactNode; value: ReactNode; str
 // One ticket as the customer gets it: shop, number, lines, taxes per rate, tenders, chain reference.
 export function ReceiptPaper({ receipt }: { receipt: PosReceipt }) {
 	const t = useT();
+	const { locale } = useI18n();
 	const b = receiptBody(receipt);
 	const money = usePosMoney(b.currency || undefined);
 	const refund = receipt.type === 'refund';
@@ -62,7 +59,7 @@ export function ReceiptPaper({ receipt }: { receipt: PosReceipt }) {
 			<hr />
 			<p>
 				{training ? t('pos.training.ticket') : refund ? t('pos.print.refund') : t('pos.print.sale')} <b>{receipt.number}</b><br />
-				{dateTime(b.created)}<br />
+				{dateTime(b.created, locale)}<br />
 				{t('pos.print.register', { name: `${receipt.register.name} (${receipt.register.code})` })}<br />
 				{t('pos.print.operator', { name: receipt.operator.name })}
 				{refund && b.original && <><br />{t('pos.print.refundOf', { number: b.original })}</>}
@@ -175,6 +172,7 @@ export function ReceiptSheet({ receipt: first, client, onClose }: { receipt: Pos
 // An X (mid-session) or Z (sealed at close) report, as the backend prints it.
 export function ReportPaper({ report }: { report: PosReport }) {
 	const t = useT();
+	const { locale } = useI18n();
 	const r: PosSessionReport = report.report;
 	const money = usePosMoney(r.currency || undefined);
 	const neg = (v: string) => (toUnits(v) === 0 ? money(v) : `-${money(v)}`);
@@ -185,9 +183,9 @@ export function ReportPaper({ report }: { report: PosReport }) {
 			{report.kind === 'x' && <p className="hk-paper-small hk-paper-center">{t('pos.report.xNote')}</p>}
 			<Row label={t('pos.print.registerLabel')} value={`${r.register.name} (${r.register.code})`} />
 			<Row label={t('pos.print.operatorLabel')} value={r.operator.name} />
-			<Row label={t('pos.report.opened')} value={dateTime(r.opened * 1000)} />
-			{r.closed > 0 && <Row label={t('pos.report.closed')} value={dateTime(r.closed * 1000)} />}
-			{r.created && <Row label={t('pos.report.sealed')} value={`${dateTime(r.created * 1000)}${r.late ? ` (${t('pos.report.late')})` : ''}`} />}
+			<Row label={t('pos.report.opened')} value={dateTime(r.opened * 1000, locale)} />
+			{r.closed > 0 && <Row label={t('pos.report.closed')} value={dateTime(r.closed * 1000, locale)} />}
+			{r.created && <Row label={t('pos.report.sealed')} value={`${dateTime(r.created * 1000, locale)}${r.late ? ` (${t('pos.report.late')})` : ''}`} />}
 			<h3>{t('pos.report.totals')}</h3>
 			<Row label={t('pos.report.sales', { count: tt.sales.count })} value={money(tt.sales.total)} />
 			<Row label={t('pos.report.refunds', { count: tt.refunds.count })} value={neg(tt.refunds.total)} />
