@@ -88,7 +88,7 @@ describe('Point of sale', () => {
 		cy.get('.hk-pos-queue').click();
 		cy.get('.hk-pos-queue', { timeout: 30000 }).should('not.exist');
 		cy.contains('.hk-pos-net', 'Online').should('exist');
-		cy.get('.hk-pos-bar', { timeout: 20000 }).should('contain', '1 sale');
+		cy.get('.hk-pos-bar-id', { timeout: 20000 }).should('have.attr', 'title').and('contain', '1 sale');
 		closeLevel();
 	});
 
@@ -355,7 +355,7 @@ describe('Point of sale', () => {
 		cy.visit('/#/pos');
 		cy.get('.hk-pos-queue', { timeout: 30000 }).click();
 		cy.get('.hk-pos-queue', { timeout: 30000 }).should('not.exist');
-		cy.get('.hk-pos-bar', { timeout: 20000 }).should('contain', '1 sale');
+		cy.get('.hk-pos-bar-id', { timeout: 20000 }).should('have.attr', 'title').and('contain', '1 sale');
 		closeLevel();
 	});
 });
