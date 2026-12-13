@@ -24,9 +24,12 @@ import { useTillCatalog } from './useTillCatalog';
 import { PosTables } from './PosTables';
 import type { TablePartPick, TablesActions } from './PosTables';
 import { useTables } from './useTables';
+import { CloseOnBack } from '../../ui/back-layers';
 import './pos.css';
 
 type Phase = 'loading' | 'blocked' | 'open' | 'sell' | 'tables' | 'refund' | 'cash' | 'tickets' | 'report' | 'close' | 'closed' | 'zreport';
+// Where Android Back leads from a screen within the till; selling and opening leave the till as before.
+const BACK_TO: Partial<Record<Phase, Phase>> = { tables: 'sell', refund: 'sell', cash: 'sell', tickets: 'sell', report: 'sell', close: 'sell', zreport: 'closed' };
 
 function useOnline(): boolean {
 	const [on, setOn] = useState(() => navigator.onLine);
@@ -539,6 +542,7 @@ export default function PosApp() {
 				</div>
 			)}
 
+			{BACK_TO[phase] && <CloseOnBack key={phase} onClose={() => setPhase(BACK_TO[phase]!)} />}
 			{phase === 'loading' && <div className="hk-pos-center"><Spinner /><span className="hk-muted">{t('pos.loading')}</span></div>}
 
 			{phase === 'blocked' && (

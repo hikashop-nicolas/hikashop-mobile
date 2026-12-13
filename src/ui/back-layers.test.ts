@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi } from 'vitest';
-import { renderHook } from '@testing-library/react';
-import { useBackLayer, closeTopLayer } from './back-layers';
+import { renderHook, render } from '@testing-library/react';
+import { createElement } from 'react';
+import { useBackLayer, closeTopLayer, CloseOnBack } from './back-layers';
 
 describe('back layers', () => {
 	it('closes the newest overlay first, then reports none', () => {
@@ -15,6 +16,14 @@ describe('back layers', () => {
 		expect(closeTopLayer()).toBe(true);
 		expect(a).toHaveBeenCalledTimes(1);
 		ha.unmount();
+		expect(closeTopLayer()).toBe(false);
+	});
+	it('lets a menu or a till screen close on Back only while it is shown', () => {
+		const close = vi.fn();
+		const r = render(createElement(CloseOnBack, { onClose: close }));
+		expect(closeTopLayer()).toBe(true);
+		expect(close).toHaveBeenCalledTimes(1);
+		r.unmount();
 		expect(closeTopLayer()).toBe(false);
 	});
 });

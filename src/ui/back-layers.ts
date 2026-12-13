@@ -23,3 +23,9 @@ export function closeTopLayer(): boolean {
 	top.close();
 	return true;
 }
+
+// Rendered while something is open that Back should close: a menu, or a screen within the till.
+export function CloseOnBack({ onClose }: { onClose: () => void }): null {
+	useBackLayer(onClose);
+	return null;
+}

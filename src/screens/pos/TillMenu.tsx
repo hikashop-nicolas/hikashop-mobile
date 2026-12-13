@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '../../i18n';
 import { Icon } from '../../ui';
+import { CloseOnBack } from '../../ui/back-layers';
 import type { IconName } from '../../ui';
 
 export type TillPick = 'refund' | 'cash' | 'tickets' | 'report' | 'close' | 'training';
@@ -38,6 +39,7 @@ export function TillMenu({ onPick, training }: { onPick: (p: Pick) => void; trai
 			<button type="button" className="hk-btn hk-btn--sm hk-pos-menu-btn" aria-label={t('pos.menu.title')} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
 				<Icon name="menu" size={18} /> <span>{t('pos.menu.title')}</span>
 			</button>
+			{open && <CloseOnBack onClose={() => setOpen(false)} />}
 			{open && (
 				<div className="hk-pos-menu-list" role="menu">
 					{ITEMS.map((it, i) => (
