@@ -30,8 +30,9 @@ Google holds the app signing key and this one stays the upload key, which suppor
 > Run your HikaShop shop from a phone, a tablet or a browser. Follow your sales, deal with your
 > orders and keep your catalogue up to date without opening the Joomla or WordPress backend.
 >
-> The app talks to your own shop directly. There is no account to create, no service in the middle,
-> and nothing about your shop is kept anywhere except on your server and on your device.
+> The app talks to your own shop directly. There is no account to create and no service of ours in
+> the middle: what you manage stays on your server and on your device. Card payments at the till go
+> through Stripe, your shop's payment processor.
 >
 > WHAT IT DOES
 >
@@ -43,7 +44,6 @@ Google holds the app signing key and this one stays the upload key, which suppor
 > • Translations of what you sell, on a multilingual shop, without leaving the app.
 > • A dashboard of revenue, orders, average basket and customers, by day, week, month or year, with
 > your best sellers.
-> • Notifications when an order arrives or a product runs low.
 > • Barcodes, read with the camera or with a barcode reader.
 > • Your own mass actions, exactly as they are configured in your backend.
 > • Several shops, switched from the menu, each keeping its own key, its own currency and its own
@@ -72,8 +72,10 @@ Google holds the app signing key and this one stays the upload key, which suppor
 > YOUR DATA
 >
 > The app keeps your shop's address and one key per shop, on the device, in the phone's secure
-> storage. Nothing is sent anywhere except to your own shop. No analytics of any kind, no account,
-> nobody in the middle.
+> storage. What you manage is sent to your own shop and nowhere else. When the till takes a card
+> payment, Stripe's payment software in the app sends Stripe the card, the device's location and
+> technical details of the device, as Stripe requires to take the payment. No analytics, no
+> advertising, no account.
 >
 > The app is free and open source, GPL-3.0-or-later, the same licence as HikaShop and as Joomla:
 > github.com/hikashop-nicolas/hikashop-mobile
@@ -121,14 +123,46 @@ long as the app is listed, since reviewers pair with it again at every update.
 
 ## Data safety
 
-- Does the app collect or share any of the required data types? **No.**
-- Is all data encrypted in transit? **Yes**, the app requires HTTPS to the merchant's shop.
-- Do you provide a way to delete data? **Yes**, uninstalling removes everything held on the device,
-  and the merchant can revoke the device from the shop's backend.
+The Stripe Terminal SDK in the till (Tap to Pay and card readers) sends data to Stripe from the
+device, and Play counts data an SDK sends off the device as collected by the app. Data sent to the
+merchant's own shop is declared as collected too (not shared), for app functionality: Play counts
+data sent off the device as collected even when it goes to a server the user chose, and this way
+the form matches the privacy policy.
 
-Data handled on the device only, and never sent to us, does not count as collection under Play's
-definition, which is what makes every answer above a no. The shop address and the per-shop key stay
-on the device; requests carrying them go to the merchant's own server.
+- Does the app collect or share any of the required data types? **Yes.**
+- Is all data encrypted in transit? **Yes**: HTTPS to the shop, TLS from the Stripe SDK. The release
+  build has no network security config, so Android refuses cleartext http://.
+- Do you provide a way to delete data? **Yes**: uninstalling removes everything on the device; the
+  merchant deletes shop data in the shop's backend and revokes the device under System > App
+  Devices; Stripe data is managed through Stripe, as the merchant's processor.
+
+Every type below: collected **yes**, shared **no** (Stripe is a service provider processing payments
+for the merchant, and transfers to the merchant's shop happen on the user's action), not ephemeral.
+
+| Category > type | Required or optional | Purposes | Why |
+| --- | --- | --- | --- |
+| Location > Approximate location | Optional (card payments only) | App functionality; Fraud prevention, security, and compliance | Stripe Terminal requires the device location to take a card payment. Sent to Stripe only. |
+| Location > Precise location | Optional | App functionality; Fraud prevention, security, and compliance | Stripe's SDK declares and asks for ACCESS_FINE_LOCATION. |
+| Financial info > User payment info | Optional | App functionality; Fraud prevention, security, and compliance | The card is read by the Stripe SDK and sent to Stripe. The app only sees brand, last 4 digits, authorisation code and payment reference, printed on the receipt and sent to the shop. |
+| Financial info > Purchase history | Required (for the till) | App functionality | Till tickets and orders, sent to and read from the merchant's shop. |
+| Personal info > Name | Optional | App functionality; Account management | Customer names on orders and customer screens, the operator's name at the till. |
+| Personal info > Email address | Optional | App functionality | Customer e-mail (orders, customers, e-mailed receipts). |
+| Personal info > Address | Optional | App functionality | Billing and shipping addresses edited in the app. |
+| Personal info > Phone number | Optional | App functionality | Phone in customer addresses. |
+| Photos and videos > Photos | Optional | App functionality | Product and category pictures uploaded to the shop. Barcode scanning sends no image. |
+| Files and docs | Optional | App functionality | Files attached to products or custom fields. |
+| App info and performance > Crash logs, Diagnostics | Optional | Fraud prevention, security, and compliance; Analytics | The Stripe SDK reports its own logs and reader diagnostics to Stripe. The app adds no crash reporting. |
+| Device or other IDs | Optional | Fraud prevention, security, and compliance | The Stripe SDK (Tap to Pay attestation, READ_PHONE_STATE) identifies the device to Stripe. |
+
+Not collected: contacts, messages, calendar, health and fitness, audio, web browsing, app activity
+(no analytics, no ads), installed apps, search history, user IDs (the app has no account of its own;
+pairing gives a per-shop key). Independent security review: no. Families policy: not applicable.
+
+Permissions in the release APK that Stripe's SDK adds: location (coarse and fine, while in use,
+never background), NFC, Bluetooth (scan without location, connect), Wi-Fi state, audio settings,
+phone state and hiding overlays. None of Play's sensitive-permission forms applies: no background
+location, SMS, call log, all files access, foreground service, exact alarm or full-screen intent.
+There is no POST_NOTIFICATIONS: the Android app shows no notifications.
 
 ## Content rating questionnaire
 
@@ -147,9 +181,9 @@ IARC 3+).
 | Designed for families | No |
 | News app | No |
 | Government app | No |
-| Financial features | None. The app does not take payments; it reads and edits orders on the merchant's own shop |
+| Financial features | Payments: in-person card payments through Stripe Terminal (Tap to Pay on Android and Bluetooth or internet readers), for the merchant's own shop. The app is not a bank, wallet or lender; Stripe is the processor |
 | Health, COVID | No |
-| Data deletion URL | Not needed, deletion is by uninstalling and by revoking the device |
+| Data deletion URL | The privacy policy URL; its "Deleting your data" section explains how |
 
 ## Release
 
