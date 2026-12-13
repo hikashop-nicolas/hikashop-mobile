@@ -105,7 +105,6 @@ export const messages: Partial<Messages> = {
 	'pos.open.locked': "مقفل",
 	'pos.print.print': "طبع",
 	'pos.print.rate': "سعر",
-	'pos.print.registerLabel': "التسجيل",
 	'pos.print.signature': "التوقيع",
 	'pos.print.total': "المجموع",
 	'pos.refund.lineDone': "ردها",

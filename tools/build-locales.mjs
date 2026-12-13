@@ -73,7 +73,8 @@ const manual = JSON.parse(readFileSync(join('src', 'i18n', 'hikashop-keys.json')
 delete manual._comment;
 const mapping = {};
 for (const [appKey, english] of Object.entries(app)) {
-	const hit = manual[appKey] ?? byEnglish.get(norm(english));
+	// null in hikashop-keys.json: same English, other meaning (the till's Register is not "sign up")
+	const hit = appKey in manual ? manual[appKey] : byEnglish.get(norm(english));
 	if (hit && enGb[hit] !== undefined) mapping[appKey] = hit;
 }
 

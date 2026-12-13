@@ -130,7 +130,6 @@ export const messages: Partial<Messages> = {
 	'pos.print.previous': "السابق",
 	'pos.print.print': "طبع",
 	'pos.print.rate': "سعر",
-	'pos.print.registerLabel': "التسجيل",
 	'pos.print.signature': "التوقيع",
 	'pos.print.total': "المجموع",
 	'pos.print.untaxed': "بدون ضريبة",

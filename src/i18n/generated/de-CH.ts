@@ -124,7 +124,6 @@ export const messages: Partial<Messages> = {
 	'pos.print.previous': "Vorher",
 	'pos.print.print': "Drucken",
 	'pos.print.rate': "Steuersatz",
-	'pos.print.registerLabel': "Registrieren",
 	'pos.print.signature': "Signatur",
 	'pos.print.total': "Summe",
 	'pos.print.untaxed': "ohne Steuer",

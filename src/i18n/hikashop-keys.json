@@ -4,8 +4,11 @@
 		"the same. tools/build-locales.mjs matches identical English on its own; this covers the",
 		"rest, so the app says what the merchant's own backend says, in each of the 60 languages.",
 		"Every pair here was checked against en-GB.com_hikashop.ini, and the generator skips a key",
-		"that does not exist rather than shipping a hole."
+		"that does not exist rather than shipping a hole. A null stops the identical-English match",
+		"where HikaShop's word means something else (its REGISTER is signing up, not a till)."
 	],
+
+	"pos.print.registerLabel": null,
 
 	"product.sku": "HIKA_PRODUCT_CODE",
 	"product.inventory": "HIKA_STOCK",

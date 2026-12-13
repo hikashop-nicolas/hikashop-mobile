@@ -67,13 +67,13 @@ else; run the generator and the app picks them up.
 | zh-TW | 1051 / 1065 | 99% | — | Written here |
 | ko-KR | 1050 / 1065 | 99% | — | Written here |
 | ms-MY | 1050 / 1065 | 99% | — | Written here |
-| ar-AR | 221 / 1065 | 21% | ar-AA | From HikaShop only |
-| es-CL | 214 / 1065 | 20% | es-ES | From HikaShop only |
-| de-AT | 211 / 1065 | 20% | de-DE | From HikaShop only |
-| de-CH | 211 / 1065 | 20% | de-DE | From HikaShop only |
-| nl-BE | 202 / 1065 | 19% | nl-NL | From HikaShop only |
-| fr-FR | 196 / 1065 | 18% | fr | From HikaShop only |
-| fr-CA | 195 / 1065 | 18% | fr-FR | From HikaShop only |
-| ar-DZ | 172 / 1065 | 16% | ar-AA | From HikaShop only |
-| nl-NL-flemish | 150 / 1065 | 14% | nl-NL | From HikaShop only |
+| ar-AR | 220 / 1065 | 21% | ar-AA | From HikaShop only |
+| es-CL | 213 / 1065 | 20% | es-ES | From HikaShop only |
+| de-AT | 210 / 1065 | 20% | de-DE | From HikaShop only |
+| de-CH | 210 / 1065 | 20% | de-DE | From HikaShop only |
+| nl-BE | 201 / 1065 | 19% | nl-NL | From HikaShop only |
+| fr-FR | 195 / 1065 | 18% | fr | From HikaShop only |
+| fr-CA | 194 / 1065 | 18% | fr-FR | From HikaShop only |
+| ar-DZ | 171 / 1065 | 16% | ar-AA | From HikaShop only |
+| nl-NL-flemish | 149 / 1065 | 14% | nl-NL | From HikaShop only |
 | sq-AL | 26 / 1065 | 2% | — | From HikaShop only |

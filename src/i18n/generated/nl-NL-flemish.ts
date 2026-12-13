@@ -91,7 +91,6 @@ export const messages: Partial<Messages> = {
 	'pos.open.locked': "Vergrendeld",
 	'pos.print.print': "Afdrukken",
 	'pos.print.rate': "Koers",
-	'pos.print.registerLabel': "Registreren",
 	'pos.print.signature': "Handtekening",
 	'pos.print.total': "Totaal",
 	'pos.refund.lineDone': "Terugbetaald",
