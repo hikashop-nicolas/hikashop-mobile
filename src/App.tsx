@@ -138,12 +138,15 @@ function SideNav() {
 	const [mini, toggleMini] = useSideNavMini();
 	return (
 		<nav className={`hk-sidenav${mini ? ' hk-sidenav--mini' : ''}`}>
-			<button type="button" className="hk-navitem hk-sidenav-toggle" onClick={toggleMini}>
+			{/* Collapsed, the labels are not painted: each icon keeps its name for a screen reader, and a tooltip. */}
+			<button type="button" className="hk-navitem hk-sidenav-toggle" onClick={toggleMini} aria-expanded={!mini}
+				aria-label={mini ? t('nav.expand') : undefined} title={mini ? t('nav.expand') : undefined}>
 				<Icon name={mini ? 'expand' : 'collapse'} size={20} /><span>{t(mini ? 'nav.expand' : 'nav.collapse')}</span>
 			</button>
 			{/* The active store, tappable to switch: everything you view and create targets it.
 			    The chevron only appears when there is more than one store to switch between. */}
-			<button className="hk-store-switch" onClick={() => leave(() => nav('/stores'))} title={t('stores.title')}>
+			<button className="hk-store-switch" onClick={() => leave(() => nav('/stores'))} title={t('stores.title')}
+				aria-label={mini ? store?.name : undefined}>
 				{/* The shop's own logo where it has one, otherwise the generic store mark. */}
 				<StoreLogo src={store?.logo} className="hk-store-switch-logo" fallback={<Icon name="store" size={20} />} />
 				<span className="hk-store-switch-text">
@@ -153,7 +156,9 @@ function SideNav() {
 				{stores.length > 1 && <Icon name="chevron" size={16} className="hk-store-switch-chevron" />}
 			</button>
 			{visible.map((d) => (
-				<button key={d.key} className={`hk-navitem${tab === d.key ? ' hk-on' : ''}`} onClick={() => leave(() => nav(`/${d.key}`))}>
+				<button key={d.key} className={`hk-navitem${tab === d.key ? ' hk-on' : ''}`} onClick={() => leave(() => nav(`/${d.key}`))}
+					aria-current={tab === d.key ? 'page' : undefined}
+					aria-label={mini ? t(d.labelKey) : undefined} title={mini ? t(d.labelKey) : undefined}>
 					<Icon name={d.icon} size={20} /><span>{t(d.labelKey)}</span>
 				</button>
 			))}
