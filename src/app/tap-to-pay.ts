@@ -13,6 +13,7 @@ let ready: Promise<void> | null = null;
 let readyFor = '';
 let tokenFor: { client: ApiClient; provider: string } | null = null;
 let location = '';
+const CANCEL_WAIT = 4000;
 
 // Only the Android app reads cards on the phone; the web till uses the shop's readers.
 export function tapToPayAvailable(): boolean {
@@ -77,5 +78,7 @@ export async function collectOnPhone(client: ApiClient, provider: string, test: 
 export async function cancelOnPhone(): Promise<void> {
 	if (!mod) return;
 	const { StripeTerminal } = await plugin();
-	await StripeTerminal.cancelCollectPaymentMethod().catch(() => undefined);
+	// The SDK never answers a cancel once Android has closed its card screen, so it is not waited for long.
+	const gaveUp = new Promise<void>((ok) => setTimeout(ok, CANCEL_WAIT));
+	await Promise.race([StripeTerminal.cancelCollectPaymentMethod().catch(() => undefined), gaveUp]);
 }
