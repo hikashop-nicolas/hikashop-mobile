@@ -7,6 +7,8 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // The app's own plugins register before the bridge starts
+        registerPlugin(PrintPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

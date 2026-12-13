@@ -6,15 +6,11 @@ import { Button, Icon, Modal } from '../../ui';
 import { cardOfTender, clockProblems, receiptBody, ratePercent, toUnits, fromUnits } from '../../core';
 import type { ApiClient, PosReceipt, PosReceiptCard, PosReport, PosSessionReport } from '../../core';
 import { codeOf, dateTime, posError, usePosMoney } from './shared';
+import { printPage } from '../../app/print';
 
 // Prints only the paper on screen, at receipt width (print.css rules under .hk-printing).
 export function printPaper(): void {
-	document.body.classList.add('hk-printing');
-	const done = () => { document.body.classList.remove('hk-printing'); window.removeEventListener('afterprint', done); };
-	window.addEventListener('afterprint', done);
-	window.print();
-	// Some browsers print synchronously and never fire afterprint.
-	setTimeout(done, 1000);
+	void printPage('HikaShop').catch(() => {});
 }
 
 function tenderLabel(t: TFunc, type: string): string {
