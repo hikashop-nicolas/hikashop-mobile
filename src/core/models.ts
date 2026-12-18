@@ -24,8 +24,9 @@ export interface SiteInfo {
 	price_with_tax: boolean;
 	operator: { id: number; name: string; role: string };
 	scopes: Scope[];
+	// booking_*: the Booking plugin, absent without it.
 	// tables: ordering at the table (the Restaurant plugin), whose bills the till pays
-	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
+	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
 	// What HikaShop's access levels allow this operator, by kind of record ('product', 'order',
 	// 'category', 'discount', 'user', 'dashboard', ...). Absent on an older connector, which is
 	// read as "allowed": the shop is the one that enforces this, the app only avoids offering
@@ -230,6 +231,8 @@ export interface OrderDetail {
 	tax_rates: TaxRate[];
 	// Its parcels and what is left to ship; null on a HikaShop before 6.9.0, which records none.
 	shipments?: OrderShipments | null;
+	// What the shop's plugins say of the order.
+	sections?: PluginSection[];
 }
 
 // A parcel's lines, and the lines still to ship: an order line (items.id) and how many of it.
@@ -273,6 +276,109 @@ export interface NewParcelResult {
 	// The order's status now, which may have moved with the parcel.
 	status: string;
 	notified: boolean;
+}
+
+// Read only information a plugin of the shop adds to a record.
+export interface PluginSection {
+	key: string;
+	title: string;
+	rows: {
+		label: string;
+		value: string;
+		url: string;
+		badge: { text: string; tone: 'neutral' | 'success' | 'warning' | 'danger' } | null;
+		ref: { type: 'customer' | 'order' | 'product'; id: number } | null;
+	}[];
+}
+
+// Settings a plugin of the shop adds to a record, edited with the custom field widgets.
+export interface PluginGroup {
+	key: string;
+	title: string;
+	fields: (ProductField & { value: string; readonly: boolean; description: string })[];
+}
+
+// ---- The rental counter (Booking plugin) -----------------------------------
+
+export interface CounterLine {
+	line: number;
+	order_id: number;
+	order_number: string;
+	order_status: string;
+	can_go_out: boolean;
+	customer: string;
+	phone: string;
+	product_id: number;
+	variant_id: number;
+	name: string;
+	quantity: number;
+	given: number;
+	dates: string;
+	needs_piece: boolean;
+	other_variant: boolean;
+}
+
+export interface CounterMovement {
+	movement: number;
+	piece: string;
+	name: string;
+	quantity: number;
+	order_id: number;
+	order_number: string;
+	customer: string;
+	phone: string;
+	out: number;
+	due: number;
+	due_text: string;
+	in: number;
+	late: boolean;
+	due_today: boolean;
+	state: string;
+	note: string;
+	by: string;
+}
+
+export type PieceState = 'service' | 'repair' | 'retired';
+
+export interface Piece {
+	piece_id: number;
+	code: string;
+	product_id: number;
+	variant_id: number;
+	name: string;
+	state: PieceState;
+	note: string;
+	out: boolean;
+	order_id: number;
+	order_number: string;
+	due: number;
+}
+
+export interface CounterLists {
+	day: string;
+	today: CounterLine[];
+	tomorrow: CounterLine[];
+	out: CounterMovement[];
+	moves: CounterMovement[];
+}
+
+export interface CounterFound {
+	type: 'piece' | 'orders' | 'none';
+	text: string;
+	piece: Piece | null;
+	movement: CounterMovement | null;
+	lines: CounterLine[];
+	movements: CounterMovement[];
+}
+
+// What a move answers. anyway: nothing was done, the same can be sent again with anyway.
+export interface CounterAnswer {
+	type: 'success' | 'warning';
+	code: string;
+	text: string;
+	movement: number;
+	anyway: boolean;
+	counter: CounterLists;
 }
 
 export interface DashboardStats {
@@ -404,6 +510,9 @@ export interface ProductVariant {
 
 export interface ProductDetail {
 	id: number;
+	// What the shop's plugins say of the product, and their settings for it.
+	sections?: PluginSection[];
+	extensions?: PluginGroup[];
 	name: string;
 	code: string;
 	description: string;

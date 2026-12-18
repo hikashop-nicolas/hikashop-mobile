@@ -20,6 +20,8 @@ export type Shortcut = {
 	/** Translation key for what it does. */
 	label: string;
 	group: 'go' | 'act' | 'help';
+	/** Only for a shop which has it. */
+	capability?: 'booking_counter';
 	run: (ctx: ShortcutContext) => void;
 };
 
@@ -46,6 +48,7 @@ export function isTyping(target: EventTarget | null): boolean {
 export const SHORTCUTS: Shortcut[] = [
 	{ keys: 'g d', label: 'shortcut.goDashboard', group: 'go', run: (c) => c.navigate('/dashboard') },
 	{ keys: 'g o', label: 'shortcut.goOrders', group: 'go', run: (c) => c.navigate('/orders') },
+	{ keys: 'g k', label: 'shortcut.goCounter', group: 'go', capability: 'booking_counter', run: (c) => c.navigate('/counter') },
 	{ keys: 'g p', label: 'shortcut.goProducts', group: 'go', run: (c) => c.navigate('/products') },
 	{ keys: 'g c', label: 'shortcut.goCategories', group: 'go', run: (c) => c.navigate('/categories') },
 	{ keys: 'g u', label: 'shortcut.goCustomers', group: 'go', run: (c) => c.navigate('/customers') },

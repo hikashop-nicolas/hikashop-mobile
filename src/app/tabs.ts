@@ -6,12 +6,14 @@ import { canSell } from './pos-local';
 // operator may not view is not offered. Stores has none: it is where you go to switch or leave a
 // shop, which no shop setting should be able to take away.
 // `till` is offered only where the shop sells in person and this device was paired to sell.
-// `capability` is offered only where the shop reports it (auction: HikaAuction 6.3.0 for this operator).
-export interface TabDefinition { key: string; icon: IconName; labelKey: string; acl?: string; till?: boolean; capability?: 'auction' }
+// `capability` is offered only where the shop reports it (auction: HikaAuction 6.3.0 for this operator,
+// booking_counter: the Booking plugin with its counter on).
+export interface TabDefinition { key: string; icon: IconName; labelKey: string; acl?: string; till?: boolean; capability?: 'auction' | 'booking_counter' }
 
 export const TAB_DEFS: TabDefinition[] = [
 	{ key: 'dashboard', icon: 'dashboard', labelKey: 'tabs.dashboard', acl: 'dashboard' },
 	{ key: 'orders', icon: 'orders', labelKey: 'tabs.orders', acl: 'order' },
+	{ key: 'counter', icon: 'counter', labelKey: 'tabs.counter', acl: 'booking_counter', capability: 'booking_counter' },
 	{ key: 'pos', icon: 'till', labelKey: 'tabs.pos', till: true },
 	{ key: 'products', icon: 'products', labelKey: 'tabs.products', acl: 'product' },
 	{ key: 'categories', icon: 'categories', labelKey: 'tabs.categories', acl: 'category' },

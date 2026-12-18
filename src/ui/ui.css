@@ -565,3 +565,21 @@
 .hk-unsent p { margin: 0; }
 .hk-unsent-actions { display: flex; flex-wrap: wrap; gap: var(--hk-s2); }
 .hk-unsent .hk-error-note { display: flex; flex-direction: column; align-items: flex-start; gap: var(--hk-s2); }
+/* The rental counter. */
+.hk-wrap { white-space: normal !important; overflow-wrap: anywhere; }
+.hk-counter-search { display: flex; gap: var(--hk-s2); margin-bottom: var(--hk-s3); }
+.hk-counter-search .hk-input { flex: 1; min-width: 0; }
+.hk-counter-search .hk-btn { flex: none; }
+.hk-counter-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hk-s2); padding: var(--hk-s3); margin-bottom: var(--hk-s3); border-radius: var(--hk-r2); font-weight: 600; }
+.hk-counter-note > span { flex: 1 1 60%; }
+.hk-counter-note--success { background: var(--hk-ok-soft); color: var(--hk-ok); }
+.hk-counter-note--warning { background: var(--hk-warn-soft); color: var(--hk-warn); }
+.hk-counter-note--error { background: var(--hk-crit-soft); color: var(--hk-crit); }
+.hk-counter-title { font-size: .95rem; margin: var(--hk-s5) 0 0; }
+.hk-counter-row { align-items: center; }
+.hk-counter-row a[href^="tel:"], .hk-form a[href^="tel:"] { white-space: nowrap; }
+.hk-counter-do { display: flex; gap: var(--hk-s2); align-items: center; flex: none; }
+.hk-counter-do .hk-input { width: 4.5em; }
+.hk-stat--alert .hk-stat-n { color: var(--hk-crit); }
+/* Eight tabs on a phone: the mark of the current one gives way. */
+@media (max-width: 480px) { .hk-tab .hk-tab-ic { padding-inline: 8px; } .hk-tab { min-width: 0; } }

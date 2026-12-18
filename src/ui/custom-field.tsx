@@ -43,11 +43,12 @@ export function CustomFieldInput({ field, value, files, readOnlyLabel, onChange,
 	if (t === 'textarea') {
 		return <Field label={field.label}><textarea className="hk-input hk-textarea" rows={3} value={value} onChange={(e) => onChange(e.target.value)} /></Field>;
 	}
-	if ((t === 'singledropdown' || t === 'radio') && field.options.length > 0) {
+	// A plugin's yes/no setting comes with its two options, and always has a value.
+	if ((t === 'singledropdown' || t === 'radio' || t === 'boolean') && field.options.length > 0) {
 		return (
 			<Field label={field.label}>
 				<select className="hk-select" value={value} onChange={(e) => onChange(e.target.value)}>
-					<option value="">-</option>
+					{t !== 'boolean' && <option value="">-</option>}
 					{field.options.map((o) => <option key={o.value} value={o.value}>{o.label_key ? hk(o.label_key, o.label) : o.label}</option>)}
 				</select>
 			</Field>

@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { StoreContext } from './store-context';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShortcutMatcher, isTyping, SHORTCUTS } from './shortcuts';
@@ -13,6 +14,8 @@ const Ctx = createContext<{ helpOpen: boolean; setHelpOpen: (v: boolean) => void
 export function ShortcutProvider({ children }: { children: ReactNode }) {
 	const nav = useNavigate();
 	const leave = useConfirmLeave();
+	const capabilities = useRef(useContext(StoreContext)?.active?.capabilities);
+	capabilities.current = useContext(StoreContext)?.active?.capabilities;
 	const [helpOpen, setHelpOpen] = useState(false);
 
 	const ctx: ShortcutContext = useMemo(() => ({
@@ -55,6 +58,7 @@ export function ShortcutProvider({ children }: { children: ReactNode }) {
 
 			const hit = matcher.press(e.key);
 			if (!hit) return;
+			if (hit.capability && capabilities.current?.[hit.capability] !== true) return;
 			// Escape with nothing open should still reach the browser.
 			if (hit.keys === 'Escape' && !helpOpen && !document.querySelector('.hk-detail-over, .hk-split-detail')) return;
 			e.preventDefault();
@@ -69,5 +73,6 @@ export function ShortcutProvider({ children }: { children: ReactNode }) {
 
 export function useShortcutHelp() {
 	const { helpOpen, setHelpOpen } = useContext(Ctx);
-	return { helpOpen, setHelpOpen, shortcuts: SHORTCUTS };
+	const capabilities = useContext(StoreContext)?.active?.capabilities;
+	return { helpOpen, setHelpOpen, shortcuts: SHORTCUTS.filter((s) => !s.capability || capabilities?.[s.capability] === true) };
 }

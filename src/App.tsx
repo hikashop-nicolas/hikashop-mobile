@@ -37,6 +37,8 @@ import { AuctionApprovals } from './screens/AuctionApprovals';
 import { DiscountEdit } from './screens/DiscountEdit';
 import { Stores } from './screens/Stores';
 import { Notifications } from './screens/Notifications';
+import { Counter } from './screens/Counter';
+import { Pieces } from './screens/Pieces';
 import { SplitView } from './ui/split';
 import { UnsavedProvider, useConfirmLeave } from './app/unsaved';
 import { ErrorBoundary } from './ui/error-boundary';
@@ -111,6 +113,7 @@ function SectionTransition({ children }: { children: ReactNode }) {
 
 function activeKey(pathname: string): string {
 	if (pathname.startsWith('/orders')) return 'orders';
+	if (pathname.startsWith('/counter')) return 'counter';
 	if (pathname.startsWith('/products')) return 'products';
 	if (pathname.startsWith('/categories')) return 'categories';
 	if (pathname.startsWith('/customers')) return 'customers';
@@ -309,12 +312,14 @@ function Shell() {
 									<Route path=":id" element={<PerRecord of={OrderDetail} />} />
 									<Route path=":id/fees" element={<PerRecord of={OrderFeesEdit} />} />
 								</Route>
+								<Route path="/counter" element={<Counter />} />
 								<Route path="/products" element={<SplitView list={<Products />} />}>
 									{/* Single product screen: the list links straight here (no read-only step). */}
 									<Route path=":id" element={<PerRecord of={ProductEdit} />} />
 									<Route path=":id/edit" element={<Navigate to=".." relative="path" replace />} />
 									<Route path=":id/prices" element={<PerRecord of={ProductPricesEdit} />} />
 									<Route path=":id/translations" element={<ContentTranslations type="products" />} />
+									<Route path=":id/pieces" element={<PerRecord of={Pieces} />} />
 									<Route path=":id/variants" element={<PerRecord of={ProductVariantsEdit} />} />
 									<Route path=":id/variants/:vid" element={<PerRecord of={VariantEdit} />} />
 								</Route>

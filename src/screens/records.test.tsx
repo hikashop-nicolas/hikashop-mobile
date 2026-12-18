@@ -83,6 +83,26 @@ const order = (over: object = {}) => ({
 	history: [], fields: [], custom_fields: {}, custom_field_files: {}, fees: { payment: {}, shipping: {}, discount: {} }, tax_rates: [], ...over,
 });
 
+describe('the settings of a plugin', () => {
+	const group = (value: string) => [{ key: 'booking', title: 'Booking', fields: [{ namekey: 'use', type: 'boolean', raw_type: 'boolean', label: 'Use', default: '', required: false, readonly: false, description: '', multiple: false, upload_dir: '', allowed_extensions: '', date_format: '', options: [{ value: '1', label: 'Yes' }, { value: '0', label: 'No' }], value }] }];
+	it('show what the shop says, even when the cache knew of none', async () => {
+		const net = later<object>();
+		show('/products/:id', '/products/5', <ProductEdit />, { getProduct: () => net.p, getProductMeta: async () => meta }, { getProduct: inCache(product()) });
+		await screen.findByDisplayValue('OLD');
+		await act(async () => { net.done(product({ extensions: group('1') })); });
+		expect((await screen.findByLabelText('Use') as HTMLSelectElement).value).toBe('1');
+	});
+	it('save the categories even when they are refused', async () => {
+		const setProductCategories = vi.fn().mockResolvedValue([{ id: 3, name: 'x' }]);
+		const updateProduct = vi.fn().mockRejectedValue(new ApiError('invalid_extensions', 'x', 400, { booking: { use: 'No way' } }));
+		show('/products/:id', '/products/5', <ProductEdit />, { getProduct: async () => product({ extensions: group('1') }), getProductMeta: async () => meta, updateProduct, setProductCategories });
+		fireEvent.change(await screen.findByLabelText('Use'), { target: { value: '0' } });
+		fireEvent.click(screen.getByRole('button', { name: /save/i }));
+		await waitFor(() => expect(updateProduct).toHaveBeenCalledWith(5, { extensions: { booking: { use: '0' } } }));
+		expect(await screen.findByText('No way')).toBeTruthy();
+	});
+});
+
 describe('an order', () => {
 	it('is not put back by an answer asked before the change', async () => {
 		const net = later<object>();

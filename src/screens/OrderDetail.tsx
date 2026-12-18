@@ -5,7 +5,7 @@ import { useCached } from '../app/use-cached';
 import { useI18n, tError } from '../i18n';
 import type { OrderDetail as OrderDetailType, OrderAddress, ProductField, FieldFile, OrderShipments, Parcel } from '../core';
 import { WRITABLE_FIELD_TYPES, hasShipments, shipmentLinesText } from '../core';
-import { Screen, StatusChip, Money, Spinner, Icon, Button, CustomFieldInput } from '../ui';
+import { Screen, StatusChip, Money, Spinner, Icon, Button, CustomFieldInput, PluginSections } from '../ui';
 import { fmtDate } from '../app/utils';
 import { AddProductModal } from './AddProductModal';
 import { AddressEditModal } from './AddressEditModal';
@@ -285,6 +285,8 @@ export function OrderDetail() {
 							{fieldsErr && <div className="hk-error-note" style={{ marginTop: 'var(--hk-s3)' }}>{fieldsErr}</div>}
 						</div>
 					)}
+
+					<PluginSections sections={order.sections} />
 
 					<AddressCard label={t('order.billing')} address={order.billing_address} editLabel={t('product.edit')} onEdit={() => setEditingAddress('billing')} />
 					<AddressCard label={t('order.shippingAddress')} address={order.shipping_address} editLabel={t('product.edit')}

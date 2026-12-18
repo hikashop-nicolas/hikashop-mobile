@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 // A small, consistent line-icon set. All icons are drawn on a 24x24 grid, stroked with
 // currentColor so they inherit text colour, and share one stroke weight and round joins.
 
-export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report' | 'table' | 'collapse' | 'expand' | 'training' | 'more' | 'gavel';
+export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report' | 'table' | 'collapse' | 'expand' | 'training' | 'more' | 'gavel' | 'counter' | 'undo';
 
 const PATHS: Record<IconName, ReactNode> = {
 	gavel: (
@@ -33,6 +33,20 @@ const PATHS: Record<IconName, ReactNode> = {
 			<path d="M6 3h9l4 4v14H6z" />
 			<path d="M15 3v4h4" />
 			<path d="M9 12h7M9 16h7M9 8h3" />
+		</>
+	),
+	// A key on its tag: what is handed over and comes back.
+	counter: (
+		<>
+			<circle cx="8" cy="8" r="4.5" />
+			<path d="M11.2 11.2L20 20" />
+			<path d="M16.5 16.5l2.5-2.5" />
+		</>
+	),
+	undo: (
+		<>
+			<path d="M9 14L4 9l5-5" />
+			<path d="M4 9h10a6 6 0 0 1 0 12h-3" />
 		</>
 	),
 	discount: (

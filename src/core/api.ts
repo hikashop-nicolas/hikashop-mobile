@@ -14,6 +14,7 @@ import type {
 	PushKind,
 	AuctionItem, AuctionDetail, AuctionApproval, ApprovalStatus,
 	PushSubscriptionBody,
+	CounterLists, CounterFound, CounterAnswer, Piece, PieceState,
 } from './models';
 import type { LowStockItem } from './notify-settings';
 import type { PosRegister, PosOperator, PosSession, PosQuote, PosSaleResult, PosDenomination, PosTicketSummary, PosTicketDetail, PosRefundQuote, PosRefundResult, PosMovement, MovementType } from './pos';
@@ -28,7 +29,7 @@ import type { PosTrainingState } from './pos';
 export class ApiError extends Error {
 	code: string;
 	status: number;
-	// What the shop added to its refusal (a fresh quote, the chain head...), when it did.
+	// What the shop added to its refusal (a fresh quote, the chain head, the fields it refused...), when it did.
 	details?: unknown;
 	constructor(code: string, message: string, status: number, details?: unknown) {
 		super(message);
@@ -331,6 +332,41 @@ export class ApiClient {
 
 	async posAbandon(body: AbandonBody): Promise<{ recorded: number; already: number; kept: number }> {
 		return (await this.request<{ recorded: number; already: number; kept: number }>('POST', 'pos/tickets/abandoned', { body, again: true })).data;
+	}
+
+	// ---- The rental counter (Booking plugin). The shop decides everything, so a refusal comes
+	// back as an ApiError whose message is the shop's own sentence.
+	async getCounter(): Promise<CounterLists> {
+		return (await this.request<CounterLists>('GET', 'booking/counter')).data;
+	}
+
+	async scanCounter(text: string): Promise<CounterFound> {
+		return (await this.request<CounterFound>('GET', 'booking/scan', { query: { text } })).data;
+	}
+
+	async handOver(body: { line: number; piece?: string; quantity?: number; anyway?: boolean }): Promise<CounterAnswer> {
+		return (await this.request<CounterAnswer>('POST', 'booking/hand-over', { body })).data;
+	}
+
+	async takeBack(body: { movement: number; quantity?: number; state: 'good' | 'repair'; note?: string }): Promise<CounterAnswer> {
+		return (await this.request<CounterAnswer>('POST', 'booking/return', { body })).data;
+	}
+
+	async undoMove(movement: number): Promise<CounterAnswer> {
+		return (await this.request<CounterAnswer>('POST', 'booking/undo', { body: { movement } })).data;
+	}
+
+	async getPieces(params: { product_id?: number; state?: string; search?: string; start?: number; limit?: number } = {}): Promise<{ items: Piece[]; total: number }> {
+		const { data, meta } = await this.request<Piece[]>('GET', 'booking/pieces', { query: params });
+		return { items: data || [], total: Number(meta?.total ?? 0) };
+	}
+
+	async addPieces(body: { product_id: number; variant_id?: number; count: number; prefix?: string }): Promise<{ added: number; oversold: string[] }> {
+		return (await this.request<{ added: number; oversold: string[] }>('POST', 'booking/pieces', { body })).data;
+	}
+
+	async savePiece(id: number, body: { state?: PieceState; note?: string }): Promise<{ piece: Piece; oversold: string[] }> {
+		return (await this.request<{ piece: Piece; oversold: string[] }>('PUT', `booking/pieces/${id}`, { body })).data;
 	}
 
 	// Public pairing exchange: no token, returns the device token once.

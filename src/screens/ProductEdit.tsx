@@ -4,8 +4,8 @@ import { useStores } from '../app/store-context';
 import { useCached } from '../app/use-cached';
 import { useT, tError } from '../i18n';
 import type { ProductDetail, ProductMeta, ProductField, ProductImage, ProductFile, FieldFile, RelatedProduct, Settings, Access } from '../core';
-import { WRITABLE_FIELD_TYPES, tsToDateTime, dateTimeToTs } from '../core';
-import { Screen, Spinner, Icon, Field, TreeSelect, Money, Button, RichText, CustomFieldInput, DeleteButton } from '../ui';
+import { ApiError, WRITABLE_FIELD_TYPES, tsToDateTime, dateTimeToTs } from '../core';
+import { Screen, Spinner, Icon, Field, TreeSelect, Money, Button, RichText, CustomFieldInput, DeleteButton, PluginSections } from '../ui';
 import type { TreeNode } from '../ui';
 import { CategoryEditor } from './CategoryEditor';
 import { ProductMediaSection } from './ProductMediaSection';
@@ -33,6 +33,10 @@ function toForm(p: ProductDetail): Form {
 		page_title: p.page_title, meta_description: p.meta_description, keywords: p.keywords,
 		canonical: p.canonical, alias: p.alias, url: p.url,
 	};
+}
+
+function pluginValues(p: ProductDetail): Record<string, Record<string, string>> {
+	return Object.fromEntries((p.extensions ?? []).map((g) => [g.key, Object.fromEntries(g.fields.filter((f) => !f.readonly).map((f) => [f.namekey, f.value]))]));
 }
 
 // What differs from the record the form was filled from. Sending the rest would put back what somebody
@@ -84,6 +88,9 @@ export function ProductEdit() {
 	const [manufacturerId, setManufacturerId] = useState<number>(0);
 	const [custom, setCustom] = useState<Record<string, string>>({});
 	const [customFiles, setCustomFiles] = useState<Record<string, FieldFile[]>>({});
+	// The settings of the shop's plugins, by group then field.
+	const [plugin, setPlugin] = useState<Record<string, Record<string, string>>>({});
+	const [pluginErr, setPluginErr] = useState<Record<string, Record<string, string>>>({});
 	const [stockInput, setStockInput] = useState('');
 	const [stockBusy, setStockBusy] = useState(false);
 	const [media, setMedia] = useState<{ images: ProductImage[]; files: ProductFile[] } | null>(null);
@@ -105,6 +112,8 @@ export function ProductEdit() {
 			setMedia({ images: fetched.images, files: fetched.files });
 			setRelated({ bundle: fetched.bundle ?? [], options: fetched.options ?? [], related: fetched.related ?? [] });
 			setTags(fetched.tags ?? []);
+			setPlugin(pluginValues(fetched));
+			setPluginErr({});
 			const cf: Record<string, string> = {};
 			for (const [k, v] of Object.entries(fetched.custom_fields ?? {})) cf[k] = v ?? '';
 			setCustom(cf);
@@ -117,8 +126,8 @@ export function ProductEdit() {
 	// so typing something and undoing it does not leave a warning behind. Stock, media, related
 	// products and custom-field files each save on their own and are not part of this.
 	const signature = (
-		f: Form | null, a: Access, c: number[], brand: number, cf: Record<string, string>, tg: number[],
-	) => JSON.stringify([f, a, [...c].sort((x, y) => x - y), brand, cf, [...tg].sort((x, y) => x - y)]);
+		f: Form | null, a: Access, c: number[], brand: number, cf: Record<string, string>, tg: number[], pl: Record<string, Record<string, string>>,
+	) => JSON.stringify([f, a, [...c].sort((x, y) => x - y), brand, cf, [...tg].sort((x, y) => x - y), pl]);
 
 	const baseline = source
 		? signature(
@@ -128,9 +137,10 @@ export function ProductEdit() {
 			source.manufacturer_id || 0,
 			Object.fromEntries(Object.entries(source.custom_fields ?? {}).map(([k, v]) => [k, v ?? ''])),
 			source.tags ?? [],
+			pluginValues(source),
 		)
 		: null;
-	const dirty = !!form && baseline !== null && signature(form, access, cats, manufacturerId, custom, tags) !== baseline;
+	const dirty = !!form && baseline !== null && signature(form, access, cats, manufacturerId, custom, tags, plugin) !== baseline;
 	useUnsavedChanges(dirty);
 	dirtyRef.current = dirty;
 
@@ -191,6 +201,7 @@ export function ProductEdit() {
 	async function save(dest = '/products') {
 		if (!client || !form || !source || busy) return;
 		setSaveErr('');
+		setPluginErr({});
 		setBusy(true);
 		try {
 			const bodyOf = (form: Form, access: Access, manufacturerId: number, tags: number[]): Record<string, unknown> => ({
@@ -221,9 +232,15 @@ export function ProductEdit() {
 			const fieldsThen = Object.fromEntries(Object.entries(source.custom_fields ?? {}).map(([k, v]) => [k, v ?? '']));
 			// The fields are checked together by the shop, so they go together or not at all.
 			if (Object.keys(changedOnly(fieldsNow, fieldsThen)).length) body.custom_fields = fieldsNow;
+			// The settings of the plugins: the fields that were changed.
+			const pluginThen = pluginValues(source);
+			const pluginNow = Object.fromEntries(Object.entries(plugin).map(([k, g]) => [k, changedOnly(g, pluginThen[k] ?? {})]).filter(([, g]) => Object.keys(g as object).length));
+			if (Object.keys(pluginNow).length) body.extensions = pluginNow;
 			const catsChanged = JSON.stringify([...cats].sort()) !== JSON.stringify(source.categories.map((c) => c.id).sort());
+			// The categories first: when the settings of a plugin are refused, the rest is saved.
+			const newCats = catsChanged ? await client.setProductCategories(productId, cats) : null;
 			const updated = Object.keys(body).length ? await client.updateProduct(productId, body) : source;
-			const categories = catsChanged ? await client.setProductCategories(productId, cats) : updated.categories;
+			const categories = newCats ?? updated.categories;
 			await cache.putProduct(storeId, productId, { ...updated, categories });
 			changed.bump('products');
 			nav(dest);
@@ -233,6 +250,7 @@ export function ProductEdit() {
 			const reasons = code === 'save_refused' ? (e as { details?: { reasons?: unknown } }).details?.reasons : null;
 			const reason = Array.isArray(reasons) ? reasons.filter((r) => typeof r === 'string').join(' ') : '';
 			setSaveErr(reason || tError(t, code));
+			if (code === 'invalid_extensions' && e instanceof ApiError && e.details) setPluginErr(e.details as Record<string, Record<string, string>>);
 		} finally {
 			setBusy(false);
 		}
@@ -428,6 +446,26 @@ export function ProductEdit() {
 							))}
 						</div>
 					)}
+
+					{(source?.extensions ?? []).filter((g) => plugin[g.key] || g.fields.every((f) => f.readonly)).map((g) => (
+						<div key={g.key} className="hk-card hk-card--pad hk-form">
+							<div className="hk-sect-head"><span className="hk-muted">{g.title}</span>
+								{g.key === 'booking' && active?.capabilities?.booking_pieces && (
+									<Button size="sm" onClick={() => confirmLeave(() => nav(`/products/${productId}/pieces`))}><Icon name="counter" size={15} /> {t('pieces.title')}</Button>
+								)}</div>
+							{g.fields.map((f) => (
+								<div key={f.namekey}>
+									{f.readonly
+										? <Field label={f.label}><span>{f.options.find((o) => o.value === f.value)?.label ?? f.value}</span></Field>
+										: <CustomFieldInput field={f} value={plugin[g.key]?.[f.namekey] ?? ''} files={[]} readOnlyLabel={t('product.fieldReadOnly')}
+											onChange={(v) => setPlugin((p) => ({ ...p, [g.key]: { ...p[g.key], [f.namekey]: v } }))} />}
+									{pluginErr[g.key]?.[f.namekey] && <span className="hk-err" role="alert">{pluginErr[g.key][f.namekey]}</span>}
+								</div>
+							))}
+						</div>
+					))}
+
+					<PluginSections sections={source?.sections} />
 
 					{saveErr && <div className="hk-error-note">{saveErr}</div>}
 

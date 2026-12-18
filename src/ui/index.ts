@@ -13,3 +13,4 @@ export * from './image-viewer';
 export * from './load-more';
 export * from './unsaved-prompt';
 export * from './chart';
+export * from './plugin-sections';
