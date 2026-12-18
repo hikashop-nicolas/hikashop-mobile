@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ApiClient } from '../core';
+import { ApiClient, anyAlert } from '../core';
 import type { NotifySettings, Store, StoreRegistry } from '../core';
 import type { TFunc } from '../i18n';
 import { orphanStoreIds, subscribeStore, unsubscribeStore, webPushSupported } from './web-push';
@@ -30,7 +30,7 @@ export function usePushSync(
 		let cancelled = false;
 		// Settings change a tap at a time; wait for the operator to stop before telling every shop.
 		const timer = setTimeout(() => void (async () => {
-			const wanted = enabled && (settings.newOrders || settings.lowStock) && Notification.permission === 'granted';
+			const wanted = enabled && anyAlert(settings) && Notification.permission === 'granted';
 			const ok: string[] = [];
 			for (const store of stores) {
 				const token = await registry.token(store.id).catch(() => null);

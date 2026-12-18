@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-	DEFAULT_NOTIFY_SETTINGS, clampThreshold, parseNotifySettings,
+	DEFAULT_NOTIFY_SETTINGS, clampThreshold, parseNotifySettings, anyAlert,
 	newLowStock, nextSeen, lowStockKey, type LowStockItem,
 } from './notify-settings';
 
@@ -67,5 +67,20 @@ describe('nextSeen', () => {
 	});
 	it('drops items that are no longer low, so they alert again if they fall back', () => {
 		expect(nextSeen([])).toEqual({});
+	});
+});
+
+describe('add-on notification kinds', () => {
+	it('keeps only well-formed keys turned on', () => {
+		const s = parseNotifySettings(JSON.stringify({ kinds: { 'auction.bid': true, 'auction.ended': false, 'Bad Key': true, x: true } }));
+		expect(s.kinds).toEqual({ 'auction.bid': true });
+		expect(parseNotifySettings(JSON.stringify({ kinds: ['auction.bid'] })).kinds).toEqual({});
+		expect(parseNotifySettings(null).kinds).toEqual({});
+	});
+
+	it('counts a kind as an alert, so the shops are told', () => {
+		const off = { ...DEFAULT_NOTIFY_SETTINGS, newOrders: false };
+		expect(anyAlert(off)).toBe(false);
+		expect(anyAlert({ ...off, kinds: { 'auction.bid': true } })).toBe(true);
 	});
 });

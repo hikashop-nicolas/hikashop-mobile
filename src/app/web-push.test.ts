@@ -19,10 +19,10 @@ describe('web push helpers', () => {
 	it('sends the alert preferences with the subscription', () => {
 		const body = subscriptionBody(
 			{ endpoint: 'https://fcm.googleapis.com/fcm/send/x', keys: { p256dh: 'p', auth: 'a' } },
-			{ ...DEFAULT_NOTIFY_SETTINGS, lowStock: true, lowStockThreshold: 3 },
+			{ ...DEFAULT_NOTIFY_SETTINGS, lowStock: true, lowStockThreshold: 3, kinds: { 'auction.bid': true } },
 			texts,
 		);
-		expect(body?.prefs).toEqual({ new_orders: true, low_stock: true, threshold: 3 });
+		expect(body?.prefs).toEqual({ new_orders: true, low_stock: true, threshold: 3, kinds: { 'auction.bid': true } });
 		expect(body?.keys).toEqual({ p256dh: 'p', auth: 'a' });
 	});
 

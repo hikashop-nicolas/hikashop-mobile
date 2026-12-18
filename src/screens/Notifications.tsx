@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
 import { useT } from '../i18n';
 import { clampThreshold } from '../core';
+import type { PushKind } from '../core';
 import { Screen, Field, Button, Icon } from '../ui';
 import { playChime, primeAudio } from '../app/chime';
 import { needsHomeScreen, webPushSupported } from '../app/web-push';
@@ -13,10 +15,18 @@ export function Notifications() {
 	const t = useT();
 	const {
 		notifyEnabled, notifySupported, enableNotifications, disableNotifications,
-		notifySettings: s, setNotifySettings, active,
+		notifySettings: s, setNotifySettings, active, client,
 	} = useStores();
 	const homeScreen = needsHomeScreen();
 	const background = webPushSupported() && !!active?.capabilities?.push;
+	// what the shop's add-ons can notify: only through Web Push, which they need
+	const [kinds, setKinds] = useState<PushKind[]>([]);
+	useEffect(() => {
+		if (!background || !client) { setKinds([]); return; }
+		let live = true;
+		client.getPushKey().then((k) => { if (live) setKinds(k.kinds ?? []); }).catch(() => { if (live) setKinds([]); });
+		return () => { live = false; };
+	}, [background, client]);
 
 	async function togglePermission() {
 		if (notifyEnabled) { disableNotifications(); return; }
@@ -68,6 +78,18 @@ export function Notifications() {
 							onChange={(e) => setNotifySettings({ ...s, lowStockThreshold: clampThreshold(Number(e.target.value)) })} />
 					</Field>
 				)}
+
+				{kinds.map((k) => (
+					<label className="hk-check" key={k.key}>
+						<input type="checkbox" checked={!!s.kinds[k.key]}
+							onChange={(e) => {
+								const next = { ...s.kinds };
+								if (e.target.checked) next[k.key] = true; else delete next[k.key];
+								setNotifySettings({ ...s, kinds: next });
+							}} />
+						<span>{k.label || k.key}{k.description && <span className="hk-row-sub" style={{ display: 'block' }}>{k.description}</span>}</span>
+					</label>
+				))}
 			</div>
 
 			<div className="hk-card hk-card--pad hk-form">

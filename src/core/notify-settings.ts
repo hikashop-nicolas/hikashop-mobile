@@ -6,6 +6,8 @@ export interface NotifySettings {
 	lowStock: boolean;
 	lowStockThreshold: number;
 	sound: boolean;
+	// what the shops' add-ons notify (auction.bid...), by key: off until turned on
+	kinds: Record<string, boolean>;
 }
 
 export const DEFAULT_NOTIFY_SETTINGS: NotifySettings = {
@@ -13,12 +15,27 @@ export const DEFAULT_NOTIFY_SETTINGS: NotifySettings = {
 	lowStock: false,
 	lowStockThreshold: 5,
 	sound: true,
+	kinds: {},
 };
 
 // Clamp a threshold to a sane range: 0 means "only alert when it hits zero".
 export function clampThreshold(n: number): number {
 	if (!Number.isFinite(n)) return DEFAULT_NOTIFY_SETTINGS.lowStockThreshold;
 	return Math.min(999, Math.max(0, Math.trunc(n)));
+}
+
+// Only key: true pairs survive, whatever was stored.
+export function cleanKinds(raw: unknown): Record<string, boolean> {
+	const out: Record<string, boolean> = {};
+	if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+		for (const [k, v] of Object.entries(raw as Record<string, unknown>)) if (v === true && /^[a-z0-9_]+\.[a-z0-9_.]+$/.test(k)) out[k] = true;
+	}
+	return out;
+}
+
+// Whether any alert is on, so the shops are told at all.
+export function anyAlert(s: NotifySettings): boolean {
+	return s.newOrders || s.lowStock || Object.values(s.kinds).some(Boolean);
 }
 
 // Merge stored JSON (possibly from an older app version, possibly malformed) onto the defaults.
@@ -34,6 +51,7 @@ export function parseNotifySettings(raw: string | null): NotifySettings {
 				? clampThreshold(p.lowStockThreshold)
 				: DEFAULT_NOTIFY_SETTINGS.lowStockThreshold,
 			sound: typeof p.sound === 'boolean' ? p.sound : DEFAULT_NOTIFY_SETTINGS.sound,
+			kinds: cleanKinds(p.kinds),
 		};
 	} catch {
 		return { ...DEFAULT_NOTIFY_SETTINGS };

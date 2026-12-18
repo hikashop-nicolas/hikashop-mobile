@@ -48,7 +48,7 @@ export function subscriptionBody(sub: PushSubscriptionJSON, s: NotifySettings, t
 	return {
 		endpoint: sub.endpoint,
 		keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth },
-		prefs: { new_orders: s.newOrders, low_stock: s.lowStock, threshold: s.lowStockThreshold },
+		prefs: { new_orders: s.newOrders, low_stock: s.lowStock, threshold: s.lowStockThreshold, kinds: s.kinds },
 		texts,
 	};
 }
