@@ -100,6 +100,8 @@ class NativeNotifier implements Notifier {
 			title: n.title,
 			body: n.body,
 			extra: { path: n.path, store: n.store },
+			// shown at once: an exact alarm would send the user to the alarm settings first
+			isExactNotification: false,
 		}] }).catch(() => undefined);
 	}
 }
