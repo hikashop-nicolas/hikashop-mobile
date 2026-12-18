@@ -47,6 +47,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          # keeps the Gradle download and dependencies between runs
+          cache: gradle
       - uses: android-actions/setup-android@v3
         with:
           # Its default also asks for the retired 'tools' package, which sdkmanager 16 no longer has.
