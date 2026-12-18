@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { tsToDate, dateToTs, hikaDateToIso, isoToHikaDate } from './dates';
+import { tsToDate, dateToTs, tsToDateTime, dateTimeToTs, hikaDateToIso, isoToHikaDate } from './dates';
 
 describe('date helpers', () => {
 	it('converts a unix timestamp to yyyy-mm-dd (UTC)', () => {
@@ -32,5 +32,17 @@ describe('hikashop advanced datepicker format', () => {
 	it('rejects malformed values', () => {
 		expect(hikaDateToIso('2026-08-15')).toBe(''); // hyphens are not the storage format
 		expect(isoToHikaDate('15/08/2026')).toBe('');
+	});
+});
+
+describe('date and time of day', () => {
+	it('round-trips a local date and time', () => {
+		expect(tsToDateTime(dateTimeToTs('2026-12-24T18:30'))).toBe('2026-12-24T18:30');
+	});
+
+	it('reads a date alone as its local midnight, and empty as none', () => {
+		expect(tsToDateTime(dateTimeToTs('2026-12-24'))).toBe('2026-12-24T00:00');
+		expect(dateTimeToTs('')).toBe(0);
+		expect(tsToDateTime(0)).toBe('');
 	});
 });

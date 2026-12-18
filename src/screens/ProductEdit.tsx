@@ -4,7 +4,7 @@ import { useStores } from '../app/store-context';
 import { useCached } from '../app/use-cached';
 import { useT, tError } from '../i18n';
 import type { ProductDetail, ProductMeta, ProductField, ProductImage, ProductFile, FieldFile, RelatedProduct, Settings, Access } from '../core';
-import { WRITABLE_FIELD_TYPES, tsToDate, dateToTs } from '../core';
+import { WRITABLE_FIELD_TYPES, tsToDateTime, dateTimeToTs } from '../core';
 import { Screen, Spinner, Icon, Field, TreeSelect, Money, Button, RichText, CustomFieldInput, DeleteButton } from '../ui';
 import type { TreeNode } from '../ui';
 import { CategoryEditor } from './CategoryEditor';
@@ -29,7 +29,7 @@ function toForm(p: ProductDetail): Form {
 		min_per_order: String(p.min_per_order || ''), max_per_order: String(p.max_per_order || ''),
 		tax_id: String(p.tax_id || 0), manufacturer_id: String(p.manufacturer_id || 0),
 		contact: p.contact, warehouse_id: String(p.warehouse_id || 0),
-		sale_start: tsToDate(p.sale_start), sale_end: tsToDate(p.sale_end),
+		sale_start: tsToDateTime(p.sale_start), sale_end: tsToDateTime(p.sale_end),
 		page_title: p.page_title, meta_description: p.meta_description, keywords: p.keywords,
 		canonical: p.canonical, alias: p.alias, url: p.url,
 	};
@@ -201,7 +201,7 @@ export function ProductEdit() {
 				min_per_order: int(form.min_per_order), max_per_order: int(form.max_per_order),
 				tax_id: int(form.tax_id), manufacturer_id: manufacturerId,
 				access, contact: form.contact, warehouse_id: int(form.warehouse_id),
-				sale_start: dateToTs(form.sale_start as string), sale_end: dateToTs(form.sale_end as string),
+				sale_start: dateTimeToTs(form.sale_start as string), sale_end: dateTimeToTs(form.sale_end as string),
 				page_title: form.page_title, meta_description: form.meta_description, keywords: form.keywords,
 				canonical: form.canonical, alias: form.alias, url: form.url,
 				tags,
@@ -229,7 +229,10 @@ export function ProductEdit() {
 			nav(dest);
 		} catch (e) {
 			const code = (e && typeof e === 'object' && typeof (e as { code?: unknown }).code === 'string') ? (e as { code: string }).code : 'generic';
-			setSaveErr(tError(t, code));
+			// a plugin of the shop refused it (HikaAuction's rules): its own words say why
+			const reasons = code === 'save_refused' ? (e as { details?: { reasons?: unknown } }).details?.reasons : null;
+			const reason = Array.isArray(reasons) ? reasons.filter((r) => typeof r === 'string').join(' ') : '';
+			setSaveErr(reason || tError(t, code));
 		} finally {
 			setBusy(false);
 		}
@@ -329,8 +332,8 @@ export function ProductEdit() {
 							</Field>
 						)}
 						<div className="hk-form-row">
-							<Field label={t('product.saleStart')}><input className="hk-input" type="date" value={s('sale_start')} onChange={(e) => set('sale_start', e.target.value)} /></Field>
-							<Field label={t('product.saleEnd')}><input className="hk-input" type="date" value={s('sale_end')} onChange={(e) => set('sale_end', e.target.value)} /></Field>
+							<Field label={t('product.saleStart')}><input className="hk-input" type="datetime-local" value={s('sale_start')} onChange={(e) => set('sale_start', e.target.value)} /></Field>
+							<Field label={t('product.saleEnd')}><input className="hk-input" type="datetime-local" value={s('sale_end')} onChange={(e) => set('sale_end', e.target.value)} /></Field>
 						</div>
 					</div>
 
