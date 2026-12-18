@@ -11,7 +11,7 @@ import type { ReactNode } from 'react';
 // Deliberately coarse. A listing reloads its first page rather than trying to patch the one row,
 // which would mean teaching every listing the shape of every edit, and would still be wrong for
 // an edit that changes where the row sorts or whether it belongs in the current filter at all.
-export type DataScope = 'products' | 'orders' | 'customers' | 'discounts' | 'categories';
+export type DataScope = 'products' | 'orders' | 'customers' | 'discounts' | 'categories' | 'auctions';
 
 interface DataChangedValue {
 	bump: (scope: DataScope) => void;

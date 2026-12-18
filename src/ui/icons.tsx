@@ -3,9 +3,18 @@ import type { ReactNode } from 'react';
 // A small, consistent line-icon set. All icons are drawn on a 24x24 grid, stroked with
 // currentColor so they inherit text colour, and share one stroke weight and round joins.
 
-export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report' | 'table' | 'collapse' | 'expand' | 'training' | 'more';
+export type IconName = 'dashboard' | 'orders' | 'store' | 'search' | 'plus' | 'back' | 'scan' | 'bell' | 'products' | 'chevron' | 'check' | 'close' | 'categories' | 'trash' | 'edit' | 'customers' | 'discount' | 'trendUp' | 'trendDown' | 'eye' | 'upload' | 'image' | 'play' | 'translate' | 'save' | 'switchCamera' | 'till' | 'refund' | 'cash' | 'menu' | 'print' | 'mail' | 'report' | 'table' | 'collapse' | 'expand' | 'training' | 'more' | 'gavel';
 
 const PATHS: Record<IconName, ReactNode> = {
+	gavel: (
+		<>
+			<path d="M13.5 3.5l7 7" />
+			<path d="M10.5 6.5l7 7" />
+			<path d="M12 5l5 5-3 3-5-5z" />
+			<path d="M11.5 11.5L4 19" />
+			<path d="M3 21h9" />
+		</>
+	),
 	print: (
 		<>
 			<path d="M7 9V3h10v6" />

@@ -31,6 +31,9 @@ import { CategoryEdit } from './screens/CategoryEdit';
 import { Customers } from './screens/Customers';
 import { CustomerDetail } from './screens/CustomerDetail';
 import { Discounts } from './screens/Discounts';
+import { Auctions } from './screens/Auctions';
+import { AuctionDetail } from './screens/AuctionDetail';
+import { AuctionApprovals } from './screens/AuctionApprovals';
 import { DiscountEdit } from './screens/DiscountEdit';
 import { Stores } from './screens/Stores';
 import { Notifications } from './screens/Notifications';
@@ -112,6 +115,7 @@ function activeKey(pathname: string): string {
 	if (pathname.startsWith('/categories')) return 'categories';
 	if (pathname.startsWith('/customers')) return 'customers';
 	if (pathname.startsWith('/discounts')) return 'discounts';
+	if (pathname.startsWith('/auctions')) return 'auctions';
 	if (pathname.startsWith('/stores') || pathname.startsWith('/notifications')) return 'stores';
 	return 'dashboard';
 }
@@ -325,6 +329,10 @@ function Shell() {
 								<Route path="/discounts" element={<SplitView list={<Discounts />} />}>
 									<Route path="new" element={<PerRecord of={DiscountEdit} />} />
 									<Route path=":id/edit" element={<PerRecord of={DiscountEdit} />} />
+								</Route>
+								<Route path="/auctions" element={<SplitView list={<Auctions />} />}>
+									<Route path="approvals" element={<AuctionApprovals />} />
+									<Route path=":id" element={<PerRecord of={AuctionDetail} />} />
 								</Route>
 								<Route path="/stores" element={<Stores />} />
 								<Route path="/notifications" element={<Notifications />} />

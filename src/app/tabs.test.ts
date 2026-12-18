@@ -25,6 +25,11 @@ describe('visible tabs', () => {
 	it('hides the till on a device paired without the pos scope', () => {
 		expect(keys({ ...base, capabilities: caps(true), scopes: ['read', 'write'] })).not.toContain('pos');
 	});
+	it('offers Auctions only where the shop reports HikaAuction for this operator', () => {
+		expect(keys({ ...base, capabilities: { ...caps(false), auction: true } })).toContain('auctions');
+		expect(keys({ ...base, capabilities: { ...caps(false), auction: false } })).not.toContain('auctions');
+		expect(keys({ ...base })).not.toContain('auctions');
+	});
 	it('keeps the other tabs either way', () => {
 		expect(keys({ ...base, capabilities: caps(false) })).toEqual(['dashboard', 'orders', 'products', 'categories', 'customers', 'discounts', 'stores']);
 	});

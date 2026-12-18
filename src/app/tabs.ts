@@ -6,7 +6,8 @@ import { canSell } from './pos-local';
 // operator may not view is not offered. Stores has none: it is where you go to switch or leave a
 // shop, which no shop setting should be able to take away.
 // `till` is offered only where the shop sells in person and this device was paired to sell.
-export interface TabDefinition { key: string; icon: IconName; labelKey: string; acl?: string; till?: boolean }
+// `capability` is offered only where the shop reports it (auction: HikaAuction 6.3.0 for this operator).
+export interface TabDefinition { key: string; icon: IconName; labelKey: string; acl?: string; till?: boolean; capability?: 'auction' }
 
 export const TAB_DEFS: TabDefinition[] = [
 	{ key: 'dashboard', icon: 'dashboard', labelKey: 'tabs.dashboard', acl: 'dashboard' },
@@ -16,6 +17,7 @@ export const TAB_DEFS: TabDefinition[] = [
 	{ key: 'categories', icon: 'categories', labelKey: 'tabs.categories', acl: 'category' },
 	{ key: 'customers', icon: 'customers', labelKey: 'tabs.customers', acl: 'user' },
 	{ key: 'discounts', icon: 'discount', labelKey: 'tabs.discounts', acl: 'discount' },
+	{ key: 'auctions', icon: 'gavel', labelKey: 'tabs.auctions', capability: 'auction' },
 	{ key: 'stores', icon: 'store', labelKey: 'tabs.stores' },
 ];
 
@@ -24,5 +26,6 @@ export const TAB_DEFS: TabDefinition[] = [
 export function visibleTabs(store: Store | null | undefined): TabDefinition[] {
 	const perms = store?.permissions;
 	const sells = canSell(store);
-	return TAB_DEFS.filter((d) => (!d.till || sells) && (!perms || !d.acl || perms[d.acl]?.view !== false));
+	return TAB_DEFS.filter((d) => (!d.till || sells) && (!d.capability || store?.capabilities?.[d.capability] === true)
+		&& (!perms || !d.acl || perms[d.acl]?.view !== false));
 }

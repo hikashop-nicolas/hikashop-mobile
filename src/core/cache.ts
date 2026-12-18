@@ -4,7 +4,7 @@
 // shapes on a schema bump until a full migration runner lands (Phase 3 queue/ledger).
 
 import type { KeyValueStore } from './storage';
-import type { OrderSummary, OrderDetail, DashboardStats, Paginated, ProductSummary, ProductDetail, ProductMeta, CategoryListItem, Settings, OrderStatusDef, CustomerSummary, CustomerDetail, Discount, ShopLanguages } from './models';
+import type { OrderSummary, OrderDetail, DashboardStats, Paginated, ProductSummary, ProductDetail, ProductMeta, CategoryListItem, Settings, OrderStatusDef, CustomerSummary, CustomerDetail, Discount, ShopLanguages, AuctionItem, AuctionDetail, AuctionApproval } from './models';
 
 export const CACHE_VERSION = 1;
 
@@ -172,6 +172,25 @@ export class CacheRepository {
 	}
 	putDiscounts(storeId: string, filterKey: string, page: Paginated<Discount>): Promise<Cached<Paginated<Discount>>> {
 		return this.write(this.key(storeId, 'discounts', filterKey), page);
+	}
+
+	getAuctions(storeId: string, filterKey: string): Promise<Cached<Paginated<AuctionItem>> | null> {
+		return this.read(this.key(storeId, 'auctions', filterKey));
+	}
+	putAuctions(storeId: string, filterKey: string, page: Paginated<AuctionItem>): Promise<Cached<Paginated<AuctionItem>>> {
+		return this.write(this.key(storeId, 'auctions', filterKey), page);
+	}
+	getAuction(storeId: string, id: number): Promise<Cached<AuctionDetail> | null> {
+		return this.read(this.key(storeId, 'auction', String(id)));
+	}
+	putAuction(storeId: string, id: number, detail: AuctionDetail): Promise<Cached<AuctionDetail>> {
+		return this.write(this.key(storeId, 'auction', String(id)), detail);
+	}
+	getAuctionApprovals(storeId: string, filterKey: string): Promise<Cached<Paginated<AuctionApproval>> | null> {
+		return this.read(this.key(storeId, 'auction-approvals', filterKey));
+	}
+	putAuctionApprovals(storeId: string, filterKey: string, page: Paginated<AuctionApproval>): Promise<Cached<Paginated<AuctionApproval>>> {
+		return this.write(this.key(storeId, 'auction-approvals', filterKey), page);
 	}
 
 	getDiscount(storeId: string, id: number): Promise<Cached<Discount> | null> {

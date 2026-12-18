@@ -11,6 +11,8 @@ import type {
 	ProductField,
 	MassAction, MassActionResult,
 	ShopLanguages, ContentTranslations, TranslationValues,
+	PushKind,
+	AuctionItem, AuctionDetail, AuctionApproval, ApprovalStatus,
 	PushSubscriptionBody,
 } from './models';
 import type { LowStockItem } from './notify-settings';
@@ -638,9 +640,39 @@ export class ApiClient {
 		return (await this.request<BarcodeMatch>('GET', 'products/lookup', { query: { barcode } })).data;
 	}
 
+	// HikaAuction: the auctions by state, one with its bids, and what the shop can do to them.
+	async getAuctions(params: { status?: 'running' | 'upcoming' | 'ended' | 'all'; search?: string; start?: number; limit?: number } = {}): Promise<Paginated<AuctionItem>> {
+		const query: Query = { status: params.status, search: params.search, start: params.start, limit: params.limit };
+		const { data, meta } = await this.request<AuctionItem[]>('GET', 'auction/list', { query });
+		return { items: data || [], total: Number(meta?.total ?? 0), start: Number(meta?.start ?? 0), limit: Number(meta?.limit ?? 0) };
+	}
+
+	async getAuction(id: number): Promise<AuctionDetail> {
+		return (await this.request<AuctionDetail>('GET', `auction/${id}`)).data;
+	}
+
+	async restartAuction(id: number): Promise<AuctionItem> {
+		return (await this.request<AuctionItem>('POST', `auction/${id}/restart`, { body: {} })).data;
+	}
+
+	async deleteAuctionBid(id: number): Promise<void> {
+		await this.request('DELETE', `auction/bids/${id}`);
+	}
+
+	async getAuctionApprovals(params: { status?: ApprovalStatus | 'all'; start?: number; limit?: number } = {}): Promise<Paginated<AuctionApproval>> {
+		const query: Query = { status: params.status, start: params.start, limit: params.limit };
+		const { data, meta } = await this.request<AuctionApproval[]>('GET', 'auction/approvals', { query });
+		return { items: data || [], total: Number(meta?.total ?? 0), start: Number(meta?.start ?? 0), limit: Number(meta?.limit ?? 0) };
+	}
+
+	// The bidder is told by email, as from the backend, unless notify is false.
+	async decideAuctionApproval(id: number, decision: 'approve' | 'decline', body: { note?: string; notify?: boolean } = {}): Promise<AuctionApproval> {
+		return (await this.request<AuctionApproval>('POST', `auction/approvals/${id}/${decision}`, { body })).data;
+	}
+
 	// Web Push: the shop's own VAPID public key, then registering or dropping this browser.
-	async getPushKey(): Promise<{ available: boolean; public_key: string }> {
-		return (await this.request<{ available: boolean; public_key: string }>('GET', 'push/key')).data;
+	async getPushKey(): Promise<{ available: boolean; public_key: string; kinds?: PushKind[] }> {
+		return (await this.request<{ available: boolean; public_key: string; kinds?: PushKind[] }>('GET', 'push/key')).data;
 	}
 
 	async putPushSubscription(body: PushSubscriptionBody): Promise<void> {

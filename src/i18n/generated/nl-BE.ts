@@ -6,6 +6,13 @@ import type { Messages } from '../en';
 export const messages: Partial<Messages> = {
 	'address.country': "Land",
 	'address.state': "Staat",
+	'approvals.filterAll': "alles",
+	'approvals.filterApproved': "Goedgekeurd",
+	'approvals.filterPending': "onvoltooid",
+	'approvals.status.approved': "Goedgekeurd",
+	'approvals.status.pending': "onvoltooid",
+	'auction.cancelled': "geannuleerd",
+	'auctions.filterAll': "alles",
 	'categories.allLevel': "alles",
 	'categories.brands': "Merken",
 	'categories.categories': "Categorieën",

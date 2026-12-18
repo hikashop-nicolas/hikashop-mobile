@@ -25,7 +25,7 @@ export interface SiteInfo {
 	operator: { id: number; name: string; role: string };
 	scopes: Scope[];
 	// tables: ordering at the table (the Restaurant plugin), whose bills the till pays
-	capabilities: { pos: boolean; push: boolean; multivendor: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
+	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
 	// What HikaShop's access levels allow this operator, by kind of record ('product', 'order',
 	// 'category', 'discount', 'user', 'dashboard', ...). Absent on an older connector, which is
 	// read as "allowed": the shop is the one that enforces this, the app only avoids offering
@@ -816,11 +816,68 @@ export interface Store {
 	createdAt: number;
 }
 
+// HikaAuction (6.3.0 and later): an auction as the auction/ routes give it.
+export type AuctionStatus = 'running' | 'upcoming' | 'sold' | 'unsold';
+export type AuctionTone = 'neutral' | 'success' | 'warning' | 'danger';
+export interface AuctionPerson { name: string; customer_id: number }
+
+export interface AuctionItem {
+	id: number;
+	name: string;
+	code: string;
+	published: boolean;
+	image: string;
+	status: AuctionStatus;
+	badge: { text: string; tone: AuctionTone };
+	status_text: string;
+	sale_start: number;
+	sale_end: number;
+	current_price: number;
+	current_price_text: string;
+	number_bids: number;
+	leader: AuctionPerson | null;
+}
+
+export interface AuctionBid {
+	id: number;
+	bidder: AuctionPerson;
+	amount: number;
+	amount_text: string;
+	created: number;
+	active: boolean;
+	type: string;
+}
+
+export interface AuctionDetail extends AuctionItem {
+	can_restart: boolean;
+	bids: AuctionBid[];
+}
+
+export type ApprovalStatus = 'pending' | 'approved' | 'declined';
+export interface AuctionApproval {
+	id: number;
+	status: ApprovalStatus;
+	bidder: AuctionPerson;
+	sale: string;
+	category_id: number;
+	created: number;
+	modified: number;
+	note: string;
+	answers: { namekey: string; label: string; value: string }[];
+}
+
+// A notification an add-on of the shop can send (HikaAuction: auction.bid...), from GET push/key.
+export interface PushKind {
+	key: string;
+	label: string;
+	description: string;
+}
+
 // What the app registers with a shop for Web Push: the browser's subscription, which alerts it
 // wants, and their texts in the operator's language (the shop fills in the placeholders).
 export interface PushSubscriptionBody {
 	endpoint: string;
 	keys: { p256dh: string; auth: string };
-	prefs: { new_orders: boolean; low_stock: boolean; threshold: number };
+	prefs: { new_orders: boolean; low_stock: boolean; threshold: number; kinds?: Record<string, boolean> };
 	texts: { new_order: string; low_stock: string; low_stock_body: string; guest: string };
 }
