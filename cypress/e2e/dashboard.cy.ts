@@ -10,6 +10,8 @@ describe('Dashboard', () => {
 
 	it('charts the revenue series and ranks the top products', () => {
 		cy.visitApp('/dashboard');
+		// A year rather than the default week: a local shop's orders age, a year still holds some.
+		cy.contains('.hk-chip', 'Year').click();
 		cy.get('.hk-chart-svg', { timeout: 15000 }).should('exist');
 		// An area, a line and a baseline, all drawn from the series.
 		cy.get('.hk-chart-line').should('exist');
@@ -64,7 +66,8 @@ describe('Dashboard', () => {
 
 	it('shows each figure against the period before it', () => {
 		cy.visitApp('/dashboard');
-		cy.get('.hk-delta').should('have.length.greaterThan', 0);
+		cy.contains('.hk-chip', 'Year').click();
+		cy.get('.hk-delta', { timeout: 15000 }).should('have.length.greaterThan', 0);
 
 		// Every indicator carries its direction in the text as well as the colour, so the meaning
 		// does not depend on telling green from red.
@@ -80,11 +83,25 @@ describe('Dashboard', () => {
 		});
 	});
 
+	// Stubbed: whether the period before holds orders depends on how old the shop's data is.
 	it('says a figure is new when there is nothing to compare it with', () => {
+		cy.intercept({ method: 'GET', url: /stats\/dashboard/ }, {
+			statusCode: 200,
+			body: {
+				data: {
+					range: 'week',
+					currency_id: 1,
+					totals: { revenue: 120, orders: 2, average_order: 60, customers: 2 },
+					previous: { revenue: 0, orders: 0, average_order: 0, customers: 0 },
+					revenue_series: [],
+					top_products: [],
+				},
+				meta: null,
+			},
+		}).as('stats');
 		cy.visitApp('/dashboard');
-		// The shop's data starts a year ago, so the year before it holds nothing.
-		cy.contains('.hk-chip', 'Year').click();
-		cy.get('.hk-delta', { timeout: 15000 }).first().should('contain', 'new');
+		cy.wait('@stats');
+		cy.get('.hk-delta').should('have.length', 4).each(($d) => expect($d.text().trim()).to.equal('new'));
 	});
 
 	it('groups a year by week so the line reads as a trend', () => {

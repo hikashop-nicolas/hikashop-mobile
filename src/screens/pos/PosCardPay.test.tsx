@@ -50,9 +50,12 @@ describe('Closing the payment window during a card payment', () => {
 		const leave = mount(client);
 		fireEvent.click(screen.getByRole('button', { name: /Counter/ }));
 		await screen.findByRole('alert');
-		let ok = false;
-		await act(async () => { ok = await leave.current!(); });
-		expect(ok).toBe(true);
+		// The alert shows a moment before the window stops being busy, and a busy close does nothing.
+		await waitFor(async () => {
+			let ok = false;
+			await act(async () => { ok = await leave.current!(); });
+			expect(ok).toBe(true);
+		});
 		expect(client.posCardCancel).toHaveBeenCalledWith(5);
 	});
 

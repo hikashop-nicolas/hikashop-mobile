@@ -124,7 +124,8 @@ describe('Translations', () => {
 			body: { data: { enabled: false, languages: [] }, meta: null, error: null },
 		}).as('languages');
 		openProduct();
-		cy.wait('@languages');
+		// Opening a product asks for several things first; under load this one comes late.
+		cy.wait('@languages', { timeout: 20000 });
 		cy.contains('.hk-card', 'SEO', { timeout: 20000 }).should('exist');
 		cy.contains('.hk-appbar button', 'Translations').should('not.exist');
 	});
