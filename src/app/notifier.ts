@@ -1,11 +1,16 @@
-// Local notifications. The web implementation covers the PWA today; a Capacitor
-// LocalNotifications implementation (for guaranteed native delivery + custom sound) slots in
-// behind the same Notifier interface later. No server, no push token: master-plan D5 tier 1.
+import { Capacitor } from '@capacitor/core';
+import { LocalNotifications } from '@capacitor/local-notifications';
+
+// Local notifications: the browser's in the PWA, Capacitor's LocalNotifications in the Android
+// app, whose WebView has no Notification API. No server, no push token: master-plan D5 tier 1.
 
 export interface AppNotification {
 	title: string;
 	body: string;
 	tag?: string;
+	// where a tap opens (a path of the app) and in which shop; the native app only
+	path?: string;
+	store?: string;
 }
 
 export type NotifyPermission = 'default' | 'granted' | 'denied';
@@ -53,4 +58,50 @@ class WebNotifier implements Notifier {
 	}
 }
 
-export const notifier: Notifier = new WebNotifier();
+const GRANTED_KEY = 'hk.notify.native';
+
+// A tag maps to a stable id, so a later alert with the same tag replaces the earlier one.
+export function notificationId(tag: string | undefined): number {
+	if (!tag) return Math.floor(Math.random() * 2_000_000_000);
+	let h = 0;
+	for (let i = 0; i < tag.length; i++) h = (Math.imul(h, 31) + tag.charCodeAt(i)) | 0;
+	return Math.abs(h) % 2_000_000_000;
+}
+
+class NativeNotifier implements Notifier {
+	readonly supported = true;
+
+	constructor() {
+		// The permission can change in the system settings: refresh what permission() answers.
+		void LocalNotifications.checkPermissions()
+			.then((p) => this.remember(p.display === 'granted'))
+			.catch(() => undefined);
+	}
+
+	private remember(granted: boolean): boolean {
+		localStorage.setItem(GRANTED_KEY, granted ? '1' : '0');
+		return granted;
+	}
+
+	permission(): NotifyPermission {
+		const v = localStorage.getItem(GRANTED_KEY);
+		return v === '1' ? 'granted' : v === '0' ? 'denied' : 'default';
+	}
+
+	async requestPermission(): Promise<boolean> {
+		const p = await LocalNotifications.requestPermissions().catch(() => ({ display: 'denied' }));
+		return this.remember(p.display === 'granted');
+	}
+
+	async show(n: AppNotification): Promise<void> {
+		if (this.permission() !== 'granted') return;
+		await LocalNotifications.schedule({ notifications: [{
+			id: notificationId(n.tag),
+			title: n.title,
+			body: n.body,
+			extra: { path: n.path, store: n.store },
+		}] }).catch(() => undefined);
+	}
+}
+
+export const notifier: Notifier = Capacitor.isNativePlatform() ? new NativeNotifier() : new WebNotifier();

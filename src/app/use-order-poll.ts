@@ -7,12 +7,15 @@ import type { TFunc } from '../i18n';
 
 // Foreground polling: while a store is active and notifications are enabled, poll the site's own
 // endpoints on an interval and whenever the app regains focus, raising a local notification for
-// each new order and for stock that has fallen to the configured threshold. Native background
+// each new order, for stock that has fallen to the configured threshold, and for each add-on
+// alert the shop kept in this device's inbox (the add-on kinds turned on). Native background
 // polling (WorkManager / a foreground service) is a later, platform-specific addition (D5).
 
 const POLL_MS = 30_000;
 const cursorKey = (storeId: string) => `hk.notify.cursor.${storeId}`;
 const lowStockKeyFor = (storeId: string) => `hk.notify.lowstock.${storeId}`;
+const inboxKeyFor = (storeId: string) => `hk.notify.inbox.${storeId}`;
+const inboxKindsKeyFor = (storeId: string) => `hk.notify.inboxkinds.${storeId}`;
 
 export function useOrderPoll(
 	client: ApiClient | null,
@@ -60,6 +63,8 @@ export function useOrderPoll(
 					title: tRef.current('notify.newOrder', { number: o.number }),
 					body: `${o.customer.name || o.customer.email || tRef.current('common.guest')} · ${o.total.toFixed(2)}`,
 					tag: `order-${o.id}`,
+					path: `/orders/${o.id}`,
+					store: store.id,
 				});
 			}
 			if (s.sound && !silentRef.current) void playChime();
@@ -81,10 +86,39 @@ export function useOrderPoll(
 					title: tRef.current('notify.lowStock'),
 					body: tRef.current('notify.lowStockBody', { name: i.name, count: i.quantity }),
 					tag: `stock-${i.variant_id || i.id}`,
+					path: `/products/${i.id}`,
+					store: store.id,
 				});
 			}
 			// Record every current item (not just the fresh ones) so recovered stock alerts again.
 			localStorage.setItem(seenKey, JSON.stringify(nextSeen(items)));
+		};
+
+		// Add-on alerts: tell the shop which kinds to keep (none while it pushes to this browser,
+		// which delivers them already), then read what it kept since last time.
+		let inbox: boolean | null = null;
+		const pollInbox = async () => {
+			if (inbox === null) inbox = !!(await client.getPushKey()).inbox;
+			if (!inbox || cancelled) return;
+			const s = settingsRef.current;
+			const kinds = silentRef.current ? [] : Object.keys(s.kinds).filter((k) => s.kinds[k]).sort();
+			const kindsKey = inboxKindsKeyFor(store.id);
+			const want = JSON.stringify(kinds);
+			if (localStorage.getItem(kindsKey) !== want) {
+				await client.putPushInbox(kinds);
+				localStorage.setItem(kindsKey, want);
+			}
+			const key = inboxKeyFor(store.id);
+			if (!kinds.length) { localStorage.removeItem(key); return; }
+			const cursor = localStorage.getItem(key);
+			// First read for this store: start from now, not from what was kept before.
+			const res = await client.getPushInbox(cursor === null ? undefined : Number(cursor));
+			if (cancelled) return;
+			for (const a of cursor === null ? [] : res.items) {
+				await notifier.show({ title: a.title, body: a.body, tag: a.tag || `${a.kind}-${a.id}`, path: a.path, store: store.id });
+			}
+			if (cursor !== null && res.items.length && s.sound) void playChime();
+			localStorage.setItem(key, String(res.last));
 		};
 
 		let running = false;
@@ -94,7 +128,7 @@ export function useOrderPoll(
 			running = true;
 			if (timer) clearTimeout(timer);
 			// One failing check must not stop the other, and a failed poll is non-fatal either way.
-			await Promise.allSettled([pollOrders(), pollLowStock()]);
+			await Promise.allSettled([pollOrders(), pollLowStock(), pollInbox()]);
 			running = false;
 			if (!cancelled) timer = setTimeout(poll, POLL_MS);
 		};

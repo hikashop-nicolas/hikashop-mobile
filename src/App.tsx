@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { ComponentType, CSSProperties, ReactNode } from 'react';
 import { HashRouter, Routes, Route, Navigate, useNavigate, useLocation, useParams } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
+import { LocalNotifications } from '@capacitor/local-notifications';
 import { StoreProvider, useStores } from './app/store-context';
 import { VersionsProvider } from './app/versions';
 import { HikaDictProvider } from './app/hika-dict';
@@ -257,6 +259,18 @@ function useOpenFromNotification() {
 		};
 		navigator.serviceWorker.addEventListener('message', onMessage);
 		return () => navigator.serviceWorker.removeEventListener('message', onMessage);
+	}, [nav, leave]);
+
+	// The Android app's own notifications carry the path and the shop in their extra.
+	useEffect(() => {
+		if (!Capacitor.isNativePlatform()) return;
+		const handle = LocalNotifications.addListener('localNotificationActionPerformed', (a) => {
+			const extra = (a.notification.extra || {}) as { path?: string; store?: string };
+			const path = typeof extra.path === 'string' && extra.path.startsWith('/') ? extra.path : '/';
+			const to = path + (extra.store ? `?store=${encodeURIComponent(extra.store)}` : '');
+			leave(() => nav(to));
+		});
+		return () => { void handle.then((h) => h.remove()); };
 	}, [nav, leave]);
 }
 

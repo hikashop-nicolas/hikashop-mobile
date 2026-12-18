@@ -11,7 +11,7 @@ import type {
 	ProductField,
 	MassAction, MassActionResult,
 	ShopLanguages, ContentTranslations, TranslationValues,
-	PushKind,
+	PushKey, PushInbox,
 	AuctionItem, AuctionDetail, AuctionApproval, ApprovalStatus,
 	PushSubscriptionBody,
 	CounterLists, CounterFound, CounterAnswer, Piece, PieceState,
@@ -707,8 +707,22 @@ export class ApiClient {
 	}
 
 	// Web Push: the shop's own VAPID public key, then registering or dropping this browser.
-	async getPushKey(): Promise<{ available: boolean; public_key: string; kinds?: PushKind[] }> {
-		return (await this.request<{ available: boolean; public_key: string; kinds?: PushKind[] }>('GET', 'push/key')).data;
+	async getPushKey(): Promise<PushKey> {
+		return (await this.request<PushKey>('GET', 'push/key')).data;
+	}
+
+	// The inbox: add-on alerts the shop keeps for a device without Web Push (the Android app).
+	// Without since, only the id to start from comes back.
+	async getPushInbox(since?: number): Promise<PushInbox> {
+		const query: Query = { since };
+		const data = (await this.request<PushInbox>('GET', 'push/inbox', { query })).data;
+		return { items: data?.items || [], last: Number(data?.last ?? since ?? 0) };
+	}
+
+	// Which add-on kinds the shop keeps in this device's inbox; none empties it.
+	async putPushInbox(kinds: string[]): Promise<string[]> {
+		const body = { kinds: Object.fromEntries(kinds.map((k) => [k, true])) };
+		return (await this.request<{ kinds: string[] }>('PUT', 'push/inbox', { body })).data?.kinds || [];
 	}
 
 	async putPushSubscription(body: PushSubscriptionBody): Promise<void> {

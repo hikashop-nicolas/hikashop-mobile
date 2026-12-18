@@ -19,12 +19,14 @@ export function Notifications() {
 	} = useStores();
 	const homeScreen = needsHomeScreen();
 	const background = webPushSupported() && !!active?.capabilities?.push;
-	// what the shop's add-ons can notify: only through Web Push, which they need
+	// what the shop's add-ons can notify: by Web Push, or from the inbox the app reads while open
 	const [kinds, setKinds] = useState<PushKind[]>([]);
 	useEffect(() => {
-		if (!background || !client) { setKinds([]); return; }
+		if (!client) { setKinds([]); return; }
 		let live = true;
-		client.getPushKey().then((k) => { if (live) setKinds(k.kinds ?? []); }).catch(() => { if (live) setKinds([]); });
+		client.getPushKey()
+			.then((k) => { if (live) setKinds(background || k.inbox ? k.kinds ?? [] : []); })
+			.catch(() => { if (live) setKinds([]); });
 		return () => { live = false; };
 	}, [background, client]);
 

@@ -982,6 +982,29 @@ export interface PushKind {
 	description: string;
 }
 
+// GET push/key: the shop's Web Push key, its add-on kinds, and whether it keeps an inbox.
+export interface PushKey {
+	available: boolean;
+	public_key: string;
+	kinds?: PushKind[];
+	inbox?: boolean;
+}
+
+// An add-on alert kept for this device, and the id to ask from next time (GET push/inbox).
+export interface PushInboxItem {
+	id: number;
+	kind: string;
+	title: string;
+	body: string;
+	tag: string;
+	path: string;
+	created: number;
+}
+export interface PushInbox {
+	items: PushInboxItem[];
+	last: number;
+}
+
 // What the app registers with a shop for Web Push: the browser's subscription, which alerts it
 // wants, and their texts in the operator's language (the shop fills in the placeholders).
 export interface PushSubscriptionBody {

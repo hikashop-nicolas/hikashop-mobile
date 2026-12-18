@@ -120,4 +120,52 @@ describe('useOrderPoll', () => {
 		await new Promise((r) => setTimeout(r, 20));
 		expect(client.getOrders).not.toHaveBeenCalled();
 	});
+
+	describe('inbox', () => {
+		const alert = (id: number) => ({ id, kind: 'auction.bid', title: `Bid ${id}`, body: 'b', tag: `bid-${id}`, path: '/auctions/2', created: 0 });
+		function inboxClient(inbox: boolean, answers: { items: ReturnType<typeof alert>[]; last: number }[]) {
+			let k = 0;
+			return {
+				getOrders: vi.fn(async () => page([1])),
+				getLowStock: vi.fn(async () => []),
+				getPushKey: vi.fn(async () => ({ available: false, public_key: '', kinds: [], inbox })),
+				putPushInbox: vi.fn(async (kinds: string[]) => kinds),
+				getPushInbox: vi.fn(async () => answers[Math.min(k++, answers.length - 1)]),
+			} as unknown as ApiClient;
+		}
+		const on = settings({ newOrders: false, kinds: { 'auction.bid': true } });
+
+		it('starts from the shop cursor, then notifies each new alert', async () => {
+			const client = inboxClient(true, [{ items: [], last: 40 }, { items: [alert(41), alert(42)], last: 42 }]);
+			renderHook(() => useOrderPoll(client, store, true, tt, on));
+			await waitFor(() => expect(localStorage.getItem('hk.notify.inbox.s1')).toBe('40'));
+			expect(client.putPushInbox).toHaveBeenCalledWith(['auction.bid']);
+			expect(client.getPushInbox).toHaveBeenLastCalledWith(undefined);
+			expect(notifier.show).not.toHaveBeenCalled();
+
+			document.dispatchEvent(new Event('visibilitychange'));
+			await waitFor(() => expect(notifier.show).toHaveBeenCalledTimes(2));
+			expect(client.getPushInbox).toHaveBeenLastCalledWith(40);
+			expect(vi.mocked(notifier.show).mock.calls[0][0]).toMatchObject({ title: 'Bid 41', path: '/auctions/2', store: 's1' });
+			expect(localStorage.getItem('hk.notify.inbox.s1')).toBe('42');
+			expect(client.putPushInbox).toHaveBeenCalledTimes(1);
+		});
+
+		it('leaves a shop without an inbox alone', async () => {
+			const client = inboxClient(false, [{ items: [], last: 0 }]);
+			renderHook(() => useOrderPoll(client, store, true, tt, on));
+			await waitFor(() => expect(client.getPushKey).toHaveBeenCalled());
+			await new Promise((r) => setTimeout(r, 20));
+			expect(client.putPushInbox).not.toHaveBeenCalled();
+			expect(client.getPushInbox).not.toHaveBeenCalled();
+		});
+
+		it('asks for no kinds while the shop pushes to this browser', async () => {
+			const client = inboxClient(true, [{ items: [], last: 0 }]);
+			renderHook(() => useOrderPoll(client, store, true, tt, on, undefined, true));
+			await waitFor(() => expect(client.putPushInbox).toHaveBeenCalledWith([]));
+			await new Promise((r) => setTimeout(r, 20));
+			expect(client.getPushInbox).not.toHaveBeenCalled();
+		});
+	});
 });

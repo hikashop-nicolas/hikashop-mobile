@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon for notifications: the app's sun, in white, as Android draws it -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <group android:rotation="0" android:pivotX="48" android:pivotY="48">
+        <path android:fillColor="#FFFFFF" android:fillAlpha="1" android:pathData="M46,16a2,2 0,0 1,4 0v10a2,2 0,0 1,-4 0z" />
+    </group>
+    <group android:rotation="45" android:pivotX="48" android:pivotY="48">
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.5" android:pathData="M46,16a2,2 0,0 1,4 0v10a2,2 0,0 1,-4 0z" />
+    </group>
+    <group android:rotation="90" android:pivotX="48" android:pivotY="48">
+        <path android:fillColor="#FFFFFF" android:fillAlpha="1" android:pathData="M46,16a2,2 0,0 1,4 0v10a2,2 0,0 1,-4 0z" />
+    </group>
+    <group android:rotation="135" android:pivotX="48" android:pivotY="48">
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.5" android:pathData="M46,16a2,2 0,0 1,4 0v10a2,2 0,0 1,-4 0z" />
+    </group>
+    <group android:rotation="180" android:pivotX="48" android:pivotY="48">
+        <path android:fillColor="#FFFFFF" android:fillAlpha="1" android:pathData="M46,16a2,2 0,0 1,4 0v10a2,2 0,0 1,-4 0z" />
+    </group>
+    <group android:rotation="225" android:pivotX="48" android:pivotY="48">
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.5" android:pathData="M46,16a2,2 0,0 1,4 0v10a2,2 0,0 1,-4 0z" />
+    </group>
+    <group android:rotation="270" android:pivotX="48" android:pivotY="48">
+        <path android:fillColor="#FFFFFF" android:fillAlpha="1" android:pathData="M46,16a2,2 0,0 1,4 0v10a2,2 0,0 1,-4 0z" />
+    </group>
+    <group android:rotation="315" android:pivotX="48" android:pivotY="48">
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.5" android:pathData="M46,16a2,2 0,0 1,4 0v10a2,2 0,0 1,-4 0z" />
+    </group>
+    <path android:fillColor="#FFFFFF" android:pathData="M48,34a14,14 0,1 1,0 28a14,14 0,1 1,0 -28z" />
+</vector>
