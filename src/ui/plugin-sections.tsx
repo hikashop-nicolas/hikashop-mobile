@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { PluginSection } from '../core';
+import { Icon } from './icons';
 
 const TONE = { neutral: 'neutral', success: 'ok', warning: 'warn', danger: 'crit' } as const;
 const PATH = { customer: 'customers', order: 'orders', product: 'products' } as const;
@@ -11,15 +12,21 @@ export function PluginSections({ sections }: { sections?: PluginSection[] }) {
 			{(sections ?? []).map((s) => (
 				<div key={s.key} className="hk-card hk-card--pad">
 					<span className="hk-muted">{s.title}</span>
-					{s.rows.map((r, i) => (
-						<div key={i} className="hk-row">
-							<div className="hk-row-grow">
-								<span className="hk-row-title hk-wrap">{r.ref && PATH[r.ref.type] ? <Link to={`/${PATH[r.ref.type]}/${r.ref.id}`}>{r.label}</Link> : r.label}</span>
-								<span className="hk-row-sub">{r.url ? <a href={r.url} target="_blank" rel="noreferrer">{r.value || r.url}</a> : r.value}</span>
-							</div>
-							{r.badge && <span className={`hk-status hk-status--${TONE[r.badge.tone] ?? 'neutral'}`}>{r.badge.text}</span>}
-						</div>
-					))}
+					{s.rows.map((r, i) => {
+						const body = (
+							<>
+								<div className="hk-row-grow">
+									<span className="hk-row-title hk-wrap">{r.label}</span>
+									<span className="hk-row-sub">{r.url && !r.ref ? <a href={r.url} target="_blank" rel="noreferrer">{r.value || r.url}</a> : r.value}</span>
+								</div>
+								{r.badge && <span className={`hk-status hk-status--${TONE[r.badge.tone] ?? 'neutral'}`}>{r.badge.text}</span>}
+							</>
+						);
+						// The row is about that record (a customer, an order...): all of it opens it.
+						return r.ref && PATH[r.ref.type]
+							? <Link key={i} to={`/${PATH[r.ref.type]}/${r.ref.id}`} className="hk-row">{body}<Icon name="chevron" size={16} /></Link>
+							: <div key={i} className="hk-row">{body}</div>;
+					})}
 				</div>
 			))}
 		</>
