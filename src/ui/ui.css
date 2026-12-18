@@ -140,6 +140,9 @@
 
 .hk-check { display: inline-flex; align-items: center; gap: var(--hk-s2); margin-top: var(--hk-s3); font-size: .85rem; color: var(--hk-muted); cursor: pointer; }
 .hk-check input { width: 1.05rem; height: 1.05rem; accent-color: var(--hk-accent); cursor: pointer; }
+.hk-check--hint { align-items: flex-start; }
+.hk-check--hint input { margin-top: .1rem; flex: none; }
+.hk-check-hint { display: block; font-size: .78rem; }
 
 .hk-gallery { display: flex; gap: var(--hk-s2); overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
 .hk-gallery-img { width: 84px; height: 84px; border-radius: var(--hk-r2); object-fit: cover; flex: none; border: 1px solid var(--hk-line); background: var(--hk-surface-2); }
@@ -343,6 +346,7 @@
 .hk-appbar-acts { display: inline-flex; align-items: center; gap: var(--hk-s1); }
 
 .hk-chip-row { display: flex; flex-wrap: wrap; gap: var(--hk-s2); align-items: center; }
+.hk-btn-row { display: flex; flex-wrap: wrap; gap: var(--hk-s2); }
 .hk-chip-row .hk-chip { gap: var(--hk-s1); }
 /* Merchant-chosen custom fields under a listing row. Wraps rather than truncating, since the
    merchant picked these deliberately, but stays visually secondary to the row's own subtitle. */

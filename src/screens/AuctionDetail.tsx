@@ -96,7 +96,7 @@ export function AuctionDetail() {
 							{auction.sale_start > 0 && <>{t('auction.starts')}: {fmtDate(auction.sale_start, locale)}<br /></>}
 							{auction.sale_end > 0 && <>{t('auction.ends')}: {fmtDate(auction.sale_end, locale)}</>}
 						</div>
-						<div className="hk-form-row">
+						<div className="hk-btn-row">
 							<Button size="sm" onClick={() => nav(`/products/${auction.id}`)}><Icon name="products" size={15} /> {t('auction.openProduct')}</Button>
 							{(ended || auction.can_restart) && (
 								<Button size="sm" variant="pri" disabled={busy || !auction.can_restart} onClick={() => void act(() => client!.restartAuction(auction.id))}>

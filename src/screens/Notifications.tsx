@@ -80,14 +80,14 @@ export function Notifications() {
 				)}
 
 				{kinds.map((k) => (
-					<label className="hk-check" key={k.key}>
+					<label className="hk-check hk-check--hint" key={k.key}>
 						<input type="checkbox" checked={!!s.kinds[k.key]}
 							onChange={(e) => {
 								const next = { ...s.kinds };
 								if (e.target.checked) next[k.key] = true; else delete next[k.key];
 								setNotifySettings({ ...s, kinds: next });
 							}} />
-						<span>{k.label || k.key}{k.description && <span className="hk-row-sub" style={{ display: 'block' }}>{k.description}</span>}</span>
+						<span>{k.label || k.key}{k.description && <span className="hk-check-hint">{k.description}</span>}</span>
 					</label>
 				))}
 			</div>
