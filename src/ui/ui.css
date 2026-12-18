@@ -85,8 +85,8 @@
 /* ---- molecules ------------------------------------------------------------- */
 .hk-field { display: flex; flex-direction: column; gap: var(--hk-s1); }
 .hk-field .hk-label { font-size: .78rem; color: var(--hk-muted); }
-.hk-field .hk-hint { font-size: .74rem; color: var(--hk-faint); }
-.hk-field .hk-err { font-size: .76rem; color: var(--hk-crit); }
+.hk-field .hk-hint, .hk-hint--below { font-size: .74rem; color: var(--hk-faint); }
+.hk-field .hk-err, .hk-err--below { font-size: .76rem; color: var(--hk-crit); }
 
 .hk-card { background: var(--hk-surface); border: 1px solid var(--hk-line); border-radius: var(--hk-r3); box-shadow: var(--hk-shadow); }
 .hk-card--pad { padding: var(--hk-s4); }
@@ -583,3 +583,6 @@
 .hk-stat--alert .hk-stat-n { color: var(--hk-crit); }
 /* Eight tabs on a phone: the mark of the current one gives way. */
 @media (max-width: 480px) { .hk-tab .hk-tab-ic { padding-inline: 8px; } .hk-tab { min-width: 0; } }
+/* A note or a refusal under a field drawn by another widget. */
+.hk-hint--below, .hk-err--below { display: block; margin-top: var(--hk-s1); }
+.hk-form-col { display: flex; flex-direction: column; gap: var(--hk-s3); }

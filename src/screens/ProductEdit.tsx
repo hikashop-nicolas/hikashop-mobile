@@ -349,7 +349,8 @@ export function ProductEdit() {
 								</select>
 							</Field>
 						)}
-						<div className="hk-form-row">
+						{/* a date with its time needs the whole line */}
+						<div className="hk-form-col">
 							<Field label={t('product.saleStart')}><input className="hk-input" type="datetime-local" value={s('sale_start')} onChange={(e) => set('sale_start', e.target.value)} /></Field>
 							<Field label={t('product.saleEnd')}><input className="hk-input" type="datetime-local" value={s('sale_end')} onChange={(e) => set('sale_end', e.target.value)} /></Field>
 						</div>
@@ -459,7 +460,9 @@ export function ProductEdit() {
 										? <Field label={f.label}><span>{f.options.find((o) => o.value === f.value)?.label ?? f.value}</span></Field>
 										: <CustomFieldInput field={f} value={plugin[g.key]?.[f.namekey] ?? ''} files={[]} readOnlyLabel={t('product.fieldReadOnly')}
 											onChange={(v) => setPlugin((p) => ({ ...p, [g.key]: { ...p[g.key], [f.namekey]: v } }))} />}
-									{pluginErr[g.key]?.[f.namekey] && <span className="hk-err" role="alert">{pluginErr[g.key][f.namekey]}</span>}
+									{pluginErr[g.key]?.[f.namekey]
+										? <span className="hk-err hk-err--below" role="alert">{pluginErr[g.key][f.namekey]}</span>
+										: f.description && <span className="hk-hint hk-hint--below">{f.description}</span>}
 								</div>
 							))}
 						</div>
