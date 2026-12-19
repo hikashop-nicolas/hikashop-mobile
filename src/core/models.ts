@@ -244,7 +244,11 @@ export interface OrderDetail {
 	// between (null: any), and which of its addresses the vendor may edit.
 	status_choices?: string[] | null;
 	address_edit?: { billing: boolean; shipping: boolean };
+	// What of its content the vendor may change: only on an order it created itself.
+	content_edit?: OrderContentEdit;
 }
+
+export interface OrderContentEdit { products: boolean; coupon: boolean; shipping: boolean; payment: boolean }
 
 // A parcel's lines, and the lines still to ship: an order line (items.id) and how many of it.
 export interface ShipmentLine {

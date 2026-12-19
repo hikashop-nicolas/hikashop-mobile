@@ -467,12 +467,6 @@ vcheck('the products list holds the vendor products only', async (p, ctx) => {
 	if (String(listed) !== owned) throw new Error(`${listed} listed, the vendor has ${owned}`);
 });
 
-vcheck('no new order is offered', async (p) => {
-	await p.go('#/orders');
-	await p.sleep(1500);
-	if (await p.count('[data-hk-new]')) throw new Error('a New button is there');
-});
-
 vcheck('a customer shows only the fields the vendor may change', async (p, ctx) => {
 	if (!ctx.vendor.vendorCustomer) return;
 	await p.go('#/customers');
@@ -527,6 +521,20 @@ vcheck('a sub-order offers its address to edit, with no customer email', async (
 	})`);
 	if (seen.notify) throw new Error('the customer email is offered');
 	if (!seen.edit) throw new Error('the billing address has no Edit button');
+	if (await p.evaluate(`return document.body.textContent.includes('Add product')`)) throw new Error('a sub-order offers to add products');
+});
+
+vcheck('a vendor creates an order of its own for its customer', async (p, ctx) => {
+	if (!ctx.vendor.vendorCustomer) return;
+	await p.go('#/orders');
+	await p.waitFor(`!!document.querySelector('[data-hk-new]')`, { label: 'the New button' });
+	await p.click('[data-hk-new]');
+	await p.waitFor(`!!document.querySelector('.hk-modal input')`, { label: 'the customer search' });
+	if (await p.evaluate(`return document.querySelector('.hk-modal').textContent.includes('Guest')`)) throw new Error('a guest order is offered');
+	await p.fill('.hk-modal input', ctx.vendor.vendorCustomer.split('@')[0]);
+	await p.waitFor(`[...document.querySelectorAll('.hk-modal button.hk-row')].some((r) => r.textContent.includes(${JSON.stringify(ctx.vendor.vendorCustomer)}))`, { label: 'the customer' });
+	await p.clickText('.hk-modal button.hk-row', ctx.vendor.vendorCustomer);
+	await p.waitFor(`/#\\/orders\\/\\d+$/.test(location.hash) && document.body.textContent.includes('Add product')`, { label: 'the new order, open to products' });
 });
 
 vcheck('the earnings screen shows what is owed and the payments', async (p, ctx) => {

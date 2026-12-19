@@ -40,10 +40,22 @@ describe('Vendor device', () => {
 		cy.get('.hk-row-title').should('have.length', 1);
 	});
 
-	it('offers no new order, which the shop refuses a vendor', () => {
+	it('creates an order of its own for one of its customers and fills it', function () {
+		if (!made!.vendorCustomer) this.skip();
 		visitVendor('/orders');
-		cy.get('.hk-title').should('contain', 'Orders');
-		cy.get('[data-hk-new]').should('not.exist');
+		cy.get('[data-hk-new]').click();
+		cy.get('.hk-modal').within(() => {
+			cy.contains('Guest').should('not.exist');
+			cy.get('input').first().type(made!.vendorCustomer.split('@')[0]);
+			cy.contains('button.hk-row', made!.vendorCustomer).click();
+		});
+		cy.hash().should('match', /#\/orders\/\d+$/);
+		cy.contains('button', 'Add product').click();
+		cy.get('.hk-modal input').first().type(made!.vendorProduct);
+		cy.get('.hk-modal').contains(made!.vendorProduct).click();
+		cy.contains('.hk-modal button', 'Add product').click();
+		cy.contains('.hk-card', made!.vendorProduct).should('exist');
+		cy.contains('button', 'Adjust fees').should('exist');
 	});
 
 	it('saves a coupon without customer groups or customers to pick', () => {
@@ -77,6 +89,9 @@ describe('Vendor device', () => {
 		cy.get(VENDOR_RECORD).within(() => {
 			cy.get('select[aria-label="Change status"]').should('exist');
 			cy.contains('Notify the customer').should('not.exist');
+			// a sub-order keeps the customer's products and fees
+			cy.contains('button', 'Add product').should('not.exist');
+			cy.contains('button', 'Adjust fees').should('not.exist');
 			cy.contains('.hk-card', 'Billing address').contains('button', 'Edit').click();
 		});
 		cy.contains('.hk-field', 'City').find('input').should('have.value', 'Oldtown').clear().type('Newtown');

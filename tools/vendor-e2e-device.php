@@ -8,8 +8,8 @@
 //
 // --setup adds a login, a vendor it runs, one product of that vendor, a link to one of the shop's
 // customers, a sub-order of that customer with its own address, an amount owed to the vendor and
-// a past payment, and a device paired to it,
-// and prints them as JSON for Cypress. --teardown removes exactly those, found by the vendor id
+// a past payment, and a device paired to it, and lets vendors create orders of their own until
+// --teardown puts the setting back. It prints them as JSON for Cypress. --teardown removes exactly those, found by the vendor id
 // and the names --setup gives them. With --code, --setup makes a one-time pairing code for the vendor
 // instead of the device, as the vendor's control panel does, for tools/device/run.mjs --vendor to
 // type into the phone. Database credentials are never printed.
@@ -43,7 +43,7 @@ if(isset($opts['teardown'])) {
 	// the sub-order, its parent, the payment, and the addresses they point at (edits make new ones)
 	$orders = array();
 	$addresses = array();
-	$res = $q("SELECT order_id, order_parent_id, order_billing_address_id, order_shipping_address_id FROM {$p}hikashop_order WHERE order_vendor_id = $v AND order_type IN ('subsale', 'vendorpayment')");
+	$res = $q("SELECT order_id, order_parent_id, order_billing_address_id, order_shipping_address_id FROM {$p}hikashop_order WHERE order_vendor_id = $v AND order_type IN ('subsale', 'vendorpayment', 'sale')");
 	while($o = $res->fetch_row()) {
 		$orders[] = (int)$o[0];
 		if((int)$o[1] > 0) $orders[] = (int)$o[1];
@@ -68,6 +68,15 @@ if(isset($opts['teardown'])) {
 	$q("DELETE FROM {$p}hikashop_discount WHERE discount_target_vendor = $v");
 	$q("DELETE FROM {$p}hikamarket_customer_vendor WHERE vendor_id = $v");
 	$q("DELETE FROM {$p}hikamarket_vendor WHERE vendor_id = $v");
+	// vendors creating orders: back as it was before the run
+	$saved = $q("SELECT config_value FROM {$p}hikamarket_config WHERE config_namekey = 'cypress_vendor_edit_order'")->fetch_row();
+	if(!empty($saved)) {
+		if($saved[0] === '-')
+			$q("DELETE FROM {$p}hikamarket_config WHERE config_namekey = 'vendor_edit_order'");
+		else
+			$q("UPDATE {$p}hikamarket_config SET config_value = '".$db->real_escape_string($saved[0])."' WHERE config_namekey = 'vendor_edit_order'");
+		$q("DELETE FROM {$p}hikamarket_config WHERE config_namekey = 'cypress_vendor_edit_order'");
+	}
 	if($hk > 0) $q("DELETE FROM {$p}hikashop_user WHERE user_id = $hk");
 	if($cms > 0) {
 		$q("DELETE FROM {$p}user_usergroup_map WHERE user_id = $cms");
@@ -90,6 +99,10 @@ $name = "Cypress Atelier $run";
 $q("INSERT INTO {$p}hikamarket_vendor (vendor_name, vendor_email, vendor_published, vendor_admin_id, vendor_currency_id, vendor_created, vendor_params, vendor_access, vendor_description, vendor_terms)
 	VALUES ('$name', '$email', 1, $hk, $currency, $now, '', 'all', '', '')");
 $vendor = (int)$db->insert_id;
+// vendors may create orders of their own for the run; the first run's value is the one put back
+$old = $q("SELECT config_value FROM {$p}hikamarket_config WHERE config_namekey = 'vendor_edit_order'")->fetch_row();
+$q("INSERT IGNORE INTO {$p}hikamarket_config (config_namekey, config_value, config_default) VALUES ('cypress_vendor_edit_order', '".(empty($old) ? '-' : $db->real_escape_string($old[0]))."', '')");
+$q("INSERT INTO {$p}hikamarket_config (config_namekey, config_value, config_default) VALUES ('vendor_edit_order', '1', '0') ON DUPLICATE KEY UPDATE config_value = '1'");
 $product = "Cypress vendor lamp $run";
 $q("INSERT INTO {$p}hikashop_product (product_name, product_code, product_type, product_published, product_vendor_id, product_created, product_modified, product_parent_id, product_quantity, product_description, product_url, product_keywords, product_meta_description, product_average_score, product_vendor_params)
 	VALUES ('$product', '$run-lamp', 'main', 1, $vendor, $now, $now, 0, 10, '', '', '', '', 0, '')");

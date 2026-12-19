@@ -64,11 +64,13 @@ export function OrderDetail() {
 	const [addingParcel, setAddingParcel] = useState(false);
 	// The shop enforces it; the app only avoids offering what it would refuse.
 	const canManage = active?.permissions?.order?.manage !== false;
-	// what the shop lets this device change here (a vendor's device: the status, little else)
+	// what the shop lets this device change here (a vendor's device: the status, little else,
+	// and the content of the orders it created itself)
+	const content = order?.content_edit;
 	const may = {
-		add: allowed(active, 'orders.products.precompute', 'orders.products.add'),
-		quantity: allowed(active, 'orders.products.update'),
-		fees: allowed(active, 'orders.methods.list', 'orders.fees.update'),
+		add: allowed(active, 'orders.products.precompute', 'orders.products.add') && content?.products !== false,
+		quantity: allowed(active, 'orders.products.update') && content?.products !== false,
+		fees: allowed(active, 'orders.methods.list', 'orders.fees.update') && (!content || content.coupon || content.shipping || content.payment),
 		parcel: allowed(active, 'orders.shipments.create'),
 		address: allowed(active, 'orders.address.get', 'orders.address.update'),
 		fields: allowed(active, 'orders.fields.update'),

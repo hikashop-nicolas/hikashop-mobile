@@ -11,6 +11,11 @@ import { ApplyCouponModal } from './ApplyCouponModal';
 const FEE_TYPES = ['discount', 'shipping', 'payment'] as const;
 type FeeType = typeof FEE_TYPES[number];
 const FEE_LABEL: Record<FeeType, string> = { discount: 'order.discount', shipping: 'order.shipping', payment: 'order.paymentFee' };
+// a vendor's own order: the fees its rights let it set (the discount is the coupon's)
+function feeTypesOf(order: OrderDetail | null | undefined): readonly FeeType[] {
+	const c = order?.content_edit;
+	return c ? FEE_TYPES.filter((type) => c[type === 'discount' ? 'coupon' : type]) : FEE_TYPES;
+}
 
 // One fee's editable state: ex-tax amount, any number of tax-rate namekeys (like HikaShop's
 // multi-rate fees), and the discount code.
@@ -112,7 +117,7 @@ export function OrderFeesEdit() {
 		setBusy(true);
 		try {
 			const payload = {} as Parameters<typeof client.saveOrderFees>[1];
-			for (const type of FEE_TYPES) {
+			for (const type of feeTypesOf(order)) {
 				const row = rows[type];
 				// Drop blanks and de-duplicate rates before sending.
 				const nks = [...new Set(row.rates.filter((nk) => nk))];
@@ -146,7 +151,7 @@ export function OrderFeesEdit() {
 				<div className="hk-error-note">{tError(t, error)}</div>
 			) : order && rows ? (
 				<div className="hk-bento">
-					{FEE_TYPES.map((type) => {
+					{feeTypesOf(order).map((type) => {
 						const row = rows[type];
 						const amount = Number(row.amount) || 0;
 						const totalRate = row.rates.reduce((s, nk) => s + rateOf(nk), 0);

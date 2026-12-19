@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useStores } from '../app/store-context';
+import { vendorOf } from '../app/endpoints';
 import { useT, tError } from '../i18n';
 import type { UserItem } from '../core';
 import { Modal, Search, Field, Button, Spinner, Icon } from '../ui';
@@ -9,9 +10,11 @@ function codeOf(e: unknown): string {
 }
 
 // Create a new order: attach it to an existing customer (search) or a guest (name + email).
+// A vendor creates orders for its own customers only, as on its website.
 export function NewOrderModal({ onClose, onCreated }: { onClose: () => void; onCreated: (orderId: number) => void }) {
-	const { client } = useStores();
+	const { client, active } = useStores();
 	const t = useT();
+	const vendor = !!vendorOf(active);
 	const [mode, setMode] = useState<'existing' | 'guest'>('existing');
 	const [query, setQuery] = useState('');
 	const [results, setResults] = useState<UserItem[]>([]);
@@ -27,13 +30,16 @@ export function NewOrderModal({ onClose, onCreated }: { onClose: () => void; onC
 		setSearching(true);
 		const id = setTimeout(() => {
 			void (async () => {
-				try { const r = await client!.getUsers({ search: query.trim() }); if (alive) setResults(r); }
+				try {
+					const r = vendor ? (await client!.getCustomers({ search: query.trim(), limit: 30 })).items : await client!.getUsers({ search: query.trim() });
+					if (alive) setResults(r);
+				}
 				catch (e) { if (alive) setErr(tError(t, codeOf(e))); }
 				finally { if (alive) setSearching(false); }
 			})();
 		}, 300);
 		return () => { alive = false; clearTimeout(id); };
-	}, [query, mode, client, t]);
+	}, [query, mode, client, t, vendor]);
 
 	async function create(customer: { user_id: number } | { guest: { name?: string; email: string } }) {
 		if (busy) return;
@@ -50,10 +56,12 @@ export function NewOrderModal({ onClose, onCreated }: { onClose: () => void; onC
 
 	return (
 		<Modal title={t('orders.newOrder')} onClose={onClose}>
-			<div style={{ display: 'flex', gap: 'var(--hk-s2)', marginBottom: 'var(--hk-s3)' }}>
-				<button className={`hk-chip${mode === 'existing' ? ' hk-on' : ''}`} onClick={() => setMode('existing')}>{t('orders.existingCustomer')}</button>
-				<button className={`hk-chip${mode === 'guest' ? ' hk-on' : ''}`} onClick={() => setMode('guest')}>{t('orders.guestCustomer')}</button>
-			</div>
+			{!vendor && (
+				<div style={{ display: 'flex', gap: 'var(--hk-s2)', marginBottom: 'var(--hk-s3)' }}>
+					<button className={`hk-chip${mode === 'existing' ? ' hk-on' : ''}`} onClick={() => setMode('existing')}>{t('orders.existingCustomer')}</button>
+					<button className={`hk-chip${mode === 'guest' ? ' hk-on' : ''}`} onClick={() => setMode('guest')}>{t('orders.guestCustomer')}</button>
+				</div>
+			)}
 
 			{mode === 'existing' ? (
 				<>
