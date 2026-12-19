@@ -160,9 +160,56 @@ pairing gives a per-shop key). Independent security review: no. Families policy:
 
 Permissions in the release APK that Stripe's SDK adds: location (coarse and fine, while in use,
 never background), NFC, Bluetooth (scan without location, connect), Wi-Fi state, audio settings,
-phone state and hiding overlays. None of Play's sensitive-permission forms applies: no background
-location, SMS, call log, all files access, foreground service, exact alarm or full-screen intent.
-There is no POST_NOTIFICATIONS: the Android app shows no notifications.
+phone state and hiding overlays. Of Play's sensitive-permission forms, only the foreground service
+one applies (the store monitor, below): no background location, SMS, call log, all files access,
+exact alarm or full-screen intent. The app asks for POST_NOTIFICATIONS for its new order, low stock
+and add-on alerts, and for the store monitor's notification.
+
+## Foreground service declaration
+
+The store monitor (`MonitorService`, `android/app/src/main/java/com/hikashop/app/`) is a
+foreground service of type `specialUse`, so the release needs Play's declaration: Policy and
+programs > App content > Foreground service permissions. Without it, an upload that adds
+FOREGROUND_SERVICE_SPECIAL_USE is refused.
+
+Type: **Special use**. Use case, if the list offers none that fits: entered manually, as below.
+
+**Description of the app functionality that uses this foreground service type**
+
+> HikaShop is the back office of the merchant's own HikaShop online shop. The optional "Store
+> monitor" lets merchants who serve orders as they come in (a shop counter, a kitchen, a
+> warehouse) learn of a new order about a minute after it is placed. It is off by default and
+> the merchant switches it on themselves in the Stores tab, under Notifications > Store monitor. While it
+> runs, a permanent notification says so, shows how many shops are watched and the time of the
+> last check, and has a Stop button; the same switch in the app turns it off. About every
+> minute the service asks each of the merchant's paired shops, over HTTPS, for new orders, low
+> stock and alerts from the shop's add-ons, and shows a notification for each. Nothing else
+> runs in it. Without the monitor, the app checks through WorkManager about every 15 minutes,
+> which is the default.
+
+**User impact if the task is deferred or interrupted**
+
+> The merchant learns of an order late, which is what the monitor exists to prevent. A merchant
+> who switches it on has orders to prepare, pack or hand over as soon as they come in (for
+> example a click and collect order the customer comes to fetch, or a food order). WorkManager's
+> 15 minute minimum, deferred further in Doze, means the customer may arrive before the merchant
+> knows of the order. HikaShop shops are self-hosted Joomla and WordPress sites that do not
+> send Firebase Cloud Messaging, so the app cannot be woken by a push message: checking the shop
+> is the only way to know of an order, and only a foreground service, chosen by the user and
+> visible all the time, can check it this often. No other foreground service type describes this
+> task: it is not a data sync (nothing is uploaded or synchronised, only new orders are read)
+> nor any other listed type.
+
+**Video**: [`docs/play/store-monitor.mp4`](play/store-monitor.mp4) (71 s, 540x1200), to upload
+to YouTube as unlisted (Play prefers a YouTube link). It shows the switch in the Stores tab >
+Notifications, the monitor's notification, the app closed (the Calculator in front), then two
+minutes later, once Android has paused the app, an order placed on the shop and the monitor's
+alert for it 59 seconds later, and the Stop button ending the monitor. The minute of waiting
+plays four times faster; the clock in the status bar shows the real time. The quick settings row
+and the carrier name are blurred.
+
+The manifest gives the same reason in `PROPERTY_SPECIAL_USE_FGS_SUBTYPE`, which Android asks of a
+`specialUse` service.
 
 ## Content rating questionnaire
 
