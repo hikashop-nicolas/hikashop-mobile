@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Klant sinds {date}",
 	'customers.title': "Klanten",
 	'customers.username': "Gebruikersnaam",
+	'customers.vendorReadOnly': "Uw account mag deze klant niet wijzigen.",
 	'dashboard.avgOrder': "Gem. bestelling",
 	'dashboard.customers': "Klanten",
 	'dashboard.deltaNew': "Nieuw",

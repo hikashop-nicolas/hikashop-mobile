@@ -1134,5 +1134,6 @@
 	"vendor.email": "דוא\"ל",
 	"vendor.readOnly": "החשבון שלך אינו יכול לשנות את פרופיל המוכר.",
 	"vendor.unpublished": "טרם פורסם",
-	"vendor.nameRequired": "נדרש שם."
+	"vendor.nameRequired": "נדרש שם.",
+	"customers.vendorReadOnly": "החשבון שלך אינו יכול לשנות לקוח זה."
 }

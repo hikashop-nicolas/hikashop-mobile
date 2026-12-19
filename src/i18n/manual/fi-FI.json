@@ -1097,5 +1097,6 @@
 	"vendor.email": "Sähköposti",
 	"vendor.readOnly": "Tilisi ei voi muuttaa myyjän profiilia.",
 	"vendor.unpublished": "Ei vielä julkaistu",
-	"vendor.nameRequired": "Nimi vaaditaan."
+	"vendor.nameRequired": "Nimi vaaditaan.",
+	"customers.vendorReadOnly": "Tilisi ei voi muuttaa tätä asiakasta."
 }

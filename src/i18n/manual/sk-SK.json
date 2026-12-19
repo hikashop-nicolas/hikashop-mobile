@@ -1139,5 +1139,6 @@
 	"vendor.email": "E-mail",
 	"vendor.readOnly": "Váš účet nemôže meniť profil predajcu.",
 	"vendor.unpublished": "Zatiaľ nezverejnené",
-	"vendor.nameRequired": "Názov je povinný."
+	"vendor.nameRequired": "Názov je povinný.",
+	"customers.vendorReadOnly": "Váš účet nemôže meniť tohto zákazníka."
 }

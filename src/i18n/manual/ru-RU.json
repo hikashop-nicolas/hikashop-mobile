@@ -1152,5 +1152,6 @@
 	"vendor.email": "Эл. почта",
 	"vendor.readOnly": "Ваша учётная запись не может изменять профиль продавца.",
 	"vendor.unpublished": "Ещё не опубликован",
-	"vendor.nameRequired": "Название обязательно."
+	"vendor.nameRequired": "Название обязательно.",
+	"customers.vendorReadOnly": "Ваша учётная запись не может изменять этого клиента."
 }

@@ -1097,5 +1097,6 @@
 	"vendor.email": "Email",
 	"vendor.readOnly": "Ο λογαριασμός σας δεν μπορεί να αλλάξει το προφίλ του πωλητή.",
 	"vendor.unpublished": "Δεν έχει δημοσιευτεί ακόμη",
-	"vendor.nameRequired": "Απαιτείται όνομα."
+	"vendor.nameRequired": "Απαιτείται όνομα.",
+	"customers.vendorReadOnly": "Ο λογαριασμός σας δεν μπορεί να αλλάξει αυτόν τον πελάτη."
 }

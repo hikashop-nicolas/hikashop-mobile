@@ -1104,5 +1104,6 @@
 	"vendor.email": "E-mail",
 	"vendor.readOnly": "Sua conta não pode alterar o perfil do vendedor.",
 	"vendor.unpublished": "Ainda não publicado",
-	"vendor.nameRequired": "O nome é obrigatório."
+	"vendor.nameRequired": "O nome é obrigatório.",
+	"customers.vendorReadOnly": "Sua conta não pode alterar este cliente."
 }

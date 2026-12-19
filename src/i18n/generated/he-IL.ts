@@ -173,6 +173,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "לקוח מאז {date}",
 	'customers.title': "לקוחות",
 	'customers.username': "שם משתמש",
+	'customers.vendorReadOnly': "החשבון שלך אינו יכול לשנות לקוח זה.",
 	'dashboard.avgOrder': "הזמנה ממוצעת",
 	'dashboard.customers': "לקוחות",
 	'dashboard.deltaNew': "חדשים",

@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "{date} бастап сатып алушы",
 	'customers.title': "Сатып алушылар",
 	'customers.username': "Логин",
+	'customers.vendorReadOnly': "Сіздің тіркелгіңіз бұл тұтынушыны өзгерте алмайды.",
 	'dashboard.avgOrder': "Орташа тапсырыс",
 	'dashboard.customers': "Сатып алушылар",
 	'dashboard.deltaNew': "Жаңа",

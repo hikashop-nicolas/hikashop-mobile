@@ -1083,5 +1083,6 @@
 	"vendor.email": "メールアドレス",
 	"vendor.readOnly": "このアカウントでは出品者のプロフィールを変更できません。",
 	"vendor.unpublished": "未公開",
-	"vendor.nameRequired": "名前は必須です。"
+	"vendor.nameRequired": "名前は必須です。",
+	"customers.vendorReadOnly": "このアカウントではこの顧客を変更できません。"
 }

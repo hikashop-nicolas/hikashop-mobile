@@ -1089,5 +1089,6 @@
 	"vendor.email": "Email",
 	"vendor.readOnly": "Tài khoản của bạn không được thay đổi hồ sơ người bán.",
 	"vendor.unpublished": "Chưa xuất bản",
-	"vendor.nameRequired": "Tên là bắt buộc."
+	"vendor.nameRequired": "Tên là bắt buộc.",
+	"customers.vendorReadOnly": "Tài khoản của bạn không được thay đổi khách hàng này."
 }

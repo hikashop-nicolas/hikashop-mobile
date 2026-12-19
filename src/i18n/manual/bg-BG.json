@@ -1119,5 +1119,6 @@
 	"vendor.email": "Имейл",
 	"vendor.readOnly": "Вашият акаунт не може да променя профила на продавача.",
 	"vendor.unpublished": "Все още не е публикуван",
-	"vendor.nameRequired": "Името е задължително."
+	"vendor.nameRequired": "Името е задължително.",
+	"customers.vendorReadOnly": "Вашият акаунт не може да променя този клиент."
 }

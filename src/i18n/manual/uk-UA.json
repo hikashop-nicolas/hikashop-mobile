@@ -1168,5 +1168,6 @@
 	"vendor.email": "Ел. пошта",
 	"vendor.readOnly": "Ваш обліковий запис не може змінювати профіль продавця.",
 	"vendor.unpublished": "Ще не опубліковано",
-	"vendor.nameRequired": "Назва обовʼязкова."
+	"vendor.nameRequired": "Назва обовʼязкова.",
+	"customers.vendorReadOnly": "Ваш обліковий запис не може змінювати цього клієнта."
 }

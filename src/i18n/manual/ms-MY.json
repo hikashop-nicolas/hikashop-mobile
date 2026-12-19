@@ -1086,5 +1086,6 @@
 	"vendor.email": "E-mel",
 	"vendor.readOnly": "Akaun anda tidak boleh menukar profil penjual.",
 	"vendor.unpublished": "Belum diterbitkan",
-	"vendor.nameRequired": "Nama diperlukan."
+	"vendor.nameRequired": "Nama diperlukan.",
+	"customers.vendorReadOnly": "Akaun anda tidak boleh menukar pelanggan ini."
 }

@@ -1084,5 +1084,6 @@
 	"vendor.email": "电子邮件",
 	"vendor.readOnly": "您的账户无权更改卖家资料。",
 	"vendor.unpublished": "尚未发布",
-	"vendor.nameRequired": "名称为必填项。"
+	"vendor.nameRequired": "名称为必填项。",
+	"customers.vendorReadOnly": "您的账户无权更改此客户。"
 }

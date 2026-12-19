@@ -27,7 +27,7 @@ export interface SiteInfo {
 	// booking_*: the Booking plugin, absent without it.
 	// tables: ordering at the table (the Restaurant plugin), whose bills the till pays
 	// vendor: the HikaMarket vendor this device works for (a vendor's device), with whether it may edit its profile
-	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; serial?: boolean; market?: boolean; vendor?: { id: number; name: string; profile?: boolean }; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
+	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; serial?: boolean; market?: boolean; vendor?: { id: number; name: string; profile?: boolean; customer_fields?: string[] }; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
 	// What HikaShop's access levels allow this operator, by kind of record ('product', 'order',
 	// 'category', 'discount', 'user', 'dashboard', ...). Absent on an older connector, which is
 	// read as "allowed": the shop is the one that enforces this, the app only avoids offering

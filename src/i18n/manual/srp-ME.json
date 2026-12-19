@@ -1170,5 +1170,6 @@
 	"vendor.email": "E-pošta",
 	"vendor.readOnly": "Vaš nalog ne može da mijenja profil prodavca.",
 	"vendor.unpublished": "Još nije objavljeno",
-	"vendor.nameRequired": "Naziv je obavezan."
+	"vendor.nameRequired": "Naziv je obavezan.",
+	"customers.vendorReadOnly": "Vaš nalog ne može da mijenja ovog kupca."
 }

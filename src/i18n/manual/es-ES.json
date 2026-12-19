@@ -1096,5 +1096,6 @@
 	"vendor.email": "Correo electrónico",
 	"vendor.readOnly": "Su cuenta no puede cambiar el perfil del vendedor.",
 	"vendor.unpublished": "Aún no publicado",
-	"vendor.nameRequired": "Se requiere un nombre."
+	"vendor.nameRequired": "Se requiere un nombre.",
+	"customers.vendorReadOnly": "Su cuenta no puede cambiar este cliente."
 }

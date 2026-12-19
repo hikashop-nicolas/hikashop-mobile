@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "{date}부터 고객",
 	'customers.title': "고객",
 	'customers.username': "사용자명",
+	'customers.vendorReadOnly': "계정에 이 고객을 변경할 권한이 없습니다.",
 	'dashboard.avgOrder': "평균 주문액",
 	'dashboard.customers': "고객",
 	'dashboard.deltaNew': "신규",

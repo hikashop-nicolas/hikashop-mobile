@@ -1241,5 +1241,6 @@
 	"vendor.email": "E-pos",
 	"vendor.readOnly": "Jou rekening mag nie die verkoper se profiel verander nie.",
 	"vendor.unpublished": "Nog nie gepubliseer nie",
-	"vendor.nameRequired": "'n Naam word vereis."
+	"vendor.nameRequired": "'n Naam word vereis.",
+	"customers.vendorReadOnly": "Jou rekening mag nie hierdie kliënt verander nie."
 }

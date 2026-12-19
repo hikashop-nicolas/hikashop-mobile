@@ -1226,6 +1226,7 @@ export const en: Messages = {
 	'notifications.monitorStop': 'Stop',
 	'notifications.monitorFailed': 'Android did not let the store monitor start. Try again with the app open.',
 	'tabs.market': "Marketplace",
+	'customers.vendorReadOnly': 'Your account may not change this customer.',
 	'vendor.profile': 'Vendor profile',
 	'vendor.of': 'Vendor: {name}',
 	'vendor.name': 'Name',

@@ -1152,5 +1152,6 @@
 	"vendor.email": "Correu electrònic",
 	"vendor.readOnly": "El vostre compte no pot canviar el perfil del venedor.",
 	"vendor.unpublished": "Encara no publicat",
-	"vendor.nameRequired": "Cal un nom."
+	"vendor.nameRequired": "Cal un nom.",
+	"customers.vendorReadOnly": "El vostre compte no pot canviar aquest client."
 }

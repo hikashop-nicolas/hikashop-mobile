@@ -1084,5 +1084,6 @@
 	"vendor.email": "อีเมล",
 	"vendor.readOnly": "บัญชีของคุณไม่สามารถเปลี่ยนโปรไฟล์ผู้ขายได้",
 	"vendor.unpublished": "ยังไม่เผยแพร่",
-	"vendor.nameRequired": "ต้องระบุชื่อ"
+	"vendor.nameRequired": "ต้องระบุชื่อ",
+	"customers.vendorReadOnly": "บัญชีของคุณไม่สามารถเปลี่ยนลูกค้ารายนี้ได้"
 }

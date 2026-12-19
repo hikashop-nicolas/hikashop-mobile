@@ -1098,5 +1098,6 @@
 	"vendor.email": "E-posta",
 	"vendor.readOnly": "Hesabınız satıcının profilini değiştiremez.",
 	"vendor.unpublished": "Henüz yayınlanmadı",
-	"vendor.nameRequired": "Ad gereklidir."
+	"vendor.nameRequired": "Ad gereklidir.",
+	"customers.vendorReadOnly": "Hesabınız bu müşteriyi değiştiremez."
 }

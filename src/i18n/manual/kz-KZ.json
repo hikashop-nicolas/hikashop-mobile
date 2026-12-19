@@ -1125,5 +1125,6 @@
 	"vendor.email": "Электрондық пошта",
 	"vendor.readOnly": "Сіздің тіркелгіңіз сатушы профилін өзгерте алмайды.",
 	"vendor.unpublished": "Әлі жарияланбаған",
-	"vendor.nameRequired": "Атауы міндетті."
+	"vendor.nameRequired": "Атауы міндетті.",
+	"customers.vendorReadOnly": "Сіздің тіркелгіңіз бұл тұтынушыны өзгерте алмайды."
 }

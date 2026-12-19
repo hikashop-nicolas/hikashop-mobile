@@ -1096,5 +1096,6 @@
 	"vendor.email": "E-post",
 	"vendor.readOnly": "Kontoen din kan ikke endre selgerens profil.",
 	"vendor.unpublished": "Ikke publisert ennå",
-	"vendor.nameRequired": "Et navn er påkrevd."
+	"vendor.nameRequired": "Et navn er påkrevd.",
+	"customers.vendorReadOnly": "Kontoen din kan ikke endre denne kunden."
 }

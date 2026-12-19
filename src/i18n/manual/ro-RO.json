@@ -1125,5 +1125,6 @@
 	"vendor.email": "E-mail",
 	"vendor.readOnly": "Contul dvs. nu poate modifica profilul vânzătorului.",
 	"vendor.unpublished": "Încă nepublicat",
-	"vendor.nameRequired": "Numele este obligatoriu."
+	"vendor.nameRequired": "Numele este obligatoriu.",
+	"customers.vendorReadOnly": "Contul dvs. nu poate modifica acest client."
 }

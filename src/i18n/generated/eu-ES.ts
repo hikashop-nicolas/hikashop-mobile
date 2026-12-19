@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Bezeroa {date} hartatik",
 	'customers.title': "Bezeroak",
 	'customers.username': "Erabiltzailearen izena",
+	'customers.vendorReadOnly': "Zure kontuak ezin du bezero hau aldatu.",
 	'dashboard.avgOrder': "Batez besteko eskaera",
 	'dashboard.customers': "Bezeroak",
 	'dashboard.deltaNew': "Berria",

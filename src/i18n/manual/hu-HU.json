@@ -1097,5 +1097,6 @@
 	"vendor.email": "E-mail",
 	"vendor.readOnly": "A fiókja nem módosíthatja az eladó profilját.",
 	"vendor.unpublished": "Még nincs közzétéve",
-	"vendor.nameRequired": "A név megadása kötelező."
+	"vendor.nameRequired": "A név megadása kötelező.",
+	"customers.vendorReadOnly": "A fiókja nem módosíthatja ezt a vásárlót."
 }

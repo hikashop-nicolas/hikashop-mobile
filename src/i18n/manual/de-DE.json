@@ -1085,5 +1085,6 @@
 	"vendor.email": "E-Mail",
 	"vendor.readOnly": "Ihr Konto darf das Profil des Verkäufers nicht ändern.",
 	"vendor.unpublished": "Noch nicht veröffentlicht",
-	"vendor.nameRequired": "Ein Name ist erforderlich."
+	"vendor.nameRequired": "Ein Name ist erforderlich.",
+	"customers.vendorReadOnly": "Ihr Konto darf diesen Kunden nicht ändern."
 }

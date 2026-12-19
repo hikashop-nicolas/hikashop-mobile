@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Asiakas {date} alkaen",
 	'customers.title': "Asiakkaat",
 	'customers.username': "Käyttäjänimi",
+	'customers.vendorReadOnly': "Tilisi ei voi muuttaa tätä asiakasta.",
 	'dashboard.avgOrder': "Keskimääräinen tilaus",
 	'dashboard.customers': "Asiakkaat",
 	'dashboard.deltaNew': "Uusi",

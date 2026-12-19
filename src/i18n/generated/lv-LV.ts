@@ -173,6 +173,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Klients kopš {date}",
 	'customers.title': "Klienti",
 	'customers.username': "Lietotājvārds",
+	'customers.vendorReadOnly': "Jūsu konts nevar mainīt šo klientu.",
 	'dashboard.avgOrder': "Vidējais pasūtījums",
 	'dashboard.customers': "Klienti",
 	'dashboard.deltaNew': "Jauns",

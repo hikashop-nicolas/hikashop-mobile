@@ -1151,5 +1151,6 @@
 	"vendor.email": "E-mail",
 	"vendor.readOnly": "Twoje konto nie może zmieniać profilu sprzedawcy.",
 	"vendor.unpublished": "Jeszcze nie opublikowano",
-	"vendor.nameRequired": "Nazwa jest wymagana."
+	"vendor.nameRequired": "Nazwa jest wymagana.",
+	"customers.vendorReadOnly": "Twoje konto nie może zmieniać tego klienta."
 }

@@ -1133,5 +1133,6 @@
 	"vendor.email": "Helbide elektronikoa",
 	"vendor.readOnly": "Zure kontuak ezin du saltzailearen profila aldatu.",
 	"vendor.unpublished": "Oraindik argitaratu gabe",
-	"vendor.nameRequired": "Izen bat behar da."
+	"vendor.nameRequired": "Izen bat behar da.",
+	"customers.vendorReadOnly": "Zure kontuak ezin du bezero hau aldatu."
 }

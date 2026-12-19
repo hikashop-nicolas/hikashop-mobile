@@ -173,6 +173,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Klientas nuo {date}",
 	'customers.title': "Klientai",
 	'customers.username': "Slapyvardis",
+	'customers.vendorReadOnly': "Jūsų paskyra negali keisti šio kliento.",
 	'dashboard.avgOrder': "Vidutinis užsakymas",
 	'dashboard.customers': "Klientai",
 	'dashboard.deltaNew': "Naujas",

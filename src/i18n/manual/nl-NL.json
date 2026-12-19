@@ -1091,5 +1091,6 @@
 	"vendor.email": "E-mail",
 	"vendor.readOnly": "Uw account mag het profiel van de verkoper niet wijzigen.",
 	"vendor.unpublished": "Nog niet gepubliceerd",
-	"vendor.nameRequired": "Een naam is verplicht."
+	"vendor.nameRequired": "Een naam is verplicht.",
+	"customers.vendorReadOnly": "Uw account mag deze klant niet wijzigen."
 }

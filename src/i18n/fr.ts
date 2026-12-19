@@ -1220,6 +1220,7 @@ export const fr: Messages = {
 	'notifications.monitorStop': 'Arrêter',
 	'notifications.monitorFailed': 'Android n\'a pas laissé démarrer la surveillance. Réessayez avec l\'application ouverte.',
 	'tabs.market': "Place de marché",
+	'customers.vendorReadOnly': 'Votre compte ne peut pas modifier ce client.',
 	'vendor.profile': 'Profil du vendeur',
 	'vendor.of': 'Vendeur : {name}',
 	'vendor.name': 'Nom',

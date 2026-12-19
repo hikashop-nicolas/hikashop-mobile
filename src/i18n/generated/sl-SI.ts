@@ -174,6 +174,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Stranka od {date}",
 	'customers.title': "Kupci",
 	'customers.username': "Uporabniško ime",
+	'customers.vendorReadOnly': "Vaš račun ne more spreminjati te stranke.",
 	'dashboard.avgOrder': "Povprečno naročilo",
 	'dashboard.customers': "Kupci",
 	'dashboard.deltaNew': "Nov naslov",

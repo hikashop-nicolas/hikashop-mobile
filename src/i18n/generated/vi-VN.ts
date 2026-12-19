@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Khách hàng từ {date}",
 	'customers.title': "Khách hàng",
 	'customers.username': "Tên đăng nhập",
+	'customers.vendorReadOnly': "Tài khoản của bạn không được thay đổi khách hàng này.",
 	'dashboard.avgOrder': "Đơn hàng trung bình",
 	'dashboard.customers': "Khách hàng",
 	'dashboard.deltaNew': "mới",

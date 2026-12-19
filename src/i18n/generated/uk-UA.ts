@@ -174,6 +174,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Клієнт із {date}",
 	'customers.title': "Замовники",
 	'customers.username': "Логін",
+	'customers.vendorReadOnly': "Ваш обліковий запис не може змінювати цього клієнта.",
 	'dashboard.avgOrder': "Середнє замовлення",
 	'dashboard.customers': "Замовники",
 	'dashboard.deltaNew': "Новий",

@@ -1092,5 +1092,6 @@
 	"vendor.email": "Email",
 	"vendor.readOnly": "Akun Anda tidak boleh mengubah profil penjual.",
 	"vendor.unpublished": "Belum diterbitkan",
-	"vendor.nameRequired": "Nama wajib diisi."
+	"vendor.nameRequired": "Nama wajib diisi.",
+	"customers.vendorReadOnly": "Akun Anda tidak boleh mengubah pelanggan ini."
 }

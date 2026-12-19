@@ -4,7 +4,7 @@
 // (tools/vendor-e2e-device.php). Skipped on a shop without HikaMarket 6.2.0 or later.
 const VENDOR_RECORD = '.hk-detail-over, .hk-split-detail';
 
-type Made = { vendorToken: string; vendorId: number; vendorName: string; vendorProduct: string };
+type Made = { vendorToken: string; vendorId: number; vendorName: string; vendorProduct: string; vendorCustomer: string };
 
 describe('Vendor device', () => {
 	let made: Made | null = null;
@@ -58,6 +58,16 @@ describe('Vendor device', () => {
 		cy.contains('button', 'Save').click();
 		cy.hash().should('match', /#\/discounts$/);
 		cy.contains('.hk-row', code).should('contain', '5%');
+	});
+
+	it('edits only the customer fields its rights allow', function () {
+		if (!made!.vendorCustomer) this.skip();
+		visitVendor('/customers');
+		cy.contains('.hk-row', made!.vendorCustomer).click();
+		cy.get('[aria-label="Edit profile"]').click();
+		cy.contains('.hk-field', 'Name').find('input').should('not.exist');
+		cy.contains('.hk-field', 'Email').find('input').should('have.value', made!.vendorCustomer);
+		cy.contains('.hk-field', 'Username').should('not.exist');
 	});
 
 	it('edits the vendor profile', () => {

@@ -1138,5 +1138,6 @@
 	"vendor.email": "El. paštas",
 	"vendor.readOnly": "Jūsų paskyra negali keisti pardavėjo profilio.",
 	"vendor.unpublished": "Dar nepaskelbta",
-	"vendor.nameRequired": "Pavadinimas privalomas."
+	"vendor.nameRequired": "Pavadinimas privalomas.",
+	"customers.vendorReadOnly": "Jūsų paskyra negali keisti šio kliento."
 }

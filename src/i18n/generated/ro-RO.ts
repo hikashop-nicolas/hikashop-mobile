@@ -173,6 +173,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Client din {date}",
 	'customers.title': "Clienții",
 	'customers.username': "Utilizator",
+	'customers.vendorReadOnly': "Contul dvs. nu poate modifica acest client.",
 	'dashboard.avgOrder': "Comandă medie",
 	'dashboard.customers': "Clienții",
 	'dashboard.deltaNew': "Nou",

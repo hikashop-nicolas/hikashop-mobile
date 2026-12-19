@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "مشتری از {date}",
 	'customers.title': "مشتریان",
 	'customers.username': "نام کاربری",
+	'customers.vendorReadOnly': "حساب شما اجازه تغییر این مشتری را ندارد.",
 	'dashboard.avgOrder': "میانگین سفارش",
 	'dashboard.customers': "مشتریان",
 	'dashboard.deltaNew': "جدید",

@@ -1086,5 +1086,6 @@
 	"vendor.email": "電子郵件",
 	"vendor.readOnly": "您的帳號無權變更賣家資料。",
 	"vendor.unpublished": "尚未發佈",
-	"vendor.nameRequired": "名稱為必填。"
+	"vendor.nameRequired": "名稱為必填。",
+	"customers.vendorReadOnly": "您的帳號無權變更此客戶。"
 }

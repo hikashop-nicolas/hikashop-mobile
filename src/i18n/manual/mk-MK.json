@@ -1120,5 +1120,6 @@
 	"vendor.email": "Е-пошта",
 	"vendor.readOnly": "Вашата сметка не може да го менува профилот на продавачот.",
 	"vendor.unpublished": "Сè уште не е објавено",
-	"vendor.nameRequired": "Името е задолжително."
+	"vendor.nameRequired": "Името е задолжително.",
+	"customers.vendorReadOnly": "Вашата сметка не може да го менува овој купувач."
 }

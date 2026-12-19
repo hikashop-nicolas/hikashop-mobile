@@ -174,6 +174,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Klient od {date}",
 	'customers.title': "Klienci",
 	'customers.username': "Użytkownik",
+	'customers.vendorReadOnly': "Twoje konto nie może zmieniać tego klienta.",
 	'dashboard.avgOrder': "Śr. zamówienie",
 	'dashboard.customers': "Klienci",
 	'dashboard.deltaNew': "Utwórz nowy Adres",

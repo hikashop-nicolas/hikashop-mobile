@@ -173,6 +173,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Zákazníkom od {date}",
 	'customers.title': "Zákazníci",
 	'customers.username': "Užív. meno",
+	'customers.vendorReadOnly': "Váš účet nemôže meniť tohto zákazníka.",
 	'dashboard.avgOrder': "Priemerná objednávka",
 	'dashboard.customers': "Zákazníci",
 	'dashboard.deltaNew': "Nové",

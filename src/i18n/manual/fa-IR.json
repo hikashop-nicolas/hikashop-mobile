@@ -1098,5 +1098,6 @@
 	"vendor.email": "ایمیل",
 	"vendor.readOnly": "حساب شما اجازه تغییر نمایه فروشنده را ندارد.",
 	"vendor.unpublished": "هنوز منتشر نشده",
-	"vendor.nameRequired": "نام الزامی است."
+	"vendor.nameRequired": "نام الزامی است.",
+	"customers.vendorReadOnly": "حساب شما اجازه تغییر این مشتری را ندارد."
 }

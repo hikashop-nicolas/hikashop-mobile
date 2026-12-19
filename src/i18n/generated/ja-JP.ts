@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "{date} からの顧客",
 	'customers.title': "顧客",
 	'customers.username': "ユーザー名",
+	'customers.vendorReadOnly': "このアカウントではこの顧客を変更できません。",
 	'dashboard.avgOrder': "平均注文額",
 	'dashboard.customers': "顧客",
 	'dashboard.deltaNew': "新規",

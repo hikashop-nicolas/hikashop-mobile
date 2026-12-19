@@ -42,7 +42,8 @@ export interface ProfileForm {
 // fields are sent; username/password/groups apply to a registered, editable account only, and
 // groups only where the platform can persist them (groups_editable). Custom fields are sent when
 // the customer has any (their values are always full).
-export function buildProfilePatch(customer: CustomerDetail, form: ProfileForm): {
+// editable: the keys this device may change (a vendor's), every one when absent.
+export function buildProfilePatch(customer: CustomerDetail, form: ProfileForm, editable?: readonly string[]): {
 	name?: string; email?: string; username?: string; password?: string; groups?: number[]; custom_fields?: Record<string, string>;
 } {
 	const registered = customer.type !== 'guest' && customer.cms_id > 0;
@@ -55,5 +56,6 @@ export function buildProfilePatch(customer: CustomerDetail, form: ProfileForm): 
 		if (customer.groups_editable) patch.groups = [...form.groups];
 	}
 	if (customer.fields.length > 0) patch.custom_fields = form.custom;
+	if (editable) for (const k of Object.keys(patch) as (keyof typeof patch)[]) if (!editable.includes(k)) delete patch[k];
 	return patch;
 }

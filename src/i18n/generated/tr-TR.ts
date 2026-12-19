@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "{date} tarihinden beri müşteri",
 	'customers.title': "Müşteriler",
 	'customers.username': "Kullanıcı Adı",
+	'customers.vendorReadOnly': "Hesabınız bu müşteriyi değiştiremez.",
 	'dashboard.avgOrder': "Ortalama sipariş",
 	'dashboard.customers': "Müşteriler",
 	'dashboard.deltaNew': "Yeni",

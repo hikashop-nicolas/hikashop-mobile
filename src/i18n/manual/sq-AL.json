@@ -1206,5 +1206,6 @@
 	"vendor.email": "Email",
 	"vendor.readOnly": "Llogaria juaj nuk mund të ndryshojë profilin e shitësit.",
 	"vendor.unpublished": "Ende i papublikuar",
-	"vendor.nameRequired": "Emri është i detyrueshëm."
+	"vendor.nameRequired": "Emri është i detyrueshëm.",
+	"customers.vendorReadOnly": "Llogaria juaj nuk mund ta ndryshojë këtë klient."
 }

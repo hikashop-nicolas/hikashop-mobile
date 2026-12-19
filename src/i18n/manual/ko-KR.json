@@ -1198,5 +1198,6 @@
 	"vendor.email": "이메일",
 	"vendor.readOnly": "계정에 판매자 프로필을 변경할 권한이 없습니다.",
 	"vendor.unpublished": "아직 게시되지 않음",
-	"vendor.nameRequired": "이름은 필수입니다."
+	"vendor.nameRequired": "이름은 필수입니다.",
+	"customers.vendorReadOnly": "계정에 이 고객을 변경할 권한이 없습니다."
 }

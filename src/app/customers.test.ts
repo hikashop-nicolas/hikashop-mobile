@@ -89,6 +89,11 @@ describe('buildProfilePatch', () => {
 		expect(p.password).toBeUndefined();
 		expect(p.groups).toBeUndefined();
 	});
+	it('keeps to the fields a vendor device may change', () => {
+		const p = buildProfilePatch(customer(), form({ name: 'Jane', email: 'jane@x.com', password: 'y', custom: { a: '1' } }), ['email', 'custom_fields']);
+		expect(p).toEqual({ email: 'jane@x.com' });
+		expect(buildProfilePatch(customer(), form({ name: 'Jane' }), [])).toEqual({});
+	});
 	it('omits groups when the platform cannot persist them (groups_editable false)', () => {
 		const p = buildProfilePatch(customer({ groups_editable: false }), form({ groups: new Set([2]) }));
 		expect(p.groups).toBeUndefined();

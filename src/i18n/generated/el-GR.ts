@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Πελάτης από {date}",
 	'customers.title': "Πελάτες",
 	'customers.username': "Όνομα χρήστη",
+	'customers.vendorReadOnly': "Ο λογαριασμός σας δεν μπορεί να αλλάξει αυτόν τον πελάτη.",
 	'dashboard.avgOrder': "Μέση παραγγελία",
 	'dashboard.customers': "Πελάτες",
 	'dashboard.deltaNew': "Νέα Διεύθυνση",

@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Vásárló {date} óta",
 	'customers.title': "Ügyfelek",
 	'customers.username': "Felhasználónév",
+	'customers.vendorReadOnly': "A fiókja nem módosíthatja ezt a vásárlót.",
 	'dashboard.avgOrder': "Átlagos rendelés",
 	'dashboard.customers': "Ügyfelek",
 	'dashboard.deltaNew': "Új",

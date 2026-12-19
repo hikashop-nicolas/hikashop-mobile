@@ -1208,5 +1208,6 @@
 	"vendor.email": "البريد الإلكتروني",
 	"vendor.readOnly": "لا يمكن لحسابك تغيير ملف البائع.",
 	"vendor.unpublished": "لم يُنشر بعد",
-	"vendor.nameRequired": "الاسم مطلوب."
+	"vendor.nameRequired": "الاسم مطلوب.",
+	"customers.vendorReadOnly": "لا يمكن لحسابك تغيير هذا العميل."
 }

@@ -172,6 +172,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "自 {date} 起的客戶",
 	'customers.title': "客戶",
 	'customers.username': "用戶名",
+	'customers.vendorReadOnly': "您的帳號無權變更此客戶。",
 	'dashboard.avgOrder': "平均訂單金額",
 	'dashboard.customers': "客戶",
 	'dashboard.deltaNew': "新增",

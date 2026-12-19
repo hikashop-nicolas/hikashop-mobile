@@ -1230,5 +1230,6 @@
 	"vendor.email": "Էլ. փոստ",
 	"vendor.readOnly": "Ձեր հաշիվը չի կարող փոխել վաճառողի պրոֆիլը։",
 	"vendor.unpublished": "Դեռ հրապարակված չէ",
-	"vendor.nameRequired": "Անունը պարտադիր է։"
+	"vendor.nameRequired": "Անունը պարտադիր է։",
+	"customers.vendorReadOnly": "Ձեր հաշիվը չի կարող փոխել այս հաճախորդին։"
 }

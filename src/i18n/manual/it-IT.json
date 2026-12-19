@@ -1095,5 +1095,6 @@
 	"vendor.email": "Email",
 	"vendor.readOnly": "Il tuo account non può modificare il profilo del venditore.",
 	"vendor.unpublished": "Non ancora pubblicato",
-	"vendor.nameRequired": "Il nome è obbligatorio."
+	"vendor.nameRequired": "Il nome è obbligatorio.",
+	"customers.vendorReadOnly": "Il tuo account non può modificare questo cliente."
 }

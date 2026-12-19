@@ -141,6 +141,7 @@ export const messages: Partial<Messages> = {
 	'customers.since': "Klient që nga {date}",
 	'customers.title': "Klientët",
 	'customers.username': "Emri i përdoruesit",
+	'customers.vendorReadOnly': "Llogaria juaj nuk mund ta ndryshojë këtë klient.",
 	'dashboard.avgOrder': "Porosia mesatare",
 	'dashboard.customers': "Klientët",
 	'dashboard.deltaNew': "e re",

@@ -1126,5 +1126,6 @@
 	"vendor.email": "E-pasts",
 	"vendor.readOnly": "Jūsu konts nevar mainīt pārdevēja profilu.",
 	"vendor.unpublished": "Vēl nav publicēts",
-	"vendor.nameRequired": "Nosaukums ir obligāts."
+	"vendor.nameRequired": "Nosaukums ir obligāts.",
+	"customers.vendorReadOnly": "Jūsu konts nevar mainīt šo klientu."
 }

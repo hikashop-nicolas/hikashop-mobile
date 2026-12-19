@@ -1108,5 +1108,6 @@
 	"vendor.email": "ईमेल",
 	"vendor.readOnly": "आपका खाता विक्रेता की प्रोफ़ाइल नहीं बदल सकता।",
 	"vendor.unpublished": "अभी प्रकाशित नहीं",
-	"vendor.nameRequired": "नाम आवश्यक है।"
+	"vendor.nameRequired": "नाम आवश्यक है।",
+	"customers.vendorReadOnly": "आपका खाता इस ग्राहक को नहीं बदल सकता।"
 }

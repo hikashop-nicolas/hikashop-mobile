@@ -4,6 +4,7 @@ import { useStores } from '../app/store-context';
 import type { CustomerDetail, FieldFile } from '../core';
 import { Modal, Field, Button, CustomFieldInput, DeleteButton, Icon} from '../ui';
 import { editableGroups, buildProfilePatch } from '../app/customers';
+import { vendorOf } from '../app/endpoints';
 
 function codeOf(e: unknown): string {
 	return (e && typeof e === 'object' && typeof (e as { code?: unknown }).code === 'string') ? (e as { code: string }).code : 'generic';
@@ -17,7 +18,10 @@ export function CustomerEditModal({ customer, onClose, onSaved, onDeleted }: {
 	onSaved: (updated: CustomerDetail) => void;
 	onDeleted?: () => void;
 }) {
-	const { client } = useStores();
+	const { client, active } = useStores();
+	// a vendor's device changes only what its rights allow; the rest is shown, not offered
+	const editable = vendorOf(active)?.customer_fields;
+	const may = (k: string) => !editable || editable.includes(k);
 	const t = useT();
 	const registered = customer.type !== 'guest' && customer.cms_id > 0;
 
@@ -45,7 +49,7 @@ export function CustomerEditModal({ customer, onClose, onSaved, onDeleted }: {
 		setErr('');
 		setBusy(true);
 		try {
-			const patch = buildProfilePatch(customer, { name, email, username, password, groups, custom });
+			const patch = buildProfilePatch(customer, { name, email, username, password, groups, custom }, editable);
 			onSaved(await client.updateCustomer(customer.id, patch));
 		} catch (e) {
 			setErr(tError(t, codeOf(e)));
@@ -70,13 +74,15 @@ export function CustomerEditModal({ customer, onClose, onSaved, onDeleted }: {
 		<Modal title={t('customers.editProfile')} onClose={onClose}>
 			<div className="hk-form">
 				<Field label={t('customers.name')}>
-					<input className="hk-input" value={name} onChange={(e) => setName(e.target.value)} />
+					{may('name') ? <input className="hk-input" value={name} onChange={(e) => setName(e.target.value)} /> : <span>{customer.name}</span>}
 				</Field>
 				<Field label={t('customers.email')}>
-					<input className="hk-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoCapitalize="off" autoCorrect="off" />
+					{may('email')
+						? <input className="hk-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoCapitalize="off" autoCorrect="off" />
+						: <span>{customer.email}</span>}
 				</Field>
 
-				{registered && canEdit && (
+				{registered && canEdit && !editable && (
 					<>
 						<Field label={t('customers.username')}>
 							<input className="hk-input" value={username} onChange={(e) => setUsername(e.target.value)} autoCapitalize="off" autoCorrect="off" />
@@ -98,9 +104,11 @@ export function CustomerEditModal({ customer, onClose, onSaved, onDeleted }: {
 						) : null}
 					</>
 				)}
-				{registered && !canEdit && <div className="hk-muted">{t('customers.cannotEditAccount')}</div>}
+				{registered && !canEdit && !editable && <div className="hk-muted">{t('customers.cannotEditAccount')}</div>}
 
-				{customer.fields.map((f) => (
+				{customer.fields.map((f) => !may('custom_fields') ? (
+					<Field key={f.namekey} label={f.label}><span>{custom[f.namekey] ?? ''}</span></Field>
+				) : (
 					<CustomFieldInput
 						key={f.namekey}
 						field={f}
@@ -112,7 +120,8 @@ export function CustomerEditModal({ customer, onClose, onSaved, onDeleted }: {
 				))}
 
 				{err && <div className="hk-error-note">{err}</div>}
-				<Button variant="pri" block disabled={busy} onClick={() => void save()}><Icon name="save" size={16} /> {busy ? t('product.saving') : t('common.save')}</Button>
+				{editable?.length === 0 && <div className="hk-muted">{t('customers.vendorReadOnly')}</div>}
+				<Button variant="pri" block disabled={busy || editable?.length === 0} onClick={() => void save()}><Icon name="save" size={16} /> {busy ? t('product.saving') : t('common.save')}</Button>
 				{onDeleted && (
 					<DeleteButton block disabled={busy} label={t('customers.deleteCustomer')}
 						confirmMessage={t('customers.deleteConfirm')} onConfirm={() => void remove()} />
