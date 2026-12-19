@@ -5,6 +5,9 @@
 //   node tools/device/run.mjs --keep          leave the shop and the pairing in place
 //   node tools/device/run.mjs --site mysite   reuse a shop already hatched under that name
 //   node tools/device/run.mjs --skip-build    use the debug build already on the phone
+//   node tools/device/run.mjs --vendor --site joomla6
+//                                             pair as a throwaway HikaMarket vendor of an existing
+//                                             Joomla site with HikaMarket, and run the vendor checks
 //
 // The phone does not need to be on the same network as the shop: `adb reverse` tunnels the
 // phone's own localhost:8080 back to this machine over the USB cable, so the app talks to
@@ -44,6 +47,9 @@ const SITE = opt('--site', 'apptest');
 const KEEP = flag('--keep');
 const SKIP_BUILD = flag('--skip-build');
 const REUSE_SITE = args.includes('--site');
+const VENDOR = flag('--vendor');
+const WWW = process.env.HATCH_WWW ?? '/usr/local/var/www';
+const ACCESS_LOG = process.env.ACCESS_LOG ?? '/usr/local/var/log/httpd/access_log';
 
 const say = (s) => console.log(s);
 const step = (s) => console.log(`\n\x1b[1m${s}\x1b[0m`);
@@ -133,10 +139,22 @@ async function mintPairingCode() {
 	return code;
 }
 
+// A vendor of the site's marketplace, made for the run, and the code its control panel would show.
+// tools/vendor-e2e-device.php makes and removes them; the code never reaches the console.
+const vendorTool = (...a) => run('php', [path.join(REPO, 'tools/vendor-e2e-device.php'), `--site=${path.join(WWW, SITE)}`, ...a]);
+async function makeVendor() {
+	step(`Making a throwaway vendor on "${SITE}"`);
+	const v = JSON.parse(await vendorTool('--setup', '--code'));
+	say(`  vendor ${v.vendorId}, with one product${v.vendorCustomer ? ' and one customer' : ''}`);
+	return v;
+}
+
 // ---------------------------------------------------------------- the checks
 
 const checks = [];
 const check = (name, fn) => checks.push({ name, fn });
+const vendorChecks = [];
+const vcheck = (name, fn) => vendorChecks.push({ name, fn });
 
 check('the app opens on the connect screen', async (p) => {
 	// Pin the language, so a check can look for a word and the phone's own locale does not
@@ -424,14 +442,105 @@ check('nothing was logged as an error', async (p) => {
 
 // ---------------------------------------------------------------- the run
 
+// ---------------------------------------------------------------- the vendor checks
+
+const sql = (q) => run('mysql', ['-uroot', '-N', '-B', SITE, '-e', q]);
+const prefixOf = async () => run('mysql', ['-uroot', '-N', '-B', '-e',
+	`SELECT SUBSTRING_INDEX(TABLE_NAME, 'hikamarket_vendor', 1) FROM information_schema.tables WHERE TABLE_SCHEMA = '${SITE}' AND TABLE_NAME LIKE '%hikamarket_vendor' LIMIT 1`]);
+
+vcheck('the dashboard is titled with the vendor', async (p, ctx) => {
+	await p.go('#/dashboard');
+	await p.waitFor(`(document.querySelector('.hk-title')?.textContent || '').includes(${JSON.stringify(ctx.vendor.vendorName)})`, { label: 'the vendor name in the title' });
+});
+
+vcheck('the stores screen names the vendor and offers its profile', async (p, ctx) => {
+	await p.go('#/stores');
+	await p.waitFor(`[...document.querySelectorAll('.hk-row-sub')].some((e) => e.textContent.includes(${JSON.stringify(ctx.vendor.vendorName)}))`, { label: 'the vendor row' });
+	await p.waitFor(`!!document.querySelector('button.hk-row--btn .hk-row-title')`, { label: 'the profile entry' });
+});
+
+vcheck('the products list holds the vendor products only', async (p, ctx) => {
+	await p.go('#/products');
+	await p.waitFor(`[...document.querySelectorAll('.hk-row-title')].some((e) => e.textContent.includes(${JSON.stringify(ctx.vendor.vendorProduct)}))`, { label: 'the vendor product' });
+	const listed = await p.count('.hk-row-title');
+	const owned = await sql(`SELECT COUNT(*) FROM ${ctx.prefix}hikashop_product WHERE product_vendor_id = ${ctx.vendor.vendorId} AND product_type = 'main'`);
+	if (String(listed) !== owned) throw new Error(`${listed} listed, the vendor has ${owned}`);
+});
+
+vcheck('no new order is offered', async (p) => {
+	await p.go('#/orders');
+	await p.sleep(1500);
+	if (await p.count('[data-hk-new]')) throw new Error('a New button is there');
+});
+
+vcheck('a customer shows only the fields the vendor may change', async (p, ctx) => {
+	if (!ctx.vendor.vendorCustomer) return;
+	await p.go('#/customers');
+	await p.waitFor(`[...document.querySelectorAll('.hk-row')].some((e) => e.textContent.includes(${JSON.stringify(ctx.vendor.vendorCustomer)}))`, { label: 'the vendor customer' });
+	await p.clickText('.hk-row', ctx.vendor.vendorCustomer);
+	await p.waitFor(`!!document.querySelector('[aria-label="Edit profile"]')`, { label: 'the customer' });
+	await p.click('[aria-label="Edit profile"]');
+	await p.waitFor(`!!document.querySelector('.hk-form input[type=email]')`, { label: 'the edit form' });
+	const nameInput = await p.evaluate(`return [...document.querySelectorAll('.hk-field')].some((f) => f.textContent.startsWith('Name') && f.querySelector('input'));`);
+	if (nameInput) throw new Error('the name is offered for editing');
+	await p.evaluate(`history.back(); return true;`);
+});
+
+vcheck('a coupon saves whole, without groups or customers to pick', async (p, ctx) => {
+	const code = 'VDEV' + Date.now();
+	await p.go('#/discounts/new');
+	await p.waitFor(`!!document.querySelector('input.hk-input')`, { label: 'the discount form' });
+	await p.fill('input.hk-input', code);
+	await p.clickText('.hk-seg', 'Percentage');
+	await p.fill('input[type=number]', '5');
+	await p.clickText('button', 'Show');
+	await p.sleep(400);
+	if (await p.evaluate(`return [...document.querySelectorAll('select option')].some((o) => o.textContent.includes('Selected groups'));`)) throw new Error('groups are offered');
+	await p.clickText('button', 'Save');
+	await p.waitFor(`/#\\/discounts$/.test(location.hash) || !!document.querySelector('.hk-error-note')`, { timeout: 20000, label: 'the save' });
+	const err = await p.text('.hk-error-note');
+	if (err) throw new Error(err);
+	const n = await sql(`SELECT COUNT(*) FROM ${ctx.prefix}hikashop_discount WHERE discount_code = '${code}' AND discount_target_vendor = ${ctx.vendor.vendorId}`);
+	if (n !== '1') throw new Error(`${n} coupon rows`);
+});
+
+vcheck('the vendor profile can be renamed', async (p, ctx) => {
+	const name = `${ctx.vendor.vendorName} renamed`;
+	await p.go('#/vendor');
+	await p.waitFor(`!!document.querySelector('.hk-field input')`, { label: 'the profile form' });
+	await p.fill('.hk-field input', name);
+	await p.clickText('button', 'Save');
+	await p.waitFor(`[...document.querySelectorAll('button')].some((b) => b.textContent.includes('Saved'))`, { timeout: 20000, label: 'the save' });
+	const now = await sql(`SELECT vendor_name FROM ${ctx.prefix}hikamarket_vendor WHERE vendor_id = ${ctx.vendor.vendorId}`);
+	if (now !== name) throw new Error(`the name is ${now}`);
+});
+
+// A refused call shows in the console only as a failed resource, which the error check forgives;
+// the shop's access log says which ones the app made.
+vcheck('the app made no call the shop refuses a vendor', async (p, ctx) => {
+	if (ctx.logStart === undefined) return;
+	const { readFile: rf } = await import('node:fs/promises');
+	const lines = (await rf(ACCESS_LOG)).subarray(ctx.logStart).toString('utf8').split('\n');
+	const refused = lines.filter((l) => l.includes(`/${SITE}/index.php/hikashop-api/`) && / 403 /.test(l));
+	if (refused.length) throw new Error(`${refused.length} refused: ${refused.map((l) => (l.match(/"[A-Z]+ [^ ]+/) ?? [''])[0]).join(', ').slice(0, 300)}`);
+});
+
 async function main() {
 	const started = Date.now();
 	const serial = await onePhone();
 	say(`Phone: ${serial}`);
 
+	if (VENDOR && !REUSE_SITE) throw new Error('--vendor needs --site: an existing site with HikaMarket');
 	if (!SKIP_BUILD) await buildAndInstall();
-	await hatchSite();
-	const code = await mintPairingCode();
+	let vendor = null;
+	let code;
+	if (VENDOR) {
+		vendor = await makeVendor();
+		code = vendor.vendorCode;
+	} else {
+		await hatchSite();
+		code = await mintPairingCode();
+	}
 
 	step('Tunnelling the shop to the phone');
 	await adb('reverse', 'tcp:8080', 'tcp:8080');
@@ -457,8 +566,12 @@ async function main() {
 	say(`  attached to ${page.pageUrl}`);
 
 	await mkdir(SHOTS, { recursive: true });
+	const { stat } = await import('node:fs/promises');
 	const ctx = {
 		code,
+		vendor,
+		prefix: VENDOR ? await prefixOf() : '',
+		logStart: VENDOR ? await stat(ACCESS_LOG).then((s) => s.size, () => undefined) : undefined,
 		storeUrl: `http://localhost:8080/${SITE}`,
 		// Close and reopen the app, then attach to the WebView it comes back with.
 		async restart() {
@@ -481,7 +594,12 @@ async function main() {
 	const results = [];
 
 	step('Checks');
-	for (const c of checks) {
+	// a vendor run pairs as the owner run does, then takes the vendor's checks and the error check
+	const byName = (n) => checks.find((c) => c.name === n);
+	const list = VENDOR
+		? [byName('the app opens on the connect screen'), byName('it pairs with the shop'), ...vendorChecks, byName('nothing was logged as an error')]
+		: checks;
+	for (const c of list) {
 		const t0 = Date.now();
 		try {
 			await c.fn(page, ctx);
@@ -499,6 +617,10 @@ async function main() {
 	if (!KEEP) {
 		step('Cleaning up');
 		await adb('reverse', '--remove', 'tcp:8080').catch(() => {});
+		if (vendor) {
+			await vendorTool('--teardown', `--vendor=${vendor.vendorId}`).catch(() => {});
+			say('  vendor removed');
+		}
 		if (!REUSE_SITE) {
 			await run(path.join(HIKASHOP, 'tools/hatch/hatch.sh'), ['remove', '-y', SITE]).catch(() => {});
 			say('  shop removed');

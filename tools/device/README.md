@@ -10,6 +10,7 @@ npm run test:device                 # build, install, hatch a shop, pair, check,
 npm run test:device -- --skip-build # use the debug build already on the phone
 npm run test:device -- --keep       # leave the shop and the pairing behind to poke at
 npm run test:device -- --site foo   # reuse (or create) a shop under that name
+npm run test:device -- --vendor --site joomla6   # as a HikaMarket vendor of an existing site
 ```
 
 ## How the phone reaches the shop
@@ -62,6 +63,18 @@ A last check reads the console back and fails if anything was logged as an error
 A pairing code is normally minted by hand in System > App Devices. The runner writes the same
 row into the shop's database and types the code into the connect screen, so the pairing screen
 itself is exercised rather than bypassed by seeding a token.
+
+## As a vendor
+
+`--vendor` runs against an existing Joomla site with HikaMarket, named by `--site`; nothing is
+hatched. `tools/vendor-e2e-device.php` makes a throwaway vendor with a login, one product, a link
+to one of the shop's customers and a one-time pairing code, which the app redeems as a phone
+paired from the vendor's control panel would. The checks: the dashboard titled with the vendor,
+the stores screen naming it, the products list holding its products only, no new order offered,
+a customer offering only the fields the vendor may change, a coupon saved whole, the vendor
+profile renamed, nothing logged as an error, and no API call the shop refused (read from the
+local Apache access log, `ACCESS_LOG` to point elsewhere). The vendor and all it made are removed
+at the end, unless `--keep`.
 
 ## What it needs
 
