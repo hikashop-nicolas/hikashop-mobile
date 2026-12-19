@@ -1083,5 +1083,10 @@
 	"market.confirmPayment": "Kirjaa maksu",
 	"market.paid": "Maksu {number} ({total}) kirjattu",
 	"market.payments": "Maksut",
-	"market.noPayments": "Ei vielä maksuja."
+	"market.noPayments": "Ei vielä maksuja.",
+	"market.filterByVendor": "Myyjä",
+	"market.allVendorsFilter": "Kaikki myyjät",
+	"market.vendorsUnavailable": "Myyjiä ei voitu ladata.",
+	"market.vendorOrders": "Tilaukset",
+	"market.vendorProducts": "Tuotteet"
 }

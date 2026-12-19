@@ -1106,5 +1106,10 @@
 	"market.confirmPayment": "Евидентирај го плаќањето",
 	"market.paid": "Плаќањето {number} од {total} е евидентирано",
 	"market.payments": "Плаќања",
-	"market.noPayments": "Сè уште нема плаќања."
+	"market.noPayments": "Сè уште нема плаќања.",
+	"market.filterByVendor": "Продавач",
+	"market.allVendorsFilter": "Сите продавачи",
+	"market.vendorsUnavailable": "Продавачите не можеа да се вчитаат.",
+	"market.vendorOrders": "Нарачки",
+	"market.vendorProducts": "Производи"
 }

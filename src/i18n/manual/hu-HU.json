@@ -1083,5 +1083,10 @@
 	"market.confirmPayment": "Kifizetés rögzítése",
 	"market.paid": "A(z) {number} kifizetés ({total}) rögzítve",
 	"market.payments": "Kifizetések",
-	"market.noPayments": "Még nincs kifizetés."
+	"market.noPayments": "Még nincs kifizetés.",
+	"market.filterByVendor": "Eladó",
+	"market.allVendorsFilter": "Minden eladó",
+	"market.vendorsUnavailable": "Az eladókat nem sikerült betölteni.",
+	"market.vendorOrders": "Rendelések",
+	"market.vendorProducts": "Termékek"
 }

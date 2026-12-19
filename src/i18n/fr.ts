@@ -1258,4 +1258,9 @@ export const fr: Messages = {
 	'market.paid': "Paiement {number} de {total} enregistré",
 	'market.payments': "Paiements",
 	'market.noPayments': "Aucun paiement pour l’instant.",
+	'market.filterByVendor': "Vendeur",
+	'market.allVendorsFilter': "Tous les vendeurs",
+	'market.vendorsUnavailable': "Les vendeurs n’ont pas pu être chargés.",
+	'market.vendorOrders': "Commandes",
+	'market.vendorProducts': "Produits",
 };

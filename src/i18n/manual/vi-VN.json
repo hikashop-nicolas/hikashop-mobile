@@ -1075,5 +1075,10 @@
 	"market.confirmPayment": "Ghi nhận khoản thanh toán",
 	"market.paid": "Đã ghi nhận khoản thanh toán {number} trị giá {total}",
 	"market.payments": "Các khoản thanh toán",
-	"market.noPayments": "Chưa có khoản thanh toán nào."
+	"market.noPayments": "Chưa có khoản thanh toán nào.",
+	"market.filterByVendor": "Người bán",
+	"market.allVendorsFilter": "Tất cả người bán",
+	"market.vendorsUnavailable": "Không thể tải danh sách người bán.",
+	"market.vendorOrders": "Đơn đặt hàng",
+	"market.vendorProducts": "Sản phẩm"
 }

@@ -82,6 +82,8 @@ export const messages: Partial<Messages> = {
 	'market.allVendors': "Alle",
 	'market.approved': "Genehmigt",
 	'market.payments': "Zahlungen",
+	'market.vendorOrders': "Bestellungen",
+	'market.vendorProducts': "Produkte",
 	'mass.clear': "Löschen",
 	'media.description': "Beschreibung",
 	'media.edit': "Bearbeiten",

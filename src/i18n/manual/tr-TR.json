@@ -1084,5 +1084,10 @@
 	"market.confirmPayment": "Ödemeyi kaydet",
 	"market.paid": "{number} numaralı {total} tutarındaki ödeme kaydedildi",
 	"market.payments": "Ödemeler",
-	"market.noPayments": "Henüz ödeme yok."
+	"market.noPayments": "Henüz ödeme yok.",
+	"market.filterByVendor": "Satıcı",
+	"market.allVendorsFilter": "Tüm satıcılar",
+	"market.vendorsUnavailable": "Satıcılar yüklenemedi.",
+	"market.vendorOrders": "Siparişler",
+	"market.vendorProducts": "Ürünler"
 }

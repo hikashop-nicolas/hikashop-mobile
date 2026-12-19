@@ -1094,5 +1094,10 @@
 	"market.confirmPayment": "यह भुगतान दर्ज करें",
 	"market.paid": "{total} का भुगतान {number} दर्ज किया गया",
 	"market.payments": "भुगतान",
-	"market.noPayments": "अभी तक कोई भुगतान नहीं।"
+	"market.noPayments": "अभी तक कोई भुगतान नहीं।",
+	"market.filterByVendor": "विक्रेता",
+	"market.allVendorsFilter": "सभी विक्रेता",
+	"market.vendorsUnavailable": "विक्रेता लोड नहीं हो सके।",
+	"market.vendorOrders": "ऑर्डर",
+	"market.vendorProducts": "उत्पाद"
 }

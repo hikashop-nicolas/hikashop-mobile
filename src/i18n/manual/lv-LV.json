@@ -1112,5 +1112,10 @@
 	"market.confirmPayment": "Reģistrēt maksājumu",
 	"market.paid": "Maksājums {number} ({total}) reģistrēts",
 	"market.payments": "Maksājumi",
-	"market.noPayments": "Vēl nav maksājumu."
+	"market.noPayments": "Vēl nav maksājumu.",
+	"market.filterByVendor": "Pārdevējs",
+	"market.allVendorsFilter": "Visi pārdevēji",
+	"market.vendorsUnavailable": "Pārdevējus neizdevās ielādēt.",
+	"market.vendorOrders": "Pasūtījumi",
+	"market.vendorProducts": "Preces"
 }

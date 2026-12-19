@@ -1227,5 +1227,10 @@
 	"market.confirmPayment": "Teken die betaling aan",
 	"market.paid": "Betaling {number} van {total} aangeteken",
 	"market.payments": "Betalings",
-	"market.noPayments": "Nog geen betalings nie."
+	"market.noPayments": "Nog geen betalings nie.",
+	"market.filterByVendor": "Verkoper",
+	"market.allVendorsFilter": "Alle verkopers",
+	"market.vendorsUnavailable": "Die verkopers kon nie gelaai word nie.",
+	"market.vendorOrders": "Bestellings",
+	"market.vendorProducts": "Produkte"
 }

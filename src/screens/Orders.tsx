@@ -3,6 +3,8 @@ import { useNavigate, NavLink } from 'react-router-dom';
 import { useStores } from '../app/store-context';
 import { usePaged } from '../app/use-paged';
 import { useSticky } from '../app/use-sticky';
+import { useVendorFilter } from '../app/vendor-filter';
+import { VendorFilterChips, VendorFilterPanel } from './VendorFilter';
 import { useI18n, tError } from '../i18n';
 import { ordersFilterKey } from '../core';
 import type { OrderSummary } from '../core';
@@ -29,23 +31,25 @@ export function Orders() {
 	// Kept while you step away to another tab, per store, the way the backend keeps its own.
 	const [status, setStatus] = useSticky(`orders.status.${storeId}`, '');
 	const [search, setSearch] = useSticky(`orders.search.${storeId}`, '');
-	const filterKey = ordersFilterKey(status, search);
+	const vendorFilter = useVendorFilter('orders');
+	const vendorId = vendorFilter.vendor.id;
+	const filterKey = ordersFilterKey(status, search) + (vendorId ? `|v${vendorId}` : '');
 	// The shop's own bulk operations over a picked set of rows.
 	const mass = useMassActions('order', filterKey);
 
 	const { items, total, fields, loading, error, hasMore, loadingMore, moreError, loadMore } = usePaged<OrderSummary>({
 		enabled: !!client && !!active,
 		read: () => cache.getOrders(storeId, filterKey),
-		fetch: (start) => client!.getOrders({ status: status || undefined, search: search || undefined, limit: PAGE, start }),
+		fetch: (start) => client!.getOrders({ status: status || undefined, search: search || undefined, vendor_id: vendorId || undefined, limit: PAGE, start }),
 		write: async (p) => { await cache.putOrders(storeId, filterKey, p); },
-		deps: [storeId, status, search, changed.version('orders')],
+		deps: [storeId, status, search, vendorId, changed.version('orders')],
 		debounceMs: search ? 300 : 0,
 	});
 
 
 	return (
 		<Screen
-			scrollResetKey={`${status}|${search}`}
+			scrollResetKey={`${status}|${search}|${vendorId}`}
 			title={t('orders.title')}
 			right={<NewButton onClick={() => setCreating(true)} />}
 		>
@@ -60,7 +64,9 @@ export function Orders() {
 						<option key={s.namekey} value={s.namekey}>{statusLabel(s.namekey)}</option>
 					))}
 				</select>
+				<VendorFilterChips f={vendorFilter} />
 			</div>
+			<VendorFilterPanel f={vendorFilter} />
 			<MassActionBar state={mass} />
 			{loading ? (
 				<div className="hk-center-col"><Spinner /></div>

@@ -1192,5 +1192,10 @@
 	"market.confirmPayment": "Regjistro pagesën",
 	"market.paid": "Pagesa {number} prej {total} u regjistrua",
 	"market.payments": "Pagesat",
-	"market.noPayments": "Ende asnjë pagesë."
+	"market.noPayments": "Ende asnjë pagesë.",
+	"market.filterByVendor": "Shitësi",
+	"market.allVendorsFilter": "Të gjithë shitësit",
+	"market.vendorsUnavailable": "Shitësit nuk mund të ngarkoheshin.",
+	"market.vendorOrders": "Porositë",
+	"market.vendorProducts": "Produktet"
 }

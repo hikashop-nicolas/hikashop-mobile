@@ -1124,5 +1124,10 @@
 	"market.confirmPayment": "Registruoti mokėjimą",
 	"market.paid": "Mokėjimas {number} ({total}) užregistruotas",
 	"market.payments": "Mokėjimai",
-	"market.noPayments": "Mokėjimų dar nėra."
+	"market.noPayments": "Mokėjimų dar nėra.",
+	"market.filterByVendor": "Pardavėjas",
+	"market.allVendorsFilter": "Visi pardavėjai",
+	"market.vendorsUnavailable": "Nepavyko įkelti pardavėjų.",
+	"market.vendorOrders": "Užsakymai",
+	"market.vendorProducts": "Prekės"
 }

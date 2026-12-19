@@ -1070,5 +1070,10 @@
 	"market.confirmPayment": "记录此付款",
 	"market.paid": "已记录付款 {number}，金额 {total}",
 	"market.payments": "付款记录",
-	"market.noPayments": "暂无付款。"
+	"market.noPayments": "暂无付款。",
+	"market.filterByVendor": "商家",
+	"market.allVendorsFilter": "全部商家",
+	"market.vendorsUnavailable": "无法加载商家。",
+	"market.vendorOrders": "订单",
+	"market.vendorProducts": "商品"
 }

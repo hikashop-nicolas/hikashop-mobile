@@ -1071,5 +1071,10 @@
 	"market.confirmPayment": "Zahlung erfassen",
 	"market.paid": "Zahlung {number} über {total} erfasst",
 	"market.payments": "Zahlungen",
-	"market.noPayments": "Noch keine Zahlungen."
+	"market.noPayments": "Noch keine Zahlungen.",
+	"market.filterByVendor": "Verkäufer",
+	"market.allVendorsFilter": "Alle Verkäufer",
+	"market.vendorsUnavailable": "Die Verkäufer konnten nicht geladen werden.",
+	"market.vendorOrders": "Bestellungen",
+	"market.vendorProducts": "Produkte"
 }

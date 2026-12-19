@@ -1069,5 +1069,10 @@
 	"market.confirmPayment": "支払いを記録する",
 	"market.paid": "支払い {number}（{total}）を記録しました",
 	"market.payments": "支払い",
-	"market.noPayments": "まだ支払いはありません。"
+	"market.noPayments": "まだ支払いはありません。",
+	"market.filterByVendor": "出店者",
+	"market.allVendorsFilter": "すべての出店者",
+	"market.vendorsUnavailable": "出店者を読み込めませんでした。",
+	"market.vendorOrders": "注文",
+	"market.vendorProducts": "商品"
 }

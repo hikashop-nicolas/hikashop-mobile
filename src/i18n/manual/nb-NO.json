@@ -1082,5 +1082,10 @@
 	"market.confirmPayment": "Registrer betalingen",
 	"market.paid": "Betaling {number} på {total} registrert",
 	"market.payments": "Betalinger",
-	"market.noPayments": "Ingen betalinger ennå."
+	"market.noPayments": "Ingen betalinger ennå.",
+	"market.filterByVendor": "Selger",
+	"market.allVendorsFilter": "Alle selgere",
+	"market.vendorsUnavailable": "Selgerne kunne ikke lastes inn.",
+	"market.vendorOrders": "Ordre",
+	"market.vendorProducts": "Produkter"
 }

@@ -1138,5 +1138,10 @@
 	"market.confirmPayment": "Zabeleži plačilo",
 	"market.paid": "Plačilo {number} v znesku {total} zabeleženo",
 	"market.payments": "Plačila",
-	"market.noPayments": "Še ni plačil."
+	"market.noPayments": "Še ni plačil.",
+	"market.filterByVendor": "Prodajalec",
+	"market.allVendorsFilter": "Vsi prodajalci",
+	"market.vendorsUnavailable": "Prodajalcev ni bilo mogoče naložiti.",
+	"market.vendorOrders": "Naročila",
+	"market.vendorProducts": "Izdelki"
 }

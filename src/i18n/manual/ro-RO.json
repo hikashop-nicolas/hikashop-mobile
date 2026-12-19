@@ -1111,5 +1111,10 @@
 	"market.confirmPayment": "Înregistrează plata",
 	"market.paid": "Plata {number} de {total} a fost înregistrată",
 	"market.payments": "Plăți",
-	"market.noPayments": "Nicio plată încă."
+	"market.noPayments": "Nicio plată încă.",
+	"market.filterByVendor": "Vânzător",
+	"market.allVendorsFilter": "Toți vânzătorii",
+	"market.vendorsUnavailable": "Vânzătorii nu au putut fi încărcați.",
+	"market.vendorOrders": "Comenzi",
+	"market.vendorProducts": "Produse"
 }

@@ -1070,5 +1070,10 @@
 	"market.confirmPayment": "บันทึกการจ่ายเงินนี้",
 	"market.paid": "บันทึกการจ่ายเงิน {number} จำนวน {total} แล้ว",
 	"market.payments": "การจ่ายเงิน",
-	"market.noPayments": "ยังไม่มีการจ่ายเงิน"
+	"market.noPayments": "ยังไม่มีการจ่ายเงิน",
+	"market.filterByVendor": "ผู้ขาย",
+	"market.allVendorsFilter": "ผู้ขายทั้งหมด",
+	"market.vendorsUnavailable": "ไม่สามารถโหลดผู้ขายได้",
+	"market.vendorOrders": "คำสั่งซื้อ",
+	"market.vendorProducts": "สินค้า"
 }

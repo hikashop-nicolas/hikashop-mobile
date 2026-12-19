@@ -1264,4 +1264,9 @@ export const en: Messages = {
 	'market.paid': "Payment {number} of {total} recorded",
 	'market.payments': "Payments",
 	'market.noPayments': "No payment yet.",
+	'market.filterByVendor': "Vendor",
+	'market.allVendorsFilter': "All vendors",
+	'market.vendorsUnavailable': "The vendors could not be loaded.",
+	'market.vendorOrders': "Orders",
+	'market.vendorProducts': "Products",
 };

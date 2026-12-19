@@ -1184,5 +1184,10 @@
 	"market.confirmPayment": "지급 기록하기",
 	"market.paid": "지급 {number}({total}) 기록됨",
 	"market.payments": "지급 내역",
-	"market.noPayments": "아직 지급 내역이 없습니다."
+	"market.noPayments": "아직 지급 내역이 없습니다.",
+	"market.filterByVendor": "판매자",
+	"market.allVendorsFilter": "모든 판매자",
+	"market.vendorsUnavailable": "판매자를 불러올 수 없습니다.",
+	"market.vendorOrders": "주문",
+	"market.vendorProducts": "상품"
 }

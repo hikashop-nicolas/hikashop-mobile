@@ -3,6 +3,8 @@ import { useNavigate, NavLink } from 'react-router-dom';
 import { useStores } from '../app/store-context';
 import { usePaged } from '../app/use-paged';
 import { useSticky } from '../app/use-sticky';
+import { useVendorFilter } from '../app/vendor-filter';
+import { VendorFilterChips, VendorFilterPanel } from './VendorFilter';
 import { useMassActions } from '../app/use-massactions';
 import { MassActionBar, PickBox } from './MassActionBar';
 import { useT, tError } from '../i18n';
@@ -36,7 +38,9 @@ export function Products() {
 	// Kept while you step away to another tab, per store: a category id means nothing elsewhere.
 	const [search, setSearch] = useSticky(`products.search.${storeId}`, '');
 	const [categoryId, setCategoryId] = useSticky(`products.category.${storeId}`, 0);
-	const filterKey = `${ordersFilterKey('', search)}|c${categoryId}`;
+	const vendorFilter = useVendorFilter('products');
+	const vendorId = vendorFilter.vendor.id;
+	const filterKey = `${ordersFilterKey('', search)}|c${categoryId}${vendorId ? `|v${vendorId}` : ''}`;
 
 	async function create() {
 		if (!client || creating) return;
@@ -72,9 +76,9 @@ export function Products() {
 	const { items, total, fields, loading, error, hasMore, loadingMore, moreError, loadMore } = usePaged<ProductSummary>({
 		enabled: !!client && !!active,
 		read: () => cache.getProducts(storeId, filterKey),
-		fetch: (start) => client!.getProducts({ search: search || undefined, category_id: categoryId || undefined, limit: PAGE, start }),
+		fetch: (start) => client!.getProducts({ search: search || undefined, category_id: categoryId || undefined, vendor_id: vendorId || undefined, limit: PAGE, start }),
 		write: async (p) => { await cache.putProducts(storeId, filterKey, p); },
-		deps: [storeId, search, categoryId, changed.version('products')],
+		deps: [storeId, search, categoryId, vendorId, changed.version('products')],
 		debounceMs: search ? 300 : 0,
 	});
 
@@ -99,7 +103,7 @@ export function Products() {
 		>
 			<Search value={search} onChange={setSearch} placeholder={t('products.search')} />
 			<div className="hk-filter-bar">
-				<button type="button" className={`hk-chip${categoryId ? ' hk-on' : ''}`} onClick={() => setShowFilter((v) => !v)}>
+				<button type="button" className={`hk-chip${categoryId ? ' hk-on' : ''}`} onClick={() => { setShowFilter((v) => !v); vendorFilter.setOpen(() => false); }}>
 					{activeCategoryName || t('products.filterByCategory')}
 					<Icon name="chevron" size={14} className={showFilter ? 'hk-rot90' : ''} />
 				</button>
@@ -108,7 +112,9 @@ export function Products() {
 						{t('products.allCategories')} <Icon name="close" size={13} />
 					</button>
 				)}
+				<VendorFilterChips f={vendorFilter} onToggle={() => setShowFilter(false)} />
 			</div>
+			<VendorFilterPanel f={vendorFilter} />
 			{createErr && <div className="hk-error-note">{createErr}</div>}
 			<MassActionBar state={mass} />
 			{showFilter && (

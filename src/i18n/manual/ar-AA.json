@@ -1194,5 +1194,10 @@
 	"market.confirmPayment": "تسجيل الدفعة",
 	"market.paid": "تم تسجيل الدفعة {number} بقيمة {total}",
 	"market.payments": "الدفعات",
-	"market.noPayments": "لا توجد دفعات بعد."
+	"market.noPayments": "لا توجد دفعات بعد.",
+	"market.filterByVendor": "البائع",
+	"market.allVendorsFilter": "كل البائعين",
+	"market.vendorsUnavailable": "تعذّر تحميل البائعين.",
+	"market.vendorOrders": "الطلبات",
+	"market.vendorProducts": "المنتوجات"
 }

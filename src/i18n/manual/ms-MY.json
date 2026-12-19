@@ -1072,5 +1072,10 @@
 	"market.confirmPayment": "Rekod bayaran ini",
 	"market.paid": "Bayaran {number} sebanyak {total} direkodkan",
 	"market.payments": "Bayaran",
-	"market.noPayments": "Belum ada bayaran."
+	"market.noPayments": "Belum ada bayaran.",
+	"market.filterByVendor": "Penjual",
+	"market.allVendorsFilter": "Semua penjual",
+	"market.vendorsUnavailable": "Penjual tidak dapat dimuatkan.",
+	"market.vendorOrders": "Pesanan",
+	"market.vendorProducts": "Produk"
 }

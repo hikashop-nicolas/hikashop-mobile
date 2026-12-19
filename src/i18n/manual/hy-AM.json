@@ -1216,5 +1216,10 @@
 	"market.confirmPayment": "Գրանցել վճարումը",
 	"market.paid": "{number} վճարումը ({total}) գրանցված է",
 	"market.payments": "Վճարումներ",
-	"market.noPayments": "Վճարումներ դեռ չկան։"
+	"market.noPayments": "Վճարումներ դեռ չկան։",
+	"market.filterByVendor": "Վաճառող",
+	"market.allVendorsFilter": "Բոլոր վաճառողները",
+	"market.vendorsUnavailable": "Չհաջողվեց բեռնել վաճառողներին։",
+	"market.vendorOrders": "Պատվերներ",
+	"market.vendorProducts": "Ապրանքներ"
 }

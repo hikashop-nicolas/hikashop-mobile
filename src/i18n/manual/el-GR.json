@@ -1083,5 +1083,10 @@
 	"market.confirmPayment": "Καταχώριση της πληρωμής",
 	"market.paid": "Η πληρωμή {number} ύψους {total} καταχωρίστηκε",
 	"market.payments": "Πληρωμές",
-	"market.noPayments": "Καμία πληρωμή ακόμα."
+	"market.noPayments": "Καμία πληρωμή ακόμα.",
+	"market.filterByVendor": "Πωλητής",
+	"market.allVendorsFilter": "Όλοι οι πωλητές",
+	"market.vendorsUnavailable": "Δεν ήταν δυνατή η φόρτωση των πωλητών.",
+	"market.vendorOrders": "Παραγγελίες",
+	"market.vendorProducts": "Προϊόντα"
 }

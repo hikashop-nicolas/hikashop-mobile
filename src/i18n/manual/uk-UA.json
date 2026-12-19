@@ -1154,5 +1154,10 @@
 	"market.confirmPayment": "Записати виплату",
 	"market.paid": "Виплату {number} на {total} записано",
 	"market.payments": "Виплати",
-	"market.noPayments": "Виплат поки немає."
+	"market.noPayments": "Виплат поки немає.",
+	"market.filterByVendor": "Продавець",
+	"market.allVendorsFilter": "Усі продавці",
+	"market.vendorsUnavailable": "Не вдалося завантажити продавців.",
+	"market.vendorOrders": "Замовлення",
+	"market.vendorProducts": "Товари"
 }

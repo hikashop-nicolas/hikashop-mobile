@@ -1090,5 +1090,10 @@
 	"market.confirmPayment": "Registar o pagamento",
 	"market.paid": "Pagamento {number} de {total} registado",
 	"market.payments": "Pagamentos",
-	"market.noPayments": "Ainda sem pagamentos."
+	"market.noPayments": "Ainda sem pagamentos.",
+	"market.filterByVendor": "Vendedor",
+	"market.allVendorsFilter": "Todos os vendedores",
+	"market.vendorsUnavailable": "Não foi possível carregar os vendedores.",
+	"market.vendorOrders": "Encomendas",
+	"market.vendorProducts": "Produtos"
 }

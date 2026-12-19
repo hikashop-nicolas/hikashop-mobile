@@ -1156,5 +1156,10 @@
 	"market.confirmPayment": "Евидентирај исплату",
 	"market.paid": "Исплата {number} од {total} евидентирана",
 	"market.payments": "Исплате",
-	"market.noPayments": "Још нема исплата."
+	"market.noPayments": "Још нема исплата.",
+	"market.filterByVendor": "Продавац",
+	"market.allVendorsFilter": "Сви продавци",
+	"market.vendorsUnavailable": "Продавци нису могли да се учитају.",
+	"market.vendorOrders": "Наруџбине",
+	"market.vendorProducts": "Производи"
 }

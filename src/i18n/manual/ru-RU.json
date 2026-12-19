@@ -1138,5 +1138,10 @@
 	"market.confirmPayment": "Записать выплату",
 	"market.paid": "Выплата {number} на {total} записана",
 	"market.payments": "Выплаты",
-	"market.noPayments": "Выплат пока нет."
+	"market.noPayments": "Выплат пока нет.",
+	"market.filterByVendor": "Продавец",
+	"market.allVendorsFilter": "Все продавцы",
+	"market.vendorsUnavailable": "Не удалось загрузить продавцов.",
+	"market.vendorOrders": "Заказы",
+	"market.vendorProducts": "Товары"
 }

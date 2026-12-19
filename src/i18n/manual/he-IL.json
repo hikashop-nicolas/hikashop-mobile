@@ -1120,5 +1120,10 @@
 	"market.confirmPayment": "רישום התשלום",
 	"market.paid": "תשלום {number} על סך {total} נרשם",
 	"market.payments": "תשלומים",
-	"market.noPayments": "אין תשלומים עדיין."
+	"market.noPayments": "אין תשלומים עדיין.",
+	"market.filterByVendor": "מוכר",
+	"market.allVendorsFilter": "כל המוכרים",
+	"market.vendorsUnavailable": "לא ניתן היה לטעון את המוכרים.",
+	"market.vendorOrders": "הזמנות",
+	"market.vendorProducts": "מוצרים"
 }

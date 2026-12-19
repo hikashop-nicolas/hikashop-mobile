@@ -1082,6 +1082,8 @@ export interface MarketVendor {
 	created: number;
 	image: string;
 	due: MarketDue[];
+	// what a payment would be, every currency converted to the vendor's (HikaMarket 6.1.2)
+	total?: { value: number; text: string };
 }
 export interface MarketPayment { id: number; number: string; date: number; status: string; status_text: string; total_text: string }
 export interface MarketVendorDetail extends MarketVendor {

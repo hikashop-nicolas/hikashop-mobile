@@ -8,6 +8,7 @@ import type { MarketVendorDetail } from '../core';
 import { Screen, Spinner, Button, Icon, Modal } from '../ui';
 import { fmtDate } from '../app/utils';
 import { useMarketManage } from '../app/market';
+import { visibleTabs } from '../app/tabs';
 
 function errorCode(e: unknown): string {
 	return e instanceof ApiError ? e.code : 'generic';
@@ -16,7 +17,8 @@ function errorCode(e: unknown): string {
 // One vendor of the marketplace: what is owed to it, recording its payment, and its last payments.
 export function MarketVendorScreen() {
 	const { id } = useParams();
-	const { client } = useStores();
+	const { client, active } = useStores();
+	const tabs = new Set(visibleTabs(active).map((d) => d.key));
 	const { t, locale } = useI18n();
 	const nav = useNavigate();
 	const changed = useDataChanged();
@@ -40,7 +42,8 @@ export function MarketVendorScreen() {
 	}, [client, vendorId]);
 
 	// the shop pays only when, all currencies together, the market owes the vendor
-	const owed = (v?.due ?? []).reduce((sum, d) => sum + d.value, 0);
+	const owed = v?.total ? v.total.value : (v?.due ?? []).reduce((sum, d) => sum + d.value, 0);
+	const listing = (path: string) => nav(`${path}?${new URLSearchParams({ vendor: String(vendorId), vendorName: v?.name ?? '' })}`);
 
 	async function act(run: () => Promise<MarketVendorDetail>, after?: (d: MarketVendorDetail) => void) {
 		if (busy) return;
@@ -87,11 +90,13 @@ export function MarketVendorScreen() {
 							</div>
 							{!v.published && <span className="hk-status hk-status--warn">{t('market.waitingApproval')}</span>}
 						</div>
-						{manage && !v.published && (
-							<div className="hk-btn-row">
+						<div className="hk-btn-row">
+							{manage && !v.published && (
 								<Button size="sm" variant="pri" disabled={busy} onClick={() => void act(() => client!.publishMarketVendor(vendorId))}><Icon name="check" size={15} /> {t('market.publish')}</Button>
-							</div>
-						)}
+							)}
+							{tabs.has('orders') && <Button size="sm" onClick={() => listing('/orders')}><Icon name="orders" size={15} /> {t('market.vendorOrders')}</Button>}
+							{tabs.has('products') && <Button size="sm" onClick={() => listing('/products')}><Icon name="products" size={15} /> {t('market.vendorProducts')}</Button>}
+						</div>
 					</div>
 
 					<div className="hk-card hk-card--pad hk-form">
@@ -134,7 +139,7 @@ export function MarketVendorScreen() {
 						<Button variant="pri" disabled={busy} onClick={() => void pay()}>{t('market.confirmPayment')}</Button>
 					</>}>
 					<div className="hk-form">
-						<p>{t('market.payQuestion', { vendor: v.name, total: v.due.map((d) => d.text).join(' + ') })}</p>
+						<p>{t('market.payQuestion', { vendor: v.name, total: v.total?.text || v.due.map((d) => d.text).join(' + ') })}</p>
 						<p className="hk-row-sub">{t('market.payHint')}</p>
 						<label className="hk-check">
 							<input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} />

@@ -1077,5 +1077,10 @@
 	"market.confirmPayment": "Betaling vastleggen",
 	"market.paid": "Betaling {number} van {total} vastgelegd",
 	"market.payments": "Betalingen",
-	"market.noPayments": "Nog geen betalingen."
+	"market.noPayments": "Nog geen betalingen.",
+	"market.filterByVendor": "Verkoper",
+	"market.allVendorsFilter": "Alle verkopers",
+	"market.vendorsUnavailable": "De verkopers konden niet worden geladen.",
+	"market.vendorOrders": "Bestellingen",
+	"market.vendorProducts": "Producten"
 }

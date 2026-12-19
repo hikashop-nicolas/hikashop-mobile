@@ -1123,5 +1123,10 @@
 	"market.confirmPayment": "Zaznamenat platbu",
 	"market.paid": "Platba {number} na {total} zaznamenána",
 	"market.payments": "Platby",
-	"market.noPayments": "Zatím žádné platby."
+	"market.noPayments": "Zatím žádné platby.",
+	"market.filterByVendor": "Prodejce",
+	"market.allVendorsFilter": "Všichni prodejci",
+	"market.vendorsUnavailable": "Prodejce se nepodařilo načíst.",
+	"market.vendorOrders": "Objednávky",
+	"market.vendorProducts": "Zboží"
 }

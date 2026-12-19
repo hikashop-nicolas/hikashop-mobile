@@ -1084,5 +1084,10 @@
 	"market.confirmPayment": "ثبت این پرداخت",
 	"market.paid": "پرداخت {number} به مبلغ {total} ثبت شد",
 	"market.payments": "پرداخت‌ها",
-	"market.noPayments": "هنوز پرداختی نیست."
+	"market.noPayments": "هنوز پرداختی نیست.",
+	"market.filterByVendor": "فروشنده",
+	"market.allVendorsFilter": "همه فروشندگان",
+	"market.vendorsUnavailable": "فروشندگان بارگیری نشدند.",
+	"market.vendorOrders": "سفارشات",
+	"market.vendorProducts": "محصولات"
 }

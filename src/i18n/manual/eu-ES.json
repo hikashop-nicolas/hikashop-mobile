@@ -1119,5 +1119,10 @@
 	"market.confirmPayment": "Erregistratu ordainketa",
 	"market.paid": "{number} ordainketa erregistratuta ({total})",
 	"market.payments": "Ordainketak",
-	"market.noPayments": "Oraindik ez dago ordainketarik."
+	"market.noPayments": "Oraindik ez dago ordainketarik.",
+	"market.filterByVendor": "Saltzailea",
+	"market.allVendorsFilter": "Saltzaile guztiak",
+	"market.vendorsUnavailable": "Ezin izan dira saltzaileak kargatu.",
+	"market.vendorOrders": "Erosketak",
+	"market.vendorProducts": "Produktuak"
 }

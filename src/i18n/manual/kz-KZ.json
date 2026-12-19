@@ -1111,5 +1111,10 @@
 	"market.confirmPayment": "Төлемді тіркеу",
 	"market.paid": "{total} сомасындағы {number} төлемі тіркелді",
 	"market.payments": "Төлемдер",
-	"market.noPayments": "Әзірге төлем жоқ."
+	"market.noPayments": "Әзірге төлем жоқ.",
+	"market.filterByVendor": "Сатушы",
+	"market.allVendorsFilter": "Барлық сатушылар",
+	"market.vendorsUnavailable": "Сатушыларды жүктеу мүмкін болмады.",
+	"market.vendorOrders": "Тапсырыстар",
+	"market.vendorProducts": "Тауарлар"
 }

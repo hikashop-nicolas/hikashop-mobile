@@ -1105,5 +1105,10 @@
 	"market.confirmPayment": "Записване на плащането",
 	"market.paid": "Плащане {number} на стойност {total} е записано",
 	"market.payments": "Плащания",
-	"market.noPayments": "Все още няма плащания."
+	"market.noPayments": "Все още няма плащания.",
+	"market.filterByVendor": "Търговец",
+	"market.allVendorsFilter": "Всички търговци",
+	"market.vendorsUnavailable": "Търговците не можаха да бъдат заредени.",
+	"market.vendorOrders": "Поръчки",
+	"market.vendorProducts": "Продукти"
 }

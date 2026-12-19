@@ -47,6 +47,7 @@ export interface OrderFilters {
 	limit?: number;
 	status?: string;
 	search?: string;
+	vendor_id?: number;
 }
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
@@ -522,7 +523,7 @@ export class ApiClient {
 	}
 
 	async getOrders(filters: OrderFilters = {}): Promise<Paginated<OrderSummary>> {
-		const query: Query = { start: filters.start, limit: filters.limit, status: filters.status, search: filters.search };
+		const query: Query = { start: filters.start, limit: filters.limit, status: filters.status, search: filters.search, vendor_id: filters.vendor_id };
 		const { data, meta } = await this.request<OrderSummary[]>('GET', 'orders', { query });
 		return {
 			items: data || [],
@@ -660,8 +661,8 @@ export class ApiClient {
 		return (await this.request<DashboardStats>('GET', 'stats/dashboard', { query: { range } })).data;
 	}
 
-	async getProducts(filters: { start?: number; limit?: number; search?: string; category_id?: number; ids?: number[] } = {}): Promise<Paginated<ProductSummary>> {
-		const query: Query = { start: filters.start, limit: filters.limit, search: filters.search, category_id: filters.category_id, ids: filters.ids?.join(',') };
+	async getProducts(filters: { start?: number; limit?: number; search?: string; category_id?: number; ids?: number[]; vendor_id?: number } = {}): Promise<Paginated<ProductSummary>> {
+		const query: Query = { start: filters.start, limit: filters.limit, search: filters.search, category_id: filters.category_id, ids: filters.ids?.join(','), vendor_id: filters.vendor_id };
 		const { data, meta } = await this.request<ProductSummary[]>('GET', 'products', { query });
 		return {
 			items: data || [],

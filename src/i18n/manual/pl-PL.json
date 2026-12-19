@@ -1137,5 +1137,10 @@
 	"market.confirmPayment": "Zarejestruj płatność",
 	"market.paid": "Zarejestrowano płatność {number} na {total}",
 	"market.payments": "Płatności",
-	"market.noPayments": "Brak płatności."
+	"market.noPayments": "Brak płatności.",
+	"market.filterByVendor": "Sprzedawca",
+	"market.allVendorsFilter": "Wszyscy sprzedawcy",
+	"market.vendorsUnavailable": "Nie udało się wczytać sprzedawców.",
+	"market.vendorOrders": "Zamówienia",
+	"market.vendorProducts": "Produkty"
 }

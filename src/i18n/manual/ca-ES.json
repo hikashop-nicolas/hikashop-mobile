@@ -1138,5 +1138,10 @@
 	"market.confirmPayment": "Registra el pagament",
 	"market.paid": "Pagament {number} de {total} registrat",
 	"market.payments": "Pagaments",
-	"market.noPayments": "Encara no hi ha cap pagament."
+	"market.noPayments": "Encara no hi ha cap pagament.",
+	"market.filterByVendor": "Venedor",
+	"market.allVendorsFilter": "Tots els venedors",
+	"market.vendorsUnavailable": "No s'han pogut carregar els venedors.",
+	"market.vendorOrders": "Comandes",
+	"market.vendorProducts": "Productes"
 }

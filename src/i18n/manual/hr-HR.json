@@ -1112,5 +1112,10 @@
 	"market.confirmPayment": "Evidentiraj isplatu",
 	"market.paid": "Isplata {number} od {total} evidentirana",
 	"market.payments": "Isplate",
-	"market.noPayments": "Još nema isplata."
+	"market.noPayments": "Još nema isplata.",
+	"market.filterByVendor": "Prodavatelj",
+	"market.allVendorsFilter": "Svi prodavatelji",
+	"market.vendorsUnavailable": "Prodavatelji se nisu mogli učitati.",
+	"market.vendorOrders": "Narudžbe",
+	"market.vendorProducts": "Proizvodi"
 }

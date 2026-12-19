@@ -1082,5 +1082,10 @@
 	"market.confirmPayment": "Registrera betalningen",
 	"market.paid": "Betalning {number} på {total} registrerad",
 	"market.payments": "Betalningar",
-	"market.noPayments": "Inga betalningar än."
+	"market.noPayments": "Inga betalningar än.",
+	"market.filterByVendor": "Säljare",
+	"market.allVendorsFilter": "Alla säljare",
+	"market.vendorsUnavailable": "Säljarna kunde inte läsas in.",
+	"market.vendorOrders": "Beställningar",
+	"market.vendorProducts": "Produkter"
 }
