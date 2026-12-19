@@ -14,7 +14,7 @@ import type {
 	PushKey, PushInbox,
 	AuctionItem, AuctionDetail, AuctionApproval, ApprovalStatus,
 	SerialPack, SerialItem, SerialDetail, SerialScan,
-	MarketApprovals, MarketWaitingProduct, MarketVendor, MarketVendorDetail, VendorProfile,
+	MarketApprovals, MarketWaitingProduct, MarketVendor, MarketVendorDetail, VendorProfile, VendorEarnings,
 	PushSubscriptionBody,
 	CounterLists, CounterFound, CounterAnswer, Piece, PieceState,
 } from './models';
@@ -732,6 +732,15 @@ export class ApiClient {
 
 	async saveVendorProfile(patch: Partial<Pick<VendorProfile, 'name' | 'description' | 'terms'>>): Promise<VendorProfile> {
 		return (await this.request<VendorProfile>('PUT', 'market/vendor', { body: patch })).data;
+	}
+
+	// HikaMarket, a vendor's device: what the market owes it, and asking to be paid.
+	async getVendorEarnings(): Promise<VendorEarnings> {
+		return (await this.request<VendorEarnings>('GET', 'market/earnings')).data;
+	}
+
+	async requestVendorPayment(): Promise<VendorEarnings> {
+		return (await this.request<VendorEarnings>('POST', 'market/earnings/request')).data;
 	}
 
 	async getMarketVendor(id: number): Promise<MarketVendorDetail> {

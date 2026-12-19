@@ -1207,5 +1207,14 @@
 	"vendor.readOnly": "Llogaria juaj nuk mund të ndryshojë profilin e shitësit.",
 	"vendor.unpublished": "Ende i papublikuar",
 	"vendor.nameRequired": "Emri është i detyrueshëm.",
-	"customers.vendorReadOnly": "Llogaria juaj nuk mund ta ndryshojë këtë klient."
+	"customers.vendorReadOnly": "Llogaria juaj nuk mund ta ndryshojë këtë klient.",
+	"vendor.earnings": "Fitimet",
+	"vendor.owed": "Detyrimi ndaj jush",
+	"vendor.unpaidOrders": "Porosi ende të papaguara: {count}",
+	"vendor.requestPayment": "Kërko pagesën",
+	"vendor.requestSent": "Kërkesa juaj për pagesë u dërgua.",
+	"vendor.requestMin": "Mund të kërkoni pagesë kur t'ju detyrohen më shumë se {amount}.",
+	"error.nothing_due": "Nuk ju detyrohet mjaftueshëm për të kërkuar pagesë.",
+	"error.mail_failed": "Kërkesa nuk mund të dërgohej. Provoni përsëri më vonë.",
+	"error.order_paid": "Kjo porosi ju është paguar tashmë, prandaj statusi i saj nuk mund të ndryshojë kështu."
 }

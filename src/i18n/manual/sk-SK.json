@@ -1140,5 +1140,14 @@
 	"vendor.readOnly": "Váš účet nemôže meniť profil predajcu.",
 	"vendor.unpublished": "Zatiaľ nezverejnené",
 	"vendor.nameRequired": "Názov je povinný.",
-	"customers.vendorReadOnly": "Váš účet nemôže meniť tohto zákazníka."
+	"customers.vendorReadOnly": "Váš účet nemôže meniť tohto zákazníka.",
+	"vendor.earnings": "Zárobky",
+	"vendor.owed": "Dlžná suma",
+	"vendor.unpaidOrders": "Zatiaľ nezaplatené objednávky: {count}",
+	"vendor.requestPayment": "Požiadať o platbu",
+	"vendor.requestSent": "Vaša žiadosť o platbu bola odoslaná.",
+	"vendor.requestMin": "O platbu môžete požiadať, keď vám bude dlžných viac ako {amount}.",
+	"error.nothing_due": "Nie je vám dlžné dosť na to, aby ste požiadali o platbu.",
+	"error.mail_failed": "Žiadosť sa nepodarilo odoslať. Skúste to neskôr.",
+	"error.order_paid": "Táto objednávka vám už bola zaplatená, preto sa jej stav nemôže takto zmeniť."
 }

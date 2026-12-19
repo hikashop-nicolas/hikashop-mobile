@@ -1152,5 +1152,14 @@
 	"vendor.readOnly": "Twoje konto nie może zmieniać profilu sprzedawcy.",
 	"vendor.unpublished": "Jeszcze nie opublikowano",
 	"vendor.nameRequired": "Nazwa jest wymagana.",
-	"customers.vendorReadOnly": "Twoje konto nie może zmieniać tego klienta."
+	"customers.vendorReadOnly": "Twoje konto nie może zmieniać tego klienta.",
+	"vendor.earnings": "Zarobki",
+	"vendor.owed": "Należne Ci",
+	"vendor.unpaidOrders": "Jeszcze nieopłacone zamówienia: {count}",
+	"vendor.requestPayment": "Poproś o wypłatę",
+	"vendor.requestSent": "Twoja prośba o wypłatę została wysłana.",
+	"vendor.requestMin": "O wypłatę możesz poprosić, gdy będzie Ci należne więcej niż {amount}.",
+	"error.nothing_due": "Należna Ci kwota jest zbyt niska, by poprosić o wypłatę.",
+	"error.mail_failed": "Nie udało się wysłać prośby. Spróbuj ponownie później.",
+	"error.order_paid": "To zamówienie zostało Ci już opłacone, więc jego status nie może się tak zmienić."
 }

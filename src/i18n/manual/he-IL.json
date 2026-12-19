@@ -1135,5 +1135,14 @@
 	"vendor.readOnly": "החשבון שלך אינו יכול לשנות את פרופיל המוכר.",
 	"vendor.unpublished": "טרם פורסם",
 	"vendor.nameRequired": "נדרש שם.",
-	"customers.vendorReadOnly": "החשבון שלך אינו יכול לשנות לקוח זה."
+	"customers.vendorReadOnly": "החשבון שלך אינו יכול לשנות לקוח זה.",
+	"vendor.earnings": "רווחים",
+	"vendor.owed": "חייבים לך",
+	"vendor.unpaidOrders": "הזמנות שעדיין לא שולמו: {count}",
+	"vendor.requestPayment": "בקש תשלום",
+	"vendor.requestSent": "בקשת התשלום שלך נשלחה.",
+	"vendor.requestMin": "תוכל לבקש תשלום כשחייבים לך יותר מ-{amount}.",
+	"error.nothing_due": "לא חייבים לך מספיק כדי לבקש תשלום.",
+	"error.mail_failed": "לא ניתן היה לשלוח את הבקשה. נסה שוב מאוחר יותר.",
+	"error.order_paid": "הזמנה זו כבר שולמה לך, ולכן הסטטוס שלה לא יכול להשתנות כך."
 }

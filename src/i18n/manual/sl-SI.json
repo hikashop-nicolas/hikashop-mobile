@@ -1153,5 +1153,14 @@
 	"vendor.readOnly": "Vaš račun ne more spreminjati profila prodajalca.",
 	"vendor.unpublished": "Še ni objavljeno",
 	"vendor.nameRequired": "Ime je obvezno.",
-	"customers.vendorReadOnly": "Vaš račun ne more spreminjati te stranke."
+	"customers.vendorReadOnly": "Vaš račun ne more spreminjati te stranke.",
+	"vendor.earnings": "Zaslužek",
+	"vendor.owed": "Dolgovano vam",
+	"vendor.unpaidOrders": "Še neplačana naročila: {count}",
+	"vendor.requestPayment": "Zahtevaj plačilo",
+	"vendor.requestSent": "Vaša zahteva za plačilo je bila poslana.",
+	"vendor.requestMin": "Plačilo lahko zahtevate, ko vam bo dolgovanih več kot {amount}.",
+	"error.nothing_due": "Ni vam dolgovano dovolj, da bi zahtevali plačilo.",
+	"error.mail_failed": "Zahteve ni bilo mogoče poslati. Poskusite znova pozneje.",
+	"error.order_paid": "To naročilo vam je že plačano, zato se njegovo stanje ne more tako spremeniti."
 }

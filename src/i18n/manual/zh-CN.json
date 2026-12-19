@@ -1085,5 +1085,14 @@
 	"vendor.readOnly": "您的账户无权更改卖家资料。",
 	"vendor.unpublished": "尚未发布",
 	"vendor.nameRequired": "名称为必填项。",
-	"customers.vendorReadOnly": "您的账户无权更改此客户。"
+	"customers.vendorReadOnly": "您的账户无权更改此客户。",
+	"vendor.earnings": "收入",
+	"vendor.owed": "应付给您",
+	"vendor.unpaidOrders": "尚未付款的订单：{count}",
+	"vendor.requestPayment": "申请付款",
+	"vendor.requestSent": "您的付款申请已发送。",
+	"vendor.requestMin": "应付给您的金额超过 {amount} 后即可申请付款。",
+	"error.nothing_due": "应付给您的金额不足以申请付款。",
+	"error.mail_failed": "无法发送申请。请稍后再试。",
+	"error.order_paid": "此订单已付款给您，因此其状态不能这样更改。"
 }

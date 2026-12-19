@@ -27,7 +27,7 @@ export interface SiteInfo {
 	// booking_*: the Booking plugin, absent without it.
 	// tables: ordering at the table (the Restaurant plugin), whose bills the till pays
 	// vendor: the HikaMarket vendor this device works for (a vendor's device), with whether it may edit its profile
-	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; serial?: boolean; market?: boolean; vendor?: { id: number; name: string; profile?: boolean; customer_fields?: string[] }; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
+	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; serial?: boolean; market?: boolean; vendor?: VendorCapability; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
 	// What HikaShop's access levels allow this operator, by kind of record ('product', 'order',
 	// 'category', 'discount', 'user', 'dashboard', ...). Absent on an older connector, which is
 	// read as "allowed": the shop is the one that enforces this, the app only avoids offering
@@ -240,6 +240,10 @@ export interface OrderDetail {
 	shipments?: OrderShipments | null;
 	// What the shop's plugins say of the order.
 	sections?: PluginSection[];
+	// HikaMarket, a vendor's device: the statuses a sub-order already paid to the vendor may move
+	// between (null: any), and which of its addresses the vendor may edit.
+	status_choices?: string[] | null;
+	address_edit?: { billing: boolean; shipping: boolean };
 }
 
 // A parcel's lines, and the lines still to ship: an order line (items.id) and how many of it.
@@ -595,6 +599,8 @@ export interface ProductField {
 	allowed_extensions: string;
 	date_format: string;
 	datepicker?: DatepickerConfig;
+	// HikaMarket, a vendor's device: false on an order field the vendor may only read.
+	editable?: boolean;
 }
 
 // Advanced date-picker (plg.datepickerfield) constraints, mirrored from the field's
@@ -932,6 +938,20 @@ export interface Store {
 	// What this device's key may do ('read', 'write', 'pos'); absent on a record paired before.
 	scopes?: Scope[];
 	createdAt: number;
+}
+
+// HikaMarket: what /site tells a vendor's device of its vendor and rights.
+export interface VendorCapability { id: number; name: string; profile?: boolean; customer_fields?: string[]; earnings?: boolean }
+
+// HikaMarket: what the market owes the vendor and its payments (GET market/earnings).
+export interface VendorEarnings {
+	owed: { value: number; text: string; currency_id: number; count: number };
+	min: { value: number; text: string };
+	may_request: boolean;
+	can_request: boolean;
+	requested: boolean;
+	// null when the vendor's rights do not show its payments
+	payments: MarketPayment[] | null;
 }
 
 // HikaMarket: the profile of the vendor a vendor's device works for (GET/PUT market/vendor).

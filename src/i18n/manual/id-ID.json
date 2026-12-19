@@ -1093,5 +1093,14 @@
 	"vendor.readOnly": "Akun Anda tidak boleh mengubah profil penjual.",
 	"vendor.unpublished": "Belum diterbitkan",
 	"vendor.nameRequired": "Nama wajib diisi.",
-	"customers.vendorReadOnly": "Akun Anda tidak boleh mengubah pelanggan ini."
+	"customers.vendorReadOnly": "Akun Anda tidak boleh mengubah pelanggan ini.",
+	"vendor.earnings": "Pendapatan",
+	"vendor.owed": "Terutang kepada Anda",
+	"vendor.unpaidOrders": "Pesanan belum dibayar: {count}",
+	"vendor.requestPayment": "Minta pembayaran",
+	"vendor.requestSent": "Permintaan pembayaran Anda telah dikirim.",
+	"vendor.requestMin": "Anda dapat meminta pembayaran setelah lebih dari {amount} terutang kepada Anda.",
+	"error.nothing_due": "Jumlah terutang kepada Anda belum cukup untuk meminta pembayaran.",
+	"error.mail_failed": "Permintaan tidak dapat dikirim. Coba lagi nanti.",
+	"error.order_paid": "Pesanan ini sudah dibayarkan kepada Anda, jadi statusnya tidak dapat berubah seperti itu."
 }

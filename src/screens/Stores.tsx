@@ -84,6 +84,13 @@ export function Stores() {
 						</div>
 						<Icon name="chevron" size={16} />
 					</button>
+					{vendorOf(active)!.earnings && (
+						<button type="button" className="hk-row hk-row--btn" style={{ borderBottom: 'none', padding: 0, width: '100%', marginTop: 'var(--hk-s3)' }} onClick={() => nav('/vendor/earnings')}>
+							<span className="hk-lead-ic"><Icon name="cash" size={20} /></span>
+							<div className="hk-row-grow"><span className="hk-row-title">{t('vendor.earnings')}</span></div>
+							<Icon name="chevron" size={16} />
+						</button>
+					)}
 				</div>
 			)}
 

@@ -1126,5 +1126,14 @@
 	"vendor.readOnly": "Contul dvs. nu poate modifica profilul vânzătorului.",
 	"vendor.unpublished": "Încă nepublicat",
 	"vendor.nameRequired": "Numele este obligatoriu.",
-	"customers.vendorReadOnly": "Contul dvs. nu poate modifica acest client."
+	"customers.vendorReadOnly": "Contul dvs. nu poate modifica acest client.",
+	"vendor.earnings": "Câștiguri",
+	"vendor.owed": "Vi se datorează",
+	"vendor.unpaidOrders": "Comenzi încă neplătite: {count}",
+	"vendor.requestPayment": "Solicită plata",
+	"vendor.requestSent": "Solicitarea dvs. de plată a fost trimisă.",
+	"vendor.requestMin": "Puteți solicita o plată când vi se datorează mai mult de {amount}.",
+	"error.nothing_due": "Nu vi se datorează suficient pentru a solicita o plată.",
+	"error.mail_failed": "Solicitarea nu a putut fi trimisă. Încercați din nou mai târziu.",
+	"error.order_paid": "Această comandă v-a fost deja plătită, deci starea ei nu se poate schimba astfel."
 }

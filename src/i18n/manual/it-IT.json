@@ -1096,5 +1096,14 @@
 	"vendor.readOnly": "Il tuo account non può modificare il profilo del venditore.",
 	"vendor.unpublished": "Non ancora pubblicato",
 	"vendor.nameRequired": "Il nome è obbligatorio.",
-	"customers.vendorReadOnly": "Il tuo account non può modificare questo cliente."
+	"customers.vendorReadOnly": "Il tuo account non può modificare questo cliente.",
+	"vendor.earnings": "Guadagni",
+	"vendor.owed": "Quanto ti è dovuto",
+	"vendor.unpaidOrders": "Ordini non ancora pagati: {count}",
+	"vendor.requestPayment": "Richiedi il pagamento",
+	"vendor.requestSent": "La tua richiesta di pagamento è stata inviata.",
+	"vendor.requestMin": "Potrai richiedere un pagamento quando ti sarà dovuto più di {amount}.",
+	"error.nothing_due": "Non ti è dovuto abbastanza per richiedere un pagamento.",
+	"error.mail_failed": "Impossibile inviare la richiesta. Riprova più tardi.",
+	"error.order_paid": "Questo ordine ti è già stato pagato, quindi il suo stato non può cambiare in questo modo."
 }

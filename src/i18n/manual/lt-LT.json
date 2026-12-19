@@ -1139,5 +1139,14 @@
 	"vendor.readOnly": "Jūsų paskyra negali keisti pardavėjo profilio.",
 	"vendor.unpublished": "Dar nepaskelbta",
 	"vendor.nameRequired": "Pavadinimas privalomas.",
-	"customers.vendorReadOnly": "Jūsų paskyra negali keisti šio kliento."
+	"customers.vendorReadOnly": "Jūsų paskyra negali keisti šio kliento.",
+	"vendor.earnings": "Uždarbis",
+	"vendor.owed": "Jums skolinga",
+	"vendor.unpaidOrders": "Dar neapmokėti užsakymai: {count}",
+	"vendor.requestPayment": "Prašyti išmokos",
+	"vendor.requestSent": "Jūsų išmokos prašymas išsiųstas.",
+	"vendor.requestMin": "Išmokos galėsite prašyti, kai jums bus skolinga daugiau nei {amount}.",
+	"error.nothing_due": "Jums nėra skolinga pakankamai, kad galėtumėte prašyti išmokos.",
+	"error.mail_failed": "Prašymo išsiųsti nepavyko. Bandykite vėliau.",
+	"error.order_paid": "Šis užsakymas jums jau apmokėtas, todėl jo būsena taip pasikeisti negali."
 }

@@ -13,7 +13,7 @@ import { NewParcelModal } from './NewParcelModal';
 import { useStatuses } from '../app/statuses';
 import { useUnsavedChanges, useConfirmLeave } from '../app/unsaved';
 import { addressLines } from './address-format';
-import { allowed } from '../app/endpoints';
+import { allowed, vendorOf } from '../app/endpoints';
 
 // Standard HikaShop statuses offered as quick actions; the store validates the value.
 function codeOf(e: unknown): string {
@@ -75,6 +75,8 @@ export function OrderDetail() {
 		files: allowed(active, 'fields.file.upload'),
 		status: allowed(active, 'orders.status'),
 	};
+	// a vendor's device never mails the customer, as on the vendor's website
+	const vendor = !!vendorOf(active);
 
 	const [fieldsDirty, setFieldsDirty] = useState(false);
 	useUnsavedChanges(fieldsDirty);
@@ -84,6 +86,11 @@ export function OrderDetail() {
 	const [fieldsSaved, setFieldsSaved] = useState(false);
 
 	const fields: ProductField[] = order?.fields ?? [];
+	// a vendor's device may read some order fields without changing them
+	const editableFields = may.fields ? fields.filter((f) => f.editable !== false) : [];
+	const readOnlyFields = fields.filter((f) => !editableFields.includes(f));
+	// a sub-order already paid to the vendor keeps to the statuses the market allows
+	const statusOptions = order?.status_choices ? statuses.filter((s) => order.status_choices!.includes(s.namekey) || s.namekey === order.status) : statuses;
 	const isWritable = (f: ProductField) => WRITABLE_FIELD_TYPES.includes(f.type);
 
 	function setCustomField(namekey: string, value: string) {
@@ -113,7 +120,7 @@ export function OrderDetail() {
 		setFieldsBusy(true);
 		try {
 			const out: Record<string, string> = {};
-			for (const f of fields) if (isWritable(f) && f.namekey in custom) out[f.namekey] = custom[f.namekey] ?? '';
+			for (const f of editableFields) if (isWritable(f) && f.namekey in custom) out[f.namekey] = custom[f.namekey] ?? '';
 			const res = await client.saveOrderFields(orderId, out);
 			await persist({ ...order, custom_fields: res.custom_fields, custom_field_files: res.custom_field_files });
 			setFieldsDirty(false);
@@ -130,12 +137,12 @@ export function OrderDetail() {
 		setUpdateErr('');
 		setBusy(status);
 		try {
-			await client.setOrderStatus(orderId, status, { notify, reason: reason.trim() });
+			await client.setOrderStatus(orderId, status, { notify: notify && !vendor, reason: reason.trim() });
 			const now = Math.floor(Date.now() / 1000);
 			await persist({
 				...order,
 				status,
-				history: [{ status, created: now, type: 'update', reason: reason.trim(), notified: notify }, ...order.history],
+				history: [{ status, created: now, type: 'update', reason: reason.trim(), notified: notify && !vendor }, ...order.history],
 			});
 			setReason('');
 		} catch (e) {
@@ -262,7 +269,7 @@ export function OrderDetail() {
 							disabled={!!busy}
 							onChange={(e) => void changeStatus(e.target.value)}
 						>
-							{statuses.map((s) => (
+							{statusOptions.map((s) => (
 								<option key={s.namekey} value={s.namekey}>{statusLabel(s.namekey)}</option>
 							))}
 						</select>
@@ -275,23 +282,24 @@ export function OrderDetail() {
 							onChange={(e) => setReason(e.target.value)}
 							disabled={!!busy}
 						/>
-						<label className="hk-check">
+						{!vendor && <label className="hk-check">
 							<input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} disabled={!!busy} />
 							<span>{t('order.notifyCustomer')}</span>
-						</label>
+						</label>}
 						{updateErr && <div className="hk-error-note" style={{ marginTop: 'var(--hk-s3)' }}>{updateErr}</div>}
 					</div>}
 
-					{fields.length > 0 && !may.fields && (
+					{fields.length > 0 && editableFields.length === 0 && (
 						<div className="hk-card hk-card--pad">
 							<span className="hk-muted">{t('order.fields')}</span>
 							{fields.filter((f) => (custom[f.namekey] ?? '') !== '').map((f) => <InfoRow key={f.namekey} label={f.label} value={custom[f.namekey]} />)}
 						</div>
 					)}
-					{fields.length > 0 && may.fields && (
+					{editableFields.length > 0 && (
 						<div className="hk-card hk-card--pad hk-form">
 							<span className="hk-muted">{t('order.fields')}</span>
-							{fields.map((f) => (
+							{readOnlyFields.filter((f) => (custom[f.namekey] ?? '') !== '').map((f) => <InfoRow key={f.namekey} label={f.label} value={custom[f.namekey]} />)}
+							{editableFields.map((f) => (
 								<CustomFieldInput key={f.namekey} field={f} value={custom[f.namekey] ?? ''} files={customFiles[f.namekey] ?? []}
 									readOnlyLabel={t('product.fieldReadOnly')}
 									onChange={(v) => setCustomField(f.namekey, v)}
@@ -307,9 +315,9 @@ export function OrderDetail() {
 
 					<PluginSections sections={order.sections} />
 
-					<AddressCard label={t('order.billing')} address={order.billing_address} editLabel={t('product.edit')} onEdit={may.address ? () => setEditingAddress('billing') : undefined} />
+					<AddressCard label={t('order.billing')} address={order.billing_address} editLabel={t('product.edit')} onEdit={may.address && order.address_edit?.billing !== false ? () => setEditingAddress('billing') : undefined} />
 					<AddressCard label={t('order.shippingAddress')} address={order.shipping_address} editLabel={t('product.edit')}
-					onEdit={may.address ? () => setEditingAddress('shipping') : undefined} override={order.shipping_address_override} />
+					onEdit={may.address && order.address_edit?.shipping !== false ? () => setEditingAddress('shipping') : undefined} override={order.shipping_address_override} />
 
 					<div className="hk-card hk-card--pad">
 						<span className="hk-muted">{t('order.history')}</span>

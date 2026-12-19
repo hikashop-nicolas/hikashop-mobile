@@ -1099,5 +1099,14 @@
 	"vendor.readOnly": "Hesabınız satıcının profilini değiştiremez.",
 	"vendor.unpublished": "Henüz yayınlanmadı",
 	"vendor.nameRequired": "Ad gereklidir.",
-	"customers.vendorReadOnly": "Hesabınız bu müşteriyi değiştiremez."
+	"customers.vendorReadOnly": "Hesabınız bu müşteriyi değiştiremez.",
+	"vendor.earnings": "Kazançlar",
+	"vendor.owed": "Size borçlu olunan",
+	"vendor.unpaidOrders": "Henüz ödenmemiş siparişler: {count}",
+	"vendor.requestPayment": "Ödeme iste",
+	"vendor.requestSent": "Ödeme talebiniz gönderildi.",
+	"vendor.requestMin": "Size {amount} tutarından fazla borçlu olunduğunda ödeme isteyebilirsiniz.",
+	"error.nothing_due": "Ödeme istemek için size yeterince borçlu olunmuyor.",
+	"error.mail_failed": "Talep gönderilemedi. Daha sonra yeniden deneyin.",
+	"error.order_paid": "Bu sipariş size zaten ödendi, bu yüzden durumu bu şekilde değişemez."
 }

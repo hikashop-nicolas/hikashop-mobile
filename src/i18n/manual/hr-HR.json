@@ -1127,5 +1127,14 @@
 	"vendor.readOnly": "Vaš račun ne može mijenjati profil prodavatelja.",
 	"vendor.unpublished": "Još nije objavljeno",
 	"vendor.nameRequired": "Naziv je obavezan.",
-	"customers.vendorReadOnly": "Vaš račun ne može mijenjati ovog kupca."
+	"customers.vendorReadOnly": "Vaš račun ne može mijenjati ovog kupca.",
+	"vendor.earnings": "Zarada",
+	"vendor.owed": "Duguje vam se",
+	"vendor.unpaidOrders": "Još neplaćene narudžbe: {count}",
+	"vendor.requestPayment": "Zatraži isplatu",
+	"vendor.requestSent": "Vaš zahtjev za isplatu je poslan.",
+	"vendor.requestMin": "Isplatu možete zatražiti kada vam se duguje više od {amount}.",
+	"error.nothing_due": "Ne duguje vam se dovoljno da biste zatražili isplatu.",
+	"error.mail_failed": "Zahtjev nije moguće poslati. Pokušajte ponovno kasnije.",
+	"error.order_paid": "Ova narudžba vam je već plaćena, pa se njezin status ne može tako promijeniti."
 }

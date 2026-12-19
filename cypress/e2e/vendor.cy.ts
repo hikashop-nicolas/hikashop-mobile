@@ -4,7 +4,7 @@
 // (tools/vendor-e2e-device.php). Skipped on a shop without HikaMarket 6.2.0 or later.
 const VENDOR_RECORD = '.hk-detail-over, .hk-split-detail';
 
-type Made = { vendorToken: string; vendorId: number; vendorName: string; vendorProduct: string; vendorCustomer: string };
+type Made = { vendorToken: string; vendorId: number; vendorName: string; vendorProduct: string; vendorCustomer: string; vendorOrder: string };
 
 describe('Vendor device', () => {
 	let made: Made | null = null;
@@ -68,6 +68,31 @@ describe('Vendor device', () => {
 		cy.contains('.hk-field', 'Name').find('input').should('not.exist');
 		cy.contains('.hk-field', 'Email').find('input').should('have.value', made!.vendorCustomer);
 		cy.contains('.hk-field', 'Username').should('not.exist');
+	});
+
+	it('edits a sub-order\'s address and never mails the customer', function () {
+		if (!made!.vendorOrder) this.skip();
+		visitVendor('/orders');
+		cy.contains('.hk-row', made!.vendorOrder).click();
+		cy.get(VENDOR_RECORD).within(() => {
+			cy.get('select[aria-label="Change status"]').should('exist');
+			cy.contains('Notify the customer').should('not.exist');
+			cy.contains('.hk-card', 'Billing address').contains('button', 'Edit').click();
+		});
+		cy.contains('.hk-field', 'City').find('input').should('have.value', 'Oldtown').clear().type('Newtown');
+		cy.contains('.hk-modal button', 'Save').click();
+		cy.contains('.hk-card', 'Billing address').should('contain', 'Newtown');
+	});
+
+	it('shows what the market owes the vendor and its payments', () => {
+		visitVendor('/stores');
+		cy.contains('button', 'Earnings').click();
+		cy.hash().should('include', '/vendor/earnings');
+		cy.contains('Owed to you').parent().should('contain', '12').and('contain', 'Orders not paid yet: 1');
+		cy.contains('Payments').parents('.hk-card').should('contain', 'PAY' + made!.vendorOrder);
+		// the request email is off on a test shop: the app says it was not sent
+		cy.contains('button', 'Ask for payment').click();
+		cy.contains('[role="alert"]', 'could not be sent').should('exist');
 	});
 
 	it('edits the vendor profile', () => {

@@ -1,4 +1,4 @@
-import type { Store } from '../core';
+import type { Store, VendorCapability } from '../core';
 import { useStores } from './store-context';
 
 // Whether the shop lets this device use every one of these endpoints. The shop enforces it; this
@@ -14,6 +14,6 @@ export function useAllowed(...names: string[]): boolean {
 }
 
 // A HikaMarket vendor's device: its own products, sub-orders and customers, never the shop's.
-export function vendorOf(store: Store | null | undefined): { id: number; name: string; profile?: boolean; customer_fields?: string[] } | null {
+export function vendorOf(store: Store | null | undefined): VendorCapability | null {
 	return store?.deviceKind === 'vendor' ? store.capabilities?.vendor ?? null : null;
 }

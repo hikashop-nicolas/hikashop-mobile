@@ -1085,5 +1085,14 @@
 	"vendor.readOnly": "บัญชีของคุณไม่สามารถเปลี่ยนโปรไฟล์ผู้ขายได้",
 	"vendor.unpublished": "ยังไม่เผยแพร่",
 	"vendor.nameRequired": "ต้องระบุชื่อ",
-	"customers.vendorReadOnly": "บัญชีของคุณไม่สามารถเปลี่ยนลูกค้ารายนี้ได้"
+	"customers.vendorReadOnly": "บัญชีของคุณไม่สามารถเปลี่ยนลูกค้ารายนี้ได้",
+	"vendor.earnings": "รายได้",
+	"vendor.owed": "ยอดที่คุณจะได้รับ",
+	"vendor.unpaidOrders": "คำสั่งซื้อที่ยังไม่ได้จ่าย: {count}",
+	"vendor.requestPayment": "ขอรับเงิน",
+	"vendor.requestSent": "ส่งคำขอรับเงินของคุณแล้ว",
+	"vendor.requestMin": "คุณขอรับเงินได้เมื่อยอดที่จะได้รับเกิน {amount}",
+	"error.nothing_due": "ยอดที่คุณจะได้รับยังไม่พอสำหรับขอรับเงิน",
+	"error.mail_failed": "ส่งคำขอไม่ได้ ลองอีกครั้งภายหลัง",
+	"error.order_paid": "คำสั่งซื้อนี้จ่ายให้คุณแล้ว จึงเปลี่ยนสถานะแบบนั้นไม่ได้"
 }

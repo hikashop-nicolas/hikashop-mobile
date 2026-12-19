@@ -1209,5 +1209,14 @@
 	"vendor.readOnly": "لا يمكن لحسابك تغيير ملف البائع.",
 	"vendor.unpublished": "لم يُنشر بعد",
 	"vendor.nameRequired": "الاسم مطلوب.",
-	"customers.vendorReadOnly": "لا يمكن لحسابك تغيير هذا العميل."
+	"customers.vendorReadOnly": "لا يمكن لحسابك تغيير هذا العميل.",
+	"vendor.earnings": "الأرباح",
+	"vendor.owed": "المستحق لك",
+	"vendor.unpaidOrders": "طلبات لم تُدفع بعد: {count}",
+	"vendor.requestPayment": "طلب الدفع",
+	"vendor.requestSent": "تم إرسال طلب الدفع الخاص بك.",
+	"vendor.requestMin": "يمكنك طلب دفعة عندما يتجاوز المستحق لك {amount}.",
+	"error.nothing_due": "المبلغ المستحق لك غير كافٍ لطلب دفعة.",
+	"error.mail_failed": "تعذّر إرسال الطلب. حاول مرة أخرى لاحقًا.",
+	"error.order_paid": "تم دفع هذا الطلب لك بالفعل، لذا لا يمكن تغيير حالته بهذه الطريقة."
 }

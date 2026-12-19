@@ -1153,5 +1153,14 @@
 	"vendor.readOnly": "El vostre compte no pot canviar el perfil del venedor.",
 	"vendor.unpublished": "Encara no publicat",
 	"vendor.nameRequired": "Cal un nom.",
-	"customers.vendorReadOnly": "El vostre compte no pot canviar aquest client."
+	"customers.vendorReadOnly": "El vostre compte no pot canviar aquest client.",
+	"vendor.earnings": "Guanys",
+	"vendor.owed": "El que se us deu",
+	"vendor.unpaidOrders": "Comandes encara no pagades: {count}",
+	"vendor.requestPayment": "Demana el pagament",
+	"vendor.requestSent": "S'ha enviat la vostra sol·licitud de pagament.",
+	"vendor.requestMin": "Podreu demanar un pagament quan se us degui més de {amount}.",
+	"error.nothing_due": "No se us deu prou per demanar un pagament.",
+	"error.mail_failed": "No s'ha pogut enviar la sol·licitud. Torneu-ho a provar més tard.",
+	"error.order_paid": "Aquesta comanda ja us ha estat pagada, així que el seu estat no pot canviar d'aquesta manera."
 }

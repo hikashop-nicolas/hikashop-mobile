@@ -20,60 +20,60 @@ else; run the generator and the app picks them up.
 
 | Locale | Strings | Coverage | Then reads | Source |
 | --- | --- | --- | --- | --- |
-| af-ZA | 1244 / 1244 | 100% | — | Written here |
-| ar-AA | 1244 / 1244 (+108 plural) | 100% | — | Written here |
-| bg-BG | 1244 / 1244 | 100% | — | Written here |
-| bs-BA | 1244 / 1244 (+27 plural) | 100% | — | Written here |
-| ca-ES | 1244 / 1244 (+12 plural) | 100% | — | Written here |
-| cs-CZ | 1244 / 1244 (+39 plural) | 100% | — | Written here |
-| da-DK | 1244 / 1244 | 100% | — | Written here |
-| de-DE | 1244 / 1244 | 100% | — | Written here |
-| el-GR | 1244 / 1244 | 100% | — | Written here |
-| es-ES | 1244 / 1244 (+12 plural) | 100% | — | Written here |
-| eu-ES | 1244 / 1244 | 100% | — | Written here |
-| fa-IR | 1244 / 1244 | 100% | — | Written here |
-| fi-FI | 1244 / 1244 | 100% | — | Written here |
-| gl-ES | 1244 / 1244 | 100% | — | Written here |
-| he-IL | 1244 / 1244 (+27 plural) | 100% | — | Written here |
-| hi-IN | 1244 / 1244 | 100% | — | Written here |
-| hr-HR | 1244 / 1244 (+27 plural) | 100% | — | Written here |
-| hu-HU | 1244 / 1244 | 100% | — | Written here |
-| hy-AM | 1244 / 1244 | 100% | — | Written here, **not checked by a native speaker** |
-| it-IT | 1244 / 1244 (+12 plural) | 100% | — | Written here |
-| kz-KZ | 1244 / 1244 | 100% | — | Written here, **not checked by a native speaker** |
-| lt-LT | 1244 / 1244 (+34 plural) | 100% | — | Written here |
-| lv-LV | 1244 / 1244 (+27 plural) | 100% | — | Written here |
-| mk-MK | 1244 / 1244 | 100% | — | Written here |
-| nb-NO | 1244 / 1244 | 100% | — | Written here |
-| nl-NL | 1244 / 1244 | 100% | — | Written here |
-| pl-PL | 1244 / 1244 (+54 plural) | 100% | — | Written here |
-| pt-BR | 1244 / 1244 (+7 plural) | 100% | — | Written here |
-| pt-PT | 1244 / 1244 (+7 plural) | 100% | — | Written here |
-| ro-RO | 1244 / 1244 (+27 plural) | 100% | — | Written here |
-| ru-RU | 1244 / 1244 (+54 plural) | 100% | — | Written here |
-| sk-SK | 1244 / 1244 (+42 plural) | 100% | — | Written here |
-| sl-SI | 1244 / 1244 (+54 plural) | 100% | — | Written here |
-| sr-RS | 1244 / 1244 (+27 plural) | 100% | — | Written here |
-| sr-YU | 1244 / 1244 (+27 plural) | 100% | — | Written here |
-| srp-ME | 1244 / 1244 (+27 plural) | 100% | — | Written here |
-| sv-SE | 1244 / 1244 | 100% | — | Written here |
-| tr-TR | 1244 / 1244 | 100% | — | Written here |
-| uk-UA | 1244 / 1244 (+54 plural) | 100% | — | Written here |
-| id-ID | 1230 / 1244 | 99% | — | Written here |
-| ja-JP | 1230 / 1244 | 99% | — | Written here |
-| th-TH | 1230 / 1244 | 99% | — | Written here |
-| vi-VN | 1230 / 1244 | 99% | — | Written here |
-| zh-CN | 1230 / 1244 | 99% | — | Written here |
-| zh-TW | 1230 / 1244 | 99% | — | Written here |
-| ko-KR | 1229 / 1244 | 99% | — | Written here |
-| ms-MY | 1229 / 1244 | 99% | — | Written here |
-| sq-AL | 1199 / 1244 | 96% | — | Written here, **not checked by a native speaker** |
-| ar-AR | 231 / 1244 | 19% | ar-AA | From HikaShop only |
-| es-CL | 224 / 1244 | 18% | es-ES | From HikaShop only |
-| de-AT | 219 / 1244 | 18% | de-DE | Written here |
-| de-CH | 219 / 1244 | 18% | de-DE | Written here |
-| nl-BE | 211 / 1244 | 17% | nl-NL | From HikaShop only |
-| fr-FR | 205 / 1244 | 16% | fr | From HikaShop only |
-| fr-CA | 204 / 1244 | 16% | fr-FR | From HikaShop only |
-| ar-DZ | 182 / 1244 | 15% | ar-AA | From HikaShop only |
-| nl-NL-flemish | 157 / 1244 | 13% | nl-NL | From HikaShop only |
+| af-ZA | 1253 / 1253 | 100% | — | Written here |
+| ar-AA | 1253 / 1253 (+108 plural) | 100% | — | Written here |
+| bg-BG | 1253 / 1253 | 100% | — | Written here |
+| bs-BA | 1253 / 1253 (+27 plural) | 100% | — | Written here |
+| ca-ES | 1253 / 1253 (+12 plural) | 100% | — | Written here |
+| cs-CZ | 1253 / 1253 (+39 plural) | 100% | — | Written here |
+| da-DK | 1253 / 1253 | 100% | — | Written here |
+| de-DE | 1253 / 1253 | 100% | — | Written here |
+| el-GR | 1253 / 1253 | 100% | — | Written here |
+| es-ES | 1253 / 1253 (+12 plural) | 100% | — | Written here |
+| eu-ES | 1253 / 1253 | 100% | — | Written here |
+| fa-IR | 1253 / 1253 | 100% | — | Written here |
+| fi-FI | 1253 / 1253 | 100% | — | Written here |
+| gl-ES | 1253 / 1253 | 100% | — | Written here |
+| he-IL | 1253 / 1253 (+27 plural) | 100% | — | Written here |
+| hi-IN | 1253 / 1253 | 100% | — | Written here |
+| hr-HR | 1253 / 1253 (+27 plural) | 100% | — | Written here |
+| hu-HU | 1253 / 1253 | 100% | — | Written here |
+| hy-AM | 1253 / 1253 | 100% | — | Written here, **not checked by a native speaker** |
+| it-IT | 1253 / 1253 (+12 plural) | 100% | — | Written here |
+| kz-KZ | 1253 / 1253 | 100% | — | Written here, **not checked by a native speaker** |
+| lt-LT | 1253 / 1253 (+34 plural) | 100% | — | Written here |
+| lv-LV | 1253 / 1253 (+27 plural) | 100% | — | Written here |
+| mk-MK | 1253 / 1253 | 100% | — | Written here |
+| nb-NO | 1253 / 1253 | 100% | — | Written here |
+| nl-NL | 1253 / 1253 | 100% | — | Written here |
+| pl-PL | 1253 / 1253 (+54 plural) | 100% | — | Written here |
+| pt-BR | 1253 / 1253 (+7 plural) | 100% | — | Written here |
+| pt-PT | 1253 / 1253 (+7 plural) | 100% | — | Written here |
+| ro-RO | 1253 / 1253 (+27 plural) | 100% | — | Written here |
+| ru-RU | 1253 / 1253 (+54 plural) | 100% | — | Written here |
+| sk-SK | 1253 / 1253 (+42 plural) | 100% | — | Written here |
+| sl-SI | 1253 / 1253 (+54 plural) | 100% | — | Written here |
+| sr-RS | 1253 / 1253 (+27 plural) | 100% | — | Written here |
+| sr-YU | 1253 / 1253 (+27 plural) | 100% | — | Written here |
+| srp-ME | 1253 / 1253 (+27 plural) | 100% | — | Written here |
+| sv-SE | 1253 / 1253 | 100% | — | Written here |
+| tr-TR | 1253 / 1253 | 100% | — | Written here |
+| uk-UA | 1253 / 1253 (+54 plural) | 100% | — | Written here |
+| id-ID | 1239 / 1253 | 99% | — | Written here |
+| ja-JP | 1239 / 1253 | 99% | — | Written here |
+| th-TH | 1239 / 1253 | 99% | — | Written here |
+| vi-VN | 1239 / 1253 | 99% | — | Written here |
+| zh-CN | 1239 / 1253 | 99% | — | Written here |
+| zh-TW | 1239 / 1253 | 99% | — | Written here |
+| ko-KR | 1238 / 1253 | 99% | — | Written here |
+| ms-MY | 1238 / 1253 | 99% | — | Written here |
+| sq-AL | 1208 / 1253 | 96% | — | Written here, **not checked by a native speaker** |
+| ar-AR | 231 / 1253 | 18% | ar-AA | From HikaShop only |
+| es-CL | 224 / 1253 | 18% | es-ES | From HikaShop only |
+| de-AT | 219 / 1253 | 17% | de-DE | Written here |
+| de-CH | 219 / 1253 | 17% | de-DE | Written here |
+| nl-BE | 211 / 1253 | 17% | nl-NL | From HikaShop only |
+| fr-FR | 205 / 1253 | 16% | fr | From HikaShop only |
+| fr-CA | 204 / 1253 | 16% | fr-FR | From HikaShop only |
+| ar-DZ | 182 / 1253 | 15% | ar-AA | From HikaShop only |
+| nl-NL-flemish | 157 / 1253 | 13% | nl-NL | From HikaShop only |

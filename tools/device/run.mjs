@@ -515,6 +515,30 @@ vcheck('the vendor profile can be renamed', async (p, ctx) => {
 	if (now !== name) throw new Error(`the name is ${now}`);
 });
 
+vcheck('a sub-order offers its address to edit, with no customer email', async (p, ctx) => {
+	if (!ctx.vendor.vendorOrder) return;
+	await p.go('#/orders');
+	await p.waitFor(`[...document.querySelectorAll('.hk-row')].some((r) => r.textContent.includes(${JSON.stringify(ctx.vendor.vendorOrder)}))`, { label: 'the sub-order' });
+	await p.clickText('.hk-rowmain', ctx.vendor.vendorOrder);
+	await p.waitFor(`!!document.querySelector('select[aria-label="Change status"]')`, { label: 'the order' });
+	const seen = await p.evaluate(`return ({
+		notify: document.body.textContent.includes('Notify the customer'),
+		edit: [...document.querySelectorAll('.hk-card')].some((c) => c.textContent.includes('Billing address') && [...c.querySelectorAll('button')].some((b) => b.textContent.includes('Edit'))),
+	})`);
+	if (seen.notify) throw new Error('the customer email is offered');
+	if (!seen.edit) throw new Error('the billing address has no Edit button');
+});
+
+vcheck('the earnings screen shows what is owed and the payments', async (p, ctx) => {
+	if (!ctx.vendor.vendorOrder) return;
+	await p.go('#/vendor/earnings');
+	await p.waitFor(`document.body.textContent.includes('Owed to you')`, { label: 'the earnings' });
+	const text = await p.text('body');
+	if (!text.includes('Orders not paid yet: 1')) throw new Error('the unpaid order is not counted');
+	if (!text.includes('PAY' + ctx.vendor.vendorOrder)) throw new Error('the past payment is not listed');
+	if (!text.includes('Ask for payment')) throw new Error('no payment request is offered');
+});
+
 // A refused call shows in the console only as a failed resource, which the error check forgives;
 // the shop's access log says which ones the app made.
 vcheck('the app made no call the shop refuses a vendor', async (p, ctx) => {

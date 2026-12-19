@@ -1242,5 +1242,14 @@
 	"vendor.readOnly": "Jou rekening mag nie die verkoper se profiel verander nie.",
 	"vendor.unpublished": "Nog nie gepubliseer nie",
 	"vendor.nameRequired": "'n Naam word vereis.",
-	"customers.vendorReadOnly": "Jou rekening mag nie hierdie kliënt verander nie."
+	"customers.vendorReadOnly": "Jou rekening mag nie hierdie kliënt verander nie.",
+	"vendor.earnings": "Verdienste",
+	"vendor.owed": "Aan jou verskuldig",
+	"vendor.unpaidOrders": "Bestellings nog nie betaal nie: {count}",
+	"vendor.requestPayment": "Vra vir betaling",
+	"vendor.requestSent": "Jou betalingsversoek is gestuur.",
+	"vendor.requestMin": "Jy kan vir 'n betaling vra sodra meer as {amount} aan jou verskuldig is.",
+	"error.nothing_due": "Nie genoeg is aan jou verskuldig om vir 'n betaling te vra nie.",
+	"error.mail_failed": "Die versoek kon nie gestuur word nie. Probeer later weer.",
+	"error.order_paid": "Hierdie bestelling is reeds aan jou betaal, dus kan sy status nie so verander nie."
 }

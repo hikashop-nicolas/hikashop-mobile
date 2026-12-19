@@ -1199,5 +1199,14 @@
 	"vendor.readOnly": "계정에 판매자 프로필을 변경할 권한이 없습니다.",
 	"vendor.unpublished": "아직 게시되지 않음",
 	"vendor.nameRequired": "이름은 필수입니다.",
-	"customers.vendorReadOnly": "계정에 이 고객을 변경할 권한이 없습니다."
+	"customers.vendorReadOnly": "계정에 이 고객을 변경할 권한이 없습니다.",
+	"vendor.earnings": "수익",
+	"vendor.owed": "받을 금액",
+	"vendor.unpaidOrders": "아직 지급되지 않은 주문: {count}",
+	"vendor.requestPayment": "지급 요청",
+	"vendor.requestSent": "지급 요청을 보냈습니다.",
+	"vendor.requestMin": "받을 금액이 {amount}을(를) 넘으면 지급을 요청할 수 있습니다.",
+	"error.nothing_due": "지급을 요청하기에 받을 금액이 부족합니다.",
+	"error.mail_failed": "요청을 보내지 못했습니다. 나중에 다시 시도하세요.",
+	"error.order_paid": "이 주문은 이미 지급되었으므로 상태를 그렇게 변경할 수 없습니다."
 }

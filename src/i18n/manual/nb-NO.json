@@ -1097,5 +1097,14 @@
 	"vendor.readOnly": "Kontoen din kan ikke endre selgerens profil.",
 	"vendor.unpublished": "Ikke publisert ennå",
 	"vendor.nameRequired": "Et navn er påkrevd.",
-	"customers.vendorReadOnly": "Kontoen din kan ikke endre denne kunden."
+	"customers.vendorReadOnly": "Kontoen din kan ikke endre denne kunden.",
+	"vendor.earnings": "Inntekter",
+	"vendor.owed": "Du har til gode",
+	"vendor.unpaidOrders": "Ordrer som ikke er betalt ennå: {count}",
+	"vendor.requestPayment": "Be om betaling",
+	"vendor.requestSent": "Betalingsforespørselen din er sendt.",
+	"vendor.requestMin": "Du kan be om betaling når du har mer enn {amount} til gode.",
+	"error.nothing_due": "Du har ikke nok til gode til å be om betaling.",
+	"error.mail_failed": "Forespørselen kunne ikke sendes. Prøv igjen senere.",
+	"error.order_paid": "Denne ordren er allerede betalt til deg, så statusen kan ikke endres på den måten."
 }

@@ -1098,5 +1098,14 @@
 	"vendor.readOnly": "Tilisi ei voi muuttaa myyjän profiilia.",
 	"vendor.unpublished": "Ei vielä julkaistu",
 	"vendor.nameRequired": "Nimi vaaditaan.",
-	"customers.vendorReadOnly": "Tilisi ei voi muuttaa tätä asiakasta."
+	"customers.vendorReadOnly": "Tilisi ei voi muuttaa tätä asiakasta.",
+	"vendor.earnings": "Tulot",
+	"vendor.owed": "Sinulle velkaa",
+	"vendor.unpaidOrders": "Vielä maksamattomat tilaukset: {count}",
+	"vendor.requestPayment": "Pyydä maksua",
+	"vendor.requestSent": "Maksupyyntösi on lähetetty.",
+	"vendor.requestMin": "Voit pyytää maksua, kun sinulle on velkaa yli {amount}.",
+	"error.nothing_due": "Sinulle ei ole velkaa tarpeeksi maksun pyytämiseen.",
+	"error.mail_failed": "Pyyntöä ei voitu lähettää. Yritä myöhemmin uudelleen.",
+	"error.order_paid": "Tämä tilaus on jo maksettu sinulle, joten sen tila ei voi muuttua niin."
 }

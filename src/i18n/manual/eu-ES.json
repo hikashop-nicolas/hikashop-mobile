@@ -1134,5 +1134,14 @@
 	"vendor.readOnly": "Zure kontuak ezin du saltzailearen profila aldatu.",
 	"vendor.unpublished": "Oraindik argitaratu gabe",
 	"vendor.nameRequired": "Izen bat behar da.",
-	"customers.vendorReadOnly": "Zure kontuak ezin du bezero hau aldatu."
+	"customers.vendorReadOnly": "Zure kontuak ezin du bezero hau aldatu.",
+	"vendor.earnings": "Irabaziak",
+	"vendor.owed": "Zor zaizuna",
+	"vendor.unpaidOrders": "Oraindik ordaindu gabeko eskaerak: {count}",
+	"vendor.requestPayment": "Eskatu ordainketa",
+	"vendor.requestSent": "Zure ordainketa-eskaera bidali da.",
+	"vendor.requestMin": "Ordainketa eska dezakezu {amount} baino gehiago zor zaizunean.",
+	"error.nothing_due": "Ez zaizu nahikoa zor ordainketa eskatzeko.",
+	"error.mail_failed": "Ezin izan da eskaera bidali. Saiatu berriro geroago.",
+	"error.order_paid": "Eskaera hau dagoeneko ordaindu zaizu, beraz bere egoera ezin da horrela aldatu."
 }

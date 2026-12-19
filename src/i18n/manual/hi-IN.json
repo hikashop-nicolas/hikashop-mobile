@@ -1109,5 +1109,14 @@
 	"vendor.readOnly": "आपका खाता विक्रेता की प्रोफ़ाइल नहीं बदल सकता।",
 	"vendor.unpublished": "अभी प्रकाशित नहीं",
 	"vendor.nameRequired": "नाम आवश्यक है।",
-	"customers.vendorReadOnly": "आपका खाता इस ग्राहक को नहीं बदल सकता।"
+	"customers.vendorReadOnly": "आपका खाता इस ग्राहक को नहीं बदल सकता।",
+	"vendor.earnings": "कमाई",
+	"vendor.owed": "आपको देय",
+	"vendor.unpaidOrders": "अभी तक भुगतान न किए गए ऑर्डर: {count}",
+	"vendor.requestPayment": "भुगतान का अनुरोध करें",
+	"vendor.requestSent": "आपका भुगतान अनुरोध भेज दिया गया।",
+	"vendor.requestMin": "जब आपको {amount} से अधिक देय हो, तब आप भुगतान का अनुरोध कर सकते हैं।",
+	"error.nothing_due": "भुगतान का अनुरोध करने के लिए आपको पर्याप्त राशि देय नहीं है।",
+	"error.mail_failed": "अनुरोध नहीं भेजा जा सका। बाद में फिर से प्रयास करें।",
+	"error.order_paid": "इस ऑर्डर का भुगतान आपको पहले ही हो चुका है, इसलिए इसकी स्थिति इस तरह नहीं बदल सकती।"
 }

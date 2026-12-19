@@ -1092,5 +1092,14 @@
 	"vendor.readOnly": "Uw account mag het profiel van de verkoper niet wijzigen.",
 	"vendor.unpublished": "Nog niet gepubliceerd",
 	"vendor.nameRequired": "Een naam is verplicht.",
-	"customers.vendorReadOnly": "Uw account mag deze klant niet wijzigen."
+	"customers.vendorReadOnly": "Uw account mag deze klant niet wijzigen.",
+	"vendor.earnings": "Inkomsten",
+	"vendor.owed": "Aan u verschuldigd",
+	"vendor.unpaidOrders": "Nog niet betaalde bestellingen: {count}",
+	"vendor.requestPayment": "Betaling aanvragen",
+	"vendor.requestSent": "Uw betalingsverzoek is verzonden.",
+	"vendor.requestMin": "U kunt een betaling aanvragen zodra u meer dan {amount} tegoed heeft.",
+	"error.nothing_due": "Er is u niet genoeg verschuldigd om een betaling aan te vragen.",
+	"error.mail_failed": "Het verzoek kon niet worden verzonden. Probeer het later opnieuw.",
+	"error.order_paid": "Deze bestelling is al aan u betaald, dus de status kan niet zo veranderen."
 }

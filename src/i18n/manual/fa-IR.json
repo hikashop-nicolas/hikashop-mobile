@@ -1099,5 +1099,14 @@
 	"vendor.readOnly": "حساب شما اجازه تغییر نمایه فروشنده را ندارد.",
 	"vendor.unpublished": "هنوز منتشر نشده",
 	"vendor.nameRequired": "نام الزامی است.",
-	"customers.vendorReadOnly": "حساب شما اجازه تغییر این مشتری را ندارد."
+	"customers.vendorReadOnly": "حساب شما اجازه تغییر این مشتری را ندارد.",
+	"vendor.earnings": "درآمد",
+	"vendor.owed": "بدهی به شما",
+	"vendor.unpaidOrders": "سفارش‌های هنوز پرداخت‌نشده: {count}",
+	"vendor.requestPayment": "درخواست پرداخت",
+	"vendor.requestSent": "درخواست پرداخت شما ارسال شد.",
+	"vendor.requestMin": "وقتی بیش از {amount} به شما بدهکار باشند، می‌توانید درخواست پرداخت دهید.",
+	"error.nothing_due": "مبلغ بدهی به شما برای درخواست پرداخت کافی نیست.",
+	"error.mail_failed": "درخواست ارسال نشد. بعداً دوباره تلاش کنید.",
+	"error.order_paid": "این سفارش قبلاً به شما پرداخت شده است، پس وضعیت آن نمی‌تواند این‌گونه تغییر کند."
 }

@@ -1231,5 +1231,14 @@
 	"vendor.readOnly": "Ձեր հաշիվը չի կարող փոխել վաճառողի պրոֆիլը։",
 	"vendor.unpublished": "Դեռ հրապարակված չէ",
 	"vendor.nameRequired": "Անունը պարտադիր է։",
-	"customers.vendorReadOnly": "Ձեր հաշիվը չի կարող փոխել այս հաճախորդին։"
+	"customers.vendorReadOnly": "Ձեր հաշիվը չի կարող փոխել այս հաճախորդին։",
+	"vendor.earnings": "Եկամուտ",
+	"vendor.owed": "Ձեզ պարտք",
+	"vendor.unpaidOrders": "Դեռ չվճարված պատվերներ՝ {count}",
+	"vendor.requestPayment": "Խնդրել վճարում",
+	"vendor.requestSent": "Ձեր վճարման հարցումն ուղարկվել է։",
+	"vendor.requestMin": "Կարող եք վճարում խնդրել, երբ ձեզ պարտք լինի {amount}-ից ավելի։",
+	"error.nothing_due": "Ձեզ բավարար գումար պարտք չէ վճարում խնդրելու համար։",
+	"error.mail_failed": "Հարցումը չհաջողվեց ուղարկել։ Փորձեք ավելի ուշ։",
+	"error.order_paid": "Այս պատվերն արդեն վճարված է ձեզ, ուստի դրա կարգավիճակը չի կարող այդպես փոխվել։"
 }

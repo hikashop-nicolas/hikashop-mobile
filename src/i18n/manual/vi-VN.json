@@ -1090,5 +1090,14 @@
 	"vendor.readOnly": "Tài khoản của bạn không được thay đổi hồ sơ người bán.",
 	"vendor.unpublished": "Chưa xuất bản",
 	"vendor.nameRequired": "Tên là bắt buộc.",
-	"customers.vendorReadOnly": "Tài khoản của bạn không được thay đổi khách hàng này."
+	"customers.vendorReadOnly": "Tài khoản của bạn không được thay đổi khách hàng này.",
+	"vendor.earnings": "Thu nhập",
+	"vendor.owed": "Số tiền bạn được nhận",
+	"vendor.unpaidOrders": "Đơn hàng chưa được thanh toán: {count}",
+	"vendor.requestPayment": "Yêu cầu thanh toán",
+	"vendor.requestSent": "Đã gửi yêu cầu thanh toán của bạn.",
+	"vendor.requestMin": "Bạn có thể yêu cầu thanh toán khi số tiền được nhận vượt quá {amount}.",
+	"error.nothing_due": "Số tiền bạn được nhận chưa đủ để yêu cầu thanh toán.",
+	"error.mail_failed": "Không thể gửi yêu cầu. Hãy thử lại sau.",
+	"error.order_paid": "Đơn hàng này đã được thanh toán cho bạn, nên trạng thái của nó không thể thay đổi như vậy."
 }

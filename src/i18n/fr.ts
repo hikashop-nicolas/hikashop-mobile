@@ -1273,4 +1273,13 @@ export const fr: Messages = {
 	'market.vendorsUnavailable': "Les vendeurs n’ont pas pu être chargés.",
 	'market.vendorOrders': "Commandes",
 	'market.vendorProducts': "Produits",
+	'vendor.earnings': "Gains",
+	'vendor.owed': "Ce qui vous est dû",
+	'vendor.unpaidOrders': "Commandes pas encore payées : {count}",
+	'vendor.requestPayment': "Demander le paiement",
+	'vendor.requestSent': "Votre demande de paiement a été envoyée.",
+	'vendor.requestMin': "Vous pourrez demander un paiement quand plus de {amount} vous sera dû.",
+	'error.nothing_due': "Il ne vous est pas dû assez pour demander un paiement.",
+	'error.mail_failed': "La demande n'a pas pu être envoyée. Réessayez plus tard.",
+	'error.order_paid': "Cette commande vous a déjà été payée, son statut ne peut donc pas changer ainsi.",
 };

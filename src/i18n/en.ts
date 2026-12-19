@@ -1279,4 +1279,13 @@ export const en: Messages = {
 	'market.vendorsUnavailable': "The vendors could not be loaded.",
 	'market.vendorOrders': "Orders",
 	'market.vendorProducts': "Products",
+	'vendor.earnings': "Earnings",
+	'vendor.owed': "Owed to you",
+	'vendor.unpaidOrders': "Orders not paid yet: {count}",
+	'vendor.requestPayment': "Ask for payment",
+	'vendor.requestSent': "Your payment request was sent.",
+	'vendor.requestMin': "You can ask for a payment once more than {amount} is owed to you.",
+	'error.nothing_due': "Not enough is owed to you to ask for a payment.",
+	'error.mail_failed': "The request could not be sent. Try again later.",
+	'error.order_paid': "This order is already paid to you, so its status cannot change that way.",
 };

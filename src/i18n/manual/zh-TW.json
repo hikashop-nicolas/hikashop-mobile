@@ -1087,5 +1087,14 @@
 	"vendor.readOnly": "您的帳號無權變更賣家資料。",
 	"vendor.unpublished": "尚未發佈",
 	"vendor.nameRequired": "名稱為必填。",
-	"customers.vendorReadOnly": "您的帳號無權變更此客戶。"
+	"customers.vendorReadOnly": "您的帳號無權變更此客戶。",
+	"vendor.earnings": "收入",
+	"vendor.owed": "應付給您",
+	"vendor.unpaidOrders": "尚未付款的訂單：{count}",
+	"vendor.requestPayment": "申請付款",
+	"vendor.requestSent": "您的付款申請已送出。",
+	"vendor.requestMin": "應付給您的金額超過 {amount} 後即可申請付款。",
+	"error.nothing_due": "應付給您的金額不足以申請付款。",
+	"error.mail_failed": "無法送出申請。請稍後再試。",
+	"error.order_paid": "此訂單已付款給您，因此其狀態不能這樣變更。"
 }

@@ -1097,5 +1097,14 @@
 	"vendor.readOnly": "Ditt konto får inte ändra säljarens profil.",
 	"vendor.unpublished": "Inte publicerad än",
 	"vendor.nameRequired": "Ett namn krävs.",
-	"customers.vendorReadOnly": "Ditt konto får inte ändra den här kunden."
+	"customers.vendorReadOnly": "Ditt konto får inte ändra den här kunden.",
+	"vendor.earnings": "Intäkter",
+	"vendor.owed": "Du har att få",
+	"vendor.unpaidOrders": "Ordrar som inte betalats än: {count}",
+	"vendor.requestPayment": "Begär betalning",
+	"vendor.requestSent": "Din betalningsbegäran har skickats.",
+	"vendor.requestMin": "Du kan begära betalning när du har mer än {amount} att få.",
+	"error.nothing_due": "Du har inte tillräckligt att få för att begära betalning.",
+	"error.mail_failed": "Begäran kunde inte skickas. Försök igen senare.",
+	"error.order_paid": "Den här ordern är redan betald till dig, så dess status kan inte ändras på det sättet."
 }

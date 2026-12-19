@@ -1127,5 +1127,14 @@
 	"vendor.readOnly": "Jūsu konts nevar mainīt pārdevēja profilu.",
 	"vendor.unpublished": "Vēl nav publicēts",
 	"vendor.nameRequired": "Nosaukums ir obligāts.",
-	"customers.vendorReadOnly": "Jūsu konts nevar mainīt šo klientu."
+	"customers.vendorReadOnly": "Jūsu konts nevar mainīt šo klientu.",
+	"vendor.earnings": "Ienākumi",
+	"vendor.owed": "Jums pienākas",
+	"vendor.unpaidOrders": "Vēl neapmaksāti pasūtījumi: {count}",
+	"vendor.requestPayment": "Pieprasīt maksājumu",
+	"vendor.requestSent": "Jūsu maksājuma pieprasījums ir nosūtīts.",
+	"vendor.requestMin": "Maksājumu varēsiet pieprasīt, kad jums pienāksies vairāk nekā {amount}.",
+	"error.nothing_due": "Jums nepienākas pietiekami, lai pieprasītu maksājumu.",
+	"error.mail_failed": "Pieprasījumu neizdevās nosūtīt. Mēģiniet vēlreiz vēlāk.",
+	"error.order_paid": "Šis pasūtījums jums jau ir samaksāts, tāpēc tā statuss nevar šādi mainīties."
 }

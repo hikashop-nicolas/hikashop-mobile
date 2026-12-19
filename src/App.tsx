@@ -27,6 +27,7 @@ import { ProductEdit } from './screens/ProductEdit';
 import { ProductPricesEdit } from './screens/ProductPricesEdit';
 import { ContentTranslations } from './screens/ContentTranslations';
 import { VendorProfile } from './screens/VendorProfile';
+import { VendorEarnings } from './screens/VendorEarnings';
 import { vendorOf } from './app/endpoints';
 import { OrderFeesEdit } from './screens/OrderFeesEdit';
 import { ProductVariantsEdit } from './screens/ProductVariantsEdit';
@@ -373,6 +374,7 @@ function Shell() {
 								<Route path="/stores" element={<Stores />} />
 								<Route path="/notifications" element={<Notifications />} />
 								<Route path="/vendor" element={<VendorProfile />} />
+								<Route path="/vendor/earnings" element={<VendorEarnings />} />
 								<Route path="/connect" element={<Connect />} />
 								<Route path="*" element={<Navigate to={tillOnly(active) ? '/pos' : '/dashboard'} replace />} />
 							</>

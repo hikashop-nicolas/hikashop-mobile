@@ -1171,5 +1171,14 @@
 	"vendor.readOnly": "Ваш налог не може да мења профил продавца.",
 	"vendor.unpublished": "Још није објављено",
 	"vendor.nameRequired": "Назив је обавезан.",
-	"customers.vendorReadOnly": "Ваш налог не може да мења овог купца."
+	"customers.vendorReadOnly": "Ваш налог не може да мења овог купца.",
+	"vendor.earnings": "Зарада",
+	"vendor.owed": "Дугује вам се",
+	"vendor.unpaidOrders": "Још неплаћене поруџбине: {count}",
+	"vendor.requestPayment": "Затражи исплату",
+	"vendor.requestSent": "Ваш захтев за исплату је послат.",
+	"vendor.requestMin": "Исплату можете затражити када вам се дугује више од {amount}.",
+	"error.nothing_due": "Не дугује вам се довољно да бисте затражили исплату.",
+	"error.mail_failed": "Захтев није могуће послати. Покушајте поново касније.",
+	"error.order_paid": "Ова поруџбина вам је већ плаћена, па јој се статус не може тако променити."
 }

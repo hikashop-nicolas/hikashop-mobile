@@ -1098,5 +1098,14 @@
 	"vendor.readOnly": "A fiókja nem módosíthatja az eladó profilját.",
 	"vendor.unpublished": "Még nincs közzétéve",
 	"vendor.nameRequired": "A név megadása kötelező.",
-	"customers.vendorReadOnly": "A fiókja nem módosíthatja ezt a vásárlót."
+	"customers.vendorReadOnly": "A fiókja nem módosíthatja ezt a vásárlót.",
+	"vendor.earnings": "Bevételek",
+	"vendor.owed": "Önnek járó összeg",
+	"vendor.unpaidOrders": "Még ki nem fizetett rendelések: {count}",
+	"vendor.requestPayment": "Kifizetés kérése",
+	"vendor.requestSent": "A kifizetési kérését elküldtük.",
+	"vendor.requestMin": "Kifizetést akkor kérhet, ha több mint {amount} jár Önnek.",
+	"error.nothing_due": "Nem jár Önnek elég a kifizetés kéréséhez.",
+	"error.mail_failed": "A kérést nem sikerült elküldeni. Próbálja újra később.",
+	"error.order_paid": "Ezt a rendelést már kifizették Önnek, ezért az állapota így nem változhat."
 }
