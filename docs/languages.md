@@ -20,60 +20,60 @@ else; run the generator and the app picks them up.
 
 | Locale | Strings | Coverage | Then reads | Source |
 | --- | --- | --- | --- | --- |
-| af-ZA | 1163 / 1163 | 100% | — | Written here |
-| ar-AA | 1163 / 1163 (+88 plural) | 100% | — | Written here |
-| bg-BG | 1163 / 1163 | 100% | — | Written here |
-| bs-BA | 1163 / 1163 (+22 plural) | 100% | — | Written here |
-| ca-ES | 1163 / 1163 (+12 plural) | 100% | — | Written here |
-| cs-CZ | 1163 / 1163 (+34 plural) | 100% | — | Written here |
-| da-DK | 1163 / 1163 | 100% | — | Written here |
-| de-DE | 1163 / 1163 | 100% | — | Written here |
-| el-GR | 1163 / 1163 | 100% | — | Written here |
-| es-ES | 1163 / 1163 (+12 plural) | 100% | — | Written here |
-| eu-ES | 1163 / 1163 | 100% | — | Written here |
-| fa-IR | 1163 / 1163 | 100% | — | Written here |
-| fi-FI | 1163 / 1163 | 100% | — | Written here |
-| gl-ES | 1163 / 1163 | 100% | — | Written here |
-| he-IL | 1163 / 1163 (+22 plural) | 100% | — | Written here |
-| hi-IN | 1163 / 1163 | 100% | — | Written here |
-| hr-HR | 1163 / 1163 (+22 plural) | 100% | — | Written here |
-| hu-HU | 1163 / 1163 | 100% | — | Written here |
-| hy-AM | 1163 / 1163 | 100% | — | Written here, **not checked by a native speaker** |
-| it-IT | 1163 / 1163 (+12 plural) | 100% | — | Written here |
-| kz-KZ | 1163 / 1163 | 100% | — | Written here, **not checked by a native speaker** |
-| lt-LT | 1163 / 1163 (+29 plural) | 100% | — | Written here |
-| lv-LV | 1163 / 1163 (+22 plural) | 100% | — | Written here |
-| mk-MK | 1163 / 1163 | 100% | — | Written here |
-| nb-NO | 1163 / 1163 | 100% | — | Written here |
-| nl-NL | 1163 / 1163 | 100% | — | Written here |
-| pl-PL | 1163 / 1163 (+44 plural) | 100% | — | Written here |
-| pt-BR | 1163 / 1163 (+7 plural) | 100% | — | Written here |
-| pt-PT | 1163 / 1163 (+7 plural) | 100% | — | Written here |
-| ro-RO | 1163 / 1163 (+22 plural) | 100% | — | Written here |
-| ru-RU | 1163 / 1163 (+44 plural) | 100% | — | Written here |
-| sk-SK | 1163 / 1163 (+37 plural) | 100% | — | Written here |
-| sl-SI | 1163 / 1163 (+44 plural) | 100% | — | Written here |
-| sr-RS | 1163 / 1163 (+22 plural) | 100% | — | Written here |
-| sr-YU | 1163 / 1163 (+22 plural) | 100% | — | Written here |
-| srp-ME | 1163 / 1163 (+22 plural) | 100% | — | Written here |
-| sv-SE | 1163 / 1163 | 100% | — | Written here |
-| tr-TR | 1163 / 1163 | 100% | — | Written here |
-| uk-UA | 1163 / 1163 (+44 plural) | 100% | — | Written here |
-| id-ID | 1149 / 1163 | 99% | — | Written here |
-| ja-JP | 1149 / 1163 | 99% | — | Written here |
-| th-TH | 1149 / 1163 | 99% | — | Written here |
-| vi-VN | 1149 / 1163 | 99% | — | Written here |
-| zh-CN | 1149 / 1163 | 99% | — | Written here |
-| zh-TW | 1149 / 1163 | 99% | — | Written here |
-| ko-KR | 1148 / 1163 | 99% | — | Written here |
-| ms-MY | 1148 / 1163 | 99% | — | Written here |
-| sq-AL | 1118 / 1163 | 96% | — | Written here, **not checked by a native speaker** |
-| ar-AR | 217 / 1163 | 19% | ar-AA | From HikaShop only |
-| es-CL | 210 / 1163 | 18% | es-ES | From HikaShop only |
-| de-AT | 207 / 1163 | 18% | de-DE | Written here |
-| de-CH | 207 / 1163 | 18% | de-DE | Written here |
-| nl-BE | 198 / 1163 | 17% | nl-NL | From HikaShop only |
-| fr-FR | 192 / 1163 | 17% | fr | From HikaShop only |
-| fr-CA | 191 / 1163 | 16% | fr-FR | From HikaShop only |
-| ar-DZ | 170 / 1163 | 15% | ar-AA | From HikaShop only |
-| nl-NL-flemish | 147 / 1163 | 13% | nl-NL | From HikaShop only |
+| af-ZA | 1183 / 1183 | 100% | — | Written here |
+| ar-AA | 1183 / 1183 (+88 plural) | 100% | — | Written here |
+| bg-BG | 1183 / 1183 | 100% | — | Written here |
+| bs-BA | 1183 / 1183 (+22 plural) | 100% | — | Written here |
+| ca-ES | 1183 / 1183 (+12 plural) | 100% | — | Written here |
+| cs-CZ | 1183 / 1183 (+34 plural) | 100% | — | Written here |
+| da-DK | 1183 / 1183 | 100% | — | Written here |
+| de-DE | 1183 / 1183 | 100% | — | Written here |
+| el-GR | 1183 / 1183 | 100% | — | Written here |
+| es-ES | 1183 / 1183 (+12 plural) | 100% | — | Written here |
+| eu-ES | 1183 / 1183 | 100% | — | Written here |
+| fa-IR | 1183 / 1183 | 100% | — | Written here |
+| fi-FI | 1183 / 1183 | 100% | — | Written here |
+| gl-ES | 1183 / 1183 | 100% | — | Written here |
+| he-IL | 1183 / 1183 (+22 plural) | 100% | — | Written here |
+| hi-IN | 1183 / 1183 | 100% | — | Written here |
+| hr-HR | 1183 / 1183 (+22 plural) | 100% | — | Written here |
+| hu-HU | 1183 / 1183 | 100% | — | Written here |
+| hy-AM | 1183 / 1183 | 100% | — | Written here, **not checked by a native speaker** |
+| it-IT | 1183 / 1183 (+12 plural) | 100% | — | Written here |
+| kz-KZ | 1183 / 1183 | 100% | — | Written here, **not checked by a native speaker** |
+| lt-LT | 1183 / 1183 (+29 plural) | 100% | — | Written here |
+| lv-LV | 1183 / 1183 (+22 plural) | 100% | — | Written here |
+| mk-MK | 1183 / 1183 | 100% | — | Written here |
+| nb-NO | 1183 / 1183 | 100% | — | Written here |
+| nl-NL | 1183 / 1183 | 100% | — | Written here |
+| pl-PL | 1183 / 1183 (+44 plural) | 100% | — | Written here |
+| pt-BR | 1183 / 1183 (+7 plural) | 100% | — | Written here |
+| pt-PT | 1183 / 1183 (+7 plural) | 100% | — | Written here |
+| ro-RO | 1183 / 1183 (+22 plural) | 100% | — | Written here |
+| ru-RU | 1183 / 1183 (+44 plural) | 100% | — | Written here |
+| sk-SK | 1183 / 1183 (+37 plural) | 100% | — | Written here |
+| sl-SI | 1183 / 1183 (+44 plural) | 100% | — | Written here |
+| sr-RS | 1183 / 1183 (+22 plural) | 100% | — | Written here |
+| sr-YU | 1183 / 1183 (+22 plural) | 100% | — | Written here |
+| srp-ME | 1183 / 1183 (+22 plural) | 100% | — | Written here |
+| sv-SE | 1183 / 1183 | 100% | — | Written here |
+| tr-TR | 1183 / 1183 | 100% | — | Written here |
+| uk-UA | 1183 / 1183 (+44 plural) | 100% | — | Written here |
+| id-ID | 1169 / 1183 | 99% | — | Written here |
+| ja-JP | 1169 / 1183 | 99% | — | Written here |
+| th-TH | 1169 / 1183 | 99% | — | Written here |
+| vi-VN | 1169 / 1183 | 99% | — | Written here |
+| zh-CN | 1169 / 1183 | 99% | — | Written here |
+| zh-TW | 1169 / 1183 | 99% | — | Written here |
+| ko-KR | 1168 / 1183 | 99% | — | Written here |
+| ms-MY | 1168 / 1183 | 99% | — | Written here |
+| sq-AL | 1138 / 1183 | 96% | — | Written here, **not checked by a native speaker** |
+| ar-AR | 223 / 1183 | 19% | ar-AA | From HikaShop only |
+| es-CL | 216 / 1183 | 18% | es-ES | From HikaShop only |
+| de-AT | 212 / 1183 | 18% | de-DE | Written here |
+| de-CH | 212 / 1183 | 18% | de-DE | Written here |
+| nl-BE | 203 / 1183 | 17% | nl-NL | From HikaShop only |
+| fr-FR | 198 / 1183 | 17% | fr | From HikaShop only |
+| fr-CA | 197 / 1183 | 17% | fr-FR | From HikaShop only |
+| ar-DZ | 175 / 1183 | 15% | ar-AA | From HikaShop only |
+| nl-NL-flemish | 151 / 1183 | 13% | nl-NL | From HikaShop only |

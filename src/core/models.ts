@@ -26,7 +26,7 @@ export interface SiteInfo {
 	scopes: Scope[];
 	// booking_*: the Booking plugin, absent without it.
 	// tables: ordering at the table (the Restaurant plugin), whose bills the till pays
-	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
+	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; serial?: boolean; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
 	// What HikaShop's access levels allow this operator, by kind of record ('product', 'order',
 	// 'category', 'discount', 'user', 'dashboard', ...). Absent on an older connector, which is
 	// read as "allowed": the shop is the one that enforces this, the app only avoids offering
@@ -1012,4 +1012,50 @@ export interface PushSubscriptionBody {
 	keys: { p256dh: string; auth: string };
 	prefs: { new_orders: boolean; low_stock: boolean; threshold: number; kinds?: Record<string, boolean> };
 	texts: { new_order: string; low_stock: string; low_stock_body: string; guest: string };
+}
+
+// HikaSerial (6.3.0 and later): its packs and serials, as the serial/ routes give them.
+export type SerialTone = 'neutral' | 'success' | 'warning' | 'danger';
+export interface SerialLink { id: number; name: string; open: boolean }
+export interface SerialPack {
+	id: number;
+	name: string;
+	published: boolean;
+	free: number;
+	assigned: number;
+	used: number;
+	other: number;
+	total: number;
+	stock_notify: number | null;
+	low: boolean;
+	consumable: boolean;
+	generated: boolean;
+}
+export interface SerialItem {
+	id: number;
+	code: string;
+	pack: { id: number; name: string };
+	status: string;
+	status_text: string;
+	tone: SerialTone;
+	assigned: number | null;
+	used: number | null;
+	consumable: boolean;
+	order: { id: number; number: string; open: boolean } | null;
+	customer: SerialLink | null;
+	product: SerialLink | null;
+}
+export interface SerialDetail extends SerialItem {
+	history: { date: number; status: string; status_text: string; type: string; by: string }[];
+	extra: { label: string; value: string }[];
+}
+// POST serial/scan: what the shop made of a code, and the serial when there is one.
+export type SerialResult = 'unknown' | 'many' | 'valid' | 'consumed' | 'used' | 'not_assigned' | 'refused';
+export interface SerialScan {
+	result: SerialResult;
+	tone: SerialTone;
+	text: string;
+	code: string;
+	serial: SerialDetail | null;
+	matches?: SerialItem[];
 }

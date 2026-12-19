@@ -13,6 +13,7 @@ import type {
 	ShopLanguages, ContentTranslations, TranslationValues,
 	PushKey, PushInbox,
 	AuctionItem, AuctionDetail, AuctionApproval, ApprovalStatus,
+	SerialPack, SerialItem, SerialDetail, SerialScan,
 	PushSubscriptionBody,
 	CounterLists, CounterFound, CounterAnswer, Piece, PieceState,
 } from './models';
@@ -704,6 +705,28 @@ export class ApiClient {
 	// The bidder is told by email, as from the backend, unless notify is false.
 	async decideAuctionApproval(id: number, decision: 'approve' | 'decline', body: { note?: string; notify?: boolean } = {}): Promise<AuctionApproval> {
 		return (await this.request<AuctionApproval>('POST', `auction/approvals/${id}/${decision}`, { body })).data;
+	}
+
+	// HikaSerial: its packs, a serial by code, and the check at the door (with consume, marks it used).
+	async getSerialPacks(): Promise<SerialPack[]> {
+		return (await this.request<SerialPack[]>('GET', 'serial/packs')).data;
+	}
+
+	async findSerials(code: string): Promise<{ items: SerialItem[]; exact: boolean }> {
+		const { data, meta } = await this.request<SerialItem[]>('GET', 'serial/find', { query: { code } });
+		return { items: data, exact: meta?.exact === true };
+	}
+
+	async getSerial(id: number): Promise<SerialDetail> {
+		return (await this.request<SerialDetail>('GET', `serial/${id}`)).data;
+	}
+
+	async scanSerial(code: string, consume: boolean): Promise<SerialScan> {
+		return (await this.request<SerialScan>('POST', 'serial/scan', { body: { code, consume } })).data;
+	}
+
+	async consumeSerial(id: number): Promise<SerialScan> {
+		return (await this.request<SerialScan>('POST', `serial/${id}/consume`, { body: {} })).data;
 	}
 
 	// Web Push: the shop's own VAPID public key, then registering or dropping this browser.
