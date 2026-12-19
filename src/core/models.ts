@@ -41,6 +41,7 @@ export interface OrderSummary {
 	created: number;
 	total: number;
 	currency_id: number;
+	total_text?: string; // the total as the shop formats it (HikaShop 6.9.0)
 	customer: { name: string | null; email: string | null };
 	custom_fields?: Record<string, string>;
 }

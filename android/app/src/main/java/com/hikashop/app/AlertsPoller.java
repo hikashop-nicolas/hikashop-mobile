@@ -122,11 +122,11 @@ final class AlertsPoller {
             Collections.sort(fresh, (a, b) -> Long.compare(a.optLong("id"), b.optLong("id")));
             for (JSONObject o : fresh) {
                 JSONObject c = o.optJSONObject("customer");
-                String who = c == null ? "" : (!c.optString("name").isEmpty() && !c.isNull("name") ? c.optString("name") : c.isNull("email") ? "" : c.optString("email"));
+                String who = c == null || c.isNull("name") ? "" : c.optString("name");
                 if (who.isEmpty()) who = strings.optString("guest", "Guest");
                 show(id, "order-" + o.optLong("id"), "/orders/" + o.optLong("id"),
                     strings.optString("newOrder", "New order {number}").replace("{number}", o.optString("number")),
-                    who + " · " + String.format(Locale.ROOT, "%.2f", o.optDouble("total", 0)));
+                    who + " · " + (o.optString("total_text").isEmpty() ? String.format(Locale.ROOT, "%.2f", o.optDouble("total", 0)) : o.optString("total_text")));
                 shown = true;
             }
             cursor.put("order", max);

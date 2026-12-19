@@ -63,7 +63,7 @@ export function useOrderPoll(
 			for (const o of silentRef.current ? [] : fresh) {
 				await notifier.show({
 					title: tRef.current('notify.newOrder', { number: o.number }),
-					body: `${o.customer.name || o.customer.email || tRef.current('common.guest')} · ${o.total.toFixed(2)}`,
+					body: `${o.customer.name || tRef.current('common.guest')} · ${o.total_text || o.total.toFixed(2)}`,
 					tag: `order-${o.id}`,
 					path: `/orders/${o.id}`,
 					store: store.id,
