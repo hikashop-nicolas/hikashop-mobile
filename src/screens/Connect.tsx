@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
 import { ApiClient } from '../core';
 import { useStores } from '../app/store-context';
 import { useT, tError } from '../i18n';
@@ -32,7 +33,7 @@ export function Connect() {
 		if (!rawCode.trim()) return setErr(t('connect.errNoCode'));
 		setBusy(true);
 		try {
-			const res = await ApiClient.pair(base, rawCode, deviceName(), 'pwa');
+			const res = await ApiClient.pair(base, rawCode, deviceName(), Capacitor.isNativePlatform() ? Capacitor.getPlatform() : 'pwa');
 			const client = new ApiClient(base, res.token);
 			const site = await client.getSite();
 			const store = await registry.add(
