@@ -270,6 +270,7 @@ export function OrderDetail() {
 							className="hk-input"
 							style={{ marginTop: 'var(--hk-s3)' }}
 							placeholder={t('order.reasonOptional')}
+							aria-label={t('order.reasonOptional')}
 							value={reason}
 							onChange={(e) => setReason(e.target.value)}
 							disabled={!!busy}

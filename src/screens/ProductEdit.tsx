@@ -402,7 +402,7 @@ export function ProductEdit() {
 						<div className="hk-card hk-card--pad hk-form">
 							<span className="hk-muted">{t('product.stock')}</span>
 							<div className="hk-form-row">
-								<input className="hk-input" type="number" inputMode="numeric" value={stockInput} placeholder={t('product.unlimited')}
+								<input className="hk-input" type="number" inputMode="numeric" value={stockInput} placeholder={t('product.unlimited')} aria-label={t('product.stock')}
 									disabled={stockBusy} onChange={(e) => setStockInput(e.target.value)} />
 								<Button variant="pri" disabled={stockBusy} onClick={() => void saveStock()}><Icon name="check" size={16} /> {stockBusy ? t('product.saving') : t('product.updateStock')}</Button>
 							</div>

@@ -129,14 +129,14 @@ export function ProductVariantsEdit() {
 									{o.values.map((v) => <span key={v.id} className="hk-chip">{v.value}</span>)}
 								</div>
 								{allowed(active, 'products.characteristics.create') && <div style={{ display: 'flex', gap: 'var(--hk-s2)' }}>
-									<input className="hk-input" placeholder={t('product.addValue')} value={newValue[o.id] ?? ''} onChange={(e) => setNewValue((m) => ({ ...m, [o.id]: e.target.value }))} onKeyDown={(e) => { if (e.key === 'Enter') void addValue(o.id); }} />
+									<input className="hk-input" placeholder={t('product.addValue')} aria-label={`${o.name}: ${t('product.addValue')}`} value={newValue[o.id] ?? ''} onChange={(e) => setNewValue((m) => ({ ...m, [o.id]: e.target.value }))} onKeyDown={(e) => { if (e.key === 'Enter') void addValue(o.id); }} />
 									<Button size="sm" disabled={busy} onClick={() => void addValue(o.id)}><Icon name="plus" size={15} /> {t('common.add')}</Button>
 								</div>}
 							</div>
 						))}
 						{availableOptions.length > 0 && (
 							<div style={{ display: 'flex', gap: 'var(--hk-s2)', marginTop: 'var(--hk-s3)' }}>
-								<select className="hk-select" value={pickOption} onChange={(e) => setPickOption(e.target.value)}>
+								<select className="hk-select" aria-label={t('product.addExistingOption')} value={pickOption} onChange={(e) => setPickOption(e.target.value)}>
 									<option value="">{t('product.addExistingOption')}</option>
 									{availableOptions.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
 								</select>
@@ -144,7 +144,7 @@ export function ProductVariantsEdit() {
 							</div>
 						)}
 						{allowed(active, 'products.characteristics.create') && <div style={{ display: 'flex', gap: 'var(--hk-s2)', marginTop: 'var(--hk-s2)' }}>
-							<input className="hk-input" placeholder={t('product.newOption')} value={newOption} onChange={(e) => setNewOption(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') void addOption(); }} />
+							<input className="hk-input" placeholder={t('product.newOption')} aria-label={t('product.newOption')} value={newOption} onChange={(e) => setNewOption(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') void addOption(); }} />
 							<Button size="sm" disabled={busy} onClick={() => void addOption()}><Icon name="plus" size={15} /> {t('product.addOption')}</Button>
 						</div>}
 					</div>

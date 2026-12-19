@@ -49,7 +49,7 @@ export function RelatedProducts({ productId, bundle, options, related, showBundl
 							<div className="hk-row-grow"><span className="hk-row-title">{r.name}</span><span className="hk-row-sub hk-mono">{r.code}</span></div>
 							{g.kind === 'bundle' && (
 								<input className="hk-input" type="number" inputMode="numeric" min={1} value={r.quantity || 1}
-									onChange={(e) => setQty(r.id, parseInt(e.target.value, 10) || 1)} style={{ maxWidth: '4.5rem' }} aria-label={t('product.stock')} />
+									onChange={(e) => setQty(r.id, parseInt(e.target.value, 10) || 1)} style={{ maxWidth: '4.5rem' }} aria-label={t('pos.cart.quantity', { name: r.name })} />
 							)}
 							<button type="button" className="hk-iconbtn hk-danger" aria-label={t('common.delete')} onClick={() => remove(g.kind, r.id)}><Icon name="trash" size={18} /></button>
 						</div>

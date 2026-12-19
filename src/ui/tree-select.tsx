@@ -197,7 +197,7 @@ export function TreeSelect({
 			)}
 			<div className="hk-search hk-tree-search">
 				<span className="hk-search-ic"><Icon name="search" size={16} /></span>
-				<input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={searchPlaceholder} />
+				<input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={searchPlaceholder} aria-label={searchPlaceholder} />
 			</div>
 			<div className="hk-tree-body">
 				{rows.length > 0 ? rows : <div className="hk-empty">{emptyLabel}</div>}
