@@ -29,6 +29,23 @@ public class AlertsPlugin extends Plugin {
         if (o != null) notifyListeners("alertOpened", o, true);
     }
 
+    // the app left the screen: its page is paused before it can say so, so the monitor and the
+    // job take the open shop back from now
+    @Override
+    protected void handleOnStop() {
+        super.handleOnStop();
+        try {
+            AlertsStore store = new AlertsStore(getContext());
+            org.json.JSONObject config = store.config();
+            if (config.length() > 0 && config.optLong("foregroundUntil", 0) != 0) {
+                config.put("foregroundUntil", 0);
+                store.saveConfig(config);
+            }
+        } catch (Exception ignored) {
+            // the next sync from the app sets it again
+        }
+    }
+
     private static JSObject opened(Intent intent) {
         if (intent == null || !AlertsPoller.ACTION_OPEN.equals(intent.getAction())) return null;
         JSObject o = new JSObject();
