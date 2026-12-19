@@ -200,8 +200,8 @@ Type: **Special use**. Use case, if the list offers none that fits: entered manu
 > task: it is not a data sync (nothing is uploaded or synchronised, only new orders are read)
 > nor any other listed type.
 
-**Video**: [`docs/play/store-monitor.mp4`](play/store-monitor.mp4) (71 s, 540x1200), to upload
-to YouTube as unlisted (Play prefers a YouTube link). It shows the switch in the Stores tab >
+**Video**: [`docs/play/store-monitor.mp4`](play/store-monitor.mp4) (71 s, 540x1200), on YouTube
+as unlisted on the HikaShop channel: https://youtu.be/xhpWMeYBRdE (the link for the form). It shows the switch in the Stores tab >
 Notifications, the monitor's notification, the app closed (the Calculator in front), then two
 minutes later, once Android has paused the app, an order placed on the shop and the monitor's
 alert for it 59 seconds later, and the Stop button ending the monitor. The minute of waiting
