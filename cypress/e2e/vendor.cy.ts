@@ -76,6 +76,7 @@ describe('Vendor device', () => {
 		cy.contains('.hk-row-sub', `Vendor: ${made!.vendorName}`).should('exist');
 		cy.contains('button', 'Vendor profile').click();
 		cy.hash().should('include', '/vendor');
+		for (const label of ['Description', 'Terms of sale']) cy.contains('.hk-field .hk-label', label).parent().find('.hk-rte').should('exist');
 		cy.contains('.hk-field', 'Name').find('input').should('have.value', made!.vendorName).clear().type(name);
 		cy.contains('button', 'Save').click();
 		cy.contains('button', 'Saved').should('exist');

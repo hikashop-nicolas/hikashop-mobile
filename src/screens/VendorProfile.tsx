@@ -73,8 +73,8 @@ export function VendorProfile() {
 					{canEdit ? (
 						<>
 							<Field label={t('vendor.name')}><input className="hk-input" value={name} onChange={(e) => { setName(e.target.value); setSaved(false); }} /></Field>
-							<RichText label={t('vendor.description')} value={description} onChange={(v) => { setDescription(v); setSaved(false); }} />
-							<RichText label={t('vendor.terms')} value={terms} onChange={(v) => { setTerms(v); setSaved(false); }} />
+							<Field label={t('vendor.description')}><RichText label={t('vendor.description')} value={description} onChange={(v) => { setDescription(v); setSaved(false); }} /></Field>
+							<Field label={t('vendor.terms')}><RichText label={t('vendor.terms')} value={terms} onChange={(v) => { setTerms(v); setSaved(false); }} /></Field>
 						</>
 					) : (
 						<>
