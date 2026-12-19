@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
+import { allowed } from '../app/endpoints';
 import { useCached } from '../app/use-cached';
 import { useT, tError } from '../i18n';
 import type { ProductDetail, ProductMeta, ProductPrice, Settings, Access } from '../core';
@@ -89,7 +90,7 @@ export function ProductPricesEdit() {
 		const zids = [...new Set(product.prices.flatMap((p) => p.zone_ids ?? []))];
 		let alive = true;
 		void (async () => {
-			if (uids.length) { try { const u = await client.getUsers({ ids: uids }); if (alive) setUserNames(Object.fromEntries(u.map((x) => [x.id, x.name || x.email]))); } catch { /* ignore */ } }
+			if (uids.length && allowed(active, 'users.list')) { try { const u = await client.getUsers({ ids: uids }); if (alive) setUserNames(Object.fromEntries(u.map((x) => [x.id, x.name || x.email]))); } catch { /* ignore */ } }
 			if (zids.length) { try { const z = await client.getZones({ ids: zids }); if (alive) setZoneNames(Object.fromEntries(z.map((x) => [x.id, x.name]))); } catch { /* ignore */ } }
 		})();
 		return () => { alive = false; };
@@ -226,7 +227,7 @@ export function ProductPricesEdit() {
 													{r.users.map((uid) => (
 														<button key={uid} type="button" className="hk-chip hk-on" onClick={() => removeRestriction(i, 'users', uid)}>{userNames[uid] ?? `#${uid}`} <Icon name="close" size={12} /></button>
 													))}
-													<button type="button" className="hk-chip" onClick={() => setPicking({ row: i, kind: 'users' })}><Icon name="plus" size={13} /> {t('common.add')}</button>
+													{allowed(active, 'users.list') && <button type="button" className="hk-chip" onClick={() => setPicking({ row: i, kind: 'users' })}><Icon name="plus" size={13} /> {t('common.add')}</button>}
 												</div>
 											</Field>
 											<Field label={t('product.restrictZones')}>

@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "دور انداختن تغییرها",
 	'unsaved.stay': "ماندن و ادامهٔ ویرایش",
 	'unsaved.title': "تغییرهای ذخیره‌نشده",
+	'vendor.description': "توضیحات",
+	'vendor.email': "ایمیل",
+	'vendor.name': "نام",
+	'vendor.nameRequired': "نام الزامی است.",
+	'vendor.of': "فروشنده: {name}",
+	'vendor.profile': "نمایه فروشنده",
+	'vendor.readOnly': "حساب شما اجازه تغییر نمایه فروشنده را ندارد.",
+	'vendor.terms': "شرایط فروش",
+	'vendor.unpublished': "هنوز منتشر نشده",
 };

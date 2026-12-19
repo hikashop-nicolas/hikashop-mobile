@@ -1074,5 +1074,14 @@
 	"market.allVendorsFilter": "すべての出店者",
 	"market.vendorsUnavailable": "出店者を読み込めませんでした。",
 	"market.vendorOrders": "注文",
-	"market.vendorProducts": "商品"
+	"market.vendorProducts": "商品",
+	"vendor.profile": "出品者プロフィール",
+	"vendor.of": "出品者：{name}",
+	"vendor.name": "名前",
+	"vendor.description": "説明",
+	"vendor.terms": "販売条件",
+	"vendor.email": "メールアドレス",
+	"vendor.readOnly": "このアカウントでは出品者のプロフィールを変更できません。",
+	"vendor.unpublished": "未公開",
+	"vendor.nameRequired": "名前は必須です。"
 }

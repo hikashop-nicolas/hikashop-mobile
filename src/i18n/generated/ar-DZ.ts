@@ -184,4 +184,6 @@ export const messages: Partial<Messages> = {
 	'tabs.discounts': "التخفيضات",
 	'tabs.orders': "الطلبات",
 	'tabs.products': "المنتوجات",
+	'vendor.description': "وصف",
+	'vendor.name': "الاسم",
 };

@@ -69,7 +69,7 @@ describe('locales', () => {
 		// is a decision somebody makes on purpose.
 		const SAME_IN_GERMAN = new Set([
 			'product.seo', 'product.gtin', 'product.name', 'product.alias', 'product.details',
-			'category.name', 'media.name', 'customers.name', 'customers.details',
+			'category.name', 'media.name', 'customers.name', 'customers.details', 'vendor.name',
 			'scan.enterBarcode', 'rte.link', 'translations.original',
 			'pos.open.pin', 'pos.bar.online', 'pos.bar.offline', 'pos.tender.tipPct',
 			'pos.card.test.visa', 'pos.card.test.mastercard', 'pos.card.aid', 'pos.card.ref',

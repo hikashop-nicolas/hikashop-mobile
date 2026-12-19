@@ -1086,5 +1086,14 @@
 	"market.allVendorsFilter": "Tutti i venditori",
 	"market.vendorsUnavailable": "Impossibile caricare i venditori.",
 	"market.vendorOrders": "Ordini",
-	"market.vendorProducts": "Prodotti"
+	"market.vendorProducts": "Prodotti",
+	"vendor.profile": "Profilo del venditore",
+	"vendor.of": "Venditore: {name}",
+	"vendor.name": "Nome",
+	"vendor.description": "Descrizione",
+	"vendor.terms": "Condizioni di vendita",
+	"vendor.email": "Email",
+	"vendor.readOnly": "Il tuo account non può modificare il profilo del venditore.",
+	"vendor.unpublished": "Non ancora pubblicato",
+	"vendor.nameRequired": "Il nome è obbligatorio."
 }

@@ -1080,5 +1080,14 @@
 	"market.allVendorsFilter": "Tất cả người bán",
 	"market.vendorsUnavailable": "Không thể tải danh sách người bán.",
 	"market.vendorOrders": "Đơn đặt hàng",
-	"market.vendorProducts": "Sản phẩm"
+	"market.vendorProducts": "Sản phẩm",
+	"vendor.profile": "Hồ sơ người bán",
+	"vendor.of": "Người bán: {name}",
+	"vendor.name": "Tên",
+	"vendor.description": "Mô tả",
+	"vendor.terms": "Điều khoản bán hàng",
+	"vendor.email": "Email",
+	"vendor.readOnly": "Tài khoản của bạn không được thay đổi hồ sơ người bán.",
+	"vendor.unpublished": "Chưa xuất bản",
+	"vendor.nameRequired": "Tên là bắt buộc."
 }

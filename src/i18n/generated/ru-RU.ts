@@ -1292,4 +1292,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Отменить изменения",
 	'unsaved.stay': "Продолжить редактирование",
 	'unsaved.title': "Несохранённые изменения",
+	'vendor.description': "Описание",
+	'vendor.email': "Эл. почта",
+	'vendor.name': "Название",
+	'vendor.nameRequired': "Название обязательно.",
+	'vendor.of': "Продавец: {name}",
+	'vendor.profile': "Профиль продавца",
+	'vendor.readOnly': "Ваша учётная запись не может изменять профиль продавца.",
+	'vendor.terms': "Условия продажи",
+	'vendor.unpublished': "Ещё не опубликован",
 };

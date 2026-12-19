@@ -1088,5 +1088,14 @@
 	"market.allVendorsFilter": "Όλοι οι πωλητές",
 	"market.vendorsUnavailable": "Δεν ήταν δυνατή η φόρτωση των πωλητών.",
 	"market.vendorOrders": "Παραγγελίες",
-	"market.vendorProducts": "Προϊόντα"
+	"market.vendorProducts": "Προϊόντα",
+	"vendor.profile": "Προφίλ πωλητή",
+	"vendor.of": "Πωλητής: {name}",
+	"vendor.name": "Όνομα",
+	"vendor.description": "Περιγραφή",
+	"vendor.terms": "Όροι πώλησης",
+	"vendor.email": "Email",
+	"vendor.readOnly": "Ο λογαριασμός σας δεν μπορεί να αλλάξει το προφίλ του πωλητή.",
+	"vendor.unpublished": "Δεν έχει δημοσιευτεί ακόμη",
+	"vendor.nameRequired": "Απαιτείται όνομα."
 }

@@ -1075,5 +1075,14 @@
 	"market.allVendorsFilter": "全部商家",
 	"market.vendorsUnavailable": "无法加载商家。",
 	"market.vendorOrders": "订单",
-	"market.vendorProducts": "商品"
+	"market.vendorProducts": "商品",
+	"vendor.profile": "卖家资料",
+	"vendor.of": "卖家：{name}",
+	"vendor.name": "名称",
+	"vendor.description": "描述",
+	"vendor.terms": "销售条款",
+	"vendor.email": "电子邮件",
+	"vendor.readOnly": "您的账户无权更改卖家资料。",
+	"vendor.unpublished": "尚未发布",
+	"vendor.nameRequired": "名称为必填项。"
 }

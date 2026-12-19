@@ -1110,5 +1110,14 @@
 	"market.allVendorsFilter": "Всички търговци",
 	"market.vendorsUnavailable": "Търговците не можаха да бъдат заредени.",
 	"market.vendorOrders": "Поръчки",
-	"market.vendorProducts": "Продукти"
+	"market.vendorProducts": "Продукти",
+	"vendor.profile": "Профил на продавача",
+	"vendor.of": "Продавач: {name}",
+	"vendor.name": "Име",
+	"vendor.description": "Описание",
+	"vendor.terms": "Условия за продажба",
+	"vendor.email": "Имейл",
+	"vendor.readOnly": "Вашият акаунт не може да променя профила на продавача.",
+	"vendor.unpublished": "Все още не е публикуван",
+	"vendor.nameRequired": "Името е задължително."
 }

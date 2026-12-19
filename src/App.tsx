@@ -26,6 +26,8 @@ import { Products } from './screens/Products';
 import { ProductEdit } from './screens/ProductEdit';
 import { ProductPricesEdit } from './screens/ProductPricesEdit';
 import { ContentTranslations } from './screens/ContentTranslations';
+import { VendorProfile } from './screens/VendorProfile';
+import { vendorOf } from './app/endpoints';
 import { OrderFeesEdit } from './screens/OrderFeesEdit';
 import { ProductVariantsEdit } from './screens/ProductVariantsEdit';
 import { VariantEdit } from './screens/VariantEdit';
@@ -165,8 +167,9 @@ function SideNav() {
 				{/* The shop's own logo where it has one, otherwise the generic store mark. */}
 				<StoreLogo src={store?.logo} className="hk-store-switch-logo" fallback={<Icon name="store" size={20} />} />
 				<span className="hk-store-switch-text">
-					<span className="hk-store-switch-eyebrow">HikaShop</span>
-					<span className="hk-store-switch-name">{store?.name || '…'}</span>
+					{/* a vendor's device: the vendor, at the shop */}
+					<span className="hk-store-switch-eyebrow">{vendorOf(store) ? store?.name : 'HikaShop'}</span>
+					<span className="hk-store-switch-name">{vendorOf(store)?.name || store?.name || '…'}</span>
 				</span>
 				{stores.length > 1 && <Icon name="chevron" size={16} className="hk-store-switch-chevron" />}
 			</button>
@@ -369,6 +372,7 @@ function Shell() {
 								</Route>
 								<Route path="/stores" element={<Stores />} />
 								<Route path="/notifications" element={<Notifications />} />
+								<Route path="/vendor" element={<VendorProfile />} />
 								<Route path="/connect" element={<Connect />} />
 								<Route path="*" element={<Navigate to={tillOnly(active) ? '/pos' : '/dashboard'} replace />} />
 							</>

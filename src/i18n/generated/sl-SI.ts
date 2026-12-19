@@ -1292,4 +1292,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Zavrzi spremembe",
 	'unsaved.stay': "Ostani in uredi naprej",
 	'unsaved.title': "Neshranjene spremembe",
+	'vendor.description': "Opis",
+	'vendor.email': "E-pošta",
+	'vendor.name': "Ime",
+	'vendor.nameRequired': "Ime je obvezno.",
+	'vendor.of': "Prodajalec: {name}",
+	'vendor.profile': "Profil prodajalca",
+	'vendor.readOnly': "Vaš račun ne more spreminjati profila prodajalca.",
+	'vendor.terms': "Prodajni pogoji",
+	'vendor.unpublished': "Še ni objavljeno",
 };

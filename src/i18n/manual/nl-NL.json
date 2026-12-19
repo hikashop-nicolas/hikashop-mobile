@@ -1082,5 +1082,14 @@
 	"market.allVendorsFilter": "Alle verkopers",
 	"market.vendorsUnavailable": "De verkopers konden niet worden geladen.",
 	"market.vendorOrders": "Bestellingen",
-	"market.vendorProducts": "Producten"
+	"market.vendorProducts": "Producten",
+	"vendor.profile": "Verkopersprofiel",
+	"vendor.of": "Verkoper: {name}",
+	"vendor.name": "Naam",
+	"vendor.description": "Beschrijving",
+	"vendor.terms": "Verkoopvoorwaarden",
+	"vendor.email": "E-mail",
+	"vendor.readOnly": "Uw account mag het profiel van de verkoper niet wijzigen.",
+	"vendor.unpublished": "Nog niet gepubliceerd",
+	"vendor.nameRequired": "Een naam is verplicht."
 }

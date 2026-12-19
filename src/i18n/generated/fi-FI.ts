@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Hylkää muutokset",
 	'unsaved.stay': "Jää muokkaamaan",
 	'unsaved.title': "Tallentamattomia muutoksia",
+	'vendor.description': "Kuvaus",
+	'vendor.email': "Sähköposti",
+	'vendor.name': "Nimi",
+	'vendor.nameRequired': "Nimi vaaditaan.",
+	'vendor.of': "Myyjä: {name}",
+	'vendor.profile': "Myyjän profiili",
+	'vendor.readOnly': "Tilisi ei voi muuttaa myyjän profiilia.",
+	'vendor.terms': "Myyntiehdot",
+	'vendor.unpublished': "Ei vielä julkaistu",
 };

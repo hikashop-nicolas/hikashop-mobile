@@ -1124,5 +1124,14 @@
 	"market.allVendorsFilter": "Saltzaile guztiak",
 	"market.vendorsUnavailable": "Ezin izan dira saltzaileak kargatu.",
 	"market.vendorOrders": "Erosketak",
-	"market.vendorProducts": "Produktuak"
+	"market.vendorProducts": "Produktuak",
+	"vendor.profile": "Saltzailearen profila",
+	"vendor.of": "Saltzailea: {name}",
+	"vendor.name": "Izena",
+	"vendor.description": "Deskribapena",
+	"vendor.terms": "Salmenta-baldintzak",
+	"vendor.email": "Helbide elektronikoa",
+	"vendor.readOnly": "Zure kontuak ezin du saltzailearen profila aldatu.",
+	"vendor.unpublished": "Oraindik argitaratu gabe",
+	"vendor.nameRequired": "Izen bat behar da."
 }

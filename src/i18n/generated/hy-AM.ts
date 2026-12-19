@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Չեղարկել փոփոխությունները",
 	'unsaved.stay': "Մնալ և շարունակել խմբագրումը",
 	'unsaved.title': "Չպահպանված փոփոխություններ",
+	'vendor.description': "Նկարագրություն",
+	'vendor.email': "Էլ. փոստ",
+	'vendor.name': "Անուն",
+	'vendor.nameRequired': "Անունը պարտադիր է։",
+	'vendor.of': "Վաճառող՝ {name}",
+	'vendor.profile': "Վաճառողի պրոֆիլ",
+	'vendor.readOnly': "Ձեր հաշիվը չի կարող փոխել վաճառողի պրոֆիլը։",
+	'vendor.terms': "Վաճառքի պայմաններ",
+	'vendor.unpublished': "Դեռ հրապարակված չէ",
 };

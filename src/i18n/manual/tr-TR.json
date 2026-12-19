@@ -1089,5 +1089,14 @@
 	"market.allVendorsFilter": "Tüm satıcılar",
 	"market.vendorsUnavailable": "Satıcılar yüklenemedi.",
 	"market.vendorOrders": "Siparişler",
-	"market.vendorProducts": "Ürünler"
+	"market.vendorProducts": "Ürünler",
+	"vendor.profile": "Satıcı profili",
+	"vendor.of": "Satıcı: {name}",
+	"vendor.name": "Ad",
+	"vendor.description": "Açıklama",
+	"vendor.terms": "Satış koşulları",
+	"vendor.email": "E-posta",
+	"vendor.readOnly": "Hesabınız satıcının profilini değiştiremez.",
+	"vendor.unpublished": "Henüz yayınlanmadı",
+	"vendor.nameRequired": "Ad gereklidir."
 }

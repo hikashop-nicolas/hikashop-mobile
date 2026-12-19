@@ -1130,5 +1130,14 @@
 	"market.allVendorsFilter": "Všetci predajcovia",
 	"market.vendorsUnavailable": "Predajcov sa nepodarilo načítať.",
 	"market.vendorOrders": "Objednávky",
-	"market.vendorProducts": "Tovar"
+	"market.vendorProducts": "Tovar",
+	"vendor.profile": "Profil predajcu",
+	"vendor.of": "Predajca: {name}",
+	"vendor.name": "Názov",
+	"vendor.description": "Popis",
+	"vendor.terms": "Obchodné podmienky",
+	"vendor.email": "E-mail",
+	"vendor.readOnly": "Váš účet nemôže meniť profil predajcu.",
+	"vendor.unpublished": "Zatiaľ nezverejnené",
+	"vendor.nameRequired": "Názov je povinný."
 }

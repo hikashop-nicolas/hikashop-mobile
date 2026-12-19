@@ -1117,5 +1117,14 @@
 	"market.allVendorsFilter": "Visi pārdevēji",
 	"market.vendorsUnavailable": "Pārdevējus neizdevās ielādēt.",
 	"market.vendorOrders": "Pasūtījumi",
-	"market.vendorProducts": "Preces"
+	"market.vendorProducts": "Preces",
+	"vendor.profile": "Pārdevēja profils",
+	"vendor.of": "Pārdevējs: {name}",
+	"vendor.name": "Nosaukums",
+	"vendor.description": "Apraksts",
+	"vendor.terms": "Pārdošanas noteikumi",
+	"vendor.email": "E-pasts",
+	"vendor.readOnly": "Jūsu konts nevar mainīt pārdevēja profilu.",
+	"vendor.unpublished": "Vēl nav publicēts",
+	"vendor.nameRequired": "Nosaukums ir obligāts."
 }

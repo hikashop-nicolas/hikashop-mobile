@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Değişiklikleri at",
 	'unsaved.stay': "Kal ve düzenlemeyi sürdür",
 	'unsaved.title': "Kaydedilmemiş değişiklikler",
+	'vendor.description': "Açıklama",
+	'vendor.email': "E-posta",
+	'vendor.name': "Ad",
+	'vendor.nameRequired': "Ad gereklidir.",
+	'vendor.of': "Satıcı: {name}",
+	'vendor.profile': "Satıcı profili",
+	'vendor.readOnly': "Hesabınız satıcının profilini değiştiremez.",
+	'vendor.terms': "Satış koşulları",
+	'vendor.unpublished': "Henüz yayınlanmadı",
 };

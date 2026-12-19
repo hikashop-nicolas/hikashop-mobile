@@ -1232,5 +1232,14 @@
 	"market.allVendorsFilter": "Alle verkopers",
 	"market.vendorsUnavailable": "Die verkopers kon nie gelaai word nie.",
 	"market.vendorOrders": "Bestellings",
-	"market.vendorProducts": "Produkte"
+	"market.vendorProducts": "Produkte",
+	"vendor.profile": "Verkoperprofiel",
+	"vendor.of": "Verkoper: {name}",
+	"vendor.name": "Naam",
+	"vendor.description": "Beskrywing",
+	"vendor.terms": "Verkoopsvoorwaardes",
+	"vendor.email": "E-pos",
+	"vendor.readOnly": "Jou rekening mag nie die verkoper se profiel verander nie.",
+	"vendor.unpublished": "Nog nie gepubliseer nie",
+	"vendor.nameRequired": "'n Naam word vereis."
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
+import { allowed } from '../app/endpoints';
 import { useT, tError } from '../i18n';
 import type { Discount, DiscountInput, DiscountType, Access } from '../core';
 import { Screen, Spinner, Field, Button, Icon, DeleteButton } from '../ui';
@@ -333,13 +334,13 @@ export function DiscountEdit() {
 									search={(q) => client!.getZones({ search: q }).then((z) => z.map((x) => ({ id: x.id, label: x.name, sub: x.type })))}
 									resolve={(ids) => client!.getZones({ ids }).then((z) => z.map((x) => ({ id: x.id, label: x.name })))}
 								/>
-								<IdChips
+								{allowed(active, 'users.list') && <IdChips
 									label={t('discount.customers')} hint={t('discount.customersHint')}
 									ids={userIds} onChange={setUserIds}
 									searchTitle={t('discount.customers')} searchPlaceholder={t('product.searchUsers')} minChars={2}
 									search={(q) => client!.getUsers({ search: q }).then((u) => u.map((x) => ({ id: x.id, label: x.name || x.email, sub: x.name ? x.email : undefined })))}
 									resolve={(ids) => client!.getUsers({ ids }).then((u) => u.map((x) => ({ id: x.id, label: x.name || x.email })))}
-								/>
+								/>}
 
 								<AccessField label={t('discount.access')} hint={t('discount.accessHint')} value={access} onChange={setAccess} />
 								<AccessField label={t('discount.excludeAccess')} hint={t('discount.excludeAccessHint')} value={excludeAccess} onChange={setExcludeAccess} />

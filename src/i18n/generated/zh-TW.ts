@@ -1224,4 +1224,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "捨棄變更",
 	'unsaved.stay': "留下繼續編輯",
 	'unsaved.title': "未儲存的變更",
+	'vendor.description': "描述",
+	'vendor.email': "電子郵件",
+	'vendor.name': "名稱",
+	'vendor.nameRequired': "名稱為必填。",
+	'vendor.of': "賣家：{name}",
+	'vendor.profile': "賣家資料",
+	'vendor.readOnly': "您的帳號無權變更賣家資料。",
+	'vendor.terms': "銷售條款",
+	'vendor.unpublished': "尚未發佈",
 };

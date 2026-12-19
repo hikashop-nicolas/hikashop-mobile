@@ -1199,5 +1199,14 @@
 	"market.allVendorsFilter": "كل البائعين",
 	"market.vendorsUnavailable": "تعذّر تحميل البائعين.",
 	"market.vendorOrders": "الطلبات",
-	"market.vendorProducts": "المنتوجات"
+	"market.vendorProducts": "المنتوجات",
+	"vendor.profile": "ملف البائع",
+	"vendor.of": "البائع: {name}",
+	"vendor.name": "الاسم",
+	"vendor.description": "الوصف",
+	"vendor.terms": "شروط البيع",
+	"vendor.email": "البريد الإلكتروني",
+	"vendor.readOnly": "لا يمكن لحسابك تغيير ملف البائع.",
+	"vendor.unpublished": "لم يُنشر بعد",
+	"vendor.nameRequired": "الاسم مطلوب."
 }

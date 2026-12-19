@@ -1223,4 +1223,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "변경 버리기",
 	'unsaved.stay': "남아서 계속 편집",
 	'unsaved.title': "저장하지 않은 변경",
+	'vendor.description': "설명",
+	'vendor.email': "이메일",
+	'vendor.name': "이름",
+	'vendor.nameRequired': "이름은 필수입니다.",
+	'vendor.of': "판매자: {name}",
+	'vendor.profile': "판매자 프로필",
+	'vendor.readOnly': "계정에 판매자 프로필을 변경할 권한이 없습니다.",
+	'vendor.terms': "판매 조건",
+	'vendor.unpublished': "아직 게시되지 않음",
 };

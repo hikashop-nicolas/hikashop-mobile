@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Отхвърляне на промените",
 	'unsaved.stay': "Оставане и продължаване",
 	'unsaved.title': "Незапазени промени",
+	'vendor.description': "Описание",
+	'vendor.email': "Имейл",
+	'vendor.name': "Име",
+	'vendor.nameRequired': "Името е задължително.",
+	'vendor.of': "Продавач: {name}",
+	'vendor.profile': "Профил на продавача",
+	'vendor.readOnly': "Вашият акаунт не може да променя профила на продавача.",
+	'vendor.terms': "Условия за продажба",
+	'vendor.unpublished': "Все още не е публикуван",
 };

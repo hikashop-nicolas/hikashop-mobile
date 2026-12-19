@@ -26,12 +26,18 @@ export interface SiteInfo {
 	scopes: Scope[];
 	// booking_*: the Booking plugin, absent without it.
 	// tables: ordering at the table (the Restaurant plugin), whose bills the till pays
-	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; serial?: boolean; market?: boolean; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
+	// vendor: the HikaMarket vendor this device works for (a vendor's device), with whether it may edit its profile
+	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; serial?: boolean; market?: boolean; vendor?: { id: number; name: string; profile?: boolean }; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
 	// What HikaShop's access levels allow this operator, by kind of record ('product', 'order',
 	// 'category', 'discount', 'user', 'dashboard', ...). Absent on an older connector, which is
 	// read as "allowed": the shop is the one that enforces this, the app only avoids offering
 	// what it would be refused.
 	permissions?: Record<string, { view: boolean; manage: boolean; delete: boolean }>;
+	// '' for the shop's own devices; a plugin's kind otherwise ('vendor': a HikaMarket vendor).
+	device_kind?: string;
+	// The endpoints this device is refused (by name, as the connector names them), so the app
+	// does not offer them. Absent: nothing is known to be refused.
+	refused_endpoints?: string[];
 }
 
 export interface OrderSummary {
@@ -921,9 +927,23 @@ export interface Store {
 	logo?: string;
 	capabilities?: SiteInfo['capabilities'];
 	permissions?: SiteInfo['permissions'];
+	deviceKind?: string;
+	refused?: string[];
 	// What this device's key may do ('read', 'write', 'pos'); absent on a record paired before.
 	scopes?: Scope[];
 	createdAt: number;
+}
+
+// HikaMarket: the profile of the vendor a vendor's device works for (GET/PUT market/vendor).
+export interface VendorProfile {
+	id: number;
+	name: string;
+	email: string;
+	description: string;
+	terms: string;
+	currency_id: number;
+	image: string;
+	published: boolean;
 }
 
 // HikaAuction (6.3.0 and later): an auction as the auction/ routes give it.

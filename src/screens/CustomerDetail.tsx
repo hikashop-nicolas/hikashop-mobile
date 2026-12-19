@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useStores } from '../app/store-context';
+import { allowed } from '../app/endpoints';
 import { useCached } from '../app/use-cached';
 import { useI18n, tError } from '../i18n';
 import type { CustomerDetail as CustomerDetailType, CustomerAddress } from '../core';
@@ -92,7 +93,7 @@ export function CustomerDetail() {
 								{(customer.groups ?? []).map((g) => <span key={g.id} className="hk-status hk-status--neutral">{g.title}</span>)}
 							</div>
 						)}
-						{customer.type === 'guest' && (
+						{customer.type === 'guest' && allowed(active, 'customers.account') && (
 							<div style={{ marginTop: 'var(--hk-s3)' }}>
 								<Button variant="pri" size="sm" onClick={() => setCreatingAccount(true)}><Icon name="customers" size={15} /> {t('customers.createAccount')}</Button>
 							</div>
@@ -169,7 +170,7 @@ export function CustomerDetail() {
 			)}
 
 			{editing && customer && (
-				<CustomerEditModal customer={customer} onClose={() => setEditing(false)} onSaved={(u) => { setEditing(false); void applyUpdate(u); }} onDeleted={() => nav('/customers')} />
+				<CustomerEditModal customer={customer} onClose={() => setEditing(false)} onSaved={(u) => { setEditing(false); void applyUpdate(u); }} onDeleted={allowed(active, 'customers.delete') ? () => nav('/customers') : undefined} />
 			)}
 			{creatingAccount && customer && (
 				<CustomerAccountModal customer={customer} onClose={() => setCreatingAccount(false)} onSaved={(u) => { setCreatingAccount(false); void applyUpdate(u); }} />

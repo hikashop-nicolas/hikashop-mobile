@@ -1143,5 +1143,14 @@
 	"market.allVendorsFilter": "Vsi prodajalci",
 	"market.vendorsUnavailable": "Prodajalcev ni bilo mogoče naložiti.",
 	"market.vendorOrders": "Naročila",
-	"market.vendorProducts": "Izdelki"
+	"market.vendorProducts": "Izdelki",
+	"vendor.profile": "Profil prodajalca",
+	"vendor.of": "Prodajalec: {name}",
+	"vendor.name": "Ime",
+	"vendor.description": "Opis",
+	"vendor.terms": "Prodajni pogoji",
+	"vendor.email": "E-pošta",
+	"vendor.readOnly": "Vaš račun ne more spreminjati profila prodajalca.",
+	"vendor.unpublished": "Še ni objavljeno",
+	"vendor.nameRequired": "Ime je obvezno."
 }

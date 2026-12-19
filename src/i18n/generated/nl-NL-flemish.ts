@@ -159,4 +159,6 @@ export const messages: Partial<Messages> = {
 	'tabs.dashboard': "Controle paneel",
 	'tabs.discounts': "Kortingen",
 	'tabs.products': "Producten",
+	'vendor.description': "Beschrijving",
+	'vendor.name': "Naam",
 };

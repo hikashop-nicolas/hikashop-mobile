@@ -1143,5 +1143,14 @@
 	"market.allVendorsFilter": "Tots els venedors",
 	"market.vendorsUnavailable": "No s'han pogut carregar els venedors.",
 	"market.vendorOrders": "Comandes",
-	"market.vendorProducts": "Productes"
+	"market.vendorProducts": "Productes",
+	"vendor.profile": "Perfil del venedor",
+	"vendor.of": "Venedor: {name}",
+	"vendor.name": "Nom",
+	"vendor.description": "Descripció",
+	"vendor.terms": "Condicions de venda",
+	"vendor.email": "Correu electrònic",
+	"vendor.readOnly": "El vostre compte no pot canviar el perfil del venedor.",
+	"vendor.unpublished": "Encara no publicat",
+	"vendor.nameRequired": "Cal un nom."
 }

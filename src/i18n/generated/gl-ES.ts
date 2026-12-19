@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Descartar os cambios",
 	'unsaved.stay': "Quedar e seguir editando",
 	'unsaved.title': "Cambios sen gardar",
+	'vendor.description': "Descrición",
+	'vendor.email': "Correo electrónico",
+	'vendor.name': "Nome",
+	'vendor.nameRequired': "Requírese un nome.",
+	'vendor.of': "Vendedor: {name}",
+	'vendor.profile': "Perfil do vendedor",
+	'vendor.readOnly': "A súa conta non pode cambiar o perfil do vendedor.",
+	'vendor.terms': "Condicións de venda",
+	'vendor.unpublished': "Aínda non publicado",
 };

@@ -1224,4 +1224,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "変更を破棄",
 	'unsaved.stay': "編集を続ける",
 	'unsaved.title': "保存していない変更",
+	'vendor.description': "説明",
+	'vendor.email': "メールアドレス",
+	'vendor.name': "名前",
+	'vendor.nameRequired': "名前は必須です。",
+	'vendor.of': "出品者：{name}",
+	'vendor.profile': "出品者プロフィール",
+	'vendor.readOnly': "このアカウントでは出品者のプロフィールを変更できません。",
+	'vendor.terms': "販売条件",
+	'vendor.unpublished': "未公開",
 };

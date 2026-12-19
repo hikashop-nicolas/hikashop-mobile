@@ -1143,5 +1143,14 @@
 	"market.allVendorsFilter": "Все продавцы",
 	"market.vendorsUnavailable": "Не удалось загрузить продавцов.",
 	"market.vendorOrders": "Заказы",
-	"market.vendorProducts": "Товары"
+	"market.vendorProducts": "Товары",
+	"vendor.profile": "Профиль продавца",
+	"vendor.of": "Продавец: {name}",
+	"vendor.name": "Название",
+	"vendor.description": "Описание",
+	"vendor.terms": "Условия продажи",
+	"vendor.email": "Эл. почта",
+	"vendor.readOnly": "Ваша учётная запись не может изменять профиль продавца.",
+	"vendor.unpublished": "Ещё не опубликован",
+	"vendor.nameRequired": "Название обязательно."
 }

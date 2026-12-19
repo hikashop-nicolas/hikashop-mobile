@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, NavLink } from 'react-router-dom';
 import { useStores } from '../app/store-context';
+import { allowed } from '../app/endpoints';
 import { usePaged } from '../app/use-paged';
 import { useSticky } from '../app/use-sticky';
 import { useI18n, tError } from '../i18n';
@@ -35,7 +36,7 @@ export function Customers() {
 
 
 	return (
-		<Screen title={t('customers.title')} scrollResetKey={search} right={<NewButton onClick={() => setCreating(true)} />}>
+		<Screen title={t('customers.title')} scrollResetKey={search} right={allowed(active, 'customers.create') ? <NewButton onClick={() => setCreating(true)} /> : undefined}>
 			<Search value={search} onChange={setSearch} placeholder={t('customers.search')} />
 			{loading ? (
 				<div className="hk-center-col"><Spinner /></div>

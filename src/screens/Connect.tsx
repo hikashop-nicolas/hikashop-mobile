@@ -38,7 +38,7 @@ export function Connect() {
 			const store = await registry.add(
 				// The shop's own name where it has one; its address is the fallback and stays on
 				// show in the store list either way.
-				{ name: site.site_name?.trim() || hostOf(base), baseUrl: base, role: site.operator?.role ?? 'staff', logo: site.logo ?? '', capabilities: site.capabilities, permissions: site.permissions, scopes: res.scopes },
+				{ name: site.site_name?.trim() || hostOf(base), baseUrl: base, role: site.operator?.role ?? 'staff', logo: site.logo ?? '', capabilities: site.capabilities, permissions: site.permissions, deviceKind: site.device_kind ?? '', refused: site.refused_endpoints ?? [], scopes: res.scopes },
 				res.token,
 			);
 			// A till sends its signing key once, right after pairing (P8). The till retries if this fails.

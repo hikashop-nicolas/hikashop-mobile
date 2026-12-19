@@ -1346,4 +1346,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "تجاهل التغييرات",
 	'unsaved.stay': "البقاء ومتابعة التعديل",
 	'unsaved.title': "تغييرات لم تُحفظ",
+	'vendor.description': "الوصف",
+	'vendor.email': "البريد الإلكتروني",
+	'vendor.name': "الاسم",
+	'vendor.nameRequired': "الاسم مطلوب.",
+	'vendor.of': "البائع: {name}",
+	'vendor.profile': "ملف البائع",
+	'vendor.readOnly': "لا يمكن لحسابك تغيير ملف البائع.",
+	'vendor.terms': "شروط البيع",
+	'vendor.unpublished': "لم يُنشر بعد",
 };

@@ -3,6 +3,7 @@ import { Field } from '../ui';
 import { useT } from '../i18n';
 import type { TFunc } from '../i18n';
 import { useStores } from '../app/store-context';
+import { allowed } from '../app/endpoints';
 import type { Access, UserGroup, ApiClient } from '../core';
 
 // Every group list is the same list, and a product form can hold several of these at once (the
@@ -32,15 +33,17 @@ export function AccessField({ label, hint, value, onChange }: {
 	onChange: (a: Access) => void;
 }) {
 	const t = useT();
-	const { client } = useStores();
+	const { client, active } = useStores();
 	const [groups, setGroups] = useState<UserGroup[]>([]);
+	// a device refused the group list (a vendor's) chooses between everyone and nobody
+	const withGroups = allowed(active, 'groups.list');
 
 	useEffect(() => {
-		if (!client) return;
+		if (!client || !withGroups) return;
 		let alive = true;
 		void loadGroups(client).then((g) => { if (alive) setGroups(g); });
 		return () => { alive = false; };
-	}, [client]);
+	}, [client, withGroups]);
 
 	const toggle = (id: number) => onChange({
 		mode: 'groups',
@@ -60,7 +63,7 @@ export function AccessField({ label, hint, value, onChange }: {
 				}}>
 				<option value="all">{t('access.all')}</option>
 				<option value="none">{t('access.none')}</option>
-				<option value="groups">{t('access.groups')}</option>
+				{(withGroups || value.mode === 'groups') && <option value="groups">{t('access.groups')}</option>}
 			</select>
 			{value.mode === 'groups' && (
 				<div className="hk-checkbox-list" style={{ marginTop: 'var(--hk-s2)' }}>

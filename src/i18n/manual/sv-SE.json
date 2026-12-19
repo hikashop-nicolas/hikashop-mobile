@@ -1087,5 +1087,14 @@
 	"market.allVendorsFilter": "Alla säljare",
 	"market.vendorsUnavailable": "Säljarna kunde inte läsas in.",
 	"market.vendorOrders": "Beställningar",
-	"market.vendorProducts": "Produkter"
+	"market.vendorProducts": "Produkter",
+	"vendor.profile": "Säljarprofil",
+	"vendor.of": "Säljare: {name}",
+	"vendor.name": "Namn",
+	"vendor.description": "Beskrivning",
+	"vendor.terms": "Försäljningsvillkor",
+	"vendor.email": "E-post",
+	"vendor.readOnly": "Ditt konto får inte ändra säljarens profil.",
+	"vendor.unpublished": "Inte publicerad än",
+	"vendor.nameRequired": "Ett namn krävs."
 }

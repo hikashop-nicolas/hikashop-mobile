@@ -1128,5 +1128,14 @@
 	"market.allVendorsFilter": "Všichni prodejci",
 	"market.vendorsUnavailable": "Prodejce se nepodařilo načíst.",
 	"market.vendorOrders": "Objednávky",
-	"market.vendorProducts": "Zboží"
+	"market.vendorProducts": "Zboží",
+	"vendor.profile": "Profil prodejce",
+	"vendor.of": "Prodejce: {name}",
+	"vendor.name": "Název",
+	"vendor.description": "Popis",
+	"vendor.terms": "Obchodní podmínky",
+	"vendor.email": "E-mail",
+	"vendor.readOnly": "Váš účet nemůže měnit profil prodejce.",
+	"vendor.unpublished": "Zatím nezveřejněno",
+	"vendor.nameRequired": "Název je povinný."
 }

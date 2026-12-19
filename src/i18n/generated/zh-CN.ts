@@ -1224,4 +1224,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "放弃更改",
 	'unsaved.stay': "留下继续编辑",
 	'unsaved.title': "未保存的更改",
+	'vendor.description': "描述",
+	'vendor.email': "电子邮件",
+	'vendor.name': "名称",
+	'vendor.nameRequired': "名称为必填项。",
+	'vendor.of': "卖家：{name}",
+	'vendor.profile': "卖家资料",
+	'vendor.readOnly': "您的账户无权更改卖家资料。",
+	'vendor.terms': "销售条款",
+	'vendor.unpublished': "尚未发布",
 };

@@ -1118,5 +1118,14 @@
 	"market.allVendorsFilter": "Todos os vendedores",
 	"market.vendorsUnavailable": "Non se puideron cargar os vendedores.",
 	"market.vendorOrders": "Mercas",
-	"market.vendorProducts": "Produtos"
+	"market.vendorProducts": "Produtos",
+	"vendor.profile": "Perfil do vendedor",
+	"vendor.of": "Vendedor: {name}",
+	"vendor.name": "Nome",
+	"vendor.description": "Descrición",
+	"vendor.terms": "Condicións de venda",
+	"vendor.email": "Correo electrónico",
+	"vendor.readOnly": "A súa conta non pode cambiar o perfil do vendedor.",
+	"vendor.unpublished": "Aínda non publicado",
+	"vendor.nameRequired": "Requírese un nome."
 }

@@ -1088,5 +1088,14 @@
 	"market.allVendorsFilter": "Minden eladó",
 	"market.vendorsUnavailable": "Az eladókat nem sikerült betölteni.",
 	"market.vendorOrders": "Rendelések",
-	"market.vendorProducts": "Termékek"
+	"market.vendorProducts": "Termékek",
+	"vendor.profile": "Eladói profil",
+	"vendor.of": "Eladó: {name}",
+	"vendor.name": "Név",
+	"vendor.description": "Leírás",
+	"vendor.terms": "Értékesítési feltételek",
+	"vendor.email": "E-mail",
+	"vendor.readOnly": "A fiókja nem módosíthatja az eladó profilját.",
+	"vendor.unpublished": "Még nincs közzétéve",
+	"vendor.nameRequired": "A név megadása kötelező."
 }

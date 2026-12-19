@@ -1224,4 +1224,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Bỏ thay đổi",
 	'unsaved.stay': "Ở lại và tiếp tục sửa",
 	'unsaved.title': "Thay đổi chưa lưu",
+	'vendor.description': "Mô tả",
+	'vendor.email': "Email",
+	'vendor.name': "Tên",
+	'vendor.nameRequired': "Tên là bắt buộc.",
+	'vendor.of': "Người bán: {name}",
+	'vendor.profile': "Hồ sơ người bán",
+	'vendor.readOnly': "Tài khoản của bạn không được thay đổi hồ sơ người bán.",
+	'vendor.terms': "Điều khoản bán hàng",
+	'vendor.unpublished': "Chưa xuất bản",
 };

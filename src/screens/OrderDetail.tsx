@@ -13,6 +13,7 @@ import { NewParcelModal } from './NewParcelModal';
 import { useStatuses } from '../app/statuses';
 import { useUnsavedChanges, useConfirmLeave } from '../app/unsaved';
 import { addressLines } from './address-format';
+import { allowed } from '../app/endpoints';
 
 // Standard HikaShop statuses offered as quick actions; the store validates the value.
 function codeOf(e: unknown): string {
@@ -63,6 +64,17 @@ export function OrderDetail() {
 	const [addingParcel, setAddingParcel] = useState(false);
 	// The shop enforces it; the app only avoids offering what it would refuse.
 	const canManage = active?.permissions?.order?.manage !== false;
+	// what the shop lets this device change here (a vendor's device: the status, little else)
+	const may = {
+		add: allowed(active, 'orders.products.precompute', 'orders.products.add'),
+		quantity: allowed(active, 'orders.products.update'),
+		fees: allowed(active, 'orders.methods.list', 'orders.fees.update'),
+		parcel: allowed(active, 'orders.shipments.create'),
+		address: allowed(active, 'orders.address.get', 'orders.address.update'),
+		fields: allowed(active, 'orders.fields.update'),
+		files: allowed(active, 'fields.file.upload'),
+		status: allowed(active, 'orders.status'),
+	};
 
 	const [fieldsDirty, setFieldsDirty] = useState(false);
 	useUnsavedChanges(fieldsDirty);
@@ -178,7 +190,7 @@ export function OrderDetail() {
 					<div className="hk-card hk-card--pad">
 						<div className="hk-card-head">
 							<span className="hk-muted hk-row-grow">{t('order.items')}</span>
-							<Button variant="pri" size="sm" onClick={() => setAddingProduct(true)}><Icon name="plus" size={16} /> {t('order.addProduct')}</Button>
+							{may.add && <Button variant="pri" size="sm" onClick={() => setAddingProduct(true)}><Icon name="plus" size={16} /> {t('order.addProduct')}</Button>}
 						</div>
 						{order.items.map((it, i) => (
 							<div key={i} className="hk-row hk-oitem">
@@ -186,7 +198,7 @@ export function OrderDetail() {
 									<span className="hk-row-title">{it.name}</span>
 									<span className="hk-row-sub">{it.code || ' '}</span>
 								</div>
-								{it.editable ? (
+								{it.editable && may.quantity ? (
 									<div className="hk-oitem-ctl">
 										<button className="hk-iconbtn" disabled={!!qtyBusy || it.quantity <= 1} aria-label={t('order.decrease')} onClick={() => void changeQty(it.id, it.quantity - 1)}>−</button>
 										<span style={{ minWidth: '1.5em', textAlign: 'center' }}>{qtyBusy === it.id ? '…' : it.quantity}</span>
@@ -223,7 +235,7 @@ export function OrderDetail() {
 					<div className="hk-card hk-card--pad">
 						<div className="hk-card-head">
 							<span className="hk-muted hk-row-grow">{t('order.feesAndMethods')}</span>
-							<Button variant="pri" size="sm" onClick={() => nav(`/orders/${orderId}/fees`)}><Icon name="edit" size={15} /> {t('order.adjustFees')}</Button>
+							{may.fees && <Button variant="pri" size="sm" onClick={() => nav(`/orders/${orderId}/fees`)}><Icon name="edit" size={15} /> {t('order.adjustFees')}</Button>}
 						</div>
 						{/* The merchant's name for the method, with the stored slug as the fallback. */}
 						{order.payment_method && <InfoRow label={t('order.payment')} value={order.fees.payment.method_name || order.payment_method} />}
@@ -237,10 +249,10 @@ export function OrderDetail() {
 					</div>
 
 					{hasShipments(order.shipments) && (
-						<ParcelsCard shipments={order.shipments} onNew={canManage && order.shipments.remaining.length > 0 ? () => setAddingParcel(true) : undefined} />
+						<ParcelsCard shipments={order.shipments} onNew={canManage && may.parcel && order.shipments.remaining.length > 0 ? () => setAddingParcel(true) : undefined} />
 					)}
 
-					<div className="hk-card hk-card--pad">
+					{may.status && <div className="hk-card hk-card--pad">
 						<span className="hk-muted">{t('order.changeStatus')}</span>
 						<select
 							className="hk-select"
@@ -267,17 +279,23 @@ export function OrderDetail() {
 							<span>{t('order.notifyCustomer')}</span>
 						</label>
 						{updateErr && <div className="hk-error-note" style={{ marginTop: 'var(--hk-s3)' }}>{updateErr}</div>}
-					</div>
+					</div>}
 
-					{fields.length > 0 && (
+					{fields.length > 0 && !may.fields && (
+						<div className="hk-card hk-card--pad">
+							<span className="hk-muted">{t('order.fields')}</span>
+							{fields.filter((f) => (custom[f.namekey] ?? '') !== '').map((f) => <InfoRow key={f.namekey} label={f.label} value={custom[f.namekey]} />)}
+						</div>
+					)}
+					{fields.length > 0 && may.fields && (
 						<div className="hk-card hk-card--pad hk-form">
 							<span className="hk-muted">{t('order.fields')}</span>
 							{fields.map((f) => (
 								<CustomFieldInput key={f.namekey} field={f} value={custom[f.namekey] ?? ''} files={customFiles[f.namekey] ?? []}
 									readOnlyLabel={t('product.fieldReadOnly')}
 									onChange={(v) => setCustomField(f.namekey, v)}
-									onUpload={(data, name) => client!.uploadFieldFile('order', f.namekey, { data, name })}
-									onFiles={(next) => setCustomFieldFiles(f.namekey, next)} />
+									onUpload={may.files ? (data, name) => client!.uploadFieldFile('order', f.namekey, { data, name }) : undefined}
+									onFiles={may.files ? (next) => setCustomFieldFiles(f.namekey, next) : undefined} />
 							))}
 							<Button variant="pri" style={{ marginTop: 'var(--hk-s2)' }} disabled={fieldsBusy} onClick={() => void saveFields()}>
 								<Icon name="save" size={16} /> {fieldsBusy ? t('product.saving') : fieldsSaved ? t('product.saved') : t('common.save')}
@@ -288,9 +306,9 @@ export function OrderDetail() {
 
 					<PluginSections sections={order.sections} />
 
-					<AddressCard label={t('order.billing')} address={order.billing_address} editLabel={t('product.edit')} onEdit={() => setEditingAddress('billing')} />
+					<AddressCard label={t('order.billing')} address={order.billing_address} editLabel={t('product.edit')} onEdit={may.address ? () => setEditingAddress('billing') : undefined} />
 					<AddressCard label={t('order.shippingAddress')} address={order.shipping_address} editLabel={t('product.edit')}
-					onEdit={() => setEditingAddress('shipping')} override={order.shipping_address_override} />
+					onEdit={may.address ? () => setEditingAddress('shipping') : undefined} override={order.shipping_address_override} />
 
 					<div className="hk-card hk-card--pad">
 						<span className="hk-muted">{t('order.history')}</span>
@@ -410,7 +428,7 @@ function AddressCard({ label, address, editLabel, onEdit, override }: {
 	label: string;
 	address: OrderAddress | null;
 	editLabel: string;
-	onEdit: () => void;
+	onEdit?: () => void;
 	// Where the shipping method delivers instead, when it is not the customer's address. It comes
 	// from the carrier, so it replaces the address and there is nothing here to edit.
 	override?: string[];
@@ -420,7 +438,7 @@ function AddressCard({ label, address, editLabel, onEdit, override }: {
 		<div className="hk-card hk-card--pad">
 			<div className="hk-card-head">
 				<span className="hk-muted hk-row-grow">{label}</span>
-				{!overridden && <Button size="sm" onClick={onEdit}><Icon name="edit" size={15} /> {editLabel}</Button>}
+				{!overridden && onEdit && <Button size="sm" onClick={onEdit}><Icon name="edit" size={15} /> {editLabel}</Button>}
 			</div>
 			{overridden ? (
 				<div className="hk-addr">{override.map((line, i) => <div key={i} className={i === 0 ? undefined : 'hk-row-sub'}>{line}</div>)}</div>

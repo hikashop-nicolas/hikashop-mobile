@@ -1125,5 +1125,14 @@
 	"market.allVendorsFilter": "כל המוכרים",
 	"market.vendorsUnavailable": "לא ניתן היה לטעון את המוכרים.",
 	"market.vendorOrders": "הזמנות",
-	"market.vendorProducts": "מוצרים"
+	"market.vendorProducts": "מוצרים",
+	"vendor.profile": "פרופיל המוכר",
+	"vendor.of": "מוכר: {name}",
+	"vendor.name": "שם",
+	"vendor.description": "תיאור",
+	"vendor.terms": "תנאי מכירה",
+	"vendor.email": "דוא\"ל",
+	"vendor.readOnly": "החשבון שלך אינו יכול לשנות את פרופיל המוכר.",
+	"vendor.unpublished": "טרם פורסם",
+	"vendor.nameRequired": "נדרש שם."
 }

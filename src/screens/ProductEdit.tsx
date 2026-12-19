@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
+import { allowed } from '../app/endpoints';
 import { useCached } from '../app/use-cached';
 import { useT, tError } from '../i18n';
 import type { ProductDetail, ProductMeta, ProductField, ProductImage, ProductFile, FieldFile, RelatedProduct, Settings, Access } from '../core';
@@ -283,7 +284,7 @@ export function ProductEdit() {
 					{/* The merchant's own text in the shop's other languages. An action rather than a
 					    field, since it leaves this form; only where the shop has somewhere to put a
 					    translation, and only once the product exists to attach one to. */}
-					{shopLangs?.enabled && productId > 0 && (
+					{shopLangs?.enabled && productId > 0 && allowed(active, 'products.translations.get', 'products.translations.update') && (
 						<Button size="sm" disabled={busy} onClick={() => {
 							const to = `/products/${productId}/translations`;
 							if (dirty) void save(to); else nav(to);
@@ -361,13 +362,13 @@ export function ProductEdit() {
 						<Field label={t('product.categories')}>
 							<CategoryPicker type="product" selected={cats} onChange={setCats}
 								searchPlaceholder={t('product.searchCategories')} emptyLabel={t('product.noCategories')}
-								onAddRequest={() => setEditorKind('product')} addLabel={t('product.addCategory')} />
+								onAddRequest={allowed(active, 'products.categories.create') ? () => setEditorKind('product') : undefined} addLabel={t('product.addCategory')} />
 						</Field>
 						<Field label={t('product.manufacturer')}>
 							<CategoryPicker type="manufacturer" selected={manufacturerId ? [manufacturerId] : []}
 								onChange={(ids) => setManufacturerId(ids[0] ?? 0)} multiple={false}
 								searchPlaceholder={t('product.searchBrands')} emptyLabel={t('product.noBrands')}
-								onAddRequest={() => setEditorKind('manufacturer')} addLabel={t('product.addBrand')} />
+								onAddRequest={allowed(active, 'products.manufacturers.create') ? () => setEditorKind('manufacturer') : undefined} addLabel={t('product.addBrand')} />
 						</Field>
 						<Field label={t('product.tax')}>
 							<select className="hk-select" value={s('tax_id')} onChange={(e) => set('tax_id', e.target.value)}>
@@ -442,7 +443,7 @@ export function ProductEdit() {
 								<CustomFieldInput key={f.namekey} field={f} value={custom[f.namekey] ?? ''} files={customFiles[f.namekey] ?? []}
 									readOnlyLabel={t('product.fieldReadOnly')}
 									onChange={(v) => setCustomField(f.namekey, v)}
-									onUpload={(data, name) => client!.uploadFieldFile('product', f.namekey, { data, name })}
+									onUpload={allowed(active, 'fields.file.upload') ? (data, name) => client!.uploadFieldFile('product', f.namekey, { data, name }) : undefined}
 									onFiles={(next) => setCustomFieldFiles(f.namekey, next)} />
 							))}
 						</div>
@@ -472,9 +473,9 @@ export function ProductEdit() {
 
 					{saveErr && <div className="hk-error-note">{saveErr}</div>}
 
-					<DeleteButton block disabled={busy} label={t('product.deleteProduct')}
+					{allowed(active, 'products.delete') && <DeleteButton block disabled={busy} label={t('product.deleteProduct')}
 						confirmMessage={t('product.deleteConfirm', { name: (form?.name as string) || '' })}
-						onConfirm={() => void del()} />
+						onConfirm={() => void del()} />}
 				</div>
 			)}
 			{editorKind && (

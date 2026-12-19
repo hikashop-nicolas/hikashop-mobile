@@ -1265,4 +1265,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Одбаци измене",
 	'unsaved.stay': "Остани и настави уређивање",
 	'unsaved.title': "Несачуване измене",
+	'vendor.description': "Опис",
+	'vendor.email': "Е-пошта",
+	'vendor.name': "Назив",
+	'vendor.nameRequired': "Назив је обавезан.",
+	'vendor.of': "Продавац: {name}",
+	'vendor.profile': "Профил продавца",
+	'vendor.readOnly': "Ваш налог не може да мења профил продавца.",
+	'vendor.terms': "Услови продаје",
+	'vendor.unpublished': "Још није објављено",
 };

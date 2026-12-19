@@ -1193,4 +1193,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Hidh poshtë ndryshimet",
 	'unsaved.stay': "Vazhdo redaktimin",
 	'unsaved.title': "Ndryshime të paruajtura",
+	'vendor.description': "Përshkrimi",
+	'vendor.email': "Email",
+	'vendor.name': "Emri",
+	'vendor.nameRequired': "Emri është i detyrueshëm.",
+	'vendor.of': "Shitësi: {name}",
+	'vendor.profile': "Profili i shitësit",
+	'vendor.readOnly': "Llogaria juaj nuk mund të ndryshojë profilin e shitësit.",
+	'vendor.terms': "Kushtet e shitjes",
+	'vendor.unpublished': "Ende i papublikuar",
 };

@@ -1277,4 +1277,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Zahodit změny",
 	'unsaved.stay': "Zůstat a pokračovat v úpravách",
 	'unsaved.title': "Neuložené změny",
+	'vendor.description': "Popis",
+	'vendor.email': "E-mail",
+	'vendor.name': "Název",
+	'vendor.nameRequired': "Název je povinný.",
+	'vendor.of': "Prodejce: {name}",
+	'vendor.profile': "Profil prodejce",
+	'vendor.readOnly': "Váš účet nemůže měnit profil prodejce.",
+	'vendor.terms': "Obchodní podmínky",
+	'vendor.unpublished': "Zatím nezveřejněno",
 };

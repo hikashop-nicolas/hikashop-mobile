@@ -1197,5 +1197,14 @@
 	"market.allVendorsFilter": "Të gjithë shitësit",
 	"market.vendorsUnavailable": "Shitësit nuk mund të ngarkoheshin.",
 	"market.vendorOrders": "Porositë",
-	"market.vendorProducts": "Produktet"
+	"market.vendorProducts": "Produktet",
+	"vendor.profile": "Profili i shitësit",
+	"vendor.of": "Shitësi: {name}",
+	"vendor.name": "Emri",
+	"vendor.description": "Përshkrimi",
+	"vendor.terms": "Kushtet e shitjes",
+	"vendor.email": "Email",
+	"vendor.readOnly": "Llogaria juaj nuk mund të ndryshojë profilin e shitësit.",
+	"vendor.unpublished": "Ende i papublikuar",
+	"vendor.nameRequired": "Emri është i detyrueshëm."
 }

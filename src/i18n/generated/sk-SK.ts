@@ -1280,4 +1280,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Zahodiť zmeny",
 	'unsaved.stay': "Zostať a pokračovať v úpravách",
 	'unsaved.title': "Neuložené zmeny",
+	'vendor.description': "Popis",
+	'vendor.email': "E-mail",
+	'vendor.name': "Názov",
+	'vendor.nameRequired': "Názov je povinný.",
+	'vendor.of': "Predajca: {name}",
+	'vendor.profile': "Profil predajcu",
+	'vendor.readOnly': "Váš účet nemôže meniť profil predajcu.",
+	'vendor.terms': "Obchodné podmienky",
+	'vendor.unpublished': "Zatiaľ nezverejnené",
 };

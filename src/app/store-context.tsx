@@ -147,6 +147,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 				role: site.operator?.role ?? store.role,
 				capabilities: site.capabilities,
 				permissions: site.permissions,
+				deviceKind: site.device_kind ?? '',
+				refused: site.refused_endpoints ?? [],
 				scopes: site.scopes,
 			};
 			const same = patch.name === store.name
@@ -154,6 +156,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 				&& patch.role === store.role
 				&& JSON.stringify(patch.capabilities) === JSON.stringify(store.capabilities)
 				&& JSON.stringify(patch.permissions) === JSON.stringify(store.permissions)
+				&& patch.deviceKind === (store.deviceKind ?? '')
+				&& JSON.stringify(patch.refused) === JSON.stringify(store.refused ?? [])
 				&& JSON.stringify(patch.scopes) === JSON.stringify(store.scopes);
 			if (same) return;
 			await registry.update(store.id, patch);

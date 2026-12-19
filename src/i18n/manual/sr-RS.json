@@ -1161,5 +1161,14 @@
 	"market.allVendorsFilter": "Сви продавци",
 	"market.vendorsUnavailable": "Продавци нису могли да се учитају.",
 	"market.vendorOrders": "Наруџбине",
-	"market.vendorProducts": "Производи"
+	"market.vendorProducts": "Производи",
+	"vendor.profile": "Профил продавца",
+	"vendor.of": "Продавац: {name}",
+	"vendor.name": "Назив",
+	"vendor.description": "Опис",
+	"vendor.terms": "Услови продаје",
+	"vendor.email": "Е-пошта",
+	"vendor.readOnly": "Ваш налог не може да мења профил продавца.",
+	"vendor.unpublished": "Још није објављено",
+	"vendor.nameRequired": "Назив је обавезан."
 }

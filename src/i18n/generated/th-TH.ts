@@ -1224,4 +1224,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "ทิ้งการแก้ไข",
 	'unsaved.stay': "อยู่ต่อและแก้ไขต่อ",
 	'unsaved.title': "การแก้ไขที่ยังไม่ได้บันทึก",
+	'vendor.description': "คำอธิบาย",
+	'vendor.email': "อีเมล",
+	'vendor.name': "ชื่อ",
+	'vendor.nameRequired': "ต้องระบุชื่อ",
+	'vendor.of': "ผู้ขาย: {name}",
+	'vendor.profile': "โปรไฟล์ผู้ขาย",
+	'vendor.readOnly': "บัญชีของคุณไม่สามารถเปลี่ยนโปรไฟล์ผู้ขายได้",
+	'vendor.terms': "เงื่อนไขการขาย",
+	'vendor.unpublished': "ยังไม่เผยแพร่",
 };

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
+import { vendorOf } from '../app/endpoints';
 import { useI18n, LOCALES } from '../i18n';
 import { Screen, Button, Icon, DeleteButton, StoreLogo } from '../ui';
 import { hostOf } from '../app/utils';
@@ -61,7 +62,7 @@ export function Stores() {
 						onClick={() => open(s.id)}
 					>
 						<span className="hk-row-title">{s.name}</span>
-						<span className="hk-row-sub">{hostOf(s.baseUrl)} · {s.role}</span>
+						<span className="hk-row-sub">{hostOf(s.baseUrl)} · {vendorOf(s) ? t('vendor.of', { name: vendorOf(s)!.name }) : s.role}</span>
 					</button>
 					<div className="hk-row-rt">
 						{active?.id === s.id && <span className="hk-status hk-status--ok">{t('stores.active')}</span>}
@@ -72,6 +73,19 @@ export function Stores() {
 				</div>
 			))}
 			<Button block onClick={() => nav('/connect')}><Icon name="plus" size={18} /> {t('stores.add')}</Button>
+
+			{vendorOf(active) && (
+				<div className="hk-card hk-card--pad" style={{ marginTop: 'var(--hk-s4)' }}>
+					<button type="button" className="hk-row hk-row--btn" style={{ borderBottom: 'none', padding: 0, width: '100%' }} onClick={() => nav('/vendor')}>
+						<span className="hk-lead-ic"><Icon name="store" size={20} /></span>
+						<div className="hk-row-grow">
+							<span className="hk-row-title">{t('vendor.profile')}</span>
+							<span className="hk-row-sub">{vendorOf(active)!.name}</span>
+						</div>
+						<Icon name="chevron" size={16} />
+					</button>
+				</div>
+			)}
 
 			{notifySupported && (
 				<div className="hk-card hk-card--pad" style={{ marginTop: 'var(--hk-s4)' }}>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, NavLink } from 'react-router-dom';
 import { useStores } from '../app/store-context';
+import { allowed } from '../app/endpoints';
 import { usePaged } from '../app/use-paged';
 import { useSticky } from '../app/use-sticky';
 import { useVendorFilter } from '../app/vendor-filter';
@@ -51,7 +52,7 @@ export function Orders() {
 		<Screen
 			scrollResetKey={`${status}|${search}|${vendorId}`}
 			title={t('orders.title')}
-			right={<NewButton onClick={() => setCreating(true)} />}
+			right={allowed(active, 'orders.create') ? <NewButton onClick={() => setCreating(true)} /> : undefined}
 		>
 			<Search value={search} onChange={setSearch} placeholder={t('orders.search')} />
 			{/* A chip per status is fine for a shop with four of them and fills the screen for a

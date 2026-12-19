@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Módosítások elvetése",
 	'unsaved.stay': "Maradok és tovább szerkesztem",
 	'unsaved.title': "Nem mentett módosítások",
+	'vendor.description': "Leírás",
+	'vendor.email': "E-mail",
+	'vendor.name': "Név",
+	'vendor.nameRequired': "A név megadása kötelező.",
+	'vendor.of': "Eladó: {name}",
+	'vendor.profile': "Eladói profil",
+	'vendor.readOnly': "A fiókja nem módosíthatja az eladó profilját.",
+	'vendor.terms': "Értékesítési feltételek",
+	'vendor.unpublished': "Még nincs közzétéve",
 };

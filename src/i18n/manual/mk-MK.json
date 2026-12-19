@@ -1111,5 +1111,14 @@
 	"market.allVendorsFilter": "Сите продавачи",
 	"market.vendorsUnavailable": "Продавачите не можеа да се вчитаат.",
 	"market.vendorOrders": "Нарачки",
-	"market.vendorProducts": "Производи"
+	"market.vendorProducts": "Производи",
+	"vendor.profile": "Профил на продавачот",
+	"vendor.of": "Продавач: {name}",
+	"vendor.name": "Име",
+	"vendor.description": "Опис",
+	"vendor.terms": "Услови за продажба",
+	"vendor.email": "Е-пошта",
+	"vendor.readOnly": "Вашата сметка не може да го менува профилот на продавачот.",
+	"vendor.unpublished": "Сè уште не е објавено",
+	"vendor.nameRequired": "Името е задолжително."
 }

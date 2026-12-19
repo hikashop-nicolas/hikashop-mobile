@@ -1250,4 +1250,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Descarta els canvis",
 	'unsaved.stay': "Queda't i continua editant",
 	'unsaved.title': "Canvis sense desar",
+	'vendor.description': "Descripció",
+	'vendor.email': "Correu electrònic",
+	'vendor.name': "Nom",
+	'vendor.nameRequired': "Cal un nom.",
+	'vendor.of': "Venedor: {name}",
+	'vendor.profile': "Perfil del venedor",
+	'vendor.readOnly': "El vostre compte no pot canviar el perfil del venedor.",
+	'vendor.terms': "Condicions de venda",
+	'vendor.unpublished': "Encara no publicat",
 };

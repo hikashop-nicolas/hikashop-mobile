@@ -1075,5 +1075,14 @@
 	"market.allVendorsFilter": "ผู้ขายทั้งหมด",
 	"market.vendorsUnavailable": "ไม่สามารถโหลดผู้ขายได้",
 	"market.vendorOrders": "คำสั่งซื้อ",
-	"market.vendorProducts": "สินค้า"
+	"market.vendorProducts": "สินค้า",
+	"vendor.profile": "โปรไฟล์ผู้ขาย",
+	"vendor.of": "ผู้ขาย: {name}",
+	"vendor.name": "ชื่อ",
+	"vendor.description": "คำอธิบาย",
+	"vendor.terms": "เงื่อนไขการขาย",
+	"vendor.email": "อีเมล",
+	"vendor.readOnly": "บัญชีของคุณไม่สามารถเปลี่ยนโปรไฟล์ผู้ขายได้",
+	"vendor.unpublished": "ยังไม่เผยแพร่",
+	"vendor.nameRequired": "ต้องระบุชื่อ"
 }

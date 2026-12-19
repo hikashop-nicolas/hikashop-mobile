@@ -36,8 +36,31 @@ export default defineConfig({
 				},
 				posTillTeardown: teardown,
 			});
+			// The vendor suite makes a throwaway HikaMarket vendor and its device (tools/vendor-e2e-device.php),
+			// on the local site vendorSite, or the folder of storeUrl under /usr/local/var/www.
+			const vendorSite = (config.env.vendorSite as string | undefined)
+				?? (config.env.storeUrl ? `/usr/local/var/www/${new URL(config.env.storeUrl as string).pathname.replace(/^\/+|\/+$/g, '')}` : '');
+			const vendors: number[] = [];
+			const vendorTool = (args: string[]) => execFileSync('php', ['tools/vendor-e2e-device.php', `--site=${vendorSite}`, ...args], { encoding: 'utf8' });
+			const vendorTeardown = (id: number) => {
+				vendorTool(['--teardown', `--vendor=${id}`]);
+				vendors.splice(vendors.indexOf(id) >>> 0, 1);
+				return null;
+			};
+			on('task', {
+				vendorSetup() {
+					if (!vendorSite) return null;
+					const v = JSON.parse(vendorTool(['--setup'])) as { vendorToken: string; vendorId: number; vendorName: string; vendorProduct: string };
+					vendors.push(v.vendorId);
+					return v;
+				},
+				vendorTeardown,
+			});
 			// Whatever a crashed spec left behind.
-			on('after:run', () => { for (const t of [...made]) teardown(t); });
+			on('after:run', () => {
+				for (const t of [...made]) teardown(t);
+				for (const id of [...vendors]) vendorTeardown(id);
+			});
 			return config;
 		},
 	},

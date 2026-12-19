@@ -1250,4 +1250,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Descartar los cambios",
 	'unsaved.stay': "Seguir editando",
 	'unsaved.title': "Cambios sin guardar",
+	'vendor.description': "Descripción",
+	'vendor.email': "Correo electrónico",
+	'vendor.name': "Nombre",
+	'vendor.nameRequired': "Se requiere un nombre.",
+	'vendor.of': "Vendedor: {name}",
+	'vendor.profile': "Perfil del vendedor",
+	'vendor.readOnly': "Su cuenta no puede cambiar el perfil del vendedor.",
+	'vendor.terms': "Condiciones de venta",
+	'vendor.unpublished': "Aún no publicado",
 };

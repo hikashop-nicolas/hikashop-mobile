@@ -221,4 +221,6 @@ export const messages: Partial<Messages> = {
 	'tabs.products': "Produkte",
 	'translations.language': "Sprache",
 	'translations.title': "Übersetzungen",
+	'vendor.description': "Beschreibung",
+	'vendor.email': "E-Mail",
 };

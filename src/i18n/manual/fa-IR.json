@@ -1089,5 +1089,14 @@
 	"market.allVendorsFilter": "همه فروشندگان",
 	"market.vendorsUnavailable": "فروشندگان بارگیری نشدند.",
 	"market.vendorOrders": "سفارشات",
-	"market.vendorProducts": "محصولات"
+	"market.vendorProducts": "محصولات",
+	"vendor.profile": "نمایه فروشنده",
+	"vendor.of": "فروشنده: {name}",
+	"vendor.name": "نام",
+	"vendor.description": "توضیحات",
+	"vendor.terms": "شرایط فروش",
+	"vendor.email": "ایمیل",
+	"vendor.readOnly": "حساب شما اجازه تغییر نمایه فروشنده را ندارد.",
+	"vendor.unpublished": "هنوز منتشر نشده",
+	"vendor.nameRequired": "نام الزامی است."
 }

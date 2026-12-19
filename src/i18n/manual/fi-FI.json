@@ -1088,5 +1088,14 @@
 	"market.allVendorsFilter": "Kaikki myyjät",
 	"market.vendorsUnavailable": "Myyjiä ei voitu ladata.",
 	"market.vendorOrders": "Tilaukset",
-	"market.vendorProducts": "Tuotteet"
+	"market.vendorProducts": "Tuotteet",
+	"vendor.profile": "Myyjän profiili",
+	"vendor.of": "Myyjä: {name}",
+	"vendor.name": "Nimi",
+	"vendor.description": "Kuvaus",
+	"vendor.terms": "Myyntiehdot",
+	"vendor.email": "Sähköposti",
+	"vendor.readOnly": "Tilisi ei voi muuttaa myyjän profiilia.",
+	"vendor.unpublished": "Ei vielä julkaistu",
+	"vendor.nameRequired": "Nimi vaaditaan."
 }

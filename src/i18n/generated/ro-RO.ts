@@ -1265,4 +1265,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Renunță la modificări",
 	'unsaved.stay': "Rămâi și continuă editarea",
 	'unsaved.title': "Modificări nesalvate",
+	'vendor.description': "Descriere",
+	'vendor.email': "E-mail",
+	'vendor.name': "Nume",
+	'vendor.nameRequired': "Numele este obligatoriu.",
+	'vendor.of': "Vânzător: {name}",
+	'vendor.profile': "Profilul vânzătorului",
+	'vendor.readOnly': "Contul dvs. nu poate modifica profilul vânzătorului.",
+	'vendor.terms': "Condiții de vânzare",
+	'vendor.unpublished': "Încă nepublicat",
 };

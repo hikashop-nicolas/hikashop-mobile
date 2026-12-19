@@ -1116,5 +1116,14 @@
 	"market.allVendorsFilter": "Барлық сатушылар",
 	"market.vendorsUnavailable": "Сатушыларды жүктеу мүмкін болмады.",
 	"market.vendorOrders": "Тапсырыстар",
-	"market.vendorProducts": "Тауарлар"
+	"market.vendorProducts": "Тауарлар",
+	"vendor.profile": "Сатушы профилі",
+	"vendor.of": "Сатушы: {name}",
+	"vendor.name": "Атауы",
+	"vendor.description": "Сипаттама",
+	"vendor.terms": "Сату шарттары",
+	"vendor.email": "Электрондық пошта",
+	"vendor.readOnly": "Сіздің тіркелгіңіз сатушы профилін өзгерте алмайды.",
+	"vendor.unpublished": "Әлі жарияланбаған",
+	"vendor.nameRequired": "Атауы міндетті."
 }

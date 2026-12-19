@@ -1265,4 +1265,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Atmest izmaiņas",
 	'unsaved.stay': "Palikt un rediģēt tālāk",
 	'unsaved.title': "Nesaglabātas izmaiņas",
+	'vendor.description': "Apraksts",
+	'vendor.email': "E-pasts",
+	'vendor.name': "Nosaukums",
+	'vendor.nameRequired': "Nosaukums ir obligāts.",
+	'vendor.of': "Pārdevējs: {name}",
+	'vendor.profile': "Pārdevēja profils",
+	'vendor.readOnly': "Jūsu konts nevar mainīt pārdevēja profilu.",
+	'vendor.terms': "Pārdošanas noteikumi",
+	'vendor.unpublished': "Vēl nav publicēts",
 };

@@ -1083,5 +1083,14 @@
 	"market.allVendorsFilter": "Semua penjual",
 	"market.vendorsUnavailable": "Penjual tidak dapat dimuat.",
 	"market.vendorOrders": "Pesanan",
-	"market.vendorProducts": "Produk"
+	"market.vendorProducts": "Produk",
+	"vendor.profile": "Profil penjual",
+	"vendor.of": "Penjual: {name}",
+	"vendor.name": "Nama",
+	"vendor.description": "Deskripsi",
+	"vendor.terms": "Syarat penjualan",
+	"vendor.email": "Email",
+	"vendor.readOnly": "Akun Anda tidak boleh mengubah profil penjual.",
+	"vendor.unpublished": "Belum diterbitkan",
+	"vendor.nameRequired": "Nama wajib diisi."
 }

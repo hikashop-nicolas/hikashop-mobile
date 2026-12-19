@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
+import { allowed } from '../app/endpoints';
 import { useCached } from '../app/use-cached';
 import { useT, tError } from '../i18n';
 import type { ProductDetail, ProductMeta, ProductCharacteristic, ProductVariant } from '../core';
@@ -127,10 +128,10 @@ export function ProductVariantsEdit() {
 									<span className="hk-row-title" style={{ minWidth: '3.5rem' }}>{o.name}</span>
 									{o.values.map((v) => <span key={v.id} className="hk-chip">{v.value}</span>)}
 								</div>
-								<div style={{ display: 'flex', gap: 'var(--hk-s2)' }}>
+								{allowed(active, 'products.characteristics.create') && <div style={{ display: 'flex', gap: 'var(--hk-s2)' }}>
 									<input className="hk-input" placeholder={t('product.addValue')} value={newValue[o.id] ?? ''} onChange={(e) => setNewValue((m) => ({ ...m, [o.id]: e.target.value }))} onKeyDown={(e) => { if (e.key === 'Enter') void addValue(o.id); }} />
 									<Button size="sm" disabled={busy} onClick={() => void addValue(o.id)}><Icon name="plus" size={15} /> {t('common.add')}</Button>
-								</div>
+								</div>}
 							</div>
 						))}
 						{availableOptions.length > 0 && (
@@ -142,10 +143,10 @@ export function ProductVariantsEdit() {
 								<Button size="sm" disabled={busy || !pickOption} onClick={addExistingOption}><Icon name="plus" size={15} /> {t('common.add')}</Button>
 							</div>
 						)}
-						<div style={{ display: 'flex', gap: 'var(--hk-s2)', marginTop: 'var(--hk-s2)' }}>
+						{allowed(active, 'products.characteristics.create') && <div style={{ display: 'flex', gap: 'var(--hk-s2)', marginTop: 'var(--hk-s2)' }}>
 							<input className="hk-input" placeholder={t('product.newOption')} value={newOption} onChange={(e) => setNewOption(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') void addOption(); }} />
 							<Button size="sm" disabled={busy} onClick={() => void addOption()}><Icon name="plus" size={15} /> {t('product.addOption')}</Button>
-						</div>
+						</div>}
 					</div>
 
 					<div className="hk-card hk-card--pad">

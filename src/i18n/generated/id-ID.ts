@@ -1224,4 +1224,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Buang perubahan",
 	'unsaved.stay': "Tetap di sini dan lanjut mengubah",
 	'unsaved.title': "Perubahan belum disimpan",
+	'vendor.description': "Deskripsi",
+	'vendor.email': "Email",
+	'vendor.name': "Nama",
+	'vendor.nameRequired': "Nama wajib diisi.",
+	'vendor.of': "Penjual: {name}",
+	'vendor.profile': "Profil penjual",
+	'vendor.readOnly': "Akun Anda tidak boleh mengubah profil penjual.",
+	'vendor.terms': "Syarat penjualan",
+	'vendor.unpublished': "Belum diterbitkan",
 };

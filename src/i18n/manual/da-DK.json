@@ -1087,5 +1087,14 @@
 	"market.allVendorsFilter": "Alle sælgere",
 	"market.vendorsUnavailable": "Sælgerne kunne ikke indlæses.",
 	"market.vendorOrders": "Ordrer",
-	"market.vendorProducts": "Produkter"
+	"market.vendorProducts": "Produkter",
+	"vendor.profile": "Sælgerprofil",
+	"vendor.of": "Sælger: {name}",
+	"vendor.name": "Navn",
+	"vendor.description": "Beskrivelse",
+	"vendor.terms": "Salgsbetingelser",
+	"vendor.email": "E-mail",
+	"vendor.readOnly": "Din konto må ikke ændre sælgerens profil.",
+	"vendor.unpublished": "Endnu ikke offentliggjort",
+	"vendor.nameRequired": "Et navn er påkrævet."
 }

@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "बदलाव छोड़ें",
 	'unsaved.stay': "यहीं रहें और संपादन जारी रखें",
 	'unsaved.title': "सहेजे बिना किए गए बदलाव",
+	'vendor.description': "विवरण",
+	'vendor.email': "ईमेल",
+	'vendor.name': "नाम",
+	'vendor.nameRequired': "नाम आवश्यक है।",
+	'vendor.of': "विक्रेता: {name}",
+	'vendor.profile': "विक्रेता प्रोफ़ाइल",
+	'vendor.readOnly': "आपका खाता विक्रेता की प्रोफ़ाइल नहीं बदल सकता।",
+	'vendor.terms': "बिक्री की शर्तें",
+	'vendor.unpublished': "अभी प्रकाशित नहीं",
 };

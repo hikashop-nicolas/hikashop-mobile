@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Өзгерістерді тастау",
 	'unsaved.stay': "Қалу және өңдеуді жалғастыру",
 	'unsaved.title': "Сақталмаған өзгерістер",
+	'vendor.description': "Сипаттама",
+	'vendor.email': "Электрондық пошта",
+	'vendor.name': "Атауы",
+	'vendor.nameRequired': "Атауы міндетті.",
+	'vendor.of': "Сатушы: {name}",
+	'vendor.profile': "Сатушы профилі",
+	'vendor.readOnly': "Сіздің тіркелгіңіз сатушы профилін өзгерте алмайды.",
+	'vendor.terms': "Сату шарттары",
+	'vendor.unpublished': "Әлі жарияланбаған",
 };

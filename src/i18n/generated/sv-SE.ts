@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Kasta ändringarna",
 	'unsaved.stay': "Stanna och fortsätt redigera",
 	'unsaved.title': "Osparade ändringar",
+	'vendor.description': "Beskrivning",
+	'vendor.email': "E-post",
+	'vendor.name': "Namn",
+	'vendor.nameRequired': "Ett namn krävs.",
+	'vendor.of': "Säljare: {name}",
+	'vendor.profile': "Säljarprofil",
+	'vendor.readOnly': "Ditt konto får inte ändra säljarens profil.",
+	'vendor.terms': "Försäljningsvillkor",
+	'vendor.unpublished': "Inte publicerad än",
 };

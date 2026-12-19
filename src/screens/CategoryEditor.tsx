@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
+import { allowed } from '../app/endpoints';
 import { useShopLanguages } from '../app/shop-languages';
 import { useDataChanged } from '../app/data-changed';
 import { useT, tError } from '../i18n';
@@ -27,7 +28,7 @@ export function CategoryEditor({ kind, category, meta, onClose, onSaved, onDelet
 	onDelete?: () => void | Promise<void>;
 	presentation?: 'modal' | 'screen';
 }) {
-	const { client } = useStores();
+	const { client, active } = useStores();
 	const nav = useNavigate();
 	const shopLangs = useShopLanguages();
 	const changed = useDataChanged();
@@ -172,7 +173,7 @@ export function CategoryEditor({ kind, category, meta, onClose, onSaved, onDelet
 					<CustomFieldInput key={f.namekey} field={f} value={custom[f.namekey] ?? ''} files={customFiles[f.namekey] ?? []}
 						readOnlyLabel={t('product.fieldReadOnly')}
 						onChange={(v) => setCustom((c) => ({ ...c, [f.namekey]: v }))}
-						onUpload={(data, name) => client!.uploadFieldFile('category', f.namekey, { data, name })}
+						onUpload={allowed(active, 'fields.file.upload') ? (data, name) => client!.uploadFieldFile('category', f.namekey, { data, name }) : undefined}
 						onFiles={(next) => setCustomFieldFiles(f.namekey, next)} />
 				))}
 
@@ -198,7 +199,7 @@ export function CategoryEditor({ kind, category, meta, onClose, onSaved, onDelet
 			</div>
 	);
 
-	const translateBtn = editing && shopLangs?.enabled ? (
+	const translateBtn = editing && shopLangs?.enabled && allowed(active, 'categories.translations.get', 'categories.translations.update') ? (
 		<Button size="sm" disabled={busy} onClick={() => void submit(() => nav(`/categories/${category!.id}/translations`))}>
 			<Icon name="translate" size={17} /> {t('translations.title')}
 		</Button>

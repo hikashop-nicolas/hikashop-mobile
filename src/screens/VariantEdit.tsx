@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useStores } from '../app/store-context';
+import { allowed } from '../app/endpoints';
 import { useCached } from '../app/use-cached';
 import { useT, tError } from '../i18n';
 import type { ProductDetail, ProductMeta, ProductField, ProductImage, ProductFile, FieldFile } from '../core';
@@ -177,7 +178,7 @@ export function VariantEdit() {
 								<CustomFieldInput key={f.namekey} field={f} value={custom[f.namekey] ?? ''} files={customFiles[f.namekey] ?? []}
 									readOnlyLabel={t('product.fieldReadOnly')}
 									onChange={(v) => setCustom((c) => ({ ...c, [f.namekey]: v }))}
-									onUpload={(data, name) => client!.uploadFieldFile('product', f.namekey, { data, name })}
+									onUpload={allowed(active, 'fields.file.upload') ? (data, name) => client!.uploadFieldFile('product', f.namekey, { data, name }) : undefined}
 									onFiles={(next) => setCustomFieldFiles(f.namekey, next)} />
 							))}
 						</div>

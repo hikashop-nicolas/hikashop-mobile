@@ -1116,5 +1116,14 @@
 	"market.allVendorsFilter": "Toți vânzătorii",
 	"market.vendorsUnavailable": "Vânzătorii nu au putut fi încărcați.",
 	"market.vendorOrders": "Comenzi",
-	"market.vendorProducts": "Produse"
+	"market.vendorProducts": "Produse",
+	"vendor.profile": "Profilul vânzătorului",
+	"vendor.of": "Vânzător: {name}",
+	"vendor.name": "Nume",
+	"vendor.description": "Descriere",
+	"vendor.terms": "Condiții de vânzare",
+	"vendor.email": "E-mail",
+	"vendor.readOnly": "Contul dvs. nu poate modifica profilul vânzătorului.",
+	"vendor.unpublished": "Încă nepublicat",
+	"vendor.nameRequired": "Numele este obligatoriu."
 }

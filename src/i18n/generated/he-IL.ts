@@ -1265,4 +1265,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "ביטול השינויים",
 	'unsaved.stay': "השארות והמשך עריכה",
 	'unsaved.title': "שינויים שלא נשמרו",
+	'vendor.description': "תיאור",
+	'vendor.email': "דוא\"ל",
+	'vendor.name': "שם",
+	'vendor.nameRequired': "נדרש שם.",
+	'vendor.of': "מוכר: {name}",
+	'vendor.profile': "פרופיל המוכר",
+	'vendor.readOnly': "החשבון שלך אינו יכול לשנות את פרופיל המוכר.",
+	'vendor.terms': "תנאי מכירה",
+	'vendor.unpublished': "טרם פורסם",
 };

@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Baztertu aldaketak",
 	'unsaved.stay': "Geratu eta jarraitu editatzen",
 	'unsaved.title': "Gorde gabeko aldaketak",
+	'vendor.description': "Deskribapena",
+	'vendor.email': "Helbide elektronikoa",
+	'vendor.name': "Izena",
+	'vendor.nameRequired': "Izen bat behar da.",
+	'vendor.of': "Saltzailea: {name}",
+	'vendor.profile': "Saltzailearen profila",
+	'vendor.readOnly': "Zure kontuak ezin du saltzailearen profila aldatu.",
+	'vendor.terms': "Salmenta-baldintzak",
+	'vendor.unpublished': "Oraindik argitaratu gabe",
 };

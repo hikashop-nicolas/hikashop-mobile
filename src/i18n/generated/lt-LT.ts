@@ -1272,4 +1272,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Atmesti pakeitimus",
 	'unsaved.stay': "Likti ir redaguoti toliau",
 	'unsaved.title': "Neišsaugoti pakeitimai",
+	'vendor.description': "Aprašymas",
+	'vendor.email': "El. paštas",
+	'vendor.name': "Pavadinimas",
+	'vendor.nameRequired': "Pavadinimas privalomas.",
+	'vendor.of': "Pardavėjas: {name}",
+	'vendor.profile': "Pardavėjo profilis",
+	'vendor.readOnly': "Jūsų paskyra negali keisti pardavėjo profilio.",
+	'vendor.terms': "Pardavimo sąlygos",
+	'vendor.unpublished': "Dar nepaskelbta",
 };

@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Gooi veranderinge weg",
 	'unsaved.stay': "Bly en wysig verder",
 	'unsaved.title': "Ongestoorde veranderinge",
+	'vendor.description': "Beskrywing",
+	'vendor.email': "E-pos",
+	'vendor.name': "Naam",
+	'vendor.nameRequired': "'n Naam word vereis.",
+	'vendor.of': "Verkoper: {name}",
+	'vendor.profile': "Verkoperprofiel",
+	'vendor.readOnly': "Jou rekening mag nie die verkoper se profiel verander nie.",
+	'vendor.terms': "Verkoopsvoorwaardes",
+	'vendor.unpublished': "Nog nie gepubliseer nie",
 };

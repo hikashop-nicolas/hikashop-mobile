@@ -1159,5 +1159,14 @@
 	"market.allVendorsFilter": "Усі продавці",
 	"market.vendorsUnavailable": "Не вдалося завантажити продавців.",
 	"market.vendorOrders": "Замовлення",
-	"market.vendorProducts": "Товари"
+	"market.vendorProducts": "Товари",
+	"vendor.profile": "Профіль продавця",
+	"vendor.of": "Продавець: {name}",
+	"vendor.name": "Назва",
+	"vendor.description": "Опис",
+	"vendor.terms": "Умови продажу",
+	"vendor.email": "Ел. пошта",
+	"vendor.readOnly": "Ваш обліковий запис не може змінювати профіль продавця.",
+	"vendor.unpublished": "Ще не опубліковано",
+	"vendor.nameRequired": "Назва обовʼязкова."
 }

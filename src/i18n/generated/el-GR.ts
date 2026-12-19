@@ -1238,4 +1238,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Απόρριψη αλλαγών",
 	'unsaved.stay': "Παραμονή και συνέχιση",
 	'unsaved.title': "Μη αποθηκευμένες αλλαγές",
+	'vendor.description': "Περιγραφή",
+	'vendor.email': "Email",
+	'vendor.name': "Όνομα",
+	'vendor.nameRequired': "Απαιτείται όνομα.",
+	'vendor.of': "Πωλητής: {name}",
+	'vendor.profile': "Προφίλ πωλητή",
+	'vendor.readOnly': "Ο λογαριασμός σας δεν μπορεί να αλλάξει το προφίλ του πωλητή.",
+	'vendor.terms': "Όροι πώλησης",
+	'vendor.unpublished': "Δεν έχει δημοσιευτεί ακόμη",
 };

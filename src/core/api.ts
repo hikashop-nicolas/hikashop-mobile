@@ -14,7 +14,7 @@ import type {
 	PushKey, PushInbox,
 	AuctionItem, AuctionDetail, AuctionApproval, ApprovalStatus,
 	SerialPack, SerialItem, SerialDetail, SerialScan,
-	MarketApprovals, MarketWaitingProduct, MarketVendor, MarketVendorDetail,
+	MarketApprovals, MarketWaitingProduct, MarketVendor, MarketVendorDetail, VendorProfile,
 	PushSubscriptionBody,
 	CounterLists, CounterFound, CounterAnswer, Piece, PieceState,
 } from './models';
@@ -723,6 +723,15 @@ export class ApiClient {
 		const query: Query = { search: params.search, due: params.due ? 1 : undefined, start: params.start, limit: params.limit };
 		const { data, meta } = await this.request<MarketVendor[]>('GET', 'market/vendors', { query });
 		return { items: data || [], total: Number(meta?.total ?? 0), start: Number(meta?.start ?? 0), limit: Number(meta?.limit ?? 0) };
+	}
+
+	// HikaMarket: the profile of the vendor this device works for (a vendor's device only).
+	async getVendorProfile(): Promise<VendorProfile> {
+		return (await this.request<VendorProfile>('GET', 'market/vendor')).data;
+	}
+
+	async saveVendorProfile(patch: Partial<Pick<VendorProfile, 'name' | 'description' | 'terms'>>): Promise<VendorProfile> {
+		return (await this.request<VendorProfile>('PUT', 'market/vendor', { body: patch })).data;
 	}
 
 	async getMarketVendor(id: number): Promise<MarketVendorDetail> {

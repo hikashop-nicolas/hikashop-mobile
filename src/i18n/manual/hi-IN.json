@@ -1099,5 +1099,14 @@
 	"market.allVendorsFilter": "सभी विक्रेता",
 	"market.vendorsUnavailable": "विक्रेता लोड नहीं हो सके।",
 	"market.vendorOrders": "ऑर्डर",
-	"market.vendorProducts": "उत्पाद"
+	"market.vendorProducts": "उत्पाद",
+	"vendor.profile": "विक्रेता प्रोफ़ाइल",
+	"vendor.of": "विक्रेता: {name}",
+	"vendor.name": "नाम",
+	"vendor.description": "विवरण",
+	"vendor.terms": "बिक्री की शर्तें",
+	"vendor.email": "ईमेल",
+	"vendor.readOnly": "आपका खाता विक्रेता की प्रोफ़ाइल नहीं बदल सकता।",
+	"vendor.unpublished": "अभी प्रकाशित नहीं",
+	"vendor.nameRequired": "नाम आवश्यक है।"
 }

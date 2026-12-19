@@ -1157,5 +1157,14 @@
 	"market.allVendorsFilter": "Svi prodavci",
 	"market.vendorsUnavailable": "Prodavci nisu mogli da se učitaju.",
 	"market.vendorOrders": "Narudžbine",
-	"market.vendorProducts": "Proizvodi"
+	"market.vendorProducts": "Proizvodi",
+	"vendor.profile": "Profil prodavca",
+	"vendor.of": "Prodavac: {name}",
+	"vendor.name": "Naziv",
+	"vendor.description": "Opis",
+	"vendor.terms": "Uslovi prodaje",
+	"vendor.email": "E-pošta",
+	"vendor.readOnly": "Vaš nalog ne može da menja profil prodavca.",
+	"vendor.unpublished": "Još nije objavljeno",
+	"vendor.nameRequired": "Naziv je obavezan."
 }

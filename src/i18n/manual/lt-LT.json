@@ -1129,5 +1129,14 @@
 	"market.allVendorsFilter": "Visi pardavėjai",
 	"market.vendorsUnavailable": "Nepavyko įkelti pardavėjų.",
 	"market.vendorOrders": "Užsakymai",
-	"market.vendorProducts": "Prekės"
+	"market.vendorProducts": "Prekės",
+	"vendor.profile": "Pardavėjo profilis",
+	"vendor.of": "Pardavėjas: {name}",
+	"vendor.name": "Pavadinimas",
+	"vendor.description": "Aprašymas",
+	"vendor.terms": "Pardavimo sąlygos",
+	"vendor.email": "El. paštas",
+	"vendor.readOnly": "Jūsų paskyra negali keisti pardavėjo profilio.",
+	"vendor.unpublished": "Dar nepaskelbta",
+	"vendor.nameRequired": "Pavadinimas privalomas."
 }

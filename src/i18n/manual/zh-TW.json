@@ -1077,5 +1077,14 @@
 	"market.allVendorsFilter": "全部賣家",
 	"market.vendorsUnavailable": "無法載入賣家。",
 	"market.vendorOrders": "訂單",
-	"market.vendorProducts": "商品"
+	"market.vendorProducts": "商品",
+	"vendor.profile": "賣家資料",
+	"vendor.of": "賣家：{name}",
+	"vendor.name": "名稱",
+	"vendor.description": "描述",
+	"vendor.terms": "銷售條款",
+	"vendor.email": "電子郵件",
+	"vendor.readOnly": "您的帳號無權變更賣家資料。",
+	"vendor.unpublished": "尚未發佈",
+	"vendor.nameRequired": "名稱為必填。"
 }

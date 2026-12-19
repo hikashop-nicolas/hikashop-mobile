@@ -1292,4 +1292,13 @@ export const messages: Partial<Messages> = {
 	'unsaved.discard': "Скасувати зміни",
 	'unsaved.stay': "Залишитися й редагувати далі",
 	'unsaved.title': "Незбережені зміни",
+	'vendor.description': "Опис",
+	'vendor.email': "Ел. пошта",
+	'vendor.name': "Назва",
+	'vendor.nameRequired': "Назва обовʼязкова.",
+	'vendor.of': "Продавець: {name}",
+	'vendor.profile': "Профіль продавця",
+	'vendor.readOnly': "Ваш обліковий запис не може змінювати профіль продавця.",
+	'vendor.terms': "Умови продажу",
+	'vendor.unpublished': "Ще не опубліковано",
 };

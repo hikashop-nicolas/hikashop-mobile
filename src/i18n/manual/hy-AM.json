@@ -1221,5 +1221,14 @@
 	"market.allVendorsFilter": "Բոլոր վաճառողները",
 	"market.vendorsUnavailable": "Չհաջողվեց բեռնել վաճառողներին։",
 	"market.vendorOrders": "Պատվերներ",
-	"market.vendorProducts": "Ապրանքներ"
+	"market.vendorProducts": "Ապրանքներ",
+	"vendor.profile": "Վաճառողի պրոֆիլ",
+	"vendor.of": "Վաճառող՝ {name}",
+	"vendor.name": "Անուն",
+	"vendor.description": "Նկարագրություն",
+	"vendor.terms": "Վաճառքի պայմաններ",
+	"vendor.email": "Էլ. փոստ",
+	"vendor.readOnly": "Ձեր հաշիվը չի կարող փոխել վաճառողի պրոֆիլը։",
+	"vendor.unpublished": "Դեռ հրապարակված չէ",
+	"vendor.nameRequired": "Անունը պարտադիր է։"
 }
