@@ -234,6 +234,13 @@ IARC 3+).
 
 ## Release
 
+**To do before the next release** (the first with the store monitor, app 95ae099): in Play Console,
+App content > Foreground service permissions, declare **Special use** with the two texts of
+[Foreground service declaration](#foreground-service-declaration) and the video link
+https://youtu.be/xhpWMeYBRdE. Play refuses an upload that adds FOREGROUND_SERVICE_SPECIAL_USE
+without it. Check the Data safety answers against the notes above (notifications are now shown).
+Remove this paragraph once declared.
+
 - Track: **open testing** first, per the plan, then production.
 - The artifact is the `play-aab` produced by the CI workflow on every push to `main`. Download it
   from the run's artifacts.
