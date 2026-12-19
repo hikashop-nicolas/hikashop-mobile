@@ -38,6 +38,8 @@ import { Auctions } from './screens/Auctions';
 import { AuctionDetail } from './screens/AuctionDetail';
 import { AuctionApprovals } from './screens/AuctionApprovals';
 import { Serials } from './screens/Serials';
+import { Market } from './screens/Market';
+import { MarketVendorScreen } from './screens/MarketVendor';
 import { DiscountEdit } from './screens/DiscountEdit';
 import { Stores } from './screens/Stores';
 import { Notifications } from './screens/Notifications';
@@ -124,6 +126,7 @@ function activeKey(pathname: string): string {
 	if (pathname.startsWith('/discounts')) return 'discounts';
 	if (pathname.startsWith('/auctions')) return 'auctions';
 	if (pathname.startsWith('/serials')) return 'serials';
+	if (pathname.startsWith('/market')) return 'market';
 	if (pathname.startsWith('/stores') || pathname.startsWith('/notifications')) return 'stores';
 	return 'dashboard';
 }
@@ -361,6 +364,9 @@ function Shell() {
 									<Route path=":id" element={<PerRecord of={AuctionDetail} />} />
 								</Route>
 								<Route path="/serials" element={<Serials />} />
+								<Route path="/market" element={<SplitView list={<Market />} />}>
+									<Route path="vendors/:id" element={<PerRecord of={MarketVendorScreen} />} />
+								</Route>
 								<Route path="/stores" element={<Stores />} />
 								<Route path="/notifications" element={<Notifications />} />
 								<Route path="/connect" element={<Connect />} />

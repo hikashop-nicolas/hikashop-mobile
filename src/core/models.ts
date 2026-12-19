@@ -26,7 +26,7 @@ export interface SiteInfo {
 	scopes: Scope[];
 	// booking_*: the Booking plugin, absent without it.
 	// tables: ordering at the table (the Restaurant plugin), whose bills the till pays
-	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; serial?: boolean; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
+	capabilities: { pos: boolean; push: boolean; multivendor: boolean; auction?: boolean; serial?: boolean; market?: boolean; booking_counter?: boolean; booking_pieces?: boolean; tables?: boolean; pos_tips?: number[] | false; pos_cards?: string[]; pos_card_reference?: boolean; pos_fiscal?: boolean | number };
 	// What HikaShop's access levels allow this operator, by kind of record ('product', 'order',
 	// 'category', 'discount', 'user', 'dashboard', ...). Absent on an older connector, which is
 	// read as "allowed": the shop is the one that enforces this, the app only avoids offering
@@ -1060,3 +1060,35 @@ export interface SerialScan {
 	serial: SerialDetail | null;
 	matches?: SerialItem[];
 }
+
+// HikaMarket (its market/ routes): products and vendors waiting for the owner, and what each vendor is owed.
+export interface MarketWaitingProduct {
+	id: number;
+	name: string;
+	code: string;
+	published: boolean;
+	created: number;
+	image: string;
+	vendor: { id: number; name: string };
+	open: boolean;
+	waiting?: boolean;
+}
+export interface MarketDue { currency_id: number; value: number; text: string; count: number }
+export interface MarketVendor {
+	id: number;
+	name: string;
+	email: string;
+	published: boolean;
+	created: number;
+	image: string;
+	due: MarketDue[];
+}
+export interface MarketPayment { id: number; number: string; date: number; status: string; status_text: string; total_text: string }
+export interface MarketVendorDetail extends MarketVendor {
+	products: number;
+	waiting: number;
+	currency: string;
+	payments: MarketPayment[];
+	paid_order?: MarketPayment | null;
+}
+export interface MarketApprovals { products: MarketWaitingProduct[]; vendors: MarketVendor[] }

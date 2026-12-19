@@ -346,6 +346,7 @@
 .hk-appbar-acts { display: inline-flex; align-items: center; gap: var(--hk-s1); }
 
 .hk-chip-row { display: flex; flex-wrap: wrap; gap: var(--hk-s2); align-items: center; }
+.hk-empty-inline { color: var(--hk-muted); font-size: .88rem; }
 .hk-btn-row { display: flex; flex-wrap: wrap; gap: var(--hk-s2); }
 .hk-chip-row .hk-chip { gap: var(--hk-s1); }
 /* Merchant-chosen custom fields under a listing row. Wraps rather than truncating, since the
@@ -591,6 +592,8 @@ button.hk-row-grow.hk-linkish { display: flex; flex-direction: column; align-ite
 .hk-verdict-code { font-family: ui-monospace, monospace; font-weight: 700; font-size: 1.05rem; }
 .hk-verdict .hk-row { color: var(--hk-text); }
 .hk-counter-title { font-size: .95rem; margin: var(--hk-s5) 0 0; }
+.hk-btn-row { display: flex; flex-wrap: wrap; gap: var(--hk-s2); }
+.hk-list-head { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--hk-muted); font-weight: 650; margin: var(--hk-s4) var(--hk-s1) var(--hk-s2); }
 .hk-counter-row { align-items: center; }
 .hk-counter-row a[href^="tel:"], .hk-form a[href^="tel:"] { white-space: nowrap; }
 .hk-counter-do { display: flex; gap: var(--hk-s2); align-items: center; flex: none; }

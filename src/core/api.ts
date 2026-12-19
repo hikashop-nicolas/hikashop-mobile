@@ -14,6 +14,7 @@ import type {
 	PushKey, PushInbox,
 	AuctionItem, AuctionDetail, AuctionApproval, ApprovalStatus,
 	SerialPack, SerialItem, SerialDetail, SerialScan,
+	MarketApprovals, MarketWaitingProduct, MarketVendor, MarketVendorDetail,
 	PushSubscriptionBody,
 	CounterLists, CounterFound, CounterAnswer, Piece, PieceState,
 } from './models';
@@ -705,6 +706,35 @@ export class ApiClient {
 	// The bidder is told by email, as from the backend, unless notify is false.
 	async decideAuctionApproval(id: number, decision: 'approve' | 'decline', body: { note?: string; notify?: boolean } = {}): Promise<AuctionApproval> {
 		return (await this.request<AuctionApproval>('POST', `auction/approvals/${id}/${decision}`, { body })).data;
+	}
+
+	// HikaMarket: what waits for the owner's approval, the vendors and what is owed to them, and paying one.
+	async getMarketApprovals(): Promise<MarketApprovals> {
+		return (await this.request<MarketApprovals>('GET', 'market/approvals')).data;
+	}
+
+	// The vendor is told by email, as from the backend, unless notify is false.
+	async decideMarketProduct(id: number, decision: 'approve' | 'decline', body: { message?: string; notify?: boolean } = {}): Promise<MarketWaitingProduct> {
+		return (await this.request<MarketWaitingProduct>('POST', `market/products/${id}/${decision}`, { body })).data;
+	}
+
+	async getMarketVendors(params: { search?: string; due?: boolean; start?: number; limit?: number } = {}): Promise<Paginated<MarketVendor>> {
+		const query: Query = { search: params.search, due: params.due ? 1 : undefined, start: params.start, limit: params.limit };
+		const { data, meta } = await this.request<MarketVendor[]>('GET', 'market/vendors', { query });
+		return { items: data || [], total: Number(meta?.total ?? 0), start: Number(meta?.start ?? 0), limit: Number(meta?.limit ?? 0) };
+	}
+
+	async getMarketVendor(id: number): Promise<MarketVendorDetail> {
+		return (await this.request<MarketVendorDetail>('GET', `market/vendors/${id}`)).data;
+	}
+
+	async publishMarketVendor(id: number): Promise<MarketVendorDetail> {
+		return (await this.request<MarketVendorDetail>('POST', `market/vendors/${id}/publish`, { body: {} })).data;
+	}
+
+	// Records the payment of all that is owed, as Pay then a manual payment in the backend.
+	async payMarketVendor(id: number, notify: boolean): Promise<MarketVendorDetail> {
+		return (await this.request<MarketVendorDetail>('POST', `market/vendors/${id}/pay`, { body: { notify } })).data;
 	}
 
 	// HikaSerial: its packs, a serial by code, and the check at the door (with consume, marks it used).
