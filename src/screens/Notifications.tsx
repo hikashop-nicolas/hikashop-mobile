@@ -7,6 +7,7 @@ import type { PushKind } from '../core';
 import { Screen, Field, Button, Icon } from '../ui';
 import { playChime, primeAudio } from '../app/chime';
 import { needsHomeScreen, webPushSupported } from '../app/web-push';
+import { backgroundAlertsSupported, monitorOn, setMonitor } from '../app/background-alerts';
 
 // Alerting preferences: which events raise a notification, the low-stock threshold and the
 // sound. Permission is requested here too, since that is what actually enables delivery.
@@ -19,6 +20,22 @@ export function Notifications() {
 	} = useStores();
 	const homeScreen = needsHomeScreen();
 	const background = webPushSupported() && !!active?.capabilities?.push;
+	const android = backgroundAlertsSupported();
+	const [monitor, setMonitorState] = useState(false);
+	const [monitorFailed, setMonitorFailed] = useState(false);
+	// the notification's Stop button turns it off too: read it again when the app comes back
+	useEffect(() => {
+		if (!android) return;
+		const read = () => { void monitorOn().then(setMonitorState); };
+		read();
+		document.addEventListener('visibilitychange', read);
+		return () => document.removeEventListener('visibilitychange', read);
+	}, [android]);
+	async function toggleMonitor(on: boolean) {
+		const now = await setMonitor(on);
+		setMonitorState(now);
+		setMonitorFailed(on && !now);
+	}
 	// what the shop's add-ons can notify: by Web Push, or from the inbox the app reads while open
 	const [kinds, setKinds] = useState<PushKind[]>([]);
 	useEffect(() => {
@@ -102,8 +119,18 @@ export function Notifications() {
 				</label>
 				{/* alignSelf keeps it button-sized: hk-form is a column flex, which stretches children. */}
 				<Button size="sm" style={{ alignSelf: 'flex-start' }} onClick={() => void playChime()}><Icon name="play" size={15} /> {t('notifications.testSound')}</Button>
-				<span className="hk-row-sub">{t(background ? 'notifications.background' : 'notifications.foregroundOnly')}</span>
+				<span className="hk-row-sub">{t(android ? 'notifications.androidBackground' : background ? 'notifications.background' : 'notifications.foregroundOnly')}</span>
 			</div>
+
+			{android && notifyEnabled && (
+				<div className="hk-card hk-card--pad hk-form">
+					<label className="hk-check hk-check--hint">
+						<input type="checkbox" checked={monitor} onChange={(e) => void toggleMonitor(e.target.checked)} />
+						<span>{t('notifications.monitor')}<span className="hk-check-hint">{t('notifications.monitorHint')}</span></span>
+					</label>
+					{monitorFailed && <span className="hk-row-sub" role="alert">{t('notifications.monitorFailed')}</span>}
+				</div>
+			)}
 		</Screen>
 	);
 }

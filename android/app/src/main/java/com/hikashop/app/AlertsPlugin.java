@@ -66,11 +66,45 @@ public class AlertsPlugin extends Plugin {
                     if (theirs != null) store.mergeCursor(id, theirs);
                 }
             }
-            if (data.optBoolean("enabled", false) && stores != null && stores.length() > 0) AlertsWorker.schedule(getContext());
+            boolean on = data.optBoolean("enabled", false) && stores != null && stores.length() > 0;
+            if (on) AlertsWorker.schedule(getContext());
             else AlertsWorker.cancel(getContext());
+            if (!on) MonitorService.stop(getContext());
+            else if (store.monitor() && !MonitorService.running) startMonitor();
             call.resolve();
         } catch (Exception e) {
             call.reject("The alerts could not be saved.", "save_failed");
+        }
+    }
+
+    // The store monitor: {on}, and whether this phone may run it.
+    @PluginMethod
+    public void monitor(PluginCall call) {
+        JSObject o = new JSObject();
+        o.put("on", new AlertsStore(getContext()).monitor());
+        call.resolve(o);
+    }
+
+    @PluginMethod
+    public void setMonitor(PluginCall call) {
+        boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        new AlertsStore(getContext()).setMonitor(on);
+        if (!on) MonitorService.stop(getContext());
+        else if (!startMonitor()) {
+            new AlertsStore(getContext()).setMonitor(false);
+            call.reject("The store monitor could not start.", "start_failed");
+            return;
+        }
+        call.resolve();
+    }
+
+    private boolean startMonitor() {
+        try {
+            MonitorService.start(getContext());
+            return true;
+        } catch (Exception e) {
+            // Android refuses a foreground service started from the background
+            return false;
         }
     }
 

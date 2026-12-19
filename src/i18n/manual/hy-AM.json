@@ -1170,5 +1170,12 @@
 	"serials.customer": "Հաճախորդ",
 	"serials.assignedOn": "Հատկացված",
 	"serials.usedOn": "Օգտագործված",
-	"serials.history": "Պատմություն"
+	"serials.history": "Պատմություն",
+	"notifications.androidBackground": "Երբ հավելվածը փակ է, Android-ը թույլ է տալիս նրան ստուգել ձեր խանութները մոտավորապես 15 րոպեն մեկ։",
+	"notifications.monitor": "Խանութի հսկում",
+	"notifications.monitorHint": "Ստուգում է ձեր խանութները մոտավորապես րոպեն մեկ, նույնիսկ երբ հավելվածը փակ է, և աշխատելու ընթացքում ցուցադրում է ծանուցում։ Ավելի շատ մարտկոց է ծախսում։",
+	"notifications.monitorTitle": "Խանութի հսկումը միացված է",
+	"notifications.monitorText": "Հսկվող խանութներ՝ {count} · վերջին ստուգումը՝ {time}",
+	"notifications.monitorStop": "Կանգնեցնել",
+	"notifications.monitorFailed": "Android-ը թույլ չտվեց սկսել խանութի հսկումը։ Կրկին փորձեք՝ հավելվածը բաց պահելով։"
 }

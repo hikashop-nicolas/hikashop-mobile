@@ -1073,5 +1073,12 @@
 	"serials.customer": "Bezeroa",
 	"serials.assignedOn": "Esleituta",
 	"serials.usedOn": "Erabilita",
-	"serials.history": "Historia"
+	"serials.history": "Historia",
+	"notifications.androidBackground": "Aplikazioa itxita dagoen bitartean, Androidek zure dendak 15 minuturo gutxi gorabehera egiaztatzen uzten dio.",
+	"notifications.monitor": "Dendaren zainketa",
+	"notifications.monitorHint": "Zure dendak minuturo gutxi gorabehera egiaztatzen ditu, aplikazioa itxita egonda ere, eta jakinarazpen bat erakusten du martxan dagoen bitartean. Bateria gehiago kontsumitzen du.",
+	"notifications.monitorTitle": "Dendaren zainketa aktibo",
+	"notifications.monitorText": "Zaindutako dendak: {count} · azken egiaztapena {time}",
+	"notifications.monitorStop": "Gelditu",
+	"notifications.monitorFailed": "Androidek ez du utzi dendaren zainketa abiarazten. Saiatu berriro aplikazioa irekita dagoela."
 }

@@ -1036,5 +1036,12 @@
 	"serials.customer": "Cliente",
 	"serials.assignedOn": "Asignado",
 	"serials.usedOn": "Usado",
-	"serials.history": "Historial"
+	"serials.history": "Historial",
+	"notifications.androidBackground": "Con la aplicación cerrada, Android le permite revisar sus tiendas cada 15 minutos aproximadamente.",
+	"notifications.monitor": "Supervisión de la tienda",
+	"notifications.monitorHint": "Revisa sus tiendas cada minuto aproximadamente, incluso con la aplicación cerrada, y mantiene una notificación visible mientras funciona. Consume más batería.",
+	"notifications.monitorTitle": "Supervisión de la tienda activa",
+	"notifications.monitorText": "Tiendas supervisadas: {count} · última comprobación {time}",
+	"notifications.monitorStop": "Detener",
+	"notifications.monitorFailed": "Android no ha permitido iniciar la supervisión de la tienda. Inténtelo de nuevo con la aplicación abierta."
 }

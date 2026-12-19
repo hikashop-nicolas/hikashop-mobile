@@ -1038,5 +1038,12 @@
 	"serials.customer": "Müşteri",
 	"serials.assignedOn": "Atandı",
 	"serials.usedOn": "Kullanıldı",
-	"serials.history": "Geçmiş"
+	"serials.history": "Geçmiş",
+	"notifications.androidBackground": "Uygulama kapalıyken Android, mağazalarınızı yaklaşık 15 dakikada bir kontrol etmesine izin verir.",
+	"notifications.monitor": "Mağaza izleme",
+	"notifications.monitorHint": "Uygulama kapalıyken bile mağazalarınızı yaklaşık dakikada bir kontrol eder ve çalıştığı sürece bir bildirim gösterir. Daha fazla pil kullanır.",
+	"notifications.monitorTitle": "Mağaza izleme açık",
+	"notifications.monitorText": "İzlenen mağazalar: {count} · son kontrol {time}",
+	"notifications.monitorStop": "Durdur",
+	"notifications.monitorFailed": "Android mağaza izlemenin başlamasına izin vermedi. Uygulama açıkken yeniden deneyin."
 }

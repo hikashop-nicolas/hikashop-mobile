@@ -1038,5 +1038,12 @@
 	"serials.customer": "مشتری",
 	"serials.assignedOn": "تاریخ تخصیص",
 	"serials.usedOn": "تاریخ استفاده",
-	"serials.history": "تاریخچه"
+	"serials.history": "تاریخچه",
+	"notifications.androidBackground": "وقتی برنامه بسته است، Android به آن اجازه می‌دهد فروشگاه‌های شما را تقریباً هر ۱۵ دقیقه بررسی کند.",
+	"notifications.monitor": "پایش فروشگاه",
+	"notifications.monitorHint": "فروشگاه‌های شما را تقریباً هر دقیقه بررسی می‌کند، حتی وقتی برنامه بسته است، و تا وقتی در حال اجراست یک اعلان نشان می‌دهد. باتری بیشتری مصرف می‌کند.",
+	"notifications.monitorTitle": "پایش فروشگاه روشن است",
+	"notifications.monitorText": "فروشگاه‌های زیر نظر: {count} · آخرین بررسی {time}",
+	"notifications.monitorStop": "توقف",
+	"notifications.monitorFailed": "Android اجازهٔ شروع پایش فروشگاه را نداد. با برنامهٔ باز دوباره تلاش کنید."
 }

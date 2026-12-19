@@ -1181,5 +1181,12 @@
 	"serials.customer": "Klant",
 	"serials.assignedOn": "Toegeken",
 	"serials.usedOn": "Gebruik",
-	"serials.history": "Geskiedenis"
+	"serials.history": "Geskiedenis",
+	"notifications.androidBackground": "Terwyl die toepassing toe is, laat Android dit jou winkels omtrent elke 15 minute nagaan.",
+	"notifications.monitor": "Winkelmonitor",
+	"notifications.monitorHint": "Gaan jou winkels omtrent elke minuut na, selfs met die toepassing toe, en hou 'n kennisgewing aan terwyl dit loop. Gebruik meer battery.",
+	"notifications.monitorTitle": "Winkelmonitor aan",
+	"notifications.monitorText": "Winkels dopgehou: {count} · laaste kontrole {time}",
+	"notifications.monitorStop": "Stop",
+	"notifications.monitorFailed": "Android het nie die winkelmonitor laat begin nie. Probeer weer met die toepassing oop."
 }

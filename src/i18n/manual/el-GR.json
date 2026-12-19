@@ -1037,5 +1037,12 @@
 	"serials.customer": "Πελάτης",
 	"serials.assignedOn": "Εκχωρήθηκε",
 	"serials.usedOn": "Χρησιμοποιήθηκε",
-	"serials.history": "Ιστορικό"
+	"serials.history": "Ιστορικό",
+	"notifications.androidBackground": "Όσο η εφαρμογή είναι κλειστή, το Android της επιτρέπει να ελέγχει τα καταστήματά σας περίπου κάθε 15 λεπτά.",
+	"notifications.monitor": "Παρακολούθηση καταστήματος",
+	"notifications.monitorHint": "Ελέγχει τα καταστήματά σας περίπου κάθε λεπτό, ακόμη και με την εφαρμογή κλειστή, και εμφανίζει μια ειδοποίηση όσο λειτουργεί. Καταναλώνει περισσότερη μπαταρία.",
+	"notifications.monitorTitle": "Η παρακολούθηση καταστήματος είναι ενεργή",
+	"notifications.monitorText": "Καταστήματα υπό παρακολούθηση: {count} · τελευταίος έλεγχος {time}",
+	"notifications.monitorStop": "Διακοπή",
+	"notifications.monitorFailed": "Το Android δεν επέτρεψε την έναρξη της παρακολούθησης καταστήματος. Δοκιμάστε ξανά με την εφαρμογή ανοιχτή."
 }

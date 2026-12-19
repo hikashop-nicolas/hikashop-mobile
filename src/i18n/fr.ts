@@ -1212,4 +1212,11 @@ export const fr: Messages = {
 	'serials.assignedOn': 'Attribué',
 	'serials.usedOn': 'Utilisé',
 	'serials.history': 'Historique',
+	'notifications.androidBackground': 'Quand l\'application est fermée, Android la laisse vérifier vos boutiques environ toutes les 15 minutes.',
+	'notifications.monitor': 'Surveillance de la boutique',
+	'notifications.monitorHint': 'Vérifie vos boutiques environ toutes les minutes, même application fermée, avec une notification affichée tant qu\'elle tourne. Consomme plus de batterie.',
+	'notifications.monitorTitle': 'Surveillance de la boutique active',
+	'notifications.monitorText': 'Boutiques surveillées : {count} · dernière vérification {time}',
+	'notifications.monitorStop': 'Arrêter',
+	'notifications.monitorFailed': 'Android n\'a pas laissé démarrer la surveillance. Réessayez avec l\'application ouverte.',
 };

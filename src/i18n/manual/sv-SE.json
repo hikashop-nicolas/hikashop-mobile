@@ -1036,5 +1036,12 @@
 	"serials.customer": "Kund",
 	"serials.assignedOn": "Tilldelad",
 	"serials.usedOn": "Använd",
-	"serials.history": "Historik"
+	"serials.history": "Historik",
+	"notifications.androidBackground": "När appen är stängd låter Android den kontrollera dina butiker ungefär var 15:e minut.",
+	"notifications.monitor": "Butiksövervakning",
+	"notifications.monitorHint": "Kontrollerar dina butiker ungefär varje minut, även när appen är stängd, och visar en avisering medan den körs. Drar mer batteri.",
+	"notifications.monitorTitle": "Butiksövervakning på",
+	"notifications.monitorText": "Bevakade butiker: {count} · senaste kontroll {time}",
+	"notifications.monitorStop": "Stoppa",
+	"notifications.monitorFailed": "Android lät inte butiksövervakningen starta. Försök igen med appen öppen."
 }

@@ -1024,5 +1024,12 @@
 	"serials.customer": "顾客",
 	"serials.assignedOn": "分配时间",
 	"serials.usedOn": "使用时间",
-	"serials.history": "历史记录"
+	"serials.history": "历史记录",
+	"notifications.androidBackground": "应用关闭时，Android 允许它大约每 15 分钟检查一次您的店铺。",
+	"notifications.monitor": "店铺监控",
+	"notifications.monitorHint": "即使应用已关闭，也会大约每分钟检查一次您的店铺，运行期间会保留一条通知。耗电更多。",
+	"notifications.monitorTitle": "店铺监控已开启",
+	"notifications.monitorText": "监控中的店铺：{count} · 上次检查 {time}",
+	"notifications.monitorStop": "停止",
+	"notifications.monitorFailed": "Android 未允许启动店铺监控。请在应用打开时重试。"
 }

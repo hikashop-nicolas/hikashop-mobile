@@ -1105,5 +1105,12 @@
 	"serials.customer": "Купац",
 	"serials.assignedOn": "Додељено",
 	"serials.usedOn": "Искоришћено",
-	"serials.history": "Историја"
+	"serials.history": "Историја",
+	"notifications.androidBackground": "Док је апликација затворена, Android јој дозвољава да проверава ваше продавнице отприлике сваких 15 минута.",
+	"notifications.monitor": "Надзор продавнице",
+	"notifications.monitorHint": "Проверава ваше продавнице отприлике сваког минута, чак и док је апликација затворена, и приказује обавештење док ради. Троши више батерије.",
+	"notifications.monitorTitle": "Надзор продавнице је укључен",
+	"notifications.monitorText": "Праћене продавнице: {count} · последња провера {time}",
+	"notifications.monitorStop": "Заустави",
+	"notifications.monitorFailed": "Android није дозволио покретање надзора продавнице. Покушајте поново са отвореном апликацијом."
 }

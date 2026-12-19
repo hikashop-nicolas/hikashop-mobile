@@ -1072,5 +1072,12 @@
 	"serials.customer": "Zákazník",
 	"serials.assignedOn": "Přiřazeno",
 	"serials.usedOn": "Použito",
-	"serials.history": "Historie"
+	"serials.history": "Historie",
+	"notifications.androidBackground": "Když je aplikace zavřená, Android jí dovolí kontrolovat vaše obchody přibližně každých 15 minut.",
+	"notifications.monitor": "Sledování obchodu",
+	"notifications.monitorHint": "Kontroluje vaše obchody přibližně každou minutu, i když je aplikace zavřená, a po dobu běhu zobrazuje oznámení. Spotřebuje více baterie.",
+	"notifications.monitorTitle": "Sledování obchodu je zapnuté",
+	"notifications.monitorText": "Sledované obchody: {count} · poslední kontrola {time}",
+	"notifications.monitorStop": "Zastavit",
+	"notifications.monitorFailed": "Android nedovolil spustit sledování obchodu. Zkuste to znovu s otevřenou aplikací."
 }

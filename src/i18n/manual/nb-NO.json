@@ -1036,5 +1036,12 @@
 	"serials.customer": "Kunde",
 	"serials.assignedOn": "Tildelt",
 	"serials.usedOn": "Brukt",
-	"serials.history": "Historikk"
+	"serials.history": "Historikk",
+	"notifications.androidBackground": "Mens appen er lukket, lar Android den sjekke butikkene dine omtrent hvert 15. minutt.",
+	"notifications.monitor": "Butikkovervåking",
+	"notifications.monitorHint": "Sjekker butikkene dine omtrent hvert minutt, også når appen er lukket, og viser et varsel mens den kjører. Bruker mer batteri.",
+	"notifications.monitorTitle": "Butikkovervåking er på",
+	"notifications.monitorText": "Overvåkede butikker: {count} · siste sjekk {time}",
+	"notifications.monitorStop": "Stopp",
+	"notifications.monitorFailed": "Android lot ikke butikkovervåkingen starte. Prøv igjen med appen åpen."
 }

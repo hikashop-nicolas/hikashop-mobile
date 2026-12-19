@@ -1026,5 +1026,12 @@
 	"serials.customer": "Pelanggan",
 	"serials.assignedOn": "Diperuntukkan",
 	"serials.usedOn": "Digunakan",
-	"serials.history": "Sejarah"
+	"serials.history": "Sejarah",
+	"notifications.androidBackground": "Semasa aplikasi ditutup, Android membenarkannya menyemak kedai anda lebih kurang setiap 15 minit.",
+	"notifications.monitor": "Pemantau kedai",
+	"notifications.monitorHint": "Menyemak kedai anda lebih kurang setiap minit, walaupun aplikasi ditutup, dan mengekalkan pemberitahuan semasa ia berjalan. Menggunakan lebih banyak bateri.",
+	"notifications.monitorTitle": "Pemantau kedai dihidupkan",
+	"notifications.monitorText": "Kedai dipantau: {count} · semakan terakhir {time}",
+	"notifications.monitorStop": "Hentikan",
+	"notifications.monitorFailed": "Android tidak membenarkan pemantau kedai bermula. Cuba lagi dengan aplikasi dibuka."
 }

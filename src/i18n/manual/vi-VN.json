@@ -1029,5 +1029,12 @@
 	"serials.customer": "Khách hàng",
 	"serials.assignedOn": "Đã gán",
 	"serials.usedOn": "Đã dùng",
-	"serials.history": "Lịch sử"
+	"serials.history": "Lịch sử",
+	"notifications.androidBackground": "Khi ứng dụng đã đóng, Android cho phép ứng dụng kiểm tra các cửa hàng của bạn khoảng 15 phút một lần.",
+	"notifications.monitor": "Giám sát cửa hàng",
+	"notifications.monitorHint": "Kiểm tra các cửa hàng của bạn khoảng mỗi phút, kể cả khi ứng dụng đã đóng, và giữ một thông báo trong lúc chạy. Tốn pin hơn.",
+	"notifications.monitorTitle": "Đang bật giám sát cửa hàng",
+	"notifications.monitorText": "Cửa hàng đang theo dõi: {count} · kiểm tra lần cuối {time}",
+	"notifications.monitorStop": "Dừng",
+	"notifications.monitorFailed": "Android không cho phép bắt đầu giám sát cửa hàng. Hãy thử lại khi đang mở ứng dụng."
 }

@@ -1025,5 +1025,12 @@
 	"serials.customer": "Kunde",
 	"serials.assignedOn": "Zugewiesen",
 	"serials.usedOn": "Verwendet",
-	"serials.history": "Verlauf"
+	"serials.history": "Verlauf",
+	"notifications.androidBackground": "Während die App geschlossen ist, lässt Android sie Ihre Shops etwa alle 15 Minuten prüfen.",
+	"notifications.monitor": "Shop-Überwachung",
+	"notifications.monitorHint": "Prüft Ihre Shops etwa jede Minute, auch bei geschlossener App, und zeigt währenddessen eine Benachrichtigung an. Verbraucht mehr Akku.",
+	"notifications.monitorTitle": "Shop-Überwachung aktiv",
+	"notifications.monitorText": "Überwachte Shops: {count} · letzte Prüfung {time}",
+	"notifications.monitorStop": "Beenden",
+	"notifications.monitorFailed": "Android hat den Start der Shop-Überwachung nicht zugelassen. Versuchen Sie es bei geöffneter App erneut."
 }

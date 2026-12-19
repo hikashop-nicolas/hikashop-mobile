@@ -22,6 +22,7 @@ final class AlertsStore {
     private static final String KEY_ALIAS = "hk_alerts_key";
     private static final String CONFIG = "config";
     private static final String CURSORS = "cursors";
+    private static final String MONITOR = "monitor";
 
     private final SharedPreferences prefs;
 
@@ -42,6 +43,15 @@ final class AlertsStore {
 
     void saveConfig(JSONObject config) throws Exception {
         prefs.edit().putString(CONFIG, seal(config.toString())).apply();
+    }
+
+    // the store monitor, on until the merchant stops it
+    boolean monitor() {
+        return prefs.getBoolean(MONITOR, false);
+    }
+
+    void setMonitor(boolean on) {
+        prefs.edit().putBoolean(MONITOR, on).commit();
     }
 
     JSONObject cursors() {

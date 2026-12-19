@@ -1060,5 +1060,12 @@
 	"serials.customer": "Client",
 	"serials.assignedOn": "Atribuit",
 	"serials.usedOn": "Folosit",
-	"serials.history": "Istoric"
+	"serials.history": "Istoric",
+	"notifications.androidBackground": "Cât timp aplicația este închisă, Android îi permite să vă verifice magazinele cam la fiecare 15 minute.",
+	"notifications.monitor": "Monitorizarea magazinului",
+	"notifications.monitorHint": "Vă verifică magazinele cam în fiecare minut, chiar și cu aplicația închisă, și păstrează o notificare cât timp rulează. Consumă mai multă baterie.",
+	"notifications.monitorTitle": "Monitorizarea magazinului este activă",
+	"notifications.monitorText": "Magazine urmărite: {count} · ultima verificare {time}",
+	"notifications.monitorStop": "Oprește",
+	"notifications.monitorFailed": "Android nu a permis pornirea monitorizării magazinului. Încercați din nou cu aplicația deschisă."
 }

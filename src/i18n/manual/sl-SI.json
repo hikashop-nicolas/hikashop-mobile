@@ -1082,5 +1082,12 @@
 	"serials.customer": "Kupec",
 	"serials.assignedOn": "Dodeljeno",
 	"serials.usedOn": "Uporabljeno",
-	"serials.history": "Zgodovina"
+	"serials.history": "Zgodovina",
+	"notifications.androidBackground": "Ko je aplikacija zaprta, ji Android dovoli preverjati vaše trgovine približno vsakih 15 minut.",
+	"notifications.monitor": "Nadzor trgovine",
+	"notifications.monitorHint": "Preverja vaše trgovine približno vsako minuto, tudi ko je aplikacija zaprta, in med delovanjem prikazuje obvestilo. Porabi več baterije.",
+	"notifications.monitorTitle": "Nadzor trgovine je vklopljen",
+	"notifications.monitorText": "Spremljane trgovine: {count} · zadnje preverjanje {time}",
+	"notifications.monitorStop": "Ustavi",
+	"notifications.monitorFailed": "Android ni dovolil zagona nadzora trgovine. Poskusite znova z odprto aplikacijo."
 }

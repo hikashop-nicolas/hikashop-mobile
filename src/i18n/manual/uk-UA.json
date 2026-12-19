@@ -1098,5 +1098,12 @@
 	"serials.customer": "Замовник",
 	"serials.assignedOn": "Видано",
 	"serials.usedOn": "Використано",
-	"serials.history": "Історія"
+	"serials.history": "Історія",
+	"notifications.androidBackground": "Коли застосунок закритий, Android дозволяє йому перевіряти ваші магазини приблизно раз на 15 хвилин.",
+	"notifications.monitor": "Моніторинг магазину",
+	"notifications.monitorHint": "Перевіряє ваші магазини приблизно щохвилини, навіть коли застосунок закритий, і показує сповіщення, поки працює. Витрачає більше заряду батареї.",
+	"notifications.monitorTitle": "Моніторинг магазину ввімкнено",
+	"notifications.monitorText": "Відстежувані магазини: {count} · остання перевірка {time}",
+	"notifications.monitorStop": "Зупинити",
+	"notifications.monitorFailed": "Android не дозволив запустити моніторинг магазину. Спробуйте ще раз із відкритим застосунком."
 }

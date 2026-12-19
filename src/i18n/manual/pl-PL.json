@@ -1081,5 +1081,12 @@
 	"serials.customer": "Klient",
 	"serials.assignedOn": "Przypisano",
 	"serials.usedOn": "Użyto",
-	"serials.history": "Historia"
+	"serials.history": "Historia",
+	"notifications.androidBackground": "Gdy aplikacja jest zamknięta, Android pozwala jej sprawdzać Twoje sklepy mniej więcej co 15 minut.",
+	"notifications.monitor": "Monitor sklepu",
+	"notifications.monitorHint": "Sprawdza Twoje sklepy mniej więcej co minutę, nawet gdy aplikacja jest zamknięta, i podczas działania wyświetla powiadomienie. Zużywa więcej baterii.",
+	"notifications.monitorTitle": "Monitor sklepu włączony",
+	"notifications.monitorText": "Obserwowane sklepy: {count} · ostatnie sprawdzenie {time}",
+	"notifications.monitorStop": "Zatrzymaj",
+	"notifications.monitorFailed": "Android nie pozwolił uruchomić monitora sklepu. Spróbuj ponownie przy otwartej aplikacji."
 }

@@ -1138,5 +1138,12 @@
 	"serials.customer": "고객",
 	"serials.assignedOn": "할당일",
 	"serials.usedOn": "사용일",
-	"serials.history": "이력"
+	"serials.history": "이력",
+	"notifications.androidBackground": "앱이 닫혀 있는 동안 Android는 약 15분마다 상점을 확인하도록 허용합니다.",
+	"notifications.monitor": "상점 모니터",
+	"notifications.monitorHint": "앱이 닫혀 있어도 약 1분마다 상점을 확인하며, 실행 중에는 알림을 계속 표시합니다. 배터리를 더 사용합니다.",
+	"notifications.monitorTitle": "상점 모니터 켜짐",
+	"notifications.monitorText": "모니터링 중인 상점: {count} · 마지막 확인 {time}",
+	"notifications.monitorStop": "중지",
+	"notifications.monitorFailed": "Android에서 상점 모니터를 시작하지 못하게 했습니다. 앱을 연 상태에서 다시 시도하세요."
 }

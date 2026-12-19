@@ -1218,4 +1218,11 @@ export const en: Messages = {
 	'serials.assignedOn': 'Assigned',
 	'serials.usedOn': 'Used',
 	'serials.history': 'History',
+	'notifications.androidBackground': 'While the app is closed, Android lets it check your shops about every 15 minutes.',
+	'notifications.monitor': 'Store monitor',
+	'notifications.monitorHint': 'Checks your shops about every minute, even with the app closed, and keeps a notification on while it runs. Uses more battery.',
+	'notifications.monitorTitle': 'Store monitor on',
+	'notifications.monitorText': 'Shops watched: {count} · last check {time}',
+	'notifications.monitorStop': 'Stop',
+	'notifications.monitorFailed': 'Android did not let the store monitor start. Try again with the app open.',
 };

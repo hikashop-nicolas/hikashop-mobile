@@ -1146,5 +1146,12 @@
 	"serials.customer": "Klienti",
 	"serials.assignedOn": "I caktuar",
 	"serials.usedOn": "I përdorur",
-	"serials.history": "Historiku"
+	"serials.history": "Historiku",
+	"notifications.androidBackground": "Kur aplikacioni është i mbyllur, Android e lejon të kontrollojë dyqanet tuaja afërsisht çdo 15 minuta.",
+	"notifications.monitor": "Monitorimi i dyqanit",
+	"notifications.monitorHint": "Kontrollon dyqanet tuaja afërsisht çdo minutë, edhe kur aplikacioni është i mbyllur, dhe shfaq një njoftim ndërsa punon. Harxhon më shumë bateri.",
+	"notifications.monitorTitle": "Monitorimi i dyqanit është aktiv",
+	"notifications.monitorText": "Dyqane të monitoruara: {count} · kontrolli i fundit {time}",
+	"notifications.monitorStop": "Ndalo",
+	"notifications.monitorFailed": "Android nuk e lejoi nisjen e monitorimit të dyqanit. Provoni sërish me aplikacionin të hapur."
 }

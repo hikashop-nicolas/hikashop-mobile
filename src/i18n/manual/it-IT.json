@@ -1035,5 +1035,12 @@
 	"serials.customer": "Cliente",
 	"serials.assignedOn": "Assegnato",
 	"serials.usedOn": "Usato",
-	"serials.history": "Storico"
+	"serials.history": "Storico",
+	"notifications.androidBackground": "Quando l'app è chiusa, Android le consente di controllare i suoi negozi circa ogni 15 minuti.",
+	"notifications.monitor": "Monitoraggio del negozio",
+	"notifications.monitorHint": "Controlla i suoi negozi circa ogni minuto, anche con l'app chiusa, e mantiene una notifica attiva finché è in funzione. Consuma più batteria.",
+	"notifications.monitorTitle": "Monitoraggio del negozio attivo",
+	"notifications.monitorText": "Negozi monitorati: {count} · ultimo controllo {time}",
+	"notifications.monitorStop": "Interrompi",
+	"notifications.monitorFailed": "Android non ha consentito l'avvio del monitoraggio del negozio. Riprovi con l'app aperta."
 }

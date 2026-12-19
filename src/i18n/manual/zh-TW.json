@@ -1026,5 +1026,12 @@
 	"serials.customer": "客戶",
 	"serials.assignedOn": "指派時間",
 	"serials.usedOn": "使用時間",
-	"serials.history": "歷史紀錄"
+	"serials.history": "歷史紀錄",
+	"notifications.androidBackground": "應用程式關閉時，Android 允許它大約每 15 分鐘檢查一次您的商店。",
+	"notifications.monitor": "商店監控",
+	"notifications.monitorHint": "即使應用程式已關閉，也會大約每分鐘檢查一次您的商店，執行期間會保留一則通知。較耗電。",
+	"notifications.monitorTitle": "商店監控已開啟",
+	"notifications.monitorText": "監控中的商店：{count} · 上次檢查 {time}",
+	"notifications.monitorStop": "停止",
+	"notifications.monitorFailed": "Android 未允許啟動商店監控。請在應用程式開啟時再試一次。"
 }

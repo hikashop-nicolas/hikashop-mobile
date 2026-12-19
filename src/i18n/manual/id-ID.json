@@ -1032,5 +1032,12 @@
 	"serials.customer": "Pelanggan",
 	"serials.assignedOn": "Ditetapkan",
 	"serials.usedOn": "Terpakai",
-	"serials.history": "Riwayat"
+	"serials.history": "Riwayat",
+	"notifications.androidBackground": "Saat aplikasi tertutup, Android mengizinkannya memeriksa toko Anda sekitar setiap 15 menit.",
+	"notifications.monitor": "Pemantau toko",
+	"notifications.monitorHint": "Memeriksa toko Anda sekitar setiap menit, bahkan saat aplikasi tertutup, dan menampilkan notifikasi selama berjalan. Menggunakan lebih banyak baterai.",
+	"notifications.monitorTitle": "Pemantau toko aktif",
+	"notifications.monitorText": "Toko dipantau: {count} · pemeriksaan terakhir {time}",
+	"notifications.monitorStop": "Hentikan",
+	"notifications.monitorFailed": "Android tidak mengizinkan pemantau toko dimulai. Coba lagi dengan aplikasi terbuka."
 }

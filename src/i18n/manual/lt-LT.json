@@ -1073,5 +1073,12 @@
 	"serials.customer": "Klientas",
 	"serials.assignedOn": "Priskirta",
 	"serials.usedOn": "Panaudota",
-	"serials.history": "Istorija"
+	"serials.history": "Istorija",
+	"notifications.androidBackground": "Kai programa uždaryta, Android leidžia jai tikrinti jūsų parduotuves maždaug kas 15 minučių.",
+	"notifications.monitor": "Parduotuvės stebėjimas",
+	"notifications.monitorHint": "Tikrina jūsų parduotuves maždaug kas minutę, net kai programa uždaryta, ir veikimo metu rodo pranešimą. Naudoja daugiau akumuliatoriaus.",
+	"notifications.monitorTitle": "Parduotuvės stebėjimas įjungtas",
+	"notifications.monitorText": "Stebimos parduotuvės: {count} · paskutinis tikrinimas {time}",
+	"notifications.monitorStop": "Sustabdyti",
+	"notifications.monitorFailed": "Android neleido paleisti parduotuvės stebėjimo. Bandykite dar kartą atidarę programą."
 }

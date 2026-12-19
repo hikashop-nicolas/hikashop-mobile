@@ -1059,5 +1059,12 @@
 	"serials.customer": "Клиент",
 	"serials.assignedOn": "Присвоен",
 	"serials.usedOn": "Използван",
-	"serials.history": "История"
+	"serials.history": "История",
+	"notifications.androidBackground": "Докато приложението е затворено, Android му позволява да проверява магазините ви на около 15 минути.",
+	"notifications.monitor": "Наблюдение на магазина",
+	"notifications.monitorHint": "Проверява магазините ви приблизително всяка минута, дори когато приложението е затворено, и показва известие, докато работи. Изразходва повече батерия.",
+	"notifications.monitorTitle": "Наблюдението на магазина е включено",
+	"notifications.monitorText": "Наблюдавани магазини: {count} · последна проверка {time}",
+	"notifications.monitorStop": "Спри",
+	"notifications.monitorFailed": "Android не позволи наблюдението на магазина да започне. Опитайте отново с отворено приложение."
 }

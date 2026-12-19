@@ -1092,5 +1092,12 @@
 	"serials.customer": "Client",
 	"serials.assignedOn": "Assignat",
 	"serials.usedOn": "Utilitzat",
-	"serials.history": "Historial"
+	"serials.history": "Historial",
+	"notifications.androidBackground": "Mentre l'aplicació és tancada, Android li permet revisar les vostres botigues cada 15 minuts aproximadament.",
+	"notifications.monitor": "Supervisió de la botiga",
+	"notifications.monitorHint": "Revisa les vostres botigues cada minut aproximadament, fins i tot amb l'aplicació tancada, i manté una notificació mentre funciona. Consumeix més bateria.",
+	"notifications.monitorTitle": "Supervisió de la botiga activa",
+	"notifications.monitorText": "Botigues supervisades: {count} · última comprovació {time}",
+	"notifications.monitorStop": "Atura",
+	"notifications.monitorFailed": "Android no ha deixat iniciar la supervisió de la botiga. Torneu-ho a provar amb l'aplicació oberta."
 }

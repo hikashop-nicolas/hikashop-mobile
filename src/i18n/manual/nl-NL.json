@@ -1031,5 +1031,12 @@
 	"serials.customer": "Klant",
 	"serials.assignedOn": "Toegewezen",
 	"serials.usedOn": "Gebruikt",
-	"serials.history": "Geschiedenis"
+	"serials.history": "Geschiedenis",
+	"notifications.androidBackground": "Als de app gesloten is, laat Android hem uw winkels ongeveer elke 15 minuten controleren.",
+	"notifications.monitor": "Winkelbewaking",
+	"notifications.monitorHint": "Controleert uw winkels ongeveer elke minuut, ook als de app gesloten is, en toont een melding zolang hij actief is. Verbruikt meer batterij.",
+	"notifications.monitorTitle": "Winkelbewaking aan",
+	"notifications.monitorText": "Bewaakte winkels: {count} · laatste controle {time}",
+	"notifications.monitorStop": "Stoppen",
+	"notifications.monitorFailed": "Android liet de winkelbewaking niet starten. Probeer het opnieuw met de app geopend."
 }

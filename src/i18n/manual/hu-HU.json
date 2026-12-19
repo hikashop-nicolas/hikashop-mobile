@@ -1037,5 +1037,12 @@
 	"serials.customer": "Vásárló",
 	"serials.assignedOn": "Kiosztva",
 	"serials.usedOn": "Felhasználva",
-	"serials.history": "Előzmények"
+	"serials.history": "Előzmények",
+	"notifications.androidBackground": "Amíg az alkalmazás be van zárva, az Android nagyjából 15 percenként engedi ellenőrizni az áruházait.",
+	"notifications.monitor": "Áruházfigyelő",
+	"notifications.monitorHint": "Nagyjából percenként ellenőrzi az áruházait, akkor is, ha az alkalmazás be van zárva, és működés közben egy értesítést jelenít meg. Több akkumulátort fogyaszt.",
+	"notifications.monitorTitle": "Az áruházfigyelő be van kapcsolva",
+	"notifications.monitorText": "Figyelt áruházak: {count} · utolsó ellenőrzés {time}",
+	"notifications.monitorStop": "Leállítás",
+	"notifications.monitorFailed": "Az Android nem engedte elindítani az áruházfigyelőt. Próbálja újra nyitott alkalmazással."
 }

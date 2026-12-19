@@ -1061,5 +1061,12 @@
 	"serials.customer": "Klients",
 	"serials.assignedOn": "Piešķirts",
 	"serials.usedOn": "Izmantots",
-	"serials.history": "Vēsture"
+	"serials.history": "Vēsture",
+	"notifications.androidBackground": "Kamēr lietotne ir aizvērta, Android ļauj tai pārbaudīt jūsu veikalus aptuveni ik pēc 15 minūtēm.",
+	"notifications.monitor": "Veikala uzraudzība",
+	"notifications.monitorHint": "Pārbauda jūsu veikalus aptuveni katru minūti, pat ja lietotne ir aizvērta, un darbības laikā rāda paziņojumu. Patērē vairāk akumulatora.",
+	"notifications.monitorTitle": "Veikala uzraudzība ieslēgta",
+	"notifications.monitorText": "Uzraudzītie veikali: {count} · pēdējā pārbaude {time}",
+	"notifications.monitorStop": "Apturēt",
+	"notifications.monitorFailed": "Android neļāva sākt veikala uzraudzību. Mēģiniet vēlreiz, kad lietotne ir atvērta."
 }

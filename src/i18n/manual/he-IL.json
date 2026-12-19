@@ -1069,5 +1069,12 @@
 	"serials.customer": "לקוח",
 	"serials.assignedOn": "הוקצה",
 	"serials.usedOn": "נוצל",
-	"serials.history": "היסטוריה"
+	"serials.history": "היסטוריה",
+	"notifications.androidBackground": "כשהיישום סגור, Android מאפשר לו לבדוק את החנויות שלך בערך כל 15 דקות.",
+	"notifications.monitor": "ניטור חנות",
+	"notifications.monitorHint": "בודק את החנויות שלך בערך כל דקה, גם כשהיישום סגור, ומציג התראה כל עוד הוא פועל. צורך יותר סוללה.",
+	"notifications.monitorTitle": "ניטור החנות פועל",
+	"notifications.monitorText": "חנויות במעקב: {count} · בדיקה אחרונה {time}",
+	"notifications.monitorStop": "עצירה",
+	"notifications.monitorFailed": "Android לא אפשר להפעיל את ניטור החנות. יש לנסות שוב כשהיישום פתוח."
 }

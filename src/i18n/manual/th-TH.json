@@ -1024,5 +1024,12 @@
 	"serials.customer": "ลูกค้า",
 	"serials.assignedOn": "วันที่มอบหมาย",
 	"serials.usedOn": "วันที่ใช้",
-	"serials.history": "ประวัติ"
+	"serials.history": "ประวัติ",
+	"notifications.androidBackground": "ขณะที่ปิดแอปอยู่ Android จะให้แอปตรวจสอบร้านค้าของคุณประมาณทุก 15 นาที",
+	"notifications.monitor": "การเฝ้าดูร้านค้า",
+	"notifications.monitorHint": "ตรวจสอบร้านค้าของคุณประมาณทุกนาที แม้ปิดแอปอยู่ และแสดงการแจ้งเตือนค้างไว้ขณะทำงาน ใช้แบตเตอรี่มากขึ้น",
+	"notifications.monitorTitle": "การเฝ้าดูร้านค้าเปิดอยู่",
+	"notifications.monitorText": "ร้านค้าที่เฝ้าดู: {count} · ตรวจสอบล่าสุด {time}",
+	"notifications.monitorStop": "หยุด",
+	"notifications.monitorFailed": "Android ไม่อนุญาตให้เริ่มการเฝ้าดูร้านค้า ลองอีกครั้งขณะเปิดแอปอยู่"
 }

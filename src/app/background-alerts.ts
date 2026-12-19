@@ -24,12 +24,37 @@ interface AlertsPlugin {
 	cursor(o: { store: string }): Promise<Cursor>;
 	put(o: { store: string; cursor: Cursor }): Promise<void>;
 	pending(): Promise<{ path?: string; store?: string }>;
+	monitor(): Promise<{ on: boolean }>;
+	setMonitor(o: { on: boolean }): Promise<void>;
 	clear(): Promise<void>;
 	addListener(event: 'alertOpened', fn: (o: { path?: string; store?: string }) => void): Promise<PluginListenerHandle>;
 }
 
 const Alerts = registerPlugin<AlertsPlugin>('Alerts');
 const native = () => Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+
+// Whether alerts can come with the app closed: the Android app's scheduled job.
+export const backgroundAlertsSupported = native;
+
+// The store monitor: a round about every minute, with a notification on while it runs.
+export async function monitorOn(): Promise<boolean> {
+	if (!native()) return false;
+	try {
+		return (await Alerts.monitor()).on;
+	} catch {
+		return false;
+	}
+}
+
+export async function setMonitor(on: boolean): Promise<boolean> {
+	if (!native()) return false;
+	try {
+		await Alerts.setMonitor({ on });
+		return on;
+	} catch {
+		return false;
+	}
+}
 
 // The keys the open app keeps its own progress under (use-order-poll.ts).
 export const cursorKeys = (id: string) => ({
@@ -122,6 +147,10 @@ export function useBackgroundAlerts(stores: Store[], registry: StoreRegistry, ac
 					lowStockBody: tr('notify.lowStockBody', { name: '{name}', count: '{count}' }),
 					guest: tr('common.guest'),
 					channel: tr('notifications.title'),
+					monitorChannel: tr('notifications.monitor'),
+					monitorTitle: tr('notifications.monitorTitle'),
+					monitorText: tr('notifications.monitorText', { count: '{count}', time: '{time}' }),
+					monitorStop: tr('notifications.monitorStop'),
 				},
 				active: act?.id ?? '',
 				foregroundUntil: visible ? Date.now() + FOREGROUND_MS : 0,

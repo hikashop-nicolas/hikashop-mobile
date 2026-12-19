@@ -1065,5 +1065,12 @@
 	"serials.customer": "Сатып алушы",
 	"serials.assignedOn": "Берілген",
 	"serials.usedOn": "Пайдаланылған",
-	"serials.history": "Тарих"
+	"serials.history": "Тарих",
+	"notifications.androidBackground": "Қолданба жабық тұрғанда Android оған дүкендеріңізді шамамен 15 минут сайын тексеруге мүмкіндік береді.",
+	"notifications.monitor": "Дүкенді бақылау",
+	"notifications.monitorHint": "Қолданба жабық болса да, дүкендеріңізді шамамен әр минут сайын тексереді және жұмыс істеп тұрғанда хабарландыруды көрсетіп тұрады. Батареяны көбірек жұмсайды.",
+	"notifications.monitorTitle": "Дүкенді бақылау қосулы",
+	"notifications.monitorText": "Бақыланатын дүкендер: {count} · соңғы тексеру {time}",
+	"notifications.monitorStop": "Тоқтату",
+	"notifications.monitorFailed": "Android дүкенді бақылауды іске қосуға рұқсат бермеді. Қолданбаны ашық күйде қайталап көріңіз."
 }

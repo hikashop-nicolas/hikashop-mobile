@@ -1023,5 +1023,12 @@
 	"serials.customer": "顧客",
 	"serials.assignedOn": "割当日",
 	"serials.usedOn": "使用日",
-	"serials.history": "履歴"
+	"serials.history": "履歴",
+	"notifications.androidBackground": "アプリを閉じている間、Android ではショップを約15分ごとに確認できます。",
+	"notifications.monitor": "ショップ監視",
+	"notifications.monitorHint": "アプリを閉じていてもショップを約1分ごとに確認し、動作中は通知を表示し続けます。バッテリーの消費が増えます。",
+	"notifications.monitorTitle": "ショップ監視が有効です",
+	"notifications.monitorText": "監視中のショップ：{count} · 最終確認 {time}",
+	"notifications.monitorStop": "停止",
+	"notifications.monitorFailed": "Android がショップ監視の開始を許可しませんでした。アプリを開いた状態でもう一度お試しください。"
 }

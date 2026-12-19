@@ -1036,5 +1036,12 @@
 	"serials.customer": "Kunde",
 	"serials.assignedOn": "Tildelt",
 	"serials.usedOn": "Brugt",
-	"serials.history": "Historik"
+	"serials.history": "Historik",
+	"notifications.androidBackground": "Mens appen er lukket, lader Android den tjekke dine butikker cirka hvert 15. minut.",
+	"notifications.monitor": "Butiksovervågning",
+	"notifications.monitorHint": "Tjekker dine butikker cirka hvert minut, også når appen er lukket, og viser en besked, mens den kører. Bruger mere batteri.",
+	"notifications.monitorTitle": "Butiksovervågning er slået til",
+	"notifications.monitorText": "Overvågede butikker: {count} · seneste tjek {time}",
+	"notifications.monitorStop": "Stop",
+	"notifications.monitorFailed": "Android tillod ikke, at butiksovervågningen startede. Prøv igen med appen åben."
 }

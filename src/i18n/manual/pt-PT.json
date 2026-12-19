@@ -1044,5 +1044,12 @@
 	"serials.customer": "Cliente",
 	"serials.assignedOn": "Atribuído",
 	"serials.usedOn": "Usado",
-	"serials.history": "Histórico"
+	"serials.history": "Histórico",
+	"notifications.androidBackground": "Com a aplicação fechada, o Android permite-lhe verificar as suas lojas aproximadamente a cada 15 minutos.",
+	"notifications.monitor": "Monitorização da loja",
+	"notifications.monitorHint": "Verifica as suas lojas aproximadamente a cada minuto, mesmo com a aplicação fechada, e mantém uma notificação enquanto está em funcionamento. Gasta mais bateria.",
+	"notifications.monitorTitle": "Monitorização da loja ativa",
+	"notifications.monitorText": "Lojas monitorizadas: {count} · última verificação {time}",
+	"notifications.monitorStop": "Parar",
+	"notifications.monitorFailed": "O Android não permitiu iniciar a monitorização da loja. Tente novamente com a aplicação aberta."
 }

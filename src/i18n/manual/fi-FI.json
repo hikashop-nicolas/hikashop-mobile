@@ -1037,5 +1037,12 @@
 	"serials.customer": "Asiakas",
 	"serials.assignedOn": "Määritetty",
 	"serials.usedOn": "Käytetty",
-	"serials.history": "Historia"
+	"serials.history": "Historia",
+	"notifications.androidBackground": "Kun sovellus on suljettu, Android antaa sen tarkistaa kauppasi noin 15 minuutin välein.",
+	"notifications.monitor": "Kaupan valvonta",
+	"notifications.monitorHint": "Tarkistaa kauppasi noin minuutin välein myös sovelluksen ollessa suljettuna ja näyttää ilmoituksen niin kauan kuin se on käynnissä. Kuluttaa enemmän akkua.",
+	"notifications.monitorTitle": "Kaupan valvonta päällä",
+	"notifications.monitorText": "Valvotut kaupat: {count} · viimeisin tarkistus {time}",
+	"notifications.monitorStop": "Pysäytä",
+	"notifications.monitorFailed": "Android ei antanut kaupan valvonnan käynnistyä. Yritä uudelleen sovellus avoinna."
 }

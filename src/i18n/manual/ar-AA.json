@@ -1128,5 +1128,12 @@
 	"serials.customer": "الزبون",
 	"serials.assignedOn": "تاريخ التخصيص",
 	"serials.usedOn": "تاريخ الاستخدام",
-	"serials.history": "السجل"
+	"serials.history": "السجل",
+	"notifications.androidBackground": "عندما يكون التطبيق مغلقًا، يسمح له Android بفحص متاجرك كل 15 دقيقة تقريبًا.",
+	"notifications.monitor": "مراقبة المتجر",
+	"notifications.monitorHint": "يفحص متاجرك كل دقيقة تقريبًا، حتى عندما يكون التطبيق مغلقًا، ويُبقي إشعارًا ظاهرًا أثناء عمله. يستهلك المزيد من البطارية.",
+	"notifications.monitorTitle": "مراقبة المتجر قيد التشغيل",
+	"notifications.monitorText": "المتاجر المراقبة: {count} · آخر فحص {time}",
+	"notifications.monitorStop": "إيقاف",
+	"notifications.monitorFailed": "لم يسمح Android ببدء مراقبة المتجر. أعد المحاولة والتطبيق مفتوح."
 }
