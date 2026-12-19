@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useStores } from '../app/store-context';
 import { useCached } from '../app/use-cached';
+import { vendorOf } from '../app/endpoints';
 import { useT, tError, useI18n, dateLocale } from '../i18n';
 import type { DashboardStats } from '../core';
 import { Screen, StatCard, Spinner, Money, AreaChart, BarList, StoreLogo } from '../ui';
@@ -52,7 +53,8 @@ export function Dashboard() {
 		<Screen title={
 			<span className="hk-title-wrap">
 				<StoreLogo src={active?.logo} />
-				<span>{active?.name ?? t('tabs.dashboard')}</span>
+				{/* a vendor's device: the vendor's own figures, under its name */}
+				<span>{vendorOf(active)?.name ?? active?.name ?? t('tabs.dashboard')}</span>
 			</span>
 		}>
 			<div className="hk-chiprow" style={{ display: 'flex', gap: 'var(--hk-s2)', flexWrap: 'wrap' }}>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useStores } from './store-context';
+import { allowed } from './endpoints';
 import { useDataChanged } from './data-changed';
 import type { DataScope } from './data-changed';
 import type { MassAction } from '../core';
@@ -27,7 +28,8 @@ export function useMassActions(table: string, resetKey: string) {
 	// Not cached: an action added or unpublished in the backend should be right the next time the
 	// listing is opened, and the list is a handful of rows.
 	useEffect(() => {
-		if (!client || !active) { setActions([]); return; }
+		// a vendor's device is refused the shop's bulk operations: not even asked
+		if (!client || !active || !allowed(active, 'massactions.list')) { setActions([]); return; }
 		let alive = true;
 		void client.getMassActions(table)
 			.then((a) => { if (alive) setActions(a); })
