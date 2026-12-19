@@ -13,6 +13,7 @@ import { ShortcutProvider } from './app/use-shortcuts';
 import { ShortcutHelp } from './screens/ShortcutHelp';
 import { useOrderPoll } from './app/use-order-poll';
 import { usePushSync } from './app/use-push-sync';
+import { useBackgroundAlerts, onBackgroundAlertOpened } from './app/background-alerts';
 import { I18nProvider, useT } from './i18n';
 import { TabBar, Spinner, Icon, CurrencyProvider, StoreLogo } from './ui';
 import type { TabDef } from './ui';
@@ -229,6 +230,7 @@ function OrderPoller() {
 	const t = useT();
 	const pushing = usePushSync(stores, registry, notifyEnabled, notifySettings, t);
 	useOrderPoll(client, active, notifyEnabled, t, notifySettings, undefined, !!active && pushing.includes(active.id));
+	useBackgroundAlerts(stores, registry, active, notifyEnabled, notifySettings, t);
 	useOpenFromNotification();
 	return null;
 }
@@ -274,6 +276,9 @@ function useOpenFromNotification() {
 		});
 		return () => { void handle.then((h) => h.remove()); };
 	}, [nav, leave]);
+
+	// and those the app shows while it is closed
+	useEffect(() => onBackgroundAlertOpened((to) => leave(() => nav(to))), [nav, leave]);
 }
 
 function Shell() {

@@ -3,13 +3,15 @@ import type { ApiClient, Store, NotifySettings } from '../core';
 import { maxOrderId, newOrdersSince, newLowStock, nextSeen } from '../core';
 import { notifier } from './notifier';
 import { playChime } from './chime';
+import { takeBackgroundCursor, giveBackgroundCursor, cursorKeys } from './background-alerts';
 import type { TFunc } from '../i18n';
 
 // Foreground polling: while a store is active and notifications are enabled, poll the site's own
 // endpoints on an interval and whenever the app regains focus, raising a local notification for
 // each new order, for stock that has fallen to the configured threshold, and for each add-on
-// alert the shop kept in this device's inbox (the add-on kinds turned on). Native background
-// polling (WorkManager / a foreground service) is a later, platform-specific addition (D5).
+// alert the shop kept in this device's inbox (the add-on kinds turned on). On Android a scheduled
+// job does the same while the app is closed (background-alerts.ts); each round starts from how far
+// it got.
 
 const POLL_MS = 30_000;
 const cursorKey = (storeId: string) => `hk.notify.cursor.${storeId}`;
@@ -92,6 +94,7 @@ export function useOrderPoll(
 			}
 			// Record every current item (not just the fresh ones) so recovered stock alerts again.
 			localStorage.setItem(seenKey, JSON.stringify(nextSeen(items)));
+			localStorage.setItem(cursorKeys(store.id).lowAt, String(Date.now()));
 		};
 
 		// Add-on alerts: tell the shop which kinds to keep (none while it pushes to this browser,
@@ -127,8 +130,10 @@ export function useOrderPoll(
 			if (running) return;
 			running = true;
 			if (timer) clearTimeout(timer);
+			await takeBackgroundCursor(store.id);
 			// One failing check must not stop the other, and a failed poll is non-fatal either way.
 			await Promise.allSettled([pollOrders(), pollLowStock(), pollInbox()]);
+			await giveBackgroundCursor(store.id);
 			running = false;
 			if (!cancelled) timer = setTimeout(poll, POLL_MS);
 		};
